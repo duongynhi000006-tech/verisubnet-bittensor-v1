@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050b16"/>
+      <stop offset="100%" stop-color="#0b1528"/>
+    </linearGradient>
+    <linearGradient id="accent3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg3)"/>
+  <rect x="0" y="0" width="1920" height="8" fill="url(#accent3)"/>
+
+  <!-- Header -->
+  <rect x="64" y="42" width="680" height="44" rx="22" fill="#23143b" stroke="#a855f7" stroke-width="2"/>
+  <text x="404" y="70" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" fill="#c084fc">SLIDE 3 / 4  |  0-RAO CONSERVATION &amp; 256-LEAF MERKLE</text>
+
+  <rect x="1196" y="42" width="660" height="44" rx="22" fill="#2a1d0d" stroke="#f59e0b" stroke-width="2"/>
+  <text x="1526" y="70" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="700" fill="#fbbf24">LOCAL_SIMULATION_BENCHMARK  |  NETUID 42 (80 TEMPOS)</text>
+
+  <text x="64" y="152" font-family="DejaVu Sans, Arial, sans-serif" font-size="50" font-weight="800" fill="#f8fafc">Subtensor Conservation &amp; RFC-6962 Provenance</text>
+  <text x="64" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#94a3b8">Exact 0-Rao Hamilton Emission Split Across 28,800 Blocks Anchored to Domain-Separated 256-Leaf SHA-256 Tree</text>
+
+  <!-- Top Banner: Final Root -->
+  <rect x="64" y="236" width="1792" height="132" rx="18" fill="#0d182b" stroke="#a855f7" stroke-width="2.5"/>
+  <text x="96" y="278" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#c084fc">FINAL SEALED 256-LEAF RFC-6962 PROVENANCE MERKLE ROOT (APPEND-ONLY)</text>
+  <text x="96" y="324" font-family="DejaVu Sans Mono, monospace" font-size="28" font-weight="700" fill="#34d399">6aa4ec0e65e25b462c2bccd254f68ce82c2e62e4a3ed8a6f6f90c1f3a7cabbd3</text>
+  <text x="96" y="354" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#94a3b8">Leaf = SHA256(0x00 || payload)   |   Node = SHA256(0x01 || left || right)   |   4 Checkpoints (64, 160, 240, 256)</text>
+
+  <!-- 4 Leaf Bands -->
+  <rect x="64" y="396" width="424" height="270" rx="16" fill="#0d182b" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="64" y="396" width="424" height="48" rx="16" fill="#102944"/>
+  <text x="276" y="427" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#38bdf8">BAND 1: LEAVES 0..159</text>
+  <text x="90" y="480" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#f8fafc">160 PoI &amp; Collusion Epochs</text>
+  <text x="90" y="514" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#cbd5e1">Seals all 8 regimes x 20 epochs</text>
+  <text x="90" y="542" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#cbd5e1">(0.000000 TAO drain, 320 blocked).</text>
+  <text x="90" y="586" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#34d399">Checkpoint size = 160</text>
+  <text x="90" y="616" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#94a3b8">f22534e1...f8a0eb6</text>
+
+  <rect x="520" y="396" width="424" height="270" rx="16" fill="#0d182b" stroke="#10b981" stroke-width="2"/>
+  <rect x="520" y="396" width="424" height="48" rx="16" fill="#0f2f26"/>
+  <text x="732" y="427" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#34d399">BAND 2: LEAVES 160..239</text>
+  <text x="546" y="480" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#f8fafc">80 Subtensor Tempos</text>
+  <text x="546" y="514" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#cbd5e1">28,800 blocks (360/tempo), 632</text>
+  <text x="546" y="542" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#cbd5e1">CRv3 reveals, 16 UID swaps.</text>
+  <text x="546" y="586" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#34d399">Checkpoint size = 240</text>
+  <text x="546" y="616" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#94a3b8">b61493a6...5de56905</text>
+
+  <rect x="976" y="396" width="424" height="270" rx="16" fill="#0d182b" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="976" y="396" width="424" height="48" rx="16" fill="#2e210e"/>
+  <text x="1188" y="427" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#fbbf24">BAND 3: LEAF 240</text>
+  <text x="1002" y="480" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#f8fafc">Protocol Invariant Seal</text>
+  <text x="1002" y="514" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#cbd5e1">Pins kappa=32768/65535, 1000</text>
+  <text x="1002" y="542" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#cbd5e1">TAO floor, 720-block immunity.</text>
+  <text x="1002" y="586" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#fbbf24">Leaf index = 240</text>
+  <text x="1002" y="616" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#94a3b8">e31b4a13...cecee7e8</text>
+
+  <rect x="1432" y="396" width="424" height="270" rx="16" fill="#0d182b" stroke="#a855f7" stroke-width="2"/>
+  <rect x="1432" y="396" width="424" height="48" rx="16" fill="#23143b"/>
+  <text x="1644" y="427" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#c084fc">BAND 4: LEAVES 241..255</text>
+  <text x="1458" y="480" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#f8fafc">15/15 Security Proofs</text>
+  <text x="1458" y="514" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#cbd5e1">Pins ATK_01..ATK_15 rejection</text>
+  <text x="1458" y="542" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#cbd5e1">codes &amp; tamper-proof invariants.</text>
+  <text x="1458" y="586" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#c084fc">Final tree size = 256</text>
+  <text x="1458" y="616" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#94a3b8">6aa4ec0e...7cabbd3</text>
+
+  <!-- Bottom Two Cards: Exact 0-Rao Ledger + Proofs & Strict-CSP Explorer -->
+  <rect x="64" y="694" width="880" height="286" rx="18" fill="#091324" stroke="#10b981" stroke-width="2"/>
+  <text x="96" y="738" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#34d399">EXACT 0-RAO HAMILTON APPORTIONMENT (80.000000 TAO)</text>
+  <text x="96" y="782" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#e2e8f0">Total Emitted:   80,000,000,000 rao  (28,800 blocks)</text>
+  <text x="96" y="820" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#38bdf8">Owner Cut (18%): 14,400,000,000 rao  (1800 bps)</text>
+  <text x="96" y="856" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#fbbf24">Dividends (41%): 32,800,000,000 rao  (4100 bps)</text>
+  <text x="96" y="892" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#34d399">Incentive (41%): 32,800,000,000 rao  (4100 bps)</text>
+  <text x="96" y="942" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#34d399">max_rao_conservation_drift = 0  (100.00% exact sum)</text>
+
+  <rect x="976" y="694" width="880" height="286" rx="18" fill="#091324" stroke="#38bdf8" stroke-width="2"/>
+  <text x="1008" y="738" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#38bdf8">PROOFS &amp; STRICT-CSP TELEMETRY EXPLORER</text>
+  <text x="1008" y="782" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#e2e8f0">Consistency (3/3): 64 -&gt; 160 -&gt; 240 -&gt; 256 PASS</text>
+  <text x="1008" y="820" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#e2e8f0">Inclusion (6/6):   Leaves 0, 159, 160, 239, 240, 255</text>
+  <text x="1008" y="864" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#cbd5e1">- Offline verisubnet_explorer.html (12,490 B, default-src 'none').</text>
+  <text x="1008" y="900" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#cbd5e1">- 0 external URLs, 0 innerHTML/download, 2 XML-valid inline SVGs.</text>
+  <text x="1008" y="942" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#94a3b8">Explorer SHA-256: 1aabee55...72fba04d7</text>
+
+  <!-- Footer -->
+  <text x="64" y="1038" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#64748b">zero_rao_drift_verified = true  |  crv3_weight_reveals_verified = 632  |  immunity_period = 720 blocks</text>
+</svg>

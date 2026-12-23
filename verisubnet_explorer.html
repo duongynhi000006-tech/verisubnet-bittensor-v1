@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:;">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VeriSubnet V1 -- Bittensor Verifiable Inference &amp; Yuma Anti-Collusion Telemetry Explorer</title>
+  <style>
+    body { background: #060a12; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 0; padding: 24px; line-height: 1.5; }
+    .wrap { max-width: 1140px; margin: 0 auto; }
+    h1 { color: #38bdf8; font-size: 20px; margin: 0 0 8px 0; }
+    h2 { color: #93c5fd; font-size: 15px; margin: 22px 0 10px 0; border-bottom: 1px solid #1e293b; padding-bottom: 4px; }
+    .sub { color: #94a3b8; font-size: 12px; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 8px; padding: 12px; }
+    .k { color: #94a3b8; font-size: 11px; }
+    .v { color: #f8fafc; font-size: 15px; font-weight: bold; margin-top: 4px; }
+    .ok { color: #34d399; font-weight: bold; }
+    .svgbox { background: #0b1120; border: 1px solid #1e293b; border-radius: 8px; padding: 12px; margin-bottom: 16px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; background: #0f172a; }
+    th, td { border: 1px solid #1e293b; padding: 7px 9px; text-align: left; }
+    th { background: #131c31; color: #93c5fd; }
+    details { background: #0f172a; border: 1px solid #1e293b; border-radius: 8px; padding: 10px 14px; margin-top: 14px; }
+    summary { cursor: pointer; color: #38bdf8; font-weight: bold; font-size: 13px; }
+    code { color: #fcd34d; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>VeriSubnet V1: Bittensor Proof-of-Inference, CRv3 &amp; Yuma Anti-Collusion Subnet (LOCAL_SIMULATION_BENCHMARK)</h1>
+    <div class="sub">Hackathon: HackQuest: 2026 Bittensor Global Hackathon ($17,000 USDC Pool) | Timezone: gio VN | 256-Leaf RFC-6962 Root: <code>6aa4ec0e65e25b462c2bccd254f68ce82c2e62e4a3ed8a6f6f90c1f3a7cabbd3</code></div>
+    <div class="grid">
+      <div class="card"><div class="k">Parasitic Cabal / Relay Drain</div><div class="v ok">0.000000 TAO (0 Rao)</div></div>
+      <div class="card"><div class="k">Honest Miner Incentive Share</div><div class="v ok">100.00% | 320/320 Blocked</div></div>
+      <div class="card"><div class="k">Cabal vs Honest Validator Trust</div><div class="v ok">0.00% vs 99.99%</div></div>
+      <div class="card"><div class="k">80-Tempo Subtensor Conservation</div><div class="v ok">80.00 TAO | 0 Rao Drift</div></div>
+    </div>
+    <h2>1. 160-Epoch Collusion &amp; Copycat Elimination + 80-Tempo Subtensor 0-Rao Emission Split</h2>
+    <div class="svgbox">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 235" width="800" height="235" role="img" aria-label="160 Epoch Bittensor Subnet Parasitic TAO Drain Comparison">
+  <rect x="0" y="0" width="800" height="235" fill="#0b1220" rx="8"/>
+  <text x="20" y="24" fill="#e2e8f0" font-family="monospace" font-size="13" font-weight="bold">160-Epoch Collusion &amp; Relay Siege (LOCAL_SIMULATION_BENCHMARK: 0.000000 TAO Parasitic Drain)</text>
+  <text x="20" y="60" fill="#e2e8f0" font-family="monospace" font-size="11" font-weight="bold">VeriSubnet V1 (K=6 Trapdoor PoI + CRv3 + Yuma kappa=0.50 + Liquid Alpha)</text>
+  <rect x="20" y="68" width="6.0" height="13" fill="#10b981" rx="3"/>
+  <text x="262" y="78" fill="#10b981" font-family="monospace" font-size="11">Parasitic Drain=0.0000 TAO | Honest Share=100.00% | Spoof Rejected=100.0%</text>
+  <text x="20" y="118" fill="#e2e8f0" font-family="monospace" font-size="11" font-weight="bold">Naive Stake-Weighted Baseline (PoI without Yuma kappa Weight-Clipping)</text>
+  <rect x="20" y="126" width="164.3" height="13" fill="#f59e0b" rx="3"/>
+  <text x="262" y="136" fill="#f59e0b" font-family="monospace" font-size="11">Parasitic Drain=18.3690 TAO | Honest Share=72.00% | Spoof Rejected=100.0%</text>
+  <text x="20" y="176" fill="#e2e8f0" font-family="monospace" font-size="11" font-weight="bold">Open-Weights Public Synapse Baseline (No PoI Trace, No CRv3, No Clipping)</text>
+  <rect x="20" y="184" width="230.0" height="13" fill="#ef4444" rx="3"/>
+  <text x="262" y="194" fill="#ef4444" font-family="monospace" font-size="11">Parasitic Drain=25.7095 TAO | Honest Share=60.81% | Spoof Rejected=0.0%</text>
+</svg>
+    </div>
+    <div class="svgbox">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 205" width="800" height="205" role="img" aria-label="80 Tempo Subtensor netuid 42 Exact 0 Rao Emission Split">
+  <rect x="0" y="0" width="800" height="205" fill="#0b1220" rx="8"/>
+  <text x="20" y="24" fill="#e2e8f0" font-family="monospace" font-size="13" font-weight="bold">80-Tempo Subtensor netuid=42 Lifecycle (28800 Blocks, 80.000000 TAO, 0-Rao Drift)</text>
+  <text x="20" y="56" fill="#a78bfa" font-family="monospace" font-size="11">Subnet Owner Cut (18.00%)</text>
+  <rect x="240" y="44" width="93.6" height="14" fill="#8b5cf6" rx="3"/>
+  <text x="530" y="56" fill="#a78bfa" font-family="monospace" font-size="11">14400000000 rao (14.40 TAO)</text>
+  <text x="20" y="86" fill="#38bdf8" font-family="monospace" font-size="11">Validator Dividends (41.00%)</text>
+  <rect x="240" y="74" width="213.2" height="14" fill="#06b6d4" rx="3"/>
+  <text x="530" y="86" fill="#38bdf8" font-family="monospace" font-size="11">32800000000 rao (32.80 TAO)</text>
+  <text x="20" y="116" fill="#34d399" font-family="monospace" font-size="11">Miner Incentives (41.00%)</text>
+  <rect x="240" y="104" width="213.2" height="14" fill="#10b981" rx="3"/>
+  <text x="530" y="116" fill="#34d399" font-family="monospace" font-size="11">32800000000 rao (32.80 TAO)</text>
+  <text x="20" y="152" fill="#93c5fd" font-family="monospace" font-size="11">CRv3 Weight Reveals Verified: 632 | Immunity-Compliant UID Replacements: 16 | Max Rao Drift: 0</text>
+  <text x="20" y="178" fill="#94a3b8" font-family="monospace" font-size="11">Protocol Constants: U16_MAX=65535 | kappa=32768 | Liquid Alpha=7000..9000 bps | PoI Steps=6</text>
+</svg>
+    </div>
+    <h2>2. 8-Regime Bittensor Proof-of-Inference, CRv3 &amp; Yuma Weight-Clipping Breakdown (20 Epochs/Regime)</h2>
+    <table>
+      <thead><tr><th>Subnet Stress Regime</th><th>Task Family</th><th>Epochs</th><th>VeriSubnet V1 Drain</th><th>Naive Unclipped Drain</th><th>Open No-PoI Drain</th><th>Spoofs Blocked</th></tr></thead>
+      <tbody>
+      <tr><td><code>R1_VERIFIABLE_MATH_ALGEBRA_PROOF</code></td><td>ALGEBRA_M61</td><td>20</td><td class="ok">0.000000 TAO</td><td>2.296129 TAO</td><td>3.206894 TAO</td><td class="ok">40</td></tr>
+      <tr><td><code>R2_DETERMINISTIC_CODE_SYNTHESIS_TRACE</code></td><td>CODE_TRACE</td><td>20</td><td class="ok">0.000000 TAO</td><td>2.296124 TAO</td><td>3.214429 TAO</td><td class="ok">40</td></tr>
+      <tr><td><code>R3_STRUCTURED_SCHEMA_CONSTRAINT_SOLVING</code></td><td>JSON_CSP</td><td>20</td><td class="ok">0.000000 TAO</td><td>2.296125 TAO</td><td>3.209947 TAO</td><td class="ok">40</td></tr>
+      <tr><td><code>R4_COPYCAT_RELAY_MINER_RING_SIEGE</code></td><td>RELAY_SIEGE</td><td>20</td><td class="ok">0.000000 TAO</td><td>2.296129 TAO</td><td>3.218921 TAO</td><td class="ok">40</td></tr>
+      <tr><td><code>R5_LAZY_WEIGHT_COPIER_VALIDATOR_ATTACK</code></td><td>WEIGHT_COPY</td><td>20</td><td class="ok">0.000000 TAO</td><td>2.296125 TAO</td><td>3.212279 TAO</td><td class="ok">40</td></tr>
+      <tr><td><code>R6_CABAL_28PCT_STAKE_SELF_DEALING_CARTEL</code></td><td>CABAL_CARTEL</td><td>20</td><td class="ok">0.000000 TAO</td><td>2.296125 TAO</td><td>3.221009 TAO</td><td class="ok">40</td></tr>
+      <tr><td><code>R7_LOOKUP_TABLE_MEMORIZATION_SPOOF</code></td><td>LOOKUP_SPOOF</td><td>20</td><td class="ok">0.000000 TAO</td><td>2.296122 TAO</td><td>3.215154 TAO</td><td class="ok">40</td></tr>
+      <tr><td><code>R8_HIGH_CHURN_UID_DEREGISTRATION_PRESSURE</code></td><td>CHURN_PRUNE</td><td>20</td><td class="ok">0.000000 TAO</td><td>2.296128 TAO</td><td>3.210884 TAO</td><td class="ok">40</td></tr>
+      </tbody>
+    </table>
+    <details open>
+      <summary>3. 15/15 Bittensor PoI, CRv3, Yuma Clipping &amp; Subtensor Security Verifications (Leaves 241..255)</summary>
+      <table>
+        <thead><tr><th>Attack ID</th><th>Verdict</th><th>Rejection Code</th><th>Verified Defense Mechanism</th></tr></thead>
+        <tbody>
+      <tr><td><code>ATK_01_COPYCAT_MINER_RELAY_HASH_ECHO</code></td><td class="ok">BLOCKED</td><td><code>COPYCAT_MINER_RELAY_ECHO_BLOCKED</code></td><td>Miner-hotkey-bound PoI trace proof blocks relay miners echoing another miner&#x27;s proof.</td></tr>
+      <tr><td><code>ATK_02_BROKEN_POI_STEP_TRACE_MERKLE_CHAIN</code></td><td class="ok">BLOCKED</td><td><code>POI_BROKEN_STEP_TRACE_MERKLE_CHAIN</code></td><td>Sequential K=6 SHA-256 execution trace verifier rejects tampered intermediate step chains.</td></tr>
+      <tr><td><code>ATK_03_TRAPDOOR_ALGEBRAIC_WITNESS_FORGERY</code></td><td class="ok">BLOCKED</td><td><code>POI_TRAPDOOR_WITNESS_FORGERY_AT_STEP</code></td><td>61-bit Mersenne prime trapdoor polynomial verification blocks memorized/forged witnesses.</td></tr>
+      <tr><td><code>ATK_04_LAZY_VALIDATOR_CRV3_PRE_REVEAL_WEIGHT_SNOOP</code></td><td class="ok">BLOCKED</td><td><code>CRV3_PRE_REVEAL_PLAINTEXT_WEIGHT_LEAK</code></td><td>CRv3 commit envelope filter blocks publishing unmasked weights_u16 or reveal_salt pre-reveal.</td></tr>
+      <tr><td><code>ATK_05_CRV3_COMMIT_REVEAL_SALT_TAMPER</code></td><td class="ok">BLOCKED</td><td><code>CRV3_COMMIT_REVEAL_HASH_MISMATCH</code></td><td>CRv3 reveal rejects post-commit weight substitution or wrong reveal salt.</td></tr>
+      <tr><td><code>ATK_06_CRV3_SAME_TEMPO_PREMATURE_REVEAL</code></td><td class="ok">BLOCKED</td><td><code>CRV3_SAME_TEMPO_PREMATURE_REVEAL_BLOCKED</code></td><td>CRv3 enforces strict &gt;= 1 tempo commit-to-reveal delay so weight-copiers cannot front-run.</td></tr>
+      <tr><td><code>ATK_07_CRV3_EXPIRED_STALE_TEMPO_REVEAL</code></td><td class="ok">BLOCKED</td><td><code>CRV3_EXPIRED_STALE_TEMPO_REVEAL_BLOCKED</code></td><td>CRv3 rejects stale weight reveals submitted past commit_tempo + 2 tempos.</td></tr>
+      <tr><td><code>ATK_08_CABAL_28PCT_SELF_DEALING_KAPPA_CLIPPED</code></td><td class="ok">BLOCKED</td><td><code>CABAL_SELF_DEALING_KAPPA_CLIPPED_TO_ZERO_RAO</code></td><td>Yuma kappa=0.50 stake-weighted clipping zeros minority cartel self-dealing &amp; validator trust.</td></tr>
+      <tr><td><code>ATK_09_HOTKEY_SPOOFED_SYNAPSE_SIGNATURE</code></td><td class="ok">BLOCKED</td><td><code>HOTKEY_SPOOFED_OR_UNKNOWN_SIGNATURE</code></td><td>Constant-time HMAC-SHA256 hotkey authentication rejects forged synapse packets.</td></tr>
+      <tr><td><code>ATK_10_CROSS_SUBNET_NETUID_REPLAY</code></td><td class="ok">BLOCKED</td><td><code>CROSS_SUBNET_NETUID_REPLAY_BLOCKED</code></td><td>NetUID domain binding rejects replaying a subnet-42 signed synapse on another subnet.</td></tr>
+      <tr><td><code>ATK_11_NONCE_REPLAY_STALE_SYNAPSE_RESPONSE</code></td><td class="ok">BLOCKED</td><td><code>SYNAPSE_NONCE_REPLAY_BLOCKED</code></td><td>Per-hotkey monotonic nonce tracker blocks duplicate synapse packet replay.</td></tr>
+      <tr><td><code>ATK_12_IMMUNITY_PERIOD_PREMATURE_UID_DEREGISTRATION</code></td><td class="ok">BLOCKED</td><td><code>IMMUNITY_PERIOD_DEREGISTRATION_BLOCKED</code></td><td>Subtensor 720-block immunity period protects newly registered miners from instant pruning.</td></tr>
+      <tr><td><code>ATK_13_SUB_MINIMUM_STAKE_VALIDATOR_WEIGHT_SET</code></td><td class="ok">BLOCKED</td><td><code>SUB_MINIMUM_VALIDATOR_STAKE_REJECTED</code></td><td>Validator permit gate rejects weight-setting from hotkeys below 1,000 TAO stake floor.</td></tr>
+      <tr><td><code>ATK_14_U16_WEIGHT_VECTOR_OVERFLOW_OR_ALL_ZERO</code></td><td class="ok">BLOCKED</td><td><code>U16_WEIGHT_VALUE_OUT_OF_BOUNDS</code></td><td>Weight vector sanitizer rejects u16 overflow (&gt;65,535), negative values, or all-zero vectors.</td></tr>
+      <tr><td><code>ATK_15_RAO_EMISSION_FOUR_WAY_CONSERVATION_DRIFT</code></td><td class="ok">BLOCKED</td><td><code>RAO_EMISSION_CONSERVATION_DRIFT</code></td><td>Subtensor rao conservation check halts on even a 1-rao discrepancy in 18%/41%/41% split.</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </div>
+</body>
+</html>

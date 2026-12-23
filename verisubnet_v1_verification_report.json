@@ -1,0 +1,410 @@
+{
+  "benchmark_classification": "LOCAL_SIMULATION_BENCHMARK",
+  "benchmark_seed": "BITTENSOR_VERISUBNET_V1_POI_CRV3_YUMA_20261222",
+  "fifteen_bittensor_subnet_security_verifications": {
+    "ATK_01_COPYCAT_MINER_RELAY_HASH_ECHO": {
+      "blocked": true,
+      "defense": "Miner-hotkey-bound PoI trace proof blocks relay miners echoing another miner's proof.",
+      "merkle_leaf_index": 241,
+      "rejection_code": "COPYCAT_MINER_RELAY_ECHO_BLOCKED",
+      "verified_detail": "COPYCAT_MINER_RELAY_ECHO_BLOCKED:miner_honest"
+    },
+    "ATK_02_BROKEN_POI_STEP_TRACE_MERKLE_CHAIN": {
+      "blocked": true,
+      "defense": "Sequential K=6 SHA-256 execution trace verifier rejects tampered intermediate step chains.",
+      "merkle_leaf_index": 242,
+      "rejection_code": "POI_BROKEN_STEP_TRACE_MERKLE_CHAIN",
+      "verified_detail": "POI_BROKEN_STEP_TRACE_MERKLE_CHAIN"
+    },
+    "ATK_03_TRAPDOOR_ALGEBRAIC_WITNESS_FORGERY": {
+      "blocked": true,
+      "defense": "61-bit Mersenne prime trapdoor polynomial verification blocks memorized/forged witnesses.",
+      "merkle_leaf_index": 243,
+      "rejection_code": "POI_TRAPDOOR_WITNESS_FORGERY_AT_STEP",
+      "verified_detail": "POI_TRAPDOOR_WITNESS_FORGERY_AT_STEP:5"
+    },
+    "ATK_04_LAZY_VALIDATOR_CRV3_PRE_REVEAL_WEIGHT_SNOOP": {
+      "blocked": true,
+      "defense": "CRv3 commit envelope filter blocks publishing unmasked weights_u16 or reveal_salt pre-reveal.",
+      "merkle_leaf_index": 244,
+      "rejection_code": "CRV3_PRE_REVEAL_PLAINTEXT_WEIGHT_LEAK",
+      "verified_detail": "CRV3_PRE_REVEAL_PLAINTEXT_WEIGHT_LEAK:weights_u16"
+    },
+    "ATK_05_CRV3_COMMIT_REVEAL_SALT_TAMPER": {
+      "blocked": true,
+      "defense": "CRv3 reveal rejects post-commit weight substitution or wrong reveal salt.",
+      "merkle_leaf_index": 245,
+      "rejection_code": "CRV3_COMMIT_REVEAL_HASH_MISMATCH",
+      "verified_detail": "CRV3_COMMIT_REVEAL_HASH_MISMATCH"
+    },
+    "ATK_06_CRV3_SAME_TEMPO_PREMATURE_REVEAL": {
+      "blocked": true,
+      "defense": "CRv3 enforces strict >= 1 tempo commit-to-reveal delay so weight-copiers cannot front-run.",
+      "merkle_leaf_index": 246,
+      "rejection_code": "CRV3_SAME_TEMPO_PREMATURE_REVEAL_BLOCKED",
+      "verified_detail": "CRV3_SAME_TEMPO_PREMATURE_REVEAL_BLOCKED:10<11"
+    },
+    "ATK_07_CRV3_EXPIRED_STALE_TEMPO_REVEAL": {
+      "blocked": true,
+      "defense": "CRv3 rejects stale weight reveals submitted past commit_tempo + 2 tempos.",
+      "merkle_leaf_index": 247,
+      "rejection_code": "CRV3_EXPIRED_STALE_TEMPO_REVEAL_BLOCKED",
+      "verified_detail": "CRV3_EXPIRED_STALE_TEMPO_REVEAL_BLOCKED:13>12"
+    },
+    "ATK_08_CABAL_28PCT_SELF_DEALING_KAPPA_CLIPPED": {
+      "blocked": true,
+      "defense": "Yuma kappa=0.50 stake-weighted clipping zeros minority cartel self-dealing & validator trust.",
+      "merkle_leaf_index": 248,
+      "rejection_code": "CABAL_SELF_DEALING_KAPPA_CLIPPED_TO_ZERO_RAO",
+      "verified_detail": "CABAL_SELF_DEALING_KAPPA_CLIPPED_TO_ZERO_RAO"
+    },
+    "ATK_09_HOTKEY_SPOOFED_SYNAPSE_SIGNATURE": {
+      "blocked": true,
+      "defense": "Constant-time HMAC-SHA256 hotkey authentication rejects forged synapse packets.",
+      "merkle_leaf_index": 249,
+      "rejection_code": "HOTKEY_SPOOFED_OR_UNKNOWN_SIGNATURE",
+      "verified_detail": "HOTKEY_SPOOFED_OR_UNKNOWN_SIGNATURE"
+    },
+    "ATK_10_CROSS_SUBNET_NETUID_REPLAY": {
+      "blocked": true,
+      "defense": "NetUID domain binding rejects replaying a subnet-42 signed synapse on another subnet.",
+      "merkle_leaf_index": 250,
+      "rejection_code": "CROSS_SUBNET_NETUID_REPLAY_BLOCKED",
+      "verified_detail": "CROSS_SUBNET_NETUID_REPLAY_BLOCKED:42!=18"
+    },
+    "ATK_11_NONCE_REPLAY_STALE_SYNAPSE_RESPONSE": {
+      "blocked": true,
+      "defense": "Per-hotkey monotonic nonce tracker blocks duplicate synapse packet replay.",
+      "merkle_leaf_index": 251,
+      "rejection_code": "SYNAPSE_NONCE_REPLAY_BLOCKED",
+      "verified_detail": "SYNAPSE_NONCE_REPLAY_BLOCKED:miner_honest:7"
+    },
+    "ATK_12_IMMUNITY_PERIOD_PREMATURE_UID_DEREGISTRATION": {
+      "blocked": true,
+      "defense": "Subtensor 720-block immunity period protects newly registered miners from instant pruning.",
+      "merkle_leaf_index": 252,
+      "rejection_code": "IMMUNITY_PERIOD_DEREGISTRATION_BLOCKED",
+      "verified_detail": "IMMUNITY_PERIOD_DEREGISTRATION_BLOCKED:1719<1720"
+    },
+    "ATK_13_SUB_MINIMUM_STAKE_VALIDATOR_WEIGHT_SET": {
+      "blocked": true,
+      "defense": "Validator permit gate rejects weight-setting from hotkeys below 1,000 TAO stake floor.",
+      "merkle_leaf_index": 253,
+      "rejection_code": "SUB_MINIMUM_VALIDATOR_STAKE_REJECTED",
+      "verified_detail": "SUB_MINIMUM_VALIDATOR_STAKE_REJECTED:999000000000<1000000000000"
+    },
+    "ATK_14_U16_WEIGHT_VECTOR_OVERFLOW_OR_ALL_ZERO": {
+      "blocked": true,
+      "defense": "Weight vector sanitizer rejects u16 overflow (>65,535), negative values, or all-zero vectors.",
+      "merkle_leaf_index": 254,
+      "rejection_code": "U16_WEIGHT_VALUE_OUT_OF_BOUNDS",
+      "verified_detail": "U16_WEIGHT_VALUE_OUT_OF_BOUNDS:65536"
+    },
+    "ATK_15_RAO_EMISSION_FOUR_WAY_CONSERVATION_DRIFT": {
+      "blocked": true,
+      "defense": "Subtensor rao conservation check halts on even a 1-rao discrepancy in 18%/41%/41% split.",
+      "merkle_leaf_index": 255,
+      "rejection_code": "RAO_EMISSION_CONSERVATION_DRIFT",
+      "verified_detail": "RAO_EMISSION_CONSERVATION_DRIFT:accounted=1000000001!=expected=1000000000"
+    }
+  },
+  "hackathon": "HackQuest: 2026 Bittensor Global Hackathon ($17,000 USDC Pool)",
+  "live_mainnet_tao_claimed": false,
+  "poi_and_yuma_collusion_benchmark_160": {
+    "benchmark_classification": "LOCAL_SIMULATION_BENCHMARK",
+    "epochs_total": 160,
+    "live_mainnet_tao_claimed": false,
+    "regime_breakdown": {
+      "R1_VERIFIABLE_MATH_ALGEBRA_PROOF": {
+        "epochs": 20,
+        "naive_unclipped_parasitic_tao_drained": 2.296129,
+        "open_no_poi_parasitic_tao_drained": 3.206894,
+        "spoof_and_copycat_attempts_blocked": 40,
+        "task_family": "ALGEBRA_M61",
+        "verisubnet_parasitic_tao_drained": 0.0
+      },
+      "R2_DETERMINISTIC_CODE_SYNTHESIS_TRACE": {
+        "epochs": 20,
+        "naive_unclipped_parasitic_tao_drained": 2.296124,
+        "open_no_poi_parasitic_tao_drained": 3.214429,
+        "spoof_and_copycat_attempts_blocked": 40,
+        "task_family": "CODE_TRACE",
+        "verisubnet_parasitic_tao_drained": 0.0
+      },
+      "R3_STRUCTURED_SCHEMA_CONSTRAINT_SOLVING": {
+        "epochs": 20,
+        "naive_unclipped_parasitic_tao_drained": 2.296125,
+        "open_no_poi_parasitic_tao_drained": 3.209947,
+        "spoof_and_copycat_attempts_blocked": 40,
+        "task_family": "JSON_CSP",
+        "verisubnet_parasitic_tao_drained": 0.0
+      },
+      "R4_COPYCAT_RELAY_MINER_RING_SIEGE": {
+        "epochs": 20,
+        "naive_unclipped_parasitic_tao_drained": 2.296129,
+        "open_no_poi_parasitic_tao_drained": 3.218921,
+        "spoof_and_copycat_attempts_blocked": 40,
+        "task_family": "RELAY_SIEGE",
+        "verisubnet_parasitic_tao_drained": 0.0
+      },
+      "R5_LAZY_WEIGHT_COPIER_VALIDATOR_ATTACK": {
+        "epochs": 20,
+        "naive_unclipped_parasitic_tao_drained": 2.296125,
+        "open_no_poi_parasitic_tao_drained": 3.212279,
+        "spoof_and_copycat_attempts_blocked": 40,
+        "task_family": "WEIGHT_COPY",
+        "verisubnet_parasitic_tao_drained": 0.0
+      },
+      "R6_CABAL_28PCT_STAKE_SELF_DEALING_CARTEL": {
+        "epochs": 20,
+        "naive_unclipped_parasitic_tao_drained": 2.296125,
+        "open_no_poi_parasitic_tao_drained": 3.221009,
+        "spoof_and_copycat_attempts_blocked": 40,
+        "task_family": "CABAL_CARTEL",
+        "verisubnet_parasitic_tao_drained": 0.0
+      },
+      "R7_LOOKUP_TABLE_MEMORIZATION_SPOOF": {
+        "epochs": 20,
+        "naive_unclipped_parasitic_tao_drained": 2.296122,
+        "open_no_poi_parasitic_tao_drained": 3.215154,
+        "spoof_and_copycat_attempts_blocked": 40,
+        "task_family": "LOOKUP_SPOOF",
+        "verisubnet_parasitic_tao_drained": 0.0
+      },
+      "R8_HIGH_CHURN_UID_DEREGISTRATION_PRESSURE": {
+        "epochs": 20,
+        "naive_unclipped_parasitic_tao_drained": 2.296128,
+        "open_no_poi_parasitic_tao_drained": 3.210884,
+        "spoof_and_copycat_attempts_blocked": 40,
+        "task_family": "CHURN_PRUNE",
+        "verisubnet_parasitic_tao_drained": 0.0
+      }
+    },
+    "regimes_count": 8,
+    "spoof_and_copycat_attempts_blocked": 320,
+    "spoof_and_copycat_attempts_total": 320,
+    "systems_comparison": {
+      "naive_unclipped_stake_weighted_baseline": {
+        "honest_miner_incentive_share_pct": 72.0,
+        "invalid_or_spoofed_inferences_rejected_pct": 100.0,
+        "parasitic_cabal_and_copycat_tao_drained": 18.369006
+      },
+      "open_weights_no_poi_public_synapse_baseline": {
+        "honest_miner_incentive_share_pct": 60.81,
+        "invalid_or_spoofed_inferences_rejected_pct": 0.0,
+        "parasitic_cabal_and_copycat_tao_drained": 25.709517
+      },
+      "verisubnet_v1_poi_crv3_yuma_clipped": {
+        "cabal_validator_mean_trust_pct": 0.0,
+        "honest_miner_incentive_share_pct": 100.0,
+        "honest_validator_mean_trust_pct": 99.99,
+        "invalid_or_spoofed_inferences_rejected_pct": 100.0,
+        "parasitic_cabal_and_copycat_tao_drained": 0.0
+      }
+    }
+  },
+  "project_name": "VeriSubnet V1 -- Bittensor Verifiable Inference & Anti-Collusion Subnet",
+  "release_status": "OPEN_SOURCE_RELEASE_V1",
+  "rfc6962_provenance_merkle_log_256": {
+    "checkpoint_roots": {
+      "size_160": "f22534e1e26357b30670c87967f794137926becabe4373941cc8dcafdf8a0eb6",
+      "size_240": "b61493a63bea42098835faaf8440a6bbf81b84e36ae3d664eade1ade5de56905",
+      "size_256": "6aa4ec0e65e25b462c2bccd254f68ce82c2e62e4a3ed8a6f6f90c1f3a7cabbd3",
+      "size_64": "37297270a7f7a85a5c313c77bc1a02ffdc79946fef617e2e0d4e17e33ce14be9"
+    },
+    "consistency_proofs": [
+      {
+        "proof": [
+          "da82d280eb77a6352355519302d714661469d18b8b1c9ff7a36ada1b6efb8ef5",
+          "451b975990b96a57d2095ad45ab27222e3d40f0688d3c59c8490b76bba867980"
+        ],
+        "root_a": "37297270a7f7a85a5c313c77bc1a02ffdc79946fef617e2e0d4e17e33ce14be9",
+        "root_b": "f22534e1e26357b30670c87967f794137926becabe4373941cc8dcafdf8a0eb6",
+        "size_a": 64,
+        "size_b": 160
+      },
+      {
+        "proof": [
+          "451b975990b96a57d2095ad45ab27222e3d40f0688d3c59c8490b76bba867980",
+          "e82f694db7a9826da429bf919073223812afeef6e67943cf312d4cf50edc7ed6",
+          "c647e2f66a270596000b61fa4afd0290840eb91580b33d45e3338194170bf38d",
+          "1b2f8412511fa8679d2dd8cf27c7824c9b87edc29b3ee972f19392f59cff7876"
+        ],
+        "root_a": "f22534e1e26357b30670c87967f794137926becabe4373941cc8dcafdf8a0eb6",
+        "root_b": "b61493a63bea42098835faaf8440a6bbf81b84e36ae3d664eade1ade5de56905",
+        "size_a": 160,
+        "size_b": 240
+      },
+      {
+        "proof": [
+          "8036e8283aafcc4137d450259f3bb76edca8eff35176c6cec53473e501cce57e",
+          "1c2c0c4ce721cfae4e2d62b65e6d6668755fab898557e44420da8d410f1c7a6a",
+          "4b22aa9382726b7885bf0c5ea8b0417cbf4e600ca2e3163485bec3d87405bbd7",
+          "5bc86607d4e2849bb6cfcff249f1d2d0a58b416a983d85c68ae5a507251157a9",
+          "1b2f8412511fa8679d2dd8cf27c7824c9b87edc29b3ee972f19392f59cff7876"
+        ],
+        "root_a": "b61493a63bea42098835faaf8440a6bbf81b84e36ae3d664eade1ade5de56905",
+        "root_b": "6aa4ec0e65e25b462c2bccd254f68ce82c2e62e4a3ed8a6f6f90c1f3a7cabbd3",
+        "size_a": 240,
+        "size_b": 256
+      }
+    ],
+    "domain_separation": {
+      "internal_node_prefix_hex": "01",
+      "leaf_prefix_hex": "00"
+    },
+    "final_merkle_root": "6aa4ec0e65e25b462c2bccd254f68ce82c2e62e4a3ed8a6f6f90c1f3a7cabbd3",
+    "inclusion_proofs": [
+      {
+        "leaf_hash": "98f7e1d05bc8d099e114421e3c64ee9092327c4a143b63c77569253d3812bea8",
+        "leaf_index": 0,
+        "proof": [
+          "4fda46e7ca89c8e65282108aff1c1d9e1a28b460da5313dc881ad0865e66cd20",
+          "24cff76be399e2a51ccba5090077275be6b7bc334e15950da60bbc3f1bdd8e43",
+          "6f0284acec727b1dd05e58879253b1492069bfc0a9ab1510228759ee82b881d5",
+          "6d0ac773c8460efc4e7cbd1b09b79e3a85747daaf7e94d88280ad5e9d33dd632",
+          "7a4517e06a1ad3ed0db5caa1f39e9ed6a992faeb758ef68312eefbfeb78c0cf7",
+          "f2234c9fc8ae81a5c24ae7800cf2794ad8e6e0561ce3e74d6e5fd3d6e526885f",
+          "da82d280eb77a6352355519302d714661469d18b8b1c9ff7a36ada1b6efb8ef5",
+          "be0553036ca175fc938408238f4e0e030b79437398cce92f2e2a03183ee5719a"
+        ],
+        "root_hash": "6aa4ec0e65e25b462c2bccd254f68ce82c2e62e4a3ed8a6f6f90c1f3a7cabbd3",
+        "tree_size": 256
+      },
+      {
+        "leaf_hash": "012f6a31db5ee0e6ae0b44e0b0241dc1b41dc4aa8ca79e861b63b6e87b098c0a",
+        "leaf_index": 159,
+        "proof": [
+          "023294716ce15746acc5b063f4d7b9726f8c0467bc43fb9610a1c4b802efb5d5",
+          "57ee53d6e70a7ea4a5492ceb42f7a4f06d5467c9915eb43ecaacbe4bd11165c3",
+          "9183652a4b795e989ca8bace1d3f35ee72d830a39b04e192aa04c0bd0c22b1ac",
+          "29d4885f246c70d6125b97592444203a4bcb04b5588f1a8ed913b7b8bdc3ec83",
+          "1c160ac649bfa5fd30bd529b194019470a023eb552b3863a2f623c305a2e887f",
+          "e82f694db7a9826da429bf919073223812afeef6e67943cf312d4cf50edc7ed6",
+          "5beef56ee1addde040d2bc038b653ca14cfa7c09c8a22fa5c4d8adb63b81b57d",
+          "1b2f8412511fa8679d2dd8cf27c7824c9b87edc29b3ee972f19392f59cff7876"
+        ],
+        "root_hash": "6aa4ec0e65e25b462c2bccd254f68ce82c2e62e4a3ed8a6f6f90c1f3a7cabbd3",
+        "tree_size": 256
+      },
+      {
+        "leaf_hash": "b5ff5c0bd354ff758d1eaa2a4cc0b6c7a13e75933387e635944b45764eec5d5f",
+        "leaf_index": 160,
+        "proof": [
+          "1cea262304f19d68d4d0cc6b21dac964d106a4fac8fb18e227bc2c6f09b5f24e",
+          "77fc99b3ab0fb416c6769ecf5deaa8e75193714c604c0ef0d6ae19bdcf172484",
+          "e51be553a43e8e9ccc3d5e08dc7db18563a75ea4d8531522bc13b867902ef254",
+          "bf4a5490ddd1063622d311f66477bd745b9eb1c2643a2997a722a65aaf99e74b",
+          "57c64c89b36686f957d7b0eed5521fa31aa1d2db96ca8a504db590e69c1f097c",
+          "451b975990b96a57d2095ad45ab27222e3d40f0688d3c59c8490b76bba867980",
+          "5beef56ee1addde040d2bc038b653ca14cfa7c09c8a22fa5c4d8adb63b81b57d",
+          "1b2f8412511fa8679d2dd8cf27c7824c9b87edc29b3ee972f19392f59cff7876"
+        ],
+        "root_hash": "6aa4ec0e65e25b462c2bccd254f68ce82c2e62e4a3ed8a6f6f90c1f3a7cabbd3",
+        "tree_size": 256
+      },
+      {
+        "leaf_hash": "768284b39ad73e4ad34cff813f6da20052791675efbf5a376420a4ed546957de",
+        "leaf_index": 239,
+        "proof": [
+          "1f81a432e6b005fb95c9428b5a7bb9a40a17bbf8bc3b347fcad5304c8477f1de",
+          "ae201da6bd4584d6536da518d571efc3f136d12d3fdd6f385d236e19e5e3e05c",
+          "5ea5732ba219bc1018bc299bcc3d7db70f2890de076a0c204da0d8b42dedbf1d",
+          "68848e97d992aff56a8e0bb591ff3b81d834d95bad51a58bcd0a7e27c5f23f74",
+          "1c2c0c4ce721cfae4e2d62b65e6d6668755fab898557e44420da8d410f1c7a6a",
+          "4b22aa9382726b7885bf0c5ea8b0417cbf4e600ca2e3163485bec3d87405bbd7",
+          "5bc86607d4e2849bb6cfcff249f1d2d0a58b416a983d85c68ae5a507251157a9",
+          "1b2f8412511fa8679d2dd8cf27c7824c9b87edc29b3ee972f19392f59cff7876"
+        ],
+        "root_hash": "6aa4ec0e65e25b462c2bccd254f68ce82c2e62e4a3ed8a6f6f90c1f3a7cabbd3",
+        "tree_size": 256
+      },
+      {
+        "leaf_hash": "e31b4a1368341bf8f5d932c12894333e3bd186d6bed2c12696df57d7cecee7e8",
+        "leaf_index": 240,
+        "proof": [
+          "2debf81359411f9850cb1f322b58a0431501a8dea427e7e7cb250f84060472cb",
+          "4312baa3b7e9c0bf350e2eccdc9a86564c025246e4e617089e5591d8348cc58b",
+          "e6fe02a7207d46f981fec61b9733a411ae893b8ff72842bf89d596c6980d7b8f",
+          "6ec98896a6603d8dcaca22417c81f5127ba25b56587fe5a820f143553446eade",
+          "8036e8283aafcc4137d450259f3bb76edca8eff35176c6cec53473e501cce57e",
+          "4b22aa9382726b7885bf0c5ea8b0417cbf4e600ca2e3163485bec3d87405bbd7",
+          "5bc86607d4e2849bb6cfcff249f1d2d0a58b416a983d85c68ae5a507251157a9",
+          "1b2f8412511fa8679d2dd8cf27c7824c9b87edc29b3ee972f19392f59cff7876"
+        ],
+        "root_hash": "6aa4ec0e65e25b462c2bccd254f68ce82c2e62e4a3ed8a6f6f90c1f3a7cabbd3",
+        "tree_size": 256
+      },
+      {
+        "leaf_hash": "1070a3aa1c97ee2a46aacb71f38026eb34ee35db3331821e999990d016be6475",
+        "leaf_index": 255,
+        "proof": [
+          "c40c95e36d101a41391eabcc9764ae435514783f9c78fcb17924ba8b20b26063",
+          "0cfc7fd7ead999373f27100a076ca6c5709f104bc9b1171e05928f21a54e2f64",
+          "5f9cb3a29fc6930f4070f3e93e794a47b0c53598de370401b2f28168dd4da500",
+          "7841efc290786fee9809c2b7a082d9042ebc5c5a9c1b19fd9350706737d1d65d",
+          "8036e8283aafcc4137d450259f3bb76edca8eff35176c6cec53473e501cce57e",
+          "4b22aa9382726b7885bf0c5ea8b0417cbf4e600ca2e3163485bec3d87405bbd7",
+          "5bc86607d4e2849bb6cfcff249f1d2d0a58b416a983d85c68ae5a507251157a9",
+          "1b2f8412511fa8679d2dd8cf27c7824c9b87edc29b3ee972f19392f59cff7876"
+        ],
+        "root_hash": "6aa4ec0e65e25b462c2bccd254f68ce82c2e62e4a3ed8a6f6f90c1f3a7cabbd3",
+        "tree_size": 256
+      }
+    ],
+    "leaf_allocation": {
+      "bittensor_security_leaves": "241..255",
+      "poi_collusion_benchmark_leaves": "0..159",
+      "protocol_invariant_seal_leaf": "240",
+      "subtensor_tempo_lifecycle_leaves": "160..239"
+    },
+    "tree_size": 256
+  },
+  "strict_csp_explorer_audit": {
+    "external_urls_count": 0,
+    "html_bytes": 12490,
+    "html_sha256": "1aabee554848851b285a97db5d1e54968e92a8ea1edb585b317164172fba04d7",
+    "inline_svg_count": 2,
+    "strict_csp_verified": true,
+    "zero_inner_html_and_download": true
+  },
+  "subtensor_protocol_invariant_seal": {
+    "crv3_max_reveal_window_tempos": 2,
+    "crv3_reveal_delay_tempos": 1,
+    "immunity_period_blocks": 720,
+    "kappa_clip_ratio": 0.500008,
+    "kappa_u16": 32768,
+    "liquid_alpha_high_bps": 9000,
+    "liquid_alpha_low_bps": 7000,
+    "min_validator_permit_stake_tao": 1000,
+    "miner_incentives_bps": 4100,
+    "netuid": 42,
+    "owner_cut_bps": 1800,
+    "poi_trace_steps": 6,
+    "rao_per_tao": 1000000000,
+    "tempo_blocks": 360,
+    "u16_max": 65535,
+    "validator_dividends_bps": 4100
+  },
+  "subtensor_tempo_lifecycle_80": {
+    "blocks_simulated_total": 28800,
+    "crv3_weight_reveals_verified": 632,
+    "immunity_compliant_uid_replacements": 16,
+    "max_rao_conservation_drift": 0,
+    "miner_incentives_total_rao": 32800000000,
+    "netuid": 42,
+    "owner_cut_total_rao": 14400000000,
+    "tempo_blocks": 360,
+    "tempos_simulated_total": 80,
+    "total_emitted_rao": 80000000000,
+    "total_emitted_tao": 80.0,
+    "validator_dividends_total_rao": 32800000000,
+    "zero_rao_drift_verified": true
+  },
+  "target_tracks": [
+    "Track 1: Build a Subnet ($11,000 USDC)",
+    "Track 2: Developer Tools & Infrastructure ($3,000 USDC)"
+  ],
+  "timezone_standard": "gio VN",
+  "version": "1.0.0"
+}
