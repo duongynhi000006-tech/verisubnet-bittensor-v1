@@ -1,0 +1,54 @@
+# VeriSubnet V2.5 -- Optional Bittensor Subtensor Localnet Docker Compose
+# Binds strictly to loopback 127.0.0.1:9944 (never exposed on 0.0.0.0).
+# Usage:
+#   docker compose -f docker-compose.localnet.yml up -d subtensor-localnet
+#   python3 -O -B -W error tools/verisubnet_v25_live_e2e_protocol.py \
+#     --run-local-e2e --epochs 3 --out-json /tmp/verisubnet_v25_e2e_receipt.json
+
+services:
+  subtensor-localnet:
+    image: ghcr.io/raofoundation/subtensor-localnet:devnet
+    container_name: verisubnet-subtensor-localnet
+    restart: unless-stopped
+    privileged: false
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:9944:9944"
+      - "127.0.0.1:9945:9945"
+    environment:
+      - RUST_LOG=info
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf -H 'Content-Type: application/json' -d '{\"id\":1,\"jsonrpc\":\"2.0\",\"method\":\"system_health\",\"params\":[]}' http://127.0.0.1:9944 >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  verisubnet-v25-e2e:
+    image: python:3.11-slim
+    container_name: verisubnet-v25-e2e
+    profiles: ["e2e"]
+    privileged: false
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace:ro
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+    command:
+      - python3
+      - -O
+      - -B
+      - -W
+      - error
+      - /workspace/tools/verisubnet_v25_live_e2e_protocol.py
+      - --run-local-e2e
+      - --epochs
+      - "3"
+      - --out-json
+      - /tmp/verisubnet_v25_e2e_receipt.json
