@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VeriSubnet V2.3 -- Live Finney Yuma Cartel-Risk Scanner &amp; OASIS SARIF v2.1.0 Explorer</title>
+<title>VeriSubnet V2.4 -- Live Finney Yuma Cartel-Risk Scanner &amp; OASIS SARIF v2.1.0 Explorer</title>
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="stylesheet" href="./styles.css">
 <script src="./lib/verisubnet-crypto.js" defer></script>
@@ -16,28 +16,29 @@
     <div class="brand-group">
       <img class="brand-logo" src="./favicon.svg" alt="VeriSubnet Logo">
       <span class="brand-name">VeriSubnet</span>
-      <span class="brand-ver">V2.3 Scanner</span>
+      <span class="brand-ver">V2.4 Scanner</span>
     </div>
     <div class="nav-links">
       <a class="nav-link" href="./index.html">1. Unified PoI Portal</a>
-      <a class="nav-link active" href="./yuma-scanner.html">2. Finney Yuma Scanner &amp; SARIF Explorer</a>
-      <a class="nav-link external" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v22_bittensor_judge_deck.pdf" target="_blank" rel="noopener noreferrer">Judge Pitch Deck PDF</a>
-      <a class="nav-link external" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_AUDIT_CLI.md" target="_blank" rel="noopener noreferrer">Audit CLI v2.3.0 Docs</a>
-      <a class="nav-link external" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_PITCH_DECK.md" target="_blank" rel="noopener noreferrer">Deck &amp; Figure Spec</a>
+      <a class="nav-link active" href="./yuma-scanner.html">2. Finney Yuma Scanner &amp; SARIF</a>
+      <a class="nav-link external" id="scanNavDemoLink" href="https://assets.hackquest.io/hackathons/projects/demoVideo/UNNbrVRaxb_lTiMeST9JX.mp4" target="_blank" rel="noopener noreferrer">150s Demo Video</a>
+      <a class="nav-link external" id="scanNavDeckLink" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v22_bittensor_judge_deck.pdf" target="_blank" rel="noopener noreferrer">Judge Deck PDF</a>
+      <a class="nav-link external" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_AUDIT_CLI.md" target="_blank" rel="noopener noreferrer">Audit CLI v2.3</a>
+      <a class="nav-link external" id="scanNavV24Link" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_TESTNET_ONCHAIN.md" target="_blank" rel="noopener noreferrer">Testnet SCALE v2.4</a>
       <a class="nav-link external" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
     </div>
   </nav>
 
   <header class="site-header">
     <div class="title-block">
-      <h1>VeriSubnet V2.3 -- Live Finney Yuma Cartel-Risk Scanner &amp; SARIF v2.1.0 Explorer</h1>
-      <p class="sub">Read-Only On-Chain Bittensor Subtensor Audit (Block #9,800,186, 128 Active Subnets) &middot; Interactive 41-Finding OASIS SARIF v2.1.0 Browser &middot; Exact 0-Rao BigInt Kappa=32767 vs 32768 Lab &middot; 13/13 SSRF Shield</p>
+      <h1>VeriSubnet V2.4 -- Live Finney Yuma Cartel-Risk Scanner &amp; SARIF v2.1.0 Explorer</h1>
+      <p class="sub">Read-Only On-Chain Bittensor Subtensor Audit (Block #9,800,186, 128 Active Subnets) &middot; Interactive 41-Finding OASIS SARIF v2.1.0 Browser &middot; Exact 0-Rao BigInt Kappa=32767 vs 32768 Lab &middot; 13/13 SSRF Shield &middot; V2.4 Testnet SCALE Verifier</p>
     </div>
     <div class="pill-row">
       <span class="pill green">Strict CSP default-src &apos;self&apos; &middot; 0 Inline</span>
       <span class="pill">Finney #9,800,186 &middot; specVersion 602</span>
       <span class="pill violet">verisubnet-audit v2.3.0 &middot; SARIF 2.1.0</span>
-      <span class="pill amber">Read-Only Audit &middot; 0 Extrinsics</span>
+      <span class="pill amber">Testnet #8,740,118 &middot; 0 Extrinsics</span>
     </div>
   </header>
 
@@ -45,6 +46,18 @@
     <span id="scannerStatusText">Loading pinned Finney #9,800,186 census, 16-subnet HHI/Gini telemetry, and 41 OASIS SARIF v2.1.0 findings...</span>
     <span id="scannerCspBadge" class="badge MODERATE">Initializing</span>
   </div>
+
+  <section class="judge-strip" aria-label="Judge Quickstart Links">
+    <div>
+      <strong>Judge Quickstart:</strong> Watch the 150s 1080p Demo Video, open the 10-Slide Vector Deck PDF, or inspect the V2.4 Zero-Dep Testnet SCALE/RPC Verifier (live read-only Block #8,740,118, commit <code>ec5d2976</code>).
+    </div>
+    <div class="strip-actions">
+      <a class="action-link emerald" href="https://assets.hackquest.io/hackathons/projects/demoVideo/UNNbrVRaxb_lTiMeST9JX.mp4" target="_blank" rel="noopener noreferrer">Watch 150s Demo Video</a>
+      <a class="action-link" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v22_bittensor_judge_deck.pdf" target="_blank" rel="noopener noreferrer">10-Slide Pitch Deck PDF</a>
+      <a class="action-link violet" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/tools/verisubnet_testnet_onchain.py" target="_blank" rel="noopener noreferrer">V2.4 SCALE Verifier (.py)</a>
+      <a class="action-link sec" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_PITCH_DECK.md" target="_blank" rel="noopener noreferrer">Deck &amp; Figure Spec</a>
+    </div>
+  </section>
 
   <section class="grid-kpi" aria-label="Finney Audit Summary">
     <div class="card">
@@ -79,7 +92,7 @@
     <button class="tab" type="button" data-pane="sarif">2. OASIS SARIF v2.1.0 Explorer (41 Findings)</button>
     <button class="tab" type="button" data-pane="simulator">3. Zero-Drift BigInt Cartel Lab &amp; Validators</button>
     <button class="tab" type="button" data-pane="cli-ssrf">4. CLI v2.3.0, Testnet Dry-Run &amp; 13/13 SSRF Shield</button>
-    <button class="tab" type="button" data-pane="scope">5. Honest Scope, Judge Deck &amp; Methodology</button>
+    <button class="tab" type="button" data-pane="scope">5. Honest Scope, V2.4 Verifier &amp; Judge Kit</button>
   </nav>
 
   <section id="pane-leaderboard" class="pane active">
@@ -259,7 +272,7 @@
       </div>
       <div class="card">
         <h2>Verified Testnet Pre-Flight Dry-Run (--testnet-dry-run)</h2>
-        <p class="sub">Offline cryptographic verification of CRv3 timelock, 4-layer Neural PoI, and SS58 prefix-42 checksum checks pinned to Testnet Block #8,737,217.</p>
+        <p class="sub">Offline cryptographic verification of CRv3 timelock, 4-layer Neural PoI, and SS58 prefix-42 checksum checks pinned to Testnet Block #8,737,217 (plus live V2.4 SCALE check at #8,740,118).</p>
         <div class="table-wrap mt-8">
           <table>
             <tbody id="scannerDryRunRows"></tbody>
@@ -269,7 +282,7 @@
     </div>
 
     <div class="panel">
-      <h2>Pinned On-Chain Provenance (Finney #9,800,186 + Testnet Cross-Check #8,738,541)</h2>
+      <h2>Pinned On-Chain Provenance (Finney #9,800,186 + Testnet Cross-Checks #8,738,541 &amp; #8,740,118)</h2>
       <div class="table-wrap">
         <table>
           <tbody id="provTableBody"></tbody>
@@ -302,14 +315,28 @@
 
   <section id="pane-scope" class="pane">
     <div class="panel">
-      <h2>Explicit Honest Scope Disclosure &amp; Direct Judge Artifacts</h2>
+      <h2>Explicit Honest Scope Disclosure, V2.4 SCALE Verifier &amp; Direct Judge Artifacts</h2>
       <div class="grid-3" id="scopeCardsGrid"></div>
       <p class="sub" id="scopeNoteText"></p>
       <div class="resource-grid mt-12">
         <div class="resource-card">
           <div>
+            <h3>150s Hosted Product Demo Video</h3>
+            <p>Full 1080p walkthrough of VeriSubnet PoI, Finney #9,800,186 census, and live portal (<code>UNNbrVRaxb_lTiMeST9JX.mp4</code>).</p>
+          </div>
+          <a class="action-link emerald" href="https://assets.hackquest.io/hackathons/projects/demoVideo/UNNbrVRaxb_lTiMeST9JX.mp4" target="_blank" rel="noopener noreferrer">Watch 150s Demo Video</a>
+        </div>
+        <div class="resource-card">
+          <div>
+            <h3>V2.4 Testnet SCALE/RPC Verifier</h3>
+            <p>Zero-dep Python stdlib (<code>tools/verisubnet_testnet_onchain.py</code>, <code>d73eca95...</code>, commit <code>ec5d2976</code>): verified live at Testnet Block #8,740,118 (<code>specVersion=602</code>, <code>live_testnet_netuid_registered=false</code>).</p>
+          </div>
+          <a class="action-link violet" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_TESTNET_ONCHAIN.md" target="_blank" rel="noopener noreferrer">Read README_TESTNET_ONCHAIN.md</a>
+        </div>
+        <div class="resource-card">
+          <div>
             <h3>10-Slide Judge Pitch Deck PDF</h3>
-            <p>Full presentation deck (<code>deck/verisubnet_v22_bittensor_judge_deck.pdf</code>, 803,316 B, 1440x810pt pure vector).</p>
+            <p>Full presentation deck (<code>deck/verisubnet_v22_bittensor_judge_deck.pdf</code>, 803,316 B, 1440x810pt pure vector, <code>4d72e981...</code>).</p>
           </div>
           <a class="action-link" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v22_bittensor_judge_deck.pdf" target="_blank" rel="noopener noreferrer">Open Judge Deck PDF</a>
         </div>
@@ -334,7 +361,7 @@
   </section>
 
   <footer class="site-footer">
-    <span>VeriSubnet V2.3 &middot; MIT License &middot; Strict-CSP Zero-Inline Static Artifact (0 external CDNs, 0 runtime external fetches)</span>
+    <span>VeriSubnet V2.4 &middot; MIT License &middot; Strict-CSP Zero-Inline Static Artifact (0 external CDNs, 0 runtime external fetches)</span>
     <span id="scannerFooterHashes">Pinned hashes loading...</span>
   </footer>
 </div>
