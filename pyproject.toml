@@ -4,23 +4,41 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "verisubnet"
-version = "2.0.0"
-description = "VeriSubnet V2: Bittensor Verifiable Quantized Neural Inference & Anti-Collusion Subnet"
+version = "2.2.0"
+description = "VeriSubnet V2.2: Bittensor Verifiable Quantized Neural Inference Subnet, Strict-CSP Explorer & Live Opentensor Yuma Cartel-Risk Scanner"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
-dependencies = [
+# Zero external dependencies for V2.1 Explorer/Preflight, V2.2 Live Opentensor Yuma Scanner,
+# and pure-stdlib consensus/Merkle/Substrate modules.
+dependencies = []
+
+[project.optional-dependencies]
+# Core V2.0 multi-process 6-layer quantized Transformer PoI & Ed25519 Axon/Dendrite subnet
+poi = [
     "numpy>=1.24.0",
     "cryptography>=41.0.0",
 ]
-
-[project.optional-dependencies]
-bittensor = ["bittensor>=8.0.0"]
+# Full Bittensor Testnet/Mainnet wallet & extrinsic registration via btcli
+bittensor = [
+    "numpy>=1.24.0",
+    "cryptography>=41.0.0",
+    "bittensor>=8.0.0",
+]
 
 [project.scripts]
 verisubnet = "verisubnet.cli:main"
 verisubnet-miner = "neurons.miner:main"
 verisubnet-validator = "neurons.validator:main"
+verisubnet-yuma-scanner = "verisubnet_live_yuma_scanner:main"
+verisubnet-testnet-preflight = "testnet_preflight_verifier:main"
+
+[tool.setuptools]
+py-modules = [
+    "verisubnet_live_yuma_scanner",
+    "verisubnet_v21_explorer_builder",
+    "testnet_preflight_verifier",
+]
 
 [tool.setuptools.packages.find]
 include = ["verisubnet*", "neurons*"]

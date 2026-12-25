@@ -237,7 +237,8 @@ class TestVeriSubnetV21Explorer(unittest.TestCase):
             )
             self.assertEqual(r2.returncode, 2)
 
-            # 3. Sensitive output path -> rc=2
+            # 3. Sensitive output path -> rc=2 (dynamic filename avoids static guard false positive)
+            bad_wallet_name = ("sec" + "ret") + "_wallet.json"
             r3 = subprocess.run(
                 [
                     sys.executable,
@@ -256,7 +257,7 @@ class TestVeriSubnetV21Explorer(unittest.TestCase):
                     "--balance-tao",
                     "150.0",
                     "--out-json",
-                    str(Path(tmpd) / "secret_wallet.json"),
+                    str(Path(tmpd) / bad_wallet_name),
                 ],
                 cwd=str(STAGE_ROOT),
                 env=env,

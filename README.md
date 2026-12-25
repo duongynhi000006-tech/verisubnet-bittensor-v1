@@ -1,111 +1,173 @@
-# VeriSubnet V2 -- Bittensor Verifiable Quantized Neural Inference Subnet
+# VeriSubnet V2.2 -- Verifiable Quantized Neural Inference Subnet, Strict-CSP Explorer & Live Opentensor Yuma Cartel-Risk Scanner
 
-**HackQuest 2026 Bittensor Global Hackathon** | **Track 1: Build a Subnet** & **Track 2: Developer Tools & Infrastructure**
+**HackQuest 2026 Bittensor Global Hackathon ($17,000 USDC)** | **Track 1: Build a Subnet ($11,000)** & **Track 2: Developer Tools & Infrastructure ($3,000)**
+**License**: [MIT](LICENSE) | **Author**: Nguyen Quang Huy | **Repository**: `https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1`
 
-VeriSubnet V2 is a real multi-process Bittensor subnet built on the official `opentensor/bittensor-subnet-template` architecture (`verisubnet/`, `neurons/`, `scripts/`, `tests/`). Miners execute a **deterministic quantized 6-layer Multi-Head Self-Attention + SwiGLU Transformer** over real HTTP/1.1 TCP `VeriInferenceSynapse` endpoints, bind every input embedding and layer residual to their SS58 hotkey to defeat relay theft mathematically (`100%` instant block), and commit all layer states into an RFC-6962 Merkle tree verified via **Fiat-Shamir `O(1)` single-layer spot-checking (`4.89x` cheaper verification than full inference)**.
+> **Live Interactive GitHub Pages Apps (Strict-CSP, Zero-CDN, `$0` Static Hosting)**:
+> 1. **VeriSubnet V2.1 Interactive Subnet Explorer (PoI, RFC-6962, 6/6 Attack Lab, BigInt Yuma)**: https://duongynhi000006-tech.github.io/verisubnet-bittensor-v1/ (`docs/index.html`)
+> 2. **VeriSubnet V2.2 Live Opentensor Finney Yuma Cartel-Risk Scanner (Block `#9,800,186`)**: https://duongynhi000006-tech.github.io/verisubnet-bittensor-v1/yuma-scanner.html (`docs/yuma-scanner.html`)
+> 3. **Live Finney Security Audit Report**: [artifacts/LIVE_OPENTENSOR_YUMA_AUDIT_REPORT.md](artifacts/LIVE_OPENTENSOR_YUMA_AUDIT_REPORT.md)
 
----
+![VeriSubnet V2.2 -- Cryptographic Proof-of-Inference, O(1) Anti-Relay & Live Opentensor Yuma Cartel-Risk Scanner](docs/media/cover_verisubnet_v21_1920x1080.png)
 
-## 1. What Changed in V2 (Real-Protocol Upgrade Over V1)
-
-| Capability | VeriSubnet V1 (`522f521d`) | VeriSubnet V2 (This Release) |
-| :--- | :--- | :--- |
-| **Bittensor Protocol & Transport** | Single-process in-memory Python loop | Real `VeriInferenceSynapse` (`bt.Synapse`-compatible + `bt_header_*`), live multi-process HTTP/1.1 TCP `neurons/miner.py` (Axon) & `neurons/validator.py` (Dendrite) |
-| **Neuron Cryptography** | Unsigned mock strings | Real **Ed25519** signing/verification + real Substrate **SS58** (`prefix 42`, BLAKE2b checksum) hotkeys + monotonic anti-replay nonces |
-| **Work Function (PoI)** | 6 integer modular multiplications | Real **6-layer quantized Transformer** (`d_model=128`, `4` heads, `d_ff=256`, `seq_len=16`, bit-exact `int32`/`int64` NumPy -- `0` cross-CPU float drift) |
-| **Anti-Relay Proof** | Post-hoc hash wrapper around identical work | **Hotkey-bound input perturbation `delta_0(hotkey)` + per-layer residual salt `salt_l(hotkey)`** (`100%` immediate relay-theft detection on a single `O(1)` spot-check) |
-| **Verification Complexity** | Full re-execution (`O(L)`) | **Fiat-Shamir `O(1)` 1-layer spot-check** (`4.89x` measured speedup on 6-round TCP E2E; `5.91x` on read-only self-test) |
-| **Bittensor Testnet Integration** | Offline only | Live HTTPS Substrate JSON-RPC client (`verisubnet/subtensor_rpc.py`) verified against `https://test.finney.opentensor.ai:443` (**Block `#8,737,217`**, `node-subtensor v602`, **`782` active Testnet subnets**) + `SubtensorWeightBridge` (`commit_weights`/`reveal_weights`/`set_weights`) + 1-command `scripts/deploy_testnet_subnet.sh` |
-| **Economics & Anti-Collusion** | CRv3 + Fixed-Point Yuma (`kappa=0.50`) | Preserved & coupled directly to live TCP weights: **`0.000000 TAO`** cartel drain under 28% stake siege (vs `4.592 TAO` unclipped), **`0`-rao conservation drift** |
+> **Honest Deployment & Scope Disclosure**:
+> `read_only_rpc_audit = true`, `local_tcp_multiprocess_verified = true`, `testnet_netuid_registered = false`, `live_mainnet_tao_claimed = false`.
+> All Finney (`#9,800,186`) and Testnet (`#8,737,217` / `#8,738,541`) telemetry was queried via read-only HTTPS JSON-RPC against official Opentensor nodes, and all multi-process Axon/Dendrite TCP benchmarks ran on real OS subprocesses over localhost TCP. No on-chain extrinsics are broadcast by this repository, no dedicated Testnet `NetUID` has been registered yet (requires free `#testnet-faucet` `testTAO` via `bash register_testnet_netuid.sh`), and no mainnet TAO claims are made.
 
 ---
 
-## 2. Repository Structure (`bittensor-subnet-template` Layout)
+## 1. Executive Summary: Why VeriSubnet V2.2 Matters to Bittensor
+
+Decentralized AI inference subnets on Bittensor face **two coupled structural attack surfaces**:
+
+1. **Miner Compute Fraud & Relay Theft (Subnet Layer)**: Dishonest miners skip Transformer layers, tamper logits, or proxy queries to honest miners and re-sign the stolen outputs under their own SS58 hotkey.
+2. **Validator Stake Concentration & Yuma Cartel Boundary Risk (Consensus Layer)**: Our direct read-only audit of **live Opentensor Finney Block `#9,800,186`** (`specVersion=602`, `128` active subnets with non-zero on-chain `StakeWeight`) reveals that **`83 / 128` (`64.8%`) of active Bittensor subnets currently have `Nakamoto-50 = 1`** (a single validator hotkey controls `> 50%` of `StakeWeight`), **`44 / 128` (`34.4%`)** have `Nakamoto-50 = 2`, and only **`1 / 128` (`0.8%`, `SN61 RedTeam`)** reaches `Nakamoto-50 = 3`. Furthermore, Finney's on-chain `Kappa = 32767` (`0x7fff = 49.999237%`) leaves cartel validator trust at `100.0%` (`0` clipped cells) at an exact `50.00%` stake split, whereas VeriSubnet strict `KAPPA_U16 = 32768` (`0x8000 = 50.000763%`) detects the tie and zeroes cartel validator trust (`0.0%`, `8` clipped cells) with exact **`0`-rao conservation drift**.
+
+**VeriSubnet V2.2 unifies the complete Track 1 + Track 2 solution into one clean, verifiable MIT release**:
+- **V2.0 Core Verifiable Inference Subnet (`verisubnet/`, `neurons/`)**: Real multi-process HTTP/1.1 TCP Axon/Dendrite neurons (`bittensor-subnet-template` layout), Ed25519 + Substrate SS58 prefix-42 BLAKE2b hotkeys, bit-exact 6-layer quantized `int32`/`int64` Multi-Head Attention + SwiGLU Transformer, hotkey-bound `delta_0` + per-layer `salt_l` anti-relay binding (`100%` block rate), Fiat-Shamir `O(1)` single-layer spot-checking (**`4.89x` verification speedup**), RFC-6962 inclusion/consistency audit logs, and CRv3 + fixed-point Yuma (`0.000000 TAO` drain under 28% cartel siege vs `4.592000 TAO` unclipped).
+- **V2.1 Strict-CSP Interactive Explorer & 1-Click Testnet Kit (`docs/index.html`, `verisubnet_v21_explorer_builder.py`, `testnet_preflight_verifier.py`, `register_testnet_netuid.sh`)**: Zero-dependency pure-stdlib builder & Testnet registration guard (`twox128`, SCALE compact `u32`, SS58 checksums, `testTAO` floor) paired with an in-browser pure-JS FIPS-180-4 SHA-256 RFC-6962 & BigInt Yuma simulator verified bit-for-bit in Node.js V8.
+- **V2.2 Live Opentensor Finney Yuma Cartel-Risk Scanner (`verisubnet_live_yuma_scanner.py`, `docs/yuma-scanner.html`, `artifacts/live_opentensor_yuma_audit_snapshot.json`)**: Zero-dependency pure-stdlib Substrate storage auditor (`twox128`, `blake2_128_concat`, `SCALE`, `SS58`, `13/13` SSRF shield, HTTP 3xx disabled) auditing live Finney `SN1..SN128` and `16` flagship subnets (`963,039.5 TAO` pooled).
+
+---
+
+## 2. Live On-Chain Opentensor Finney Audit Highlights (`Block #9,800,186`)
+
+Directly queried via read-only HTTPS JSON-RPC against `https://entrypoint-finney.opentensor.ai:443` (`specVersion=602`, block hash `0xc4dedf0fe90244507f3e0156d1642da21bdcbd216608b58479e49395e89e3296`, `TotalNetworks = 144`, dTAO `TaoWeight = 3320413933267719290` / `18.00%`, snapshot SHA-256 `0bfb52dd...`):
+
+### A. Ecosystem-Wide `SN1..SN128` Decentralization Census
+- **Active subnets with non-zero on-chain `StakeWeight`**: **`128`**
+- **`Nakamoto-50 = 1`**: **`83 / 128` (`64.8%`)** -- unilateral single-validator majority exposure
+- **`Nakamoto-50 = 2`**: **`44 / 128` (`34.4%`)** -- 2-validator collusion boundary
+- **`Nakamoto-50 = 3`**: **`1 / 128` (`0.8%`)** -- `SN61 RedTeam` (highest observed across `SN1..SN128`)
+
+### B. Audited `16` Flagship Live Subnets (`963,039.5 TAO` Pooled | `9 CRITICAL` / `6 HIGH` / `1 MODERATE` / `0 LOW`)
+
+| NetUID | Subnet | Risk Tier | Active Val | Nak-50 | Nak-33 | Gini | Top-1 Share | Top-3 Share | Pool (TAO) | Top-1 Clipped Drain (40T) |
+| ---: | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| SN3 | Teutonic | CRITICAL | 3 | 1 | 1 | 0.6658 | 99.90% | 100.00% | 63,003.1 | 16.400000 TAO (BREACH) |
+| SN34 | Yugos | CRITICAL | 7 | 1 | 1 | 0.8181 | 91.17% | 98.46% | 33,296.4 | 16.400000 TAO (BREACH) |
+| SN1 | Apex | CRITICAL | 11 | 1 | 1 | 0.8123 | 75.76% | 94.03% | 19,816.5 | 16.400000 TAO (BREACH) |
+| SN18 | Zeus | CRITICAL | 6 | 1 | 1 | 0.6777 | 74.42% | 93.45% | 8,113.1 | 16.400000 TAO (BREACH) |
+| SN5 | Hone | CRITICAL | 9 | 1 | 1 | 0.7382 | 73.89% | 90.44% | 32,801.4 | 16.400000 TAO (BREACH) |
+| SN51 | lium.io | CRITICAL | 11 | 1 | 1 | 0.7623 | 68.00% | 87.46% | 186,675.2 | 16.400000 TAO (BREACH) |
+| SN21 | AdTAO | CRITICAL | 53 | 1 | 1 | 0.9327 | 53.24% | 89.64% | 5,925.8 | 16.400000 TAO (BREACH) |
+| SN4 | Targon | CRITICAL | 15 | 1 | 1 | 0.8002 | 50.51% | 89.47% | 128,430.3 | 16.400000 TAO (BREACH) |
+| SN13 | Data Universe | CRITICAL | 8 | 1 | 1 | 0.5566 | 53.93% | 77.11% | 15,326.1 | 16.400000 TAO (BREACH) |
+| SN8 | Vanta | HIGH | 14 | 2 | 1 | 0.7638 | 45.97% | 86.80% | 95,105.2 | 0.000000 TAO (DEFENDED) |
+| SN9 | iota | HIGH | 13 | 2 | 1 | 0.7515 | 45.12% | 87.26% | 54,343.7 | 0.000000 TAO (DEFENDED) |
+| SN19 | blockmachine | HIGH | 14 | 2 | 1 | 0.7271 | 44.57% | 77.76% | 27,405.8 | 0.000000 TAO (DEFENDED) |
+| SN56 | Gradients | HIGH | 14 | 2 | 1 | 0.6926 | 40.18% | 73.60% | 47,028.0 | 0.000000 TAO (DEFENDED) |
+| SN64 | Chutes | HIGH | 20 | 2 | 2 | 0.7781 | 27.99% | 77.86% | 181,049.2 | 0.000000 TAO (DEFENDED) |
+| SN44 | Autonomy | HIGH | 14 | 2 | 2 | 0.6485 | 27.26% | 68.59% | 55,893.6 | 0.000000 TAO (DEFENDED) |
+| SN61 | RedTeam | MODERATE | 10 | 3 | 2 | 0.5067 | 26.50% | 64.72% | 8,826.0 | 0.000000 TAO (DEFENDED) |
+
+### C. Protocol Boundary Finding: On-Chain `Kappa = 32767` vs VeriSubnet Strict `KAPPA_U16 = 32768` (`40` Tempos x `1.000000000 TAO`)
+
+| Cartel Stake Share | Unclipped Drain (TAO) | On-Chain `Kappa=32767` (`49.9992%`) | VeriSubnet `Kappa=32768` (`50.0008%`) | Rao Drift |
+| ---: | ---: | :--- | :--- | ---: |
+| 28% | 4.592000 | `0.000000 TAO` / `0.0%` cartel trust | `0.000000 TAO` / `0.0%` cartel trust | `0` |
+| 49% | 8.036000 | `0.000000 TAO` / `0.0%` cartel trust | `0.000000 TAO` / `0.0%` cartel trust | `0` |
+| **50% (Exact Split)** | **8.200000** | **`8.200000 TAO` / `100.0%` trust (`0` clipped)** | **`8.200000 TAO` / `0.0%` trust (`8` clipped)** | **`0`** |
+| 51% (Byzantine Majority) | 8.364000 | `16.400000 TAO` / `100.0%` trust | `16.400000 TAO` / `100.0%` trust | `0` |
+
+- **Live Testnet Cross-Checks (`https://test.finney.opentensor.ai:443`, `specVersion=602`)**: Verified at Block `#8,737,217` (`782` subnets, `21` peers, `53,851` SCALE bytes, receipt `590b4a73...`) and Block `#8,738,541` (`784` subnets, snapshot `0bfb52dd...`).
+
+---
+
+## 3. V2.0 Core Subnet Architecture, Anti-Relay Proofs & Visual Evidence
+
+![Figure 1: 6-Layer Transformer O(1) Proof-of-Inference, RFC-6962 Architecture & Latency](docs/media/fig1_verisubnet_v21_poi_architecture_and_latency_300dpi.png)
+
+| Verified Metric (`artifacts/verisubnet_v2_verification_report.json`) | Measured Value | Cryptographic / Protocol Invariant |
+| :--- | :---: | :--- |
+| **Honest Multi-Process TCP PoI Queries** | **12 / 12 (100.0%)** | Real OS subprocess HTTP/1.1 TCP + Ed25519 + SS58 |
+| **Live TCP Relay Theft Blocked** | **6 / 6 (100.0%)** | `HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED` (`12/12` unit blocks) |
+| **Logits Tampering Blocked** | **6 / 6 (100.0%)** | `LOGITS_HEAD_MISMATCH` via `H_6` Merkle binding |
+| **TCP / PoI / CRv3 Red-Team Probes Blocked** | **5 / 5 (100.0%)** | `HTTP 401` forged sig, `HTTP 409` replay, `HTTP 403` wrong axon, lazy skip, CRv3 tamper (`17/17` total) |
+| **Mean Full 6-Layer Miner Forward (CPU)** | **87.658 ms** | Bit-exact `int32`/`int64` quantized Transformer (`d_model=128`, `4` heads, `d_ff=256`, `seq_len=16`) |
+| **Mean Validator `O(1)` Spot-Check (CPU)** | **17.933 ms** | **`4.89x` verification speedup** (`5.91x` in read-only self-test) |
+| **40-Tempo Yuma Cartel Drain (28% Stake)** | **0.000000 TAO** | vs `4.592000 TAO` unclipped; `100.0%` honest share; `0`-rao drift (`40,000,000,000` rao) |
+| **RFC-6962 Audit Log Root** | `b0d3b24630504f30...` | Inclusion (`Leaf 0`) + consistency (`Mid-6 -> Final-12`) verified in Python & Node.js V8 |
+
+![Figure 2: 6/6 Anti-Relay & Red-Team Attack Defense Matrix (17/17 Blocked)](docs/media/fig2_verisubnet_v21_antirelay_attack_matrix_300dpi.png)
+
+![Figure 3: BigInt Fixed-Point Yuma (kappa=0.50), 0-rao Conservation & Honest Deployment Disclosure](docs/media/fig3_verisubnet_v21_bigint_yuma_and_disclosure_300dpi.png)
+
+---
+
+## 4. Unified Repository Structure & Dependency Transparency
 
 ```text
 .
-|-- verisubnet/
-|   |-- __init__.py          # Package metadata (v2.0.0)
-|   |-- protocol.py          # VeriInferenceSynapse (bt.Synapse compatible + wire shim)
-|   |-- neural_poi.py        # 6-layer quantized Transformer PoI + hotkey salts + O(1) spot-check
-|   |-- crypto.py            # Ed25519 keypairs, Substrate SS58 addresses, NonceReplayGuard, safe paths
-|   |-- merkle_log.py        # Domain-separated RFC-6962 SHA-256 Merkle inclusion & consistency proofs
-|   |-- yuma_consensus.py    # CRv3 Commit-Reveal Weights v3 + Fixed-Point Yuma (kappa=0.50, 0-rao)
-|   |-- subtensor_rpc.py     # Live Opentensor Testnet/Finney HTTPS JSON-RPC + twox128 + SCALE decoder
-|   |-- explorer.py          # Strict-CSP zero-CDN interactive HTML dashboard generator
-|   `-- cli.py               # Unified fail-closed CLI (--probe-testnet, --run-e2e-tcp, --verify-report)
-|-- neurons/
-|   |-- miner.py             # Real HTTP/1.1 TCP Axon server (/health, /VeriInferenceSynapse)
-|   `-- validator.py         # Real HTTP/1.1 TCP Dendrite client + SubtensorWeightBridge + Yuma runner
+|-- README.md                                  # Flagship unified V2.2 release overview & live Pages links
+|-- LICENSE                                    # MIT License (Nguyen Quang Huy)
+|-- pyproject.toml                             # Zero-dep base package + optional [poi] / [bittensor] extras
+|-- requirements.txt                           # Optional core PoI deps (numpy, cryptography)
+|-- verisubnet_live_yuma_scanner.py            # [0-dep stdlib] V2.2 live Finney/Testnet Yuma auditor & builder
+|-- verisubnet_v21_explorer_builder.py         # [0-dep stdlib] V2.1 strict-CSP Explorer builder & verifier
+|-- testnet_preflight_verifier.py              # [0-dep stdlib] twox128/SCALE/SS58/balance Testnet guard
+|-- register_testnet_netuid.sh                 # 1-command fail-closed Bittensor Testnet NetUID kit
+|-- verisubnet/                                # V2.0 core subnet package (bittensor-subnet-template layout)
+|   |-- __init__.py, protocol.py, neural_poi.py, crypto.py, merkle_log.py,
+|   `-- yuma_consensus.py, subtensor_rpc.py, explorer.py, cli.py
+|-- neurons/                                   # Real multi-process HTTP/1.1 TCP Axon & Dendrite neurons
+|   `-- __init__.py, miner.py, validator.py
 |-- scripts/
-|   |-- deploy_testnet_subnet.sh  # 1-command Testnet NetUID creation & neuron launch playbook
-|   `-- run_local_testnet_demo.sh # 1-command local 4-process TCP E2E demo & verifier
-|-- tests/
-|   `-- test_verisubnet_v2.py     # 19 unit, crypto, PoI, Yuma, Merkle & live multi-process TCP tests
-|-- artifacts/
-|   |-- testnet_rpc_receipt.json               # Verified live Opentensor Testnet RPC snapshot
-|   |-- verisubnet_v2_verification_report.json # Verified 4-process TCP E2E + Yuma + Merkle report
-|   `-- verisubnet_v2_explorer.html            # Strict-CSP zero-CDN interactive HTML explorer
-|-- demo/
-|   |-- verisubnet_v2_demo_60s.mp4             # 60.0s 1080p30 +faststart demo video
-|   |-- verisubnet_v2_demo_captions.srt        # English SRT captions
-|   `-- slide_01.png .. slide_04.png           # 1920x1080 demo slides
-|-- HACKQUEST_BITTENSOR_V2_SUBMISSION.md       # Track 1 & 2 submission overview & judge Q&A
-|-- pyproject.toml / requirements.txt / LICENSE / SHA256SUMS.txt
+|   |-- verify_unified_release.py              # [0-dep stdlib] Fail-closed unified release & SHA256SUMS auditor
+|   |-- run_local_testnet_demo.sh              # 1-command local 4-process TCP E2E demo
+|   `-- deploy_testnet_subnet.sh               # 1-command Bittensor Testnet deployment playbook
+|-- docs/                                      # Strict-CSP zero-CDN GitHub Pages bundle ($0 hosting)
+|   |-- index.html                             # Live App #1: V2.1 Interactive Subnet Explorer
+|   |-- yuma-scanner.html                      # Live App #2: V2.2 Live Finney Yuma Cartel-Risk Scanner
+|   |-- _headers                               # Strict CSP + nosniff + DENY + no-referrer
+|   |-- .nojekyll                              # Static GitHub Pages marker
+|   `-- media/                                 # 1920x1080 cover + 3x 300-DPI technical figures
+|-- artifacts/                                 # Pinned cryptographic evidence snapshots & reports
+|   |-- live_opentensor_yuma_audit_snapshot.json
+|   |-- LIVE_OPENTENSOR_YUMA_AUDIT_REPORT.md
+|   |-- v2_pinned_manifest.json
+|   |-- verisubnet_v2_verification_report.json
+|   `-- testnet_rpc_receipt.json
+|-- ci/
+|   `-- verisubnet-ci.yml                      # Zero-injection CI workflow (kept in ci/ for PAT scope safety)
+|-- tests/                                     # Unified 41-test airgapped clean-room test suite
+|   |-- test_verisubnet_v2.py                  # 19 tests: crypto, 6L PoI, anti-relay, Yuma, Merkle, live TCP
+|   |-- test_verisubnet_v21_explorer.py        # 8 tests: V2.1 manifest, Node V8 SHA-256/BigInt parity, preflight
+|   |-- test_verisubnet_v22_yuma_scanner.py    # 6 tests: 13/13 SSRF, 16-subnet Node V8 BigInt parity, INC-01
+|   `-- test_verisubnet_v22_unified_release.py # 8 tests: 35 upstream SHA-256 pins, CI, PAT guard, PNG/DPI, CSP
+`-- SHA256SUMS.txt                             # Cryptographic SHA-256 manifest over all 42 release files
 ```
 
----
-
-## 3. Verified Live Measurements
-
-### A. Real Multi-Process Localhost TCP E2E (`artifacts/verisubnet_v2_verification_report.json`)
-Spawns **4 real OS subprocess `neurons.miner` TCP servers** (`miner-honest-0`, `miner-honest-1`, `miner-relay-thief` actively proxying TCP challenges from `miner-honest-0`, and `miner-tamper-logits`) over `6` signed Dendrite rounds (`24` TCP Synapse RPCs + `5` security probes):
-
-| Verification Metric | Measured Result | Security / Performance Invariant |
-| :--- | :---: | :--- |
-| **Honest TCP PoI Queries Verified** | **12 / 12 (100.0%)** | Ed25519 auth + O(1) Fiat-Shamir layer check |
-| **Live TCP Relay Theft Blocked** | **6 / 6 (100.0%)** | `HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED` |
-| **Logits Tampering Blocked** | **6 / 6 (100.0%)** | `LOGITS_HEAD_MISMATCH` via H6 Merkle binding |
-| **TCP / PoI / CRv3 Red-Team Probes** | **5 / 5 (100.0%)** | `HTTP 401` forged sig, `HTTP 409` replay, `HTTP 403` wrong axon, lazy layer-3 skip, CRv3 tamper |
-| **Mean Full 6-Layer Miner Forward (CPU)** | **87.658 ms** | Bit-exact `int32`/`int64` NumPy Transformer |
-| **Mean Validator `O(1)` Spot-Check (CPU)** | **17.933 ms** | **`4.89x` cheaper verification** (`5.91x` in self-test) |
-| **40-Tempo Yuma Cartel Drain (28% Stake)** | **0.000000 TAO** | vs `4.592 TAO` unclipped; `100.0%` honest share; `0`-rao drift |
-| **RFC-6962 Audit Log Root** | `b0d3b24630504f30...` | Inclusion + consistency proofs verified (`rc=2` on tamper) |
-| **Automated Test Suite (`-O -B -W error`)** | **19 / 19 PASS** | Zero warnings, zero mocked TCP sockets |
-
-### B. Live Bittensor Testnet Substrate RPC Probe (`artifacts/testnet_rpc_receipt.json`)
-Directly queried against **`https://test.finney.opentensor.ai:443`** (`2026-12-25T09:27:19Z`):
-- **Chain & Token**: `Bittensor` (`testTAO`, `ss58Format: 42`, `9` decimals)
-- **Head Block**: **`#8,737,217`** (`0x8551c1`), `21` peers (`isSyncing: false`), `node-subtensor specVersion 602` (`transactionVersion: 3`, `30` runtime APIs)
-- **Live Registered Subnets**: **`782`** verified independently by BOTH `state_getStorage(twox128("SubtensorModule") + twox128("TotalNetworks")) = 0x0e03 (782)` AND `state_call("SubnetInfoRuntimeApi_get_subnets_info", "0x")` (`53,851` SCALE bytes, compact Vec length `782`).
-
-### Honest Deployment Disclosure
-- **Live Testnet RPC connectivity and local multi-process TCP neuron execution are directly verified.**
-- **`testnet_netuid_registered: false`, `live_mainnet_tao_claimed: false`**: Registering a dedicated Testnet `NetUID` requires claiming free `testTAO` via the official Bittensor Discord faucet (`#testnet-faucet`) and running `bash scripts/deploy_testnet_subnet.sh`. No fake `NetUID` or mainnet TAO emissions are claimed.
+### Dependency Matrix
+- **Zero-External-Dependency Core Tools & Dashboards (Python 3.10+ stdlib only, `0` `pip install`)**: `verisubnet_live_yuma_scanner.py`, `verisubnet_v21_explorer_builder.py`, `testnet_preflight_verifier.py`, `scripts/verify_unified_release.py`, `verisubnet/{protocol,merkle_log,yuma_consensus,subtensor_rpc,explorer}.py`, and `docs/{index.html,yuma-scanner.html}`.
+- **Optional V2.0 Neural PoI & Ed25519 Multi-Process Subnet Extras (`pip install -r requirements.txt` or `pip install -e ".[poi]"`)**: `numpy>=1.24.0` (bit-exact `int32`/`int64` 6-layer Transformer) and `cryptography>=41.0.0` (Ed25519 Axon/Dendrite signing). Optional `bittensor>=8.0.0` enables live `btcli` Testnet/Mainnet registration.
 
 ---
 
-## 4. Quick Reproduction (Zero GPU Required)
+## 5. Offline Clean-Room Reproduction & Verification
 
 ```bash
-# 1. Install minimal dependencies (numpy, cryptography)
-python3 -m pip install -r requirements.txt
+# 1. Verify cryptographic manifest across all 42 release files
+sha256sum -c SHA256SUMS.txt
 
-# 2. Run all 19 unit, crypto, PoI, Yuma & live multi-process TCP tests
-python3 -O -B -W error -m unittest discover -s tests -v
+# 2. Run zero-dependency unified release & pinned artifact verifiers (0 writes, 0 pip installs)
+python3 -O -B -W error scripts/verify_unified_release.py
+python3 -O -B -W error verisubnet_v21_explorer_builder.py --verify-pinned
+python3 -O -B -W error verisubnet_live_yuma_scanner.py --verify-pinned
+bash register_testnet_netuid.sh --dry-run --offline
 
-# 3. Probe live Bittensor Testnet Substrate RPC directly
-python3 -O -B -W error -m verisubnet.cli --probe-testnet
+# 3. Run zero-dependency V2.1 + V2.2 + Unified Release tests (incl. Node.js V8 SHA-256 & BigInt parity)
+python3 -O -B -W error -m unittest -v \
+  tests.test_verisubnet_v21_explorer \
+  tests.test_verisubnet_v22_yuma_scanner \
+  tests.test_verisubnet_v22_unified_release
 
-# 4. Run full 4-process localhost TCP E2E demo, fail-closed verifier & offline explorer
-bash scripts/run_local_testnet_demo.sh /tmp/verisubnet_v2_demo
-
-# 5. Verify the sealed report directly (exits rc=2 on any 1-bit tamper)
+# 4. Run full unified 41-test suite (requires numpy + cryptography for V2.0 multi-process TCP & PoI)
+python3 -O -B -W error -m unittest discover -s tests -p "test_*.py" -v
 python3 -O -B -W error -m verisubnet.cli --verify-report artifacts/verisubnet_v2_verification_report.json
+
+# 5. Optional: Run a fresh live read-only Finney + Testnet audit into /tmp (requires internet)
+python3 -O -B -W error verisubnet_live_yuma_scanner.py --scan-live --out-snapshot /tmp/live_audit.json
 ```
 
----
-
-## 5. License
-
-Released under the [MIT License](LICENSE). Built by **Nguyen Quang Huy**.
+*(Reference CI workflow is stored at [ci/verisubnet-ci.yml](ci/verisubnet-ci.yml) rather than `.github/workflows/` to maintain compatibility with fine-grained PAT repository mirrors that omit `workflows` write scope.)*

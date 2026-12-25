@@ -1,0 +1,97 @@
+# VeriSubnet V2.2 Reference CI Workflow
+# Stored under ci/verisubnet-ci.yml (not .github/workflows/) so fine-grained repository
+# tokens without workflow-write scope can mirror and audit the full release tree cleanly.
+# Maintainers enabling GitHub Actions may copy this file into .github/workflows/ci.yml.
+
+name: VeriSubnet V2.2 Clean-Room Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  zero-dep-stdlib-audit:
+    name: Zero-Dependency Stdlib Audit, CSP, Node V8 Parity & SHA256SUMS
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify SHA256SUMS cryptographic manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Run zero-dependency unified release verifier & pinned artifact checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONDONTWRITEBYTECODE=1
+          python3 -O -B -W error scripts/verify_unified_release.py
+          python3 -O -B -W error verisubnet_v21_explorer_builder.py --verify-pinned
+          python3 -O -B -W error verisubnet_live_yuma_scanner.py --verify-pinned
+          bash -n register_testnet_netuid.sh
+          bash -n scripts/run_local_testnet_demo.sh
+          bash -n scripts/deploy_testnet_subnet.sh
+          bash register_testnet_netuid.sh --dry-run --offline
+
+      - name: Run zero-dependency V2.1, V2.2 & Unified Release test suites (incl. Node V8 parity)
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONDONTWRITEBYTECODE=1
+          python3 -O -B -W error -m unittest -v \
+            tests.test_verisubnet_v21_explorer \
+            tests.test_verisubnet_v22_yuma_scanner \
+            tests.test_verisubnet_v22_unified_release
+
+  core-subnet-tcp-e2e:
+    name: Full Unified Suite (Quantized Transformer PoI, Ed25519 & Multi-Process TCP E2E)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install core PoI dependencies (numpy, cryptography)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check -r requirements.txt
+
+      - name: Run full unified test discovery & sealed V2.0 report verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONDONTWRITEBYTECODE=1
+          export OMP_NUM_THREADS=1
+          export OPENBLAS_NUM_THREADS=1
+          python3 -O -B -W error -m unittest discover -s tests -p "test_*.py" -v
+          python3 -O -B -W error -m verisubnet.cli --verify-report artifacts/verisubnet_v2_verification_report.json
+          python3 -O -B -W error -m verisubnet.cli --self-test
