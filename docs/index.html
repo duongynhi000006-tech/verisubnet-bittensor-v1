@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VeriSubnet V2.5 -- Bittensor Live Multi-Node PoI, SCALE set_weights, Audit CLI &amp; Testnet Portal</title>
+<title>VeriSubnet V2.6 -- Bittensor 64-Miner Stress Lab, O(1) vs O(L) PoI &amp; Finney SARIF 2.1.0 Portal</title>
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="stylesheet" href="./styles.css">
 <script src="./lib/verisubnet-crypto.js" defer></script>
-<script src="./explorer-app.js" defer></script>
+<script src="./app.js" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -16,446 +16,410 @@
     <div class="brand-group">
       <img class="brand-logo" src="./favicon.svg" alt="VeriSubnet Logo">
       <span class="brand-name">VeriSubnet</span>
-      <span class="brand-ver">V2.5 Flagship</span>
+      <span class="brand-ver">V2.6 Flagship</span>
     </div>
     <div class="nav-links">
-      <a class="nav-link active" href="./index.html">1. Unified PoI Portal</a>
-      <a class="nav-link" href="./yuma-scanner.html">2. Finney Yuma Scanner &amp; SARIF</a>
-      <a class="nav-link external" id="navDemoVideoLink" href="https://assets.hackquest.io/hackathons/projects/demoVideo/UNNbrVRaxb_lTiMeST9JX.mp4" target="_blank" rel="noopener noreferrer">150s Demo Video</a>
-      <a class="nav-link external" id="navDeckPdfLink" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v25_hackquest_pitch_deck.pdf" target="_blank" rel="noopener noreferrer">V2.5 Pitch Deck PDF</a>
-      <a class="nav-link external" id="navV25ProtoLink" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_VALIDATOR_MINER_E2E.md" target="_blank" rel="noopener noreferrer">V2.5 Multi-Node E2E</a>
-      <a class="nav-link external" id="navTestnetV24Link" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_TESTNET_ONCHAIN.md" target="_blank" rel="noopener noreferrer">Testnet SCALE v2.4</a>
+      <a class="nav-link active" href="./index.html">1. V2.6 Stress &amp; SARIF Portal</a>
+      <a class="nav-link" href="./yuma-scanner.html#sarif">2. Finney Yuma Scanner</a>
+      <a class="nav-link external" id="navDeckPdfLink" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v26_hackquest_pitch_deck.pdf" target="_blank" rel="noopener noreferrer">V2.6 Pitch Deck PDF</a>
+      <a class="nav-link external" id="navDemoVideoLink" href="https://assets.hackquest.io/hackathons/projects/demoVideo/Te8PwqKWC6hzQrYAVTuxb.mp4" target="_blank" rel="noopener noreferrer">150s Demo Video</a>
+      <a class="nav-link external" id="navActionYmlLink" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/action.yml" target="_blank" rel="noopener noreferrer">Zero-Injection action.yml</a>
       <a class="nav-link external" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
     </div>
   </nav>
 
   <header class="site-header">
     <div class="title-block">
-      <h1>VeriSubnet V2.5 -- Bittensor Live Multi-Node PoI, SCALE set_weights &amp; Finney Audit Portal</h1>
-      <p class="sub">1 Validator + 4 Live Loopback HTTP Miners &middot; Hardened O(1) Fiat-Shamir PoI (H_0..H_6) &middot; Pure-JS RFC-6962 Merkle Verifier &middot; Fixed-Point Yuma (0-Rao Drift) &middot; 30-Byte SCALE set_weights &middot; verisubnet-audit v2.3.0 &amp; V2.4 Testnet Verifier</p>
+      <h1>VeriSubnet V2.6 -- 64-Miner x 100-Tempo Byzantine Stress Lab, O(1) vs O(L) PoI &amp; Finney SARIF 2.1.0 Portal</h1>
+      <p class="sub">6,400 Deterministic Weight Events &middot; 5 Simultaneous Adversarial Attacks Defeated &middot; 0.000000 TAO Cartel Drain (0-Rao Drift) &middot; 272-Byte SCALE &middot; L=6/12/24 O(1) Scaling (5.19x -&gt; 19.40x) &middot; 41 Real Finney Block #9,800,186 OASIS SARIF 2.1.0 Findings &amp; Zero-Injection GitHub Action</p>
     </div>
     <div class="pill-row">
-      <span class="pill green">Strict CSP default-src &apos;self&apos; &middot; 0 Inline</span>
-      <span class="pill">V2.5 Loopback E2E &middot; [65535,62556,59577,0]</span>
+      <span class="pill green">Strict CSP default-src &apos;self&apos; &middot; 0 CDN</span>
+      <span class="pill">64 Miners x 100 Tempos &middot; 0-Rao Drift</span>
       <span class="pill violet">Finney #9,800,186 &middot; 41 SARIF</span>
-      <span class="pill amber">Testnet #8,740,118 &middot; NetUID: false</span>
+      <span class="pill amber">NetUID Registered: FALSE (Honest)</span>
     </div>
   </header>
 
   <div class="status-bar" role="status" aria-live="polite">
-    <span id="portalStatusText">Loading pinned VeriSubnet cryptographic receipts, Finney census, and SARIF v2.1.0 telemetry...</span>
+    <span id="portalStatusText">Loading pinned VeriSubnet V2.6 stress report, O(1) scaling telemetry, and 41-finding OASIS SARIF 2.1.0 bundle...</span>
     <span id="portalCryptoBadge" class="badge MODERATE">Initializing</span>
   </div>
 
   <section class="judge-strip" aria-label="Judge Quickstart Links">
     <div>
-      <strong>HackQuest Bittensor V2.5 Judge Quickstart:</strong> Open the 10-Slide V2.5 Vector Pitch Deck PDF, watch the 150s 1080p Demo Video, explore 41 live SARIF findings, or inspect the V2.5 Live Multi-Node Loopback Protocol &amp; 30-Byte SCALE <code>set_weights</code> codec.
+      <strong>HackQuest 2026 Bittensor V2.6 Judge Quickstart ($17,000 USDC -- Track 1 $11k + Track 2 $3k):</strong> Open the 10-Slide V2.6 Vector Pitch Deck PDF, inspect the 64-miner x 100-tempo stress benchmark &amp; 41 Finney SARIF findings below, or review our zero-injection reusable <code>action.yml</code>.
     </div>
     <div class="strip-actions">
-      <a class="action-link emerald" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v25_hackquest_pitch_deck.pdf" target="_blank" rel="noopener noreferrer">V2.5 Pitch Deck PDF</a>
-      <a class="action-link" href="https://assets.hackquest.io/hackathons/projects/demoVideo/UNNbrVRaxb_lTiMeST9JX.mp4" target="_blank" rel="noopener noreferrer">Watch 150s Demo Video</a>
-      <a class="action-link violet" href="./yuma-scanner.html#sarif">41-Finding SARIF Explorer</a>
-      <a class="action-link sec" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/tools/verisubnet_v25_live_e2e_protocol.py" target="_blank" rel="noopener noreferrer">V2.5 Live E2E (.py)</a>
+      <a class="action-link emerald" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v26_hackquest_pitch_deck.pdf" target="_blank" rel="noopener noreferrer">V2.6 10-Slide Pitch Deck PDF</a>
+      <a class="action-link" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V26_STRESS_AND_CI.md" target="_blank" rel="noopener noreferrer">V2.6 Stress &amp; CI Docs</a>
+      <a class="action-link violet" href="./yuma-scanner.html#sarif">Finney Yuma Scanner</a>
+      <a class="action-link sec" href="https://assets.hackquest.io/hackathons/projects/demoVideo/Te8PwqKWC6hzQrYAVTuxb.mp4" target="_blank" rel="noopener noreferrer">150s Demo Video</a>
     </div>
   </section>
 
-  <section class="grid-kpi" aria-label="Core Verification Metrics">
+  <section class="grid-kpi" aria-label="Core V2.6 Verification Metrics">
     <div class="card">
-      <div class="k">O(1) Spot-Check Speedup</div>
-      <div class="v text-cyan" id="kpiSpeedup">4.89x</div>
-      <div class="s" id="kpiSpeedupSub">Miner 87.66 ms vs Verify 17.93 ms (V2.5: 8.11x-9.09x)</div>
+      <div class="k">64-Miner x 100-Tempo Events</div>
+      <div class="v text-cyan" id="kpiEvents">6,400</div>
+      <div class="s" id="kpiEventsSub">5 simultaneous attacks &middot; 0-rao drift</div>
     </div>
     <div class="card">
-      <div class="k">Honest TCP PoI Verified</div>
-      <div class="v text-ok" id="kpiHonest">12 / 12</div>
-      <div class="s">4 OS subprocesses + V2.5 9/9 live loopback</div>
-    </div>
-    <div class="card">
-      <div class="k">Live Attacks Blocked</div>
-      <div class="v text-ok" id="kpiAttacks">17 / 17 (100%)</div>
-      <div class="s">+ V2.5 3/3 live HTTP relay + 401/403/409</div>
-    </div>
-    <div class="card">
-      <div class="k">Finney Nakamoto-50 = 1</div>
-      <div class="v text-danger" id="kpiCensus">83 / 128 (64.8%)</div>
-      <div class="s">SN1..SN128 live census &middot; #9,800,186</div>
-    </div>
-    <div class="card">
-      <div class="k">OASIS SARIF v2.1.0</div>
-      <div class="v text-warn" id="kpiSarif">41 Findings</div>
-      <div class="s">15 error / 26 warning &middot; 4 CI rules</div>
-    </div>
-    <div class="card">
-      <div class="k">Yuma Cartel Drain (28%)</div>
+      <div class="k">28% Cartel Emission Drain</div>
       <div class="v text-ok" id="kpiCartelDrain">0.000000 TAO</div>
-      <div class="s">V2.5 colluder u16=0 &middot; 0-rao drift</div>
+      <div class="s" id="kpiCartelSub">3,600 clips &middot; 11.480000 TAO saved</div>
+    </div>
+    <div class="card">
+      <div class="k">Sybil / CRv3 / Front-Run</div>
+      <div class="v text-ok" id="kpiAttacksBlocked">800 / 800</div>
+      <div class="s">600 Sybil + 100 CRv3 + 100 Copy (100%)</div>
+    </div>
+    <div class="card">
+      <div class="k">O(1) PoI Speedup (L=6..24)</div>
+      <div class="v text-cyan" id="kpiPoiScaling">5.19x -&gt; 19.40x</div>
+      <div class="s">5,568 flat MACs vs 32.8k/65.4k/130.7k</div>
+    </div>
+    <div class="card">
+      <div class="k">Finney #9,800,186 SARIF 2.1.0</div>
+      <div class="v text-danger" id="kpiSarifTotal">41 Findings</div>
+      <div class="s">9 CRIT / 16 HIGH / 16 MOD &middot; 16 subnets</div>
+    </div>
+    <div class="card">
+      <div class="k">50% Tie Boundary (32768+PoI)</div>
+      <div class="v text-ok" id="kpiKappaTie">0.000000 TAO</div>
+      <div class="s">vs 20.501242 TAO drain at kappa=32767</div>
     </div>
   </section>
 
   <nav class="tabs" role="tablist">
-    <button class="tab active" type="button" data-pane="overview">1. Overview, 300-DPI Census &amp; V2.5 Judge Kit</button>
-    <button class="tab" type="button" data-pane="poi">2. 6L Transformer PoI &amp; RFC-6962 Verifier</button>
-    <button class="tab" type="button" data-pane="attacks">3. 6/6 Anti-Relay &amp; Red-Team Lab</button>
-    <button class="tab" type="button" data-pane="yuma">4. Fixed-Point Yuma &amp; 0-Rao Simulator</button>
-    <button class="tab" type="button" data-pane="cli">5. verisubnet-audit v2.3.0 CLI &amp; SARIF</button>
-    <button class="tab" type="button" data-pane="testnet">6. V2.5 Loopback E2E, SCALE set_weights &amp; Testnet V2.4</button>
+    <button class="tab active" id="tab-stress" type="button" data-pane="stress">1. 64-Miner x 100-Tempo Byzantine Stress Lab</button>
+    <button class="tab" id="tab-poi" type="button" data-pane="poi">2. O(1) vs O(L) PoI Scaling &amp; RFC-6962 Verifier</button>
+    <button class="tab" id="tab-sarif" type="button" data-pane="sarif">3. Finney SARIF 2.1.0 (41 Findings) &amp; action.yml</button>
+    <button class="tab" id="tab-yuma" type="button" data-pane="yuma">4. Kappa=32767 vs 32768 BigInt Yuma Lab</button>
+    <button class="tab" id="tab-scope" type="button" data-pane="scope">5. V2.5 Loopback E2E, SCALE &amp; Honest Scope</button>
   </nav>
 
-  <section id="pane-overview" class="pane active">
-    <div class="grid-2">
-      <div class="card">
-        <h2>Compute Asymmetry: 6-Layer Forward vs Fiat-Shamir O(1) Spot-Check</h2>
-        <svg class="svg-chart" viewBox="0 0 540 132" role="img" aria-label="Compute asymmetry chart">
-          <rect x="0" y="0" width="540" height="132" fill="#081020" rx="8"/>
-          <text x="14" y="38" fill="#cbd5e1" font-size="12" font-weight="700">Miner Full 6L</text>
-          <rect x="125" y="22" width="320" height="24" fill="#38bdf8" rx="4"/>
-          <text x="453" y="38" fill="#f8fafc" font-size="12" font-weight="700">87.66 ms</text>
-          <text x="14" y="88" fill="#cbd5e1" font-size="12" font-weight="700">Validator O(1)</text>
-          <rect x="125" y="72" width="65" height="24" fill="#22c55e" rx="4"/>
-          <text x="198" y="88" fill="#4ade80" font-size="12" font-weight="700">17.93 ms (4.89x | V2.5: 8.11x-9.09x)</text>
-        </svg>
-        <p class="s mt-8" id="overviewModelMeta">Pinned quantized 6-layer Transformer weights &amp; deterministic int32/int64 PoI.</p>
-      </div>
-      <div class="card">
-        <h2>40-Tempo Cartel Siege &amp; V2.5 Colluder Slash: Emission Drain</h2>
-        <svg class="svg-chart" viewBox="0 0 540 132" role="img" aria-label="Yuma cartel defense chart">
-          <rect x="0" y="0" width="540" height="132" fill="#081020" rx="8"/>
-          <text x="14" y="38" fill="#cbd5e1" font-size="12" font-weight="700">Unclipped Yuma</text>
-          <rect x="125" y="22" width="320" height="24" fill="#f43f5e" rx="4"/>
-          <text x="453" y="38" fill="#fda4af" font-size="12" font-weight="700">4.592 TAO</text>
-          <text x="14" y="88" fill="#cbd5e1" font-size="12" font-weight="700">VeriSubnet V2.5</text>
-          <rect x="125" y="72" width="4" height="24" fill="#22c55e" rx="4"/>
-          <text x="137" y="88" fill="#4ade80" font-size="12" font-weight="700">0.000000 TAO (u16=[65535,62556,59577,0])</text>
-        </svg>
-        <p class="s mt-8">40 tempos &middot; 40,000,000,000 rao distributed &middot; 100.0% honest miner share &middot; 0.0% cartel/colluder drain.</p>
-      </div>
-    </div>
-
+  <section id="pane-stress" class="pane active">
     <div class="panel">
       <div class="flex-between">
         <div>
-          <h2>Live Bittensor Finney 128-Subnet Census &amp; 16-Subnet Cartel Concentration (300 DPI)</h2>
-          <p class="sub">Read-only on-chain StakeWeight audit at Finney Block #9,800,186 (specVersion 602, TotalNetworks=144, TaoWeight=18.00%): 83/128 (64.8%) subnets have Nakamoto-50 = 1; 963,039.5 TAO audited across 16 flagship subnets.</p>
+          <h2>Simultaneous 5-Attack Byzantine Stress Matrix (64 Miners x 100 Tempos = 6,400 Weight Events)</h2>
+          <p class="sub">Deterministic core pin: <code id="stressCoreSha">fcd8049c4d535e5f...</code> &middot; 46 honest + 6 adaptive Sybil relay + 12 cartel beneficiary miners &middot; 100.000000 TAO distributed with exact 0-rao conservation drift.</p>
         </div>
         <div class="controls tight">
-          <a class="action-link" href="./yuma-scanner.html#sarif">Open Interactive 41-Finding SARIF Explorer</a>
-          <a class="action-link sec" href="./media/fig_yuma_finney_128subnet_census_300dpi.png" target="_blank" rel="noopener noreferrer">Open Full 3600x2100 PNG</a>
+          <button class="filter-btn active" type="button" data-atk-filter="ALL">All 5 Vectors</button>
+          <button class="filter-btn" type="button" data-atk-filter="CONSENSUS">Consensus &amp; Kappa</button>
+          <button class="filter-btn" type="button" data-atk-filter="CRYPTO">PoI &amp; CRv3</button>
         </div>
-      </div>
-      <figure class="figure-frame">
-        <img class="figure-img" id="overviewCensusFigure" src="./media/fig_yuma_finney_128subnet_census_300dpi.png" width="3600" height="2100" alt="Bittensor Finney 128-Subnet Nakamoto-50 Census and 16 Flagship Subnet Top-1 vs Top-3 Concentration Chart at Block 9,800,186">
-        <figcaption class="figure-caption">
-          <span><strong>Figure 1 (300 DPI, 3600x2100):</strong> Panel A shows SN1..SN128 Nakamoto-50 distribution (83 / 44 / 1). Panel B sorts all 16 flagship subnets monotonically by Top-1 StakeWeight against the 50% Yuma Kappa boundary.</span>
-          <span>SHA-256: <code>b1e7c4a591095147...</code></span>
-        </figcaption>
-      </figure>
-    </div>
-
-    <div class="panel">
-      <h2>Complete V2.5 Flagship Judge Artifacts, Demo Video &amp; Zero-Dep Tools</h2>
-      <div id="overviewSarifStrip" class="controls"></div>
-      <div class="resource-grid">
-        <div class="resource-card">
-          <div>
-            <h3>V2.5 Flagship 10-Slide Pitch Deck (PDF)</h3>
-            <p>Upgraded 1440x810pt pure-vector HackQuest deck covering V2.5 live multi-node loopback E2E, hardened <code>H_0..H_6</code> PoI, <code>30 B</code> SCALE <code>set_weights</code>, Finney #9,800,186 census, and 2027 roadmap (plus archived V2.2 deck <code>4d72e981...</code>).</p>
-          </div>
-          <a class="action-link emerald" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v25_hackquest_pitch_deck.pdf" target="_blank" rel="noopener noreferrer">Open V2.5 Pitch Deck PDF</a>
-        </div>
-        <div class="resource-card">
-          <div>
-            <h3>V2.5 Multi-Node Loopback Protocol &amp; SCALE</h3>
-            <p>Zero-dep <code>1</code> Validator + <code>4</code> live HTTP miners (<code>tools/verisubnet_v25_live_e2e_protocol.py</code>, <code>98847617...</code>): weights <code>[65535,62556,59577,0]</code>, <code>0</code> TAO colluder drain, RFC-6962 consistency, <code>30 B</code> SCALE &amp; <code>docker-compose.localnet.yml</code>.</p>
-          </div>
-          <a class="action-link violet" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_VALIDATOR_MINER_E2E.md" target="_blank" rel="noopener noreferrer">Read README_VALIDATOR_MINER_E2E.md</a>
-        </div>
-        <div class="resource-card">
-          <div>
-            <h3>150s Hosted Product Demo Video</h3>
-            <p>Full 1080p walkthrough of 6L Neural PoI anti-relay defense, live Finney #9,800,186 census, Kappa=32767 vs 32768 proof, and Strict-CSP portal (<code>8,284,194 B</code>).</p>
-          </div>
-          <a class="action-link" href="https://assets.hackquest.io/hackathons/projects/demoVideo/UNNbrVRaxb_lTiMeST9JX.mp4" target="_blank" rel="noopener noreferrer">Watch 150s Demo Video (MP4)</a>
-        </div>
-        <div class="resource-card">
-          <div>
-            <h3>V2.4 Testnet SCALE/RPC Verifier</h3>
-            <p>Pure Python stdlib (<code>tools/verisubnet_testnet_onchain.py</code>, <code>d73eca95...</code>): verified live read-only at Testnet Block #8,740,118 (<code>specVersion=602</code>, <code>56</code>-byte <code>u64</code> Account, <code>0600</code> wallet binding).</p>
-          </div>
-          <a class="action-link" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_TESTNET_ONCHAIN.md" target="_blank" rel="noopener noreferrer">Read README_TESTNET_ONCHAIN.md</a>
-        </div>
-        <div class="resource-card">
-          <div>
-            <h3>verisubnet-audit v2.3.0 CLI &amp; SARIF UI</h3>
-            <p>Zero-dependency PEP 517 CLI emitting exact JSON + 41 OASIS SARIF v2.1.0 findings (<code>fa4123b2...</code>), paired with our interactive Finney Yuma Scanner &amp; BigInt lab.</p>
-          </div>
-          <a class="action-link" href="./yuma-scanner.html#sarif">Open Yuma Scanner &amp; SARIF UI</a>
-        </div>
-        <div class="resource-card">
-          <div>
-            <h3>V2.5 300-DPI Architecture Figures</h3>
-            <p>Publication plates (<code>3600x2100 @ 300 DPI</code>) detailing the V2.5 1-Val/4-Miner PoI protocol (<code>media/fig1_verisubnet_v25_validator_miner_poi_300dpi.png</code>) and Yuma colluder slash + 30B SCALE layout (<code>media/fig2_...</code>).</p>
-          </div>
-          <a class="action-link sec" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/tree/main/media" target="_blank" rel="noopener noreferrer">View 300-DPI Figures (GitHub)</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel">
-      <h2>End-to-End Cryptographic Protocol Flow &amp; Honest Deployment Scope</h2>
-      <p class="s">
-        <code>1. HMAC-SHA256 / Ed25519 + Nonce (401/403/409)</code> -&gt;
-        <code>2. Hotkey-Bound H_0 + 6L int32/int64 Transformer (salt_1..6)</code> -&gt;
-        <code>3. Hardened Fiat-Shamir l* over H_0..H_6 + H_6/H_{l*-1} Preimages</code> -&gt;
-        <code>4. RFC-6962 Inclusion + Consistency Proof</code> -&gt;
-        <code>5. CRv3 Commit-Reveal + Fixed-Point Yuma (u16=[65535,62556,59577,0])</code> -&gt;
-        <code>6. 30-Byte SCALE SubtensorModule.set_weights + V2.4 Testnet SCALE/RPC Verifier</code>
-      </p>
-      <div class="disclosure" id="overviewDisclosure"></div>
-    </div>
-  </section>
-
-  <section id="pane-poi" class="pane">
-    <div class="grid-2">
-      <div class="card">
-        <h2>Interactive Live TCP Round &amp; Miner PoI Inspector (24 Recorded RPCs)</h2>
-        <div class="controls">
-          <label for="roundSelect"><strong>Round:</strong></label>
-          <select id="roundSelect"></select>
-          <label for="minerSelect"><strong>Miner:</strong></label>
-          <select id="minerSelect"></select>
-        </div>
-        <div id="poiDetailBox" class="table-wrap"></div>
-      </div>
-      <div class="card">
-        <h2>Live In-Browser Pure-JS SHA-256 RFC-6962 Merkle Verifier</h2>
-        <p class="s">Executes real FIPS 180-4 SHA-256 directly in your browser (zero CDN, zero WebCrypto dependency) against the sealed V2 audit root <code id="merkleRootInline">loading...</code>.</p>
-        <div class="controls mt-8">
-          <button class="action ok" id="btnVerifyInc" type="button">Verify Inclusion (Leaf 0 -&gt; Root)</button>
-          <button class="action" id="btnVerifyCons" type="button">Verify Consistency (Mid-6 -&gt; Final-12)</button>
-          <button class="action danger" id="btnTamperLeaf" type="button">Simulate 1-Bit Leaf Tamper</button>
-        </div>
-        <pre id="merkleOutput">Click any cryptographic verification button above to run live pure-JS SHA-256 verification...</pre>
-      </div>
-    </div>
-    <div class="panel">
-      <h2>All 24 Recorded Multi-Process TCP Axon/Dendrite Traces</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Round</th>
-              <th>Miner</th>
-              <th>SS58 Hotkey</th>
-              <th>Role</th>
-              <th>Verdict</th>
-              <th>Reason Code</th>
-              <th>Spot Layer</th>
-              <th>Miner ms</th>
-              <th>Verify ms</th>
-            </tr>
-          </thead>
-          <tbody id="allRoundsBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section id="pane-attacks" class="pane">
-    <div class="panel">
-      <div class="flex-between">
-        <div>
-          <h2>Interactive 6/6 Live-Proven Anti-Relay &amp; Red-Team Attack Lab</h2>
-          <p class="sub">Trigger individual adversarial vectors or execute the full 6-vector red-team suite pinned to sealed V2 multi-process TCP receipts.</p>
-        </div>
-        <div class="controls tight">
-          <button class="action danger" id="btnRunAllAttacks" type="button">Execute All 6 Attack Vectors</button>
-          <button class="action sec" id="btnResetAttacks" type="button">Reset Lab</button>
-        </div>
-      </div>
-      <div id="attackSummaryBar" class="mt-8"></div>
-    </div>
-    <div id="attackCardsWrap"></div>
-  </section>
-
-  <section id="pane-yuma" class="pane">
-    <div class="panel">
-      <h2>Interactive BigInt Fixed-Point Subtensor Yuma (Kappa=0.50) &amp; 0-Rao Conservation Simulator</h2>
-      <p class="sub mb-12">1:1 JavaScript <code>BigInt</code> port of VeriSubnet fixed-point Yuma Consensus (18% Owner / 41% Validators / 41% Miners, Hamilton Largest-Remainder apportionment, exact integer rao arithmetic).</p>
-      <div class="controls">
-        <button class="action ok" id="preset28" type="button">Preset: Sealed 28% Siege (40 Tempos)</button>
-        <button class="action" id="preset49" type="button">Preset: 49% Sub-Threshold Siege</button>
-        <button class="action warn" id="preset50" type="button">Preset: 50% Tie Boundary</button>
-        <button class="action sec" id="preset51" type="button">Preset: 51% Honest Byzantine Boundary</button>
-      </div>
-      <div class="slider-row">
-        <div>
-          <label for="slCartel"><strong>Cartel Validator Stake: <span id="lblCartel">28</span>%</strong></label><br>
-          <input id="slCartel" class="w-full" type="range" min="1" max="55" value="28">
-        </div>
-        <div>
-          <label for="slKappa"><strong>Yuma Kappa Floor: <span id="lblKappa">50</span>%</strong></label><br>
-          <input id="slKappa" class="w-full" type="range" min="25" max="75" value="50">
-        </div>
-        <div>
-          <label for="slTempos"><strong>Simulated Tempos: <span id="lblTempos">40</span></strong></label><br>
-          <input id="slTempos" class="w-full" type="range" min="1" max="40" value="40">
-        </div>
-      </div>
-      <div id="yumaResultsGrid" class="grid-kpi"></div>
-      <pre id="yumaInvariantBox"></pre>
-    </div>
-  </section>
-
-  <section id="pane-cli" class="pane">
-    <div class="grid-2">
-      <div class="card">
-        <div class="flex-between">
-          <h2>verisubnet-audit v2.3.0 (Zero-Dep PEP 517 CLI)</h2>
-          <div class="controls tight">
-            <button class="action ok" id="btnCopyCli" type="button">Copy CLI Commands</button>
-            <span id="cliCopyStatus" class="badge MODERATE">Ready</span>
-          </div>
-        </div>
-        <p class="sub">Install locally with zero third-party PyPI dependencies to reproduce the Finney #9,800,186 audit, OASIS SARIF v2.1.0 CI gate (41 findings), and Testnet CRv3/PoI/SS58 pre-flight dry-run.</p>
-        <pre id="cliCommandsPre"></pre>
-        <div class="controls mt-12">
-          <a class="action-link" href="./yuma-scanner.html#sarif">Browse All 41 SARIF Findings Interactively</a>
-          <a class="action-link sec" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_AUDIT_CLI.md" target="_blank" rel="noopener noreferrer">Full CLI Documentation</a>
-        </div>
-      </div>
-      <div class="card">
-        <h2>Testnet Pre-Flight Dry-Run Verification (--testnet-dry-run)</h2>
-        <p class="sub">Deterministic offline CRv3 timelock, 4-layer Neural PoI tamper rejection, and SS58 prefix-42 BLAKE2b checksum checks pinned to Opentensor Testnet Block #8,737,217.</p>
-        <div id="cliDryRunGrid" class="grid-kpi mt-8"></div>
-        <pre id="cliDryRunMeta"></pre>
-      </div>
-    </div>
-    <div class="panel">
-      <div class="flex-between">
-        <h2>OASIS SARIF v2.1.0 Rule Catalog (41 Total Findings: 15 Error / 26 Warning)</h2>
-        <a class="action-link" href="./yuma-scanner.html#sarif">Inspect &amp; Filter All 41 Findings in Yuma Scanner</a>
       </div>
       <div class="table-wrap mt-8">
         <table>
           <thead>
             <tr>
-              <th>Rule ID</th>
-              <th>Rule Name</th>
-              <th>Level</th>
-              <th>Severity</th>
-              <th>Findings</th>
-              <th>Description</th>
+              <th>#</th>
+              <th>Simultaneous Attack Vector</th>
+              <th>Adversarial Pressure (100 Tempos)</th>
+              <th>Defense Mechanism</th>
+              <th>Measured Outcome</th>
+              <th>Status</th>
             </tr>
           </thead>
-          <tbody id="cliSarifRulesBody"></tbody>
+          <tbody id="stressAttackTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="k">100-Tempo Emission Conservation</div>
+        <div class="v text-ok" id="stressPoolTao">100.000000 TAO</div>
+        <div class="s" id="stressPoolBreakdown">18 Owner / 41 Honest Val / 41 Honest Miner / 0 Cartel (0-rao drift)</div>
+      </div>
+      <div class="card">
+        <div class="k">272-Byte SCALE set_weights</div>
+        <div class="v text-cyan" id="stressScaleCount">100 / 100</div>
+        <div class="s">Exact roundtrips &middot; 2-byte compact mode=1 &middot; 64 UIDs</div>
+      </div>
+      <div class="card">
+        <div class="k">100-Leaf RFC-6962 Merkle Log</div>
+        <div class="v text-ok" id="stressMerkleOk">VERIFIED</div>
+        <div class="s">Root <code id="stressMerkleRoot">e52b9a09908c1fb1...</code> &middot; Inclusion + Consistency</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="flex-between">
+        <div>
+          <h2>V2.6 Publication Figures (3600x2100 @ 300 DPI, Zero External CDN)</h2>
+          <p class="sub">Both 300-DPI figures are generated deterministically from pinned V2.6 stress &amp; Finney SARIF telemetry and mirrored bit-for-bit under <code>media/</code> and <code>docs/media/</code>.</p>
+        </div>
+        <div class="controls tight">
+          <a class="action-link" href="./media/fig1_verisubnet_v26_stress_and_oi_scaling_300dpi.png" target="_blank" rel="noopener noreferrer">Open Fig 1 (300 DPI)</a>
+          <a class="action-link violet" href="./media/fig2_verisubnet_v26_finney_sarif_and_ci_gate_300dpi.png" target="_blank" rel="noopener noreferrer">Open Fig 2 (300 DPI)</a>
+          <a class="action-link sec" href="./media/fig_yuma_finney_128subnet_census_300dpi.png" target="_blank" rel="noopener noreferrer">Finney 128-Subnet Census</a>
+        </div>
+      </div>
+      <figure class="figure-frame">
+        <img class="figure-img" id="fig1Img" src="./media/fig1_verisubnet_v26_stress_and_oi_scaling_300dpi.png" width="3600" height="2100" alt="VeriSubnet V2.6 64-Miner x 100-Tempo 5-Attack Defense and O(1) vs O(L) PoI Scaling 300-DPI Figure">
+        <figcaption class="figure-caption">
+          <span><strong>Figure 1 (300 DPI, 3600x2100):</strong> Panel A quantifies all 5 defeated Byzantine attacks across 6,400 weight events (<code>0.000000 TAO</code> cartel drain, <code>0</code>-rao drift). Panel B shows exact <code>O(1)</code> vs <code>O(L)</code> MAC &amp; measured VPS CPU-median scaling (<code>5.194x -&gt; 10.424x -&gt; 19.399x</code>).</span>
+          <span>Pin: <code>fcd8049c4d535e5f...</code></span>
+        </figcaption>
+      </figure>
+      <figure class="figure-frame mt-12">
+        <img class="figure-img" id="fig2Img" src="./media/fig2_verisubnet_v26_finney_sarif_and_ci_gate_300dpi.png" width="3600" height="2100" alt="VeriSubnet V2.6 Finney Block 9,800,186 16-Subnet 41-Finding OASIS SARIF 2.1.0 Distribution and Zero-Injection CI Gate 300-DPI Figure">
+        <figcaption class="figure-caption">
+          <span><strong>Figure 2 (300 DPI, 3600x2100):</strong> Panel A maps all 41 real OASIS SARIF 2.1.0 findings across 16 Opentensor Finney subnets (<code>Block #9,800,186</code>). Panel B details the zero-injection reusable <code>action.yml</code> CI gate &amp; 8-rule catalog.</span>
+          <span>SARIF SHA-256: <code>b716168087533ae5...</code></span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="panel">
+      <h2>Explicit Honest Deployment &amp; Verification Scope Disclosure</h2>
+      <div class="disclosure" id="overviewDisclosure"></div>
+    </div>
+  </section>
+
+  <section id="pane-poi" class="pane">
+    <div class="panel">
+      <div class="flex-between">
+        <div>
+          <h2>O(1) Verifier vs O(L) Miner Quantized Transformer PoI Scaling Explorer (L = 6, 12, 24)</h2>
+          <p class="sub">Constant verifier work (<code>5,568</code> integer MACs, <code>1</code> layer eval, <code>7</code> SHA-256 ops) vs linear miner forward (<code>32,768 / 65,408 / 130,688</code> MACs = <code>6x / 12x / 24x</code> layer work; observational VPS <code>time.process_time()</code> median speedup <code>5.194x -&gt; 10.424x -&gt; 19.399x</code>).</p>
+        </div>
+        <div class="controls tight">
+          <button class="filter-btn active" id="btnDepthL6" type="button" data-depth="L6">L = 6 Layers</button>
+          <button class="filter-btn" id="btnDepthL12" type="button" data-depth="L12">L = 12 Layers</button>
+          <button class="filter-btn" id="btnDepthL24" type="button" data-depth="L24">L = 24 Layers</button>
+        </div>
+      </div>
+      <div id="poiDepthKpis" class="grid-kpi mt-12"></div>
+      <div class="table-wrap mt-8">
+        <table>
+          <thead>
+            <tr>
+              <th>Depth L</th>
+              <th>Miner vs Verifier Layers</th>
+              <th>Exact Integer MACs</th>
+              <th>Exact Layer Work Ratio</th>
+              <th>Miner SHA-256 vs O(1) Verifier</th>
+              <th>Median CPU Miner (ms)</th>
+              <th>Median CPU Verifier (ms)</th>
+              <th>Measured Speedup</th>
+              <th>Security Gate (10 Trials)</th>
+            </tr>
+          </thead>
+          <tbody id="poiScalingTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Selected Depth Cryptographic Pin &amp; Timing Telemetry</h2>
+        <pre id="poiDepthDetailPre">Select a Transformer depth (L=6, L=12, or L=24) above to inspect exact deterministic MAC counts, H_L commit digest, and observational CPU/wall medians...</pre>
+      </div>
+      <div class="card">
+        <h2>Live In-Browser Pure-JS SHA-256 RFC-6962 Merkle Verifier</h2>
+        <p class="s">Runs FIPS 180-4 SHA-256 directly in your browser (<code>docs/lib/verisubnet-crypto.js</code>, zero CDN) against sealed audit root <code id="merkleRootInline">loading...</code>.</p>
+        <div class="controls mt-8">
+          <button class="action ok" id="btnVerifyInc" type="button">Verify Inclusion (Leaf 0 -&gt; Root)</button>
+          <button class="action" id="btnVerifyCons" type="button">Verify Consistency (Mid-6 -&gt; Final-12)</button>
+          <button class="action danger" id="btnTamperLeaf" type="button">Simulate 1-Bit Leaf Tamper</button>
+        </div>
+        <pre id="merkleOutput">Click any verification button above to execute live pure-JS SHA-256 RFC-6962 proof verification...</pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="pane-sarif" class="pane">
+    <div class="panel">
+      <div class="flex-between">
+        <div>
+          <h2>Finney Block #9,800,186 OASIS SARIF 2.1.0 Interactive Inspector (41 Real Findings / 16 Subnets)</h2>
+          <p class="sub">Direct read-only Opentensor Finney census (<code>specVersion=602</code>, <code>83/128</code> subnets with <code>Nakamoto-50=1</code>, <code>963,039.5 TAO</code> audited) exported to strict GitHub Code Scanning SARIF v2.1.0 (<code>b71616808753...</code>).</p>
+        </div>
+        <div class="controls tight" id="sarifSevFilters">
+          <button class="filter-btn active" id="btnSevAll" type="button" data-sev="ALL">All (41)</button>
+          <button class="filter-btn" id="btnSevCrit" type="button" data-sev="CRITICAL">CRITICAL (9)</button>
+          <button class="filter-btn" id="btnSevHigh" type="button" data-sev="HIGH">HIGH (16)</button>
+          <button class="filter-btn" id="btnSevMod" type="button" data-sev="MODERATE">MODERATE (16)</button>
+        </div>
+      </div>
+
+      <div class="controls mt-8">
+        <label for="sarifRuleSelect"><strong>Rule:</strong></label>
+        <select id="sarifRuleSelect">
+          <option value="ALL">All Rules (VS-YUMA-001..004)</option>
+        </select>
+        <label for="sarifSubnetSelect"><strong>Subnet:</strong></label>
+        <select id="sarifSubnetSelect">
+          <option value="ALL">All 16 Audited Subnets</option>
+        </select>
+        <label for="sarifSearchInput"><strong>Search:</strong></label>
+        <input id="sarifSearchInput" type="search" placeholder="Filter by subnet, rule, CWE, or message...">
+        <span id="sarifMatchCount" class="badge MODERATE">41 / 41 shown</span>
+      </div>
+
+      <div class="sarif-layout mt-8">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Rule ID</th>
+                <th>Severity</th>
+                <th>Subnet</th>
+                <th>Top-1</th>
+                <th>HHI</th>
+                <th>Nak-50</th>
+                <th>CWE</th>
+              </tr>
+            </thead>
+            <tbody id="sarifFindingsBody"></tbody>
+          </table>
+        </div>
+        <div class="sarif-detail-box" id="sarifDetailBox">
+          <h3>Selected SARIF Finding Detail</h3>
+          <p class="sub">Click any row to inspect exact OASIS SARIF v2.1.0 metadata, 64-hex partialFingerprint, and physical location.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="flex-between">
+          <h2>Zero-Injection Reusable GitHub Action (<code>action.yml</code>)</h2>
+          <div class="controls tight">
+            <button class="action ok" id="btnCopyActionYaml" type="button">Copy Workflow YAML</button>
+            <span id="actionCopyStatus" class="badge MODERATE">Ready</span>
+          </div>
+        </div>
+        <p class="sub">Pinned SHA-256: <code id="actionYmlSha">a91f93d01b3165ce...</code> &middot; Strict <code>env:</code>-only input binding with zero shell expression injection.</p>
+        <pre id="actionYamlPre"></pre>
+        <div id="actionControlsList" class="mt-8"></div>
+      </div>
+      <div class="card">
+        <h2>Complete 8-Rule OASIS SARIF 2.1.0 Catalog</h2>
+        <div class="table-wrap mt-8">
+          <table>
+            <thead>
+              <tr>
+                <th>Rule ID</th>
+                <th>Level</th>
+                <th>Score</th>
+                <th>CWE</th>
+                <th>Hits</th>
+                <th>Summary</th>
+              </tr>
+            </thead>
+            <tbody id="sarifRulesCatalogBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pane-yuma" class="pane">
+    <div class="panel">
+      <h2>Interactive BigInt Yuma Consensus &amp; Kappa=32767 vs 32768 Boundary Tie Lab</h2>
+      <p class="sub mb-12">1:1 JavaScript <code>BigInt</code> port of VeriSubnet fixed-point Yuma (18% Owner / 41% Validators / 41% Miners, exact integer rao arithmetic). Compare Finney&apos;s on-chain <code>Kappa=32767 (49.999237%)</code> vs VeriSubnet strict <code>KAPPA_U16=32768 (50.000763%)</code> across 100 tempos.</p>
+      <div class="controls">
+        <button class="action ok" id="presetV26_28" type="button">V2.6 Preset: 28% Cartel Siege (100 Tempos)</button>
+        <button class="action warn" id="presetV26_50_32767" type="button">50% Tie: On-Chain Kappa=32767 (Unclipped)</button>
+        <button class="action" id="presetV26_50_32768" type="button">50% Tie: Strict Kappa=32768 (Deadlock Caught)</button>
+      </div>
+      <div class="slider-row">
+        <div>
+          <label for="slCartelBps"><strong>Cartel Stake: <span id="lblCartelBps">28.00</span>%</strong></label><br>
+          <input id="slCartelBps" class="w-full" type="range" min="100" max="5500" step="50" value="2800">
+        </div>
+        <div>
+          <label for="slKappaU16"><strong>Kappa u16: <span id="lblKappaU16">32768</span> (<span id="lblKappaPct">50.0008</span>%)</strong></label><br>
+          <input id="slKappaU16" class="w-full" type="range" min="32000" max="40000" step="1" value="32768">
+        </div>
+        <div>
+          <label for="slYumaTempos"><strong>Tempos: <span id="lblYumaTempos">100</span></strong></label><br>
+          <input id="slYumaTempos" class="w-full" type="range" min="1" max="100" step="1" value="100">
+        </div>
+      </div>
+      <div id="yumaLiveGrid" class="grid-kpi"></div>
+      <pre id="yumaLiveSummary"></pre>
+    </div>
+
+    <div class="panel">
+      <h2>V2.6 Sealed 64-Miner x 100-Tempo Exact 50.00% Boundary Comparison (Attack 5)</h2>
+      <div class="table-wrap mt-8">
+        <table>
+          <thead>
+            <tr>
+              <th>Consensus Configuration</th>
+              <th>Kappa u16 (%)</th>
+              <th>Clipped Cells (100 Tempos)</th>
+              <th>Cartel Val Trust</th>
+              <th>Tie Deadlocks Caught</th>
+              <th>PoI-Gated Cartel Drain</th>
+              <th>Honest Miner Pool</th>
+              <th>Rao Drift</th>
+            </tr>
+          </thead>
+          <tbody id="kappaBoundaryTableBody"></tbody>
         </table>
       </div>
     </div>
   </section>
 
-  <section id="pane-testnet" class="pane">
+  <section id="pane-scope" class="pane">
     <div class="panel">
       <div class="flex-between">
         <div>
-          <h2>V2.5 Live Multi-Node Loopback Validator/Miner Protocol &amp; 30-Byte SCALE set_weights</h2>
-          <p class="sub">Zero-dependency Python 3.10+ stdlib (<code>tools/verisubnet_v25_live_e2e_protocol.py</code> <code>98847617...</code> + <code>tools/verisubnet_v25_crypto_scale.py</code> <code>408b3220...</code> + <code>docker-compose.localnet.yml</code> <code>e42ea392...</code>): boots <strong>1 Validator + 4 Live HTTP/1.1 Loopback Miners</strong> (<code>127.0.0.1:0</code>), verifies hardened <code>H_0..H_6</code> Fiat-Shamir PoI + <code>H_6/H_{l*-1}</code> preimages, blocks <code>3/3</code> live relay thefts, verifies RFC-6962 inclusion &amp; Epoch-1 (<code>size=4</code>) -&gt; Final (<code>size=12</code>) consistency (<code>a61ab2433614b562...</code>), and emits exact <code>30</code>-byte Substrate SCALE <code>SubtensorModule.set_weights</code>.</p>
+          <h2>V2.5 Live Multi-Node Loopback Protocol, 30B/272B SCALE &amp; V2.4 Testnet Verifier</h2>
+          <p class="sub">VeriSubnet V2.6 builds directly on sealed V2.5 (<code>tools/verisubnet_v25_crypto_scale.py</code> <code>408b3220...</code> + <code>tools/verisubnet_v25_live_e2e_protocol.py</code> <code>98847617...</code>) and V2.4 Testnet SCALE/RPC verifier (Block <code>#8,740,118</code>, <code>specVersion=602</code>).</p>
         </div>
         <div class="controls tight">
           <a class="action-link emerald" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_VALIDATOR_MINER_E2E.md" target="_blank" rel="noopener noreferrer">README_VALIDATOR_MINER_E2E.md</a>
-          <a class="action-link sec" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/docker-compose.localnet.yml" target="_blank" rel="noopener noreferrer">docker-compose.localnet.yml</a>
-        </div>
-      </div>
-      <div class="grid-3 mt-12">
-        <div class="card">
-          <div class="k">Converged u16 Weights (V2.5)</div>
-          <div class="v text-ok">[65535, 62556, 59577, 0]</div>
-          <div class="s">Colluder UID 3 = 0 rao (0.000000 TAO drain)</div>
-        </div>
-        <div class="card">
-          <div class="k">Hardened PoI &amp; RFC-6962</div>
-          <div class="v text-cyan">8.11x-9.09x O(1)</div>
-          <div class="s">9/9 honest &middot; 3/3 relay blocked &middot; root a61ab243...</div>
-        </div>
-        <div class="card">
-          <div class="k">30-Byte SCALE set_weights</div>
-          <div class="v text-warn">netuid=1 &middot; v250</div>
-          <div class="s">Exact encode/decode roundtrip &middot; 0 broadcast</div>
-        </div>
-      </div>
-      <pre id="v25LoopbackCliPre"># 1. Run V2.5 live multi-node loopback E2E (1 Validator + 4 HTTP Miners, 0 PyPI deps)
-python3 -O -B -W error tools/verisubnet_v25_live_e2e_protocol.py \
-  --run-local-e2e --epochs 3 --netuid 1 --version-key 250 \
-  --out-json /tmp/verisubnet_v25_e2e_receipt.json
-
-# 2. Verify receipt (RFC-6962 inclusion + Epoch1->Final consistency, CRv3 4b3176b4..., 0 TAO colluder drain)
-python3 -O -B -W error tools/verisubnet_v25_live_e2e_protocol.py --verify-receipt /tmp/verisubnet_v25_e2e_receipt.json
-
-# 3. Decode the 30-byte Substrate SCALE SubtensorModule.set_weights payload
-python3 -O -B -W error tools/verisubnet_v25_live_e2e_protocol.py \
-  --decode-set-weights 0x0700010010000001000200030010ffff5cf4b9e80000fa00000000000000
-
-# 4. Run hardened optional localnet (127.0.0.1:9944, privileged: false, no-new-privileges:true)
-docker compose -f docker-compose.localnet.yml up -d subtensor-localnet</pre>
-    </div>
-
-    <div class="panel">
-      <div class="flex-between">
-        <div>
-          <h2>V2.4 Zero-Dep Bittensor Testnet SCALE/RPC Verifier (tools/verisubnet_testnet_onchain.py)</h2>
-          <p class="sub">Pure Python stdlib (<code>d73eca95...</code>, 0 third-party PyPI deps): Substrate <code>Twox128</code> / <code>Blake2b128Concat</code> / <code>Identity(u16_LE)</code> + exact <code>56</code>-byte Bittensor <code>Balance=u64</code> <code>System.Account</code> decoder + pre-exec <code>0600</code> local coldkey &amp; <code>coldkeypub.txt</code> constant-time binding. Verified live read-only at Testnet Block <strong>#8,740,118</strong> (<code>specVersion=602</code>, <code>total_networks_u16=786</code>).</p>
-        </div>
-        <div class="controls tight">
-          <a class="action-link violet" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/tools/verisubnet_testnet_onchain.py" target="_blank" rel="noopener noreferrer">View Verifier Source</a>
           <a class="action-link sec" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_TESTNET_ONCHAIN.md" target="_blank" rel="noopener noreferrer">README_TESTNET_ONCHAIN.md</a>
         </div>
       </div>
       <div class="grid-3 mt-12">
         <div class="card">
-          <div class="k">Live Read-Only Testnet Check</div>
-          <div class="v text-cyan">Block #8,740,118</div>
-          <div class="s">specVersion=602 &middot; 786 subnets &middot; 56B u64 Account</div>
+          <div class="k">V2.5 Loopback Weights (4 Miners)</div>
+          <div class="v text-ok">[65535, 62556, 59577, 0]</div>
+          <div class="s">30-byte SCALE pin: 6d0dc308... &middot; 0 TAO colluder drain</div>
         </div>
         <div class="card">
-          <div class="k">Zero-Secret Wallet Binding</div>
-          <div class="v text-ok">0600 + SS58 Match</div>
-          <div class="s">Rejects CLI secrets, symlinks, bad perms &amp; NaN burn</div>
+          <div class="k">V2.6 64-Miner SCALE Payload</div>
+          <div class="v text-cyan">272 Bytes (mode=1)</div>
+          <div class="s">100/100 roundtrips &middot; 2-byte compact vec length</div>
         </div>
         <div class="card">
-          <div class="k">live_testnet_netuid_registered</div>
-          <div class="v text-warn">FALSE (Honest)</div>
-          <div class="s">onchain_extrinsics_broadcast=false &middot; 0 fabricated TX</div>
+          <div class="k">On-Chain Deployment Status</div>
+          <div class="v text-warn">NetUID: FALSE</div>
+          <div class="s">onchain_extrinsics_broadcast=false &middot; 0 fake TX</div>
         </div>
       </div>
-      <pre id="v24OnchainCliPre"># 1. Check live Bittensor Testnet balance &amp; subnet lock cost (read-only HTTPS RPC, 0 PyPI deps)
-python3 -O -B -W error tools/verisubnet_testnet_onchain.py --check-balance --address &lt;YOUR_SS58_PREFIX42_ADDRESS&gt;
+      <pre id="reproCommandsPre"># 1. Verify V2.6 64-Miner x 100-Tempo Stress Benchmark bit-exact (0 PyPI deps)
+python3 -O -B -W error tools/verisubnet_v26_adversarial_stress_bench.py \
+  --verify-report benchmarks/verisubnet_v26_64miner_100tempo_stress_report.json
 
-# 2. Preview fail-closed dry-run registration plan (default safe mode; 0 extrinsics)
-python3 -O -B -W error tools/verisubnet_testnet_onchain.py --dry-run --address &lt;YOUR_SS58_PREFIX42_ADDRESS&gt;
+# 2. Validate strict OASIS SARIF 2.1.0 Finney Block #9,800,186 report (41 findings)
+python3 -O -B -W error tools/verisubnet_v26_sarif_exporter.py \
+  --validate-sarif benchmarks/verisubnet_v26_finney_code_scanning.sarif.json
 
-# 3. Verify on-chain netuid ownership &amp; Commit-Reveal v3 state after testTAO faucet registration
-python3 -O -B -W error tools/verisubnet_testnet_onchain.py --verify-netuid &lt;NETUID&gt; --owner &lt;YOUR_SS58_PREFIX42_ADDRESS&gt;</pre>
-    </div>
+# 3. Run V2.5 live multi-node loopback E2E (1 Validator + 4 HTTP Miners)
+python3 -O -B -W error tools/verisubnet_v25_live_e2e_protocol.py \
+  --run-local-e2e --epochs 3 --netuid 1 --version-key 250 \
+  --out-json /tmp/verisubnet_v25_e2e_receipt.json
 
-    <div class="grid-2">
-      <div class="card">
-        <h2>Verified Opentensor Testnet Substrate RPC Receipt (#8,737,217)</h2>
-        <div class="table-wrap">
-          <table>
-            <tbody id="rpcReceiptRows"></tbody>
-          </table>
-        </div>
-      </div>
-      <div class="card">
-        <h2>Fail-Closed Testnet NetUID Launch Playbook (btcli)</h2>
-        <p class="sub">Once free <code>testTAO</code> is claimed via the official Bittensor Discord <code>#testnet-faucet</code>, run this exact deterministic launch sequence:</p>
-        <pre id="btcliLaunchPre"></pre>
-        <div class="disclosure" id="testnetScopeBox"></div>
-      </div>
+# 4. Run V2.6 flagship Pages, Deck PDF &amp; 300-DPI figure verification suite
+python3 -O -B -W error scripts/verify_v26_flagship_sync.py</pre>
+      <div class="disclosure mt-12" id="scopeDisclosureDetail"></div>
     </div>
   </section>
 
   <footer class="site-footer">
-    <span>VeriSubnet V2.5 &middot; MIT License &middot; Strict-CSP Zero-Inline Static Portal (0 external CDNs, 0 runtime external fetches)</span>
+    <span>VeriSubnet V2.6 &middot; MIT License &middot; Strict-CSP Zero-Inline Static Portal (0 external CDNs, 0 runtime external fetches)</span>
     <span id="footerHashes">Pinned hashes loading...</span>
   </footer>
 </div>
