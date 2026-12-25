@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none';">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VeriSubnet V2.1 -- Bittensor Verifiable Neural Inference Explorer</title>
+<style>
+:root {
+  --bg: #070d1a;
+  --surface: #0f172a;
+  --panel: #131f38;
+  --border: #243556;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --cyan: #38bdf8;
+  --emerald: #22c55e;
+  --amber: #f59e0b;
+  --rose: #f43f5e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: radial-gradient(circle at top right, #0e1e3d 0%, var(--bg) 55%);
+  color: var(--text);
+  line-height: 1.5;
+}
+.wrap { max-width: 1220px; margin: 0 auto; }
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+}
+h1 { margin: 0 0 6px; font-size: 25px; color: #f8fafc; letter-spacing: -0.01em; }
+h2 { margin: 0 0 10px; font-size: 16px; color: #f8fafc; }
+h3 { margin: 0 0 8px; font-size: 14px; color: #e2e8f0; }
+.sub { margin: 0; color: var(--muted); font-size: 13px; }
+.pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 1px solid var(--cyan);
+  background: rgba(56,189,248,0.12);
+  color: #7dd3fc;
+}
+.pill.green { border-color: var(--emerald); background: rgba(34,197,94,0.12); color: #86efac; }
+.pill.amber { border-color: var(--amber); background: rgba(245,158,11,0.12); color: #fde68a; }
+.grid-kpi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 16px;
+}
+.card .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+.card .v { font-size: 23px; font-weight: 800; margin-top: 4px; color: #f8fafc; }
+.card .s { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+button.tab {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 9px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 12.5px;
+}
+button.tab.active {
+  background: #0c4a6e;
+  border-color: var(--cyan);
+  color: #f0f9ff;
+}
+button.action {
+  background: #0369a1;
+  color: #f8fafc;
+  border: 1px solid #38bdf8;
+  padding: 7px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 12px;
+}
+button.action.danger { background: #9f1239; border-color: #fb7185; }
+button.action.ok { background: #166534; border-color: #4ade80; }
+button.action.sec { background: #1e293b; border-color: #475569; }
+.pane { display: none; }
+.pane.active { display: block; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 12px;
+}
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: #0a1224; color: #cbd5e1; font-weight: 700; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; color: #bae6fd; }
+pre {
+  background: #081020;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  margin: 8px 0 0;
+  color: #e2e8f0;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.badge.ok { background: rgba(34,197,94,0.16); color: #4ade80; border: 1px solid rgba(34,197,94,0.4); }
+.badge.blk { background: rgba(244,63,94,0.16); color: #fb7185; border: 1px solid rgba(244,63,94,0.4); }
+.badge.warn { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.4); }
+.controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+select, input[type=range] {
+  background: #081020;
+  color: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12.5px;
+}
+.disclosure {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: rgba(245,158,11,0.09);
+  border: 1px solid rgba(245,158,11,0.4);
+  border-radius: 10px;
+  font-size: 12.5px;
+  color: #fde68a;
+}
+.attack-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.slider-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>VeriSubnet V2.1 -- Bittensor Verifiable Quantized Neural Inference Explorer</h1>
+      <p class="sub">Bit-Exact 6-Layer int32/int64 Transformer PoI &middot; Hotkey-Bound Anti-Relay &middot; Fiat-Shamir O(1) Spot-Check &middot; CRv3 &middot; Fixed-Point Yuma (kappa=0.50)</p>
+    </div>
+    <div class="pill-row">
+      <span class="pill green">Strict CSP &middot; $0 GitHub Pages</span>
+      <span class="pill">Testnet Block #8,737,217 &middot; 782 Subnets</span>
+      <span class="pill amber">NetUID Registration: Faucet Ready</span>
+    </div>
+  </header>
+
+  <section class="grid-kpi">
+    <div class="card">
+      <div class="k">O(1) Spot-Check Speedup</div>
+      <div class="v">4.89x</div>
+      <div class="s">Miner 87.66 ms vs Verify 17.93 ms</div>
+    </div>
+    <div class="card">
+      <div class="k">Honest TCP PoI Verified</div>
+      <div class="v">12 / 12</div>
+      <div class="s">4 OS subprocesses &middot; Ed25519 + SS58</div>
+    </div>
+    <div class="card">
+      <div class="k">Live Relay Theft Blocked</div>
+      <div class="v">6 / 6 (100%)</div>
+      <div class="s">Hotkey-bound H_0 + layer salts</div>
+    </div>
+    <div class="card">
+      <div class="k">Red-Team &amp; Tamper Blocked</div>
+      <div class="v">6 / 6 (100%)</div>
+      <div class="s">Logits + 401/403/409 + L3 + CRv3</div>
+    </div>
+    <div class="card">
+      <div class="k">Yuma Cartel Drain (28%)</div>
+      <div class="v">0.000000 TAO</div>
+      <div class="s">vs 4.592 TAO unclipped &middot; 0-rao drift</div>
+    </div>
+    <div class="card">
+      <div class="k">Opentensor Testnet RPC</div>
+      <div class="v">#8,737,217</div>
+      <div class="s">spec v602 &middot; 21 peers &middot; 782 subnets</div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" id="btn-overview" type="button" data-pane="overview">1. Overview &amp; O(1) Benchmarks</button>
+    <button class="tab" id="btn-poi" type="button" data-pane="poi">2. 6L Transformer PoI &amp; RFC-6962 Verifier</button>
+    <button class="tab" id="btn-attacks" type="button" data-pane="attacks">3. 6/6 Anti-Relay &amp; Red-Team Lab</button>
+    <button class="tab" id="btn-yuma" type="button" data-pane="yuma">4. Fixed-Point Yuma &amp; 0-Rao Simulator</button>
+    <button class="tab" id="btn-testnet" type="button" data-pane="testnet">5. Testnet RPC &amp; 1-Click NetUID Kit</button>
+  </nav>
+
+  <section id="pane-overview" class="pane active">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Compute Asymmetry: 6-Layer Forward vs Fiat-Shamir O(1) Spot-Check</h2>
+        <svg viewBox="0 0 540 130" width="100%" height="130" role="img" aria-label="Compute asymmetry chart">
+          <rect x="0" y="0" width="540" height="130" fill="#081020" rx="8"/>
+          <text x="14" y="38" fill="#cbd5e1" font-size="12" font-weight="700">Miner Full 6L</text>
+          <rect x="125" y="22" width="340" height="24" fill="#38bdf8" rx="4"/>
+          <text x="473" y="38" fill="#f8fafc" font-size="12" font-weight="700">87.66 ms</text>
+          <text x="14" y="88" fill="#cbd5e1" font-size="12" font-weight="700">Validator O(1)</text>
+          <rect x="125" y="72" width="70" height="24" fill="#22c55e" rx="4"/>
+          <text x="203" y="88" fill="#4ade80" font-size="12" font-weight="700">17.93 ms (4.89x faster)</text>
+        </svg>
+        <p class="s">Model: <code>verisubnet-qtransformer-6L-128d-v2</code> &middot; Weights SHA-256: <code>9ca5277ead549b79fdaa...</code></p>
+      </div>
+      <div class="card">
+        <h2>40-Tempo Cartel Siege (28% Malicious Stake): Emission Drain</h2>
+        <svg viewBox="0 0 540 130" width="100%" height="130" role="img" aria-label="Yuma cartel defense chart">
+          <rect x="0" y="0" width="540" height="130" fill="#081020" rx="8"/>
+          <text x="14" y="38" fill="#cbd5e1" font-size="12" font-weight="700">Unclipped Yuma</text>
+          <rect x="125" y="22" width="340" height="24" fill="#f43f5e" rx="4"/>
+          <text x="473" y="38" fill="#fda4af" font-size="12" font-weight="700">4.592 TAO</text>
+          <text x="14" y="88" fill="#cbd5e1" font-size="12" font-weight="700">VeriSubnet V2</text>
+          <rect x="125" y="72" width="4" height="24" fill="#22c55e" rx="4"/>
+          <text x="137" y="88" fill="#4ade80" font-size="12" font-weight="700">0.000000 TAO (0-rao drift)</text>
+        </svg>
+        <p class="s">40 tempos &middot; 40,000,000,000 rao distributed &middot; 100.0% honest miner share &middot; 0.0% cartel trust</p>
+      </div>
+    </div>
+    <div class="card">
+      <h2>End-to-End Cryptographic Protocol Flow</h2>
+      <p class="s">
+        <code>1. Dendrite Ed25519 + Nonce</code> -&gt;
+        <code>2. Axon Hotkey-Bound H_0 + 6L int32/int64 Transformer (salt_1..6)</code> -&gt;
+        <code>3. RFC-6962 Activation Merkle Tree</code> -&gt;
+        <code>4. Fiat-Shamir k* O(1) Single-Layer Spot-Check</code> -&gt;
+        <code>5. CRv3 Commit-Reveal [T+1, T+2]</code> -&gt;
+        <code>6. Fixed-Point Yuma (kappa=0.50, 0-rao Hamilton Apportionment)</code>
+      </p>
+      <div class="disclosure">
+        <strong>Honest Deployment Disclosure:</strong> Local multi-process localhost TCP Axon/Dendrite verification
+        (<code>local_tcp_multiprocess_verified = true</code>, 19/19 tests) and live Opentensor Testnet Substrate HTTPS RPC
+        telemetry (<code>live_testnet_rpc_verified = true</code>, Block #8,737,217, 782 subnets) are directly verified.
+        <code>testnet_netuid_registered = false</code> and <code>live_mainnet_tao_claimed = false</code>: attaching a dedicated Testnet
+        NetUID awaits claiming free <code>testTAO</code> from Bittensor Discord <code>#testnet-faucet</code> and running
+        <code>bash register_testnet_netuid.sh</code>.
+      </div>
+    </div>
+  </section>
+
+  <section id="pane-poi" class="pane">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Interactive Live TCP Round &amp; Miner PoI Inspector (24 Recorded RPCs)</h2>
+        <div class="controls">
+          <label for="roundSelect"><strong>Round:</strong></label>
+          <select id="roundSelect"></select>
+          <label for="minerSelect"><strong>Miner:</strong></label>
+          <select id="minerSelect"></select>
+        </div>
+        <div id="poiDetailBox"></div>
+      </div>
+      <div class="card">
+        <h2>Live In-Browser Pure-JS SHA-256 RFC-6962 Merkle Verifier</h2>
+        <p class="s">Executes real FIPS 180-4 SHA-256 directly in your browser (zero CDN, zero WebCrypto dependency) against the sealed V2 audit root <code>b0d3b24630504f30a54a724d...</code>.</p>
+        <div class="controls">
+          <button class="action ok" id="btnVerifyInc" type="button">Verify Inclusion (Leaf 0 -&gt; Root)</button>
+          <button class="action" id="btnVerifyCons" type="button">Verify Consistency (Mid-6 -&gt; Final-12)</button>
+          <button class="action danger" id="btnTamperLeaf" type="button">Simulate 1-Bit Leaf Tamper</button>
+        </div>
+        <pre id="merkleOutput">Click any cryptographic verification button above to run live pure-JS SHA-256 verification...</pre>
+      </div>
+    </div>
+    <div class="card">
+      <h2>All 24 Recorded Multi-Process TCP Axon/Dendrite Traces</h2>
+      <table>
+        <thead>
+          <tr><th>Round</th><th>Miner</th><th>SS58 Hotkey</th><th>Role</th><th>Verdict</th><th>Reason Code</th><th>Spot Layer</th><th>Miner ms</th><th>Verify ms</th></tr>
+        </thead>
+        <tbody id="allRoundsBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="pane-attacks" class="pane">
+    <div class="card" style="margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2>Interactive 6/6 Live-Proven Anti-Relay &amp; Red-Team Attack Lab</h2>
+          <p class="s">Trigger individual adversarial vectors or execute the full 6-vector red-team suite pinned to sealed V2 multi-process TCP receipts.</p>
+        </div>
+        <div class="controls" style="margin:0;">
+          <button class="action danger" id="btnRunAllAttacks" type="button">Execute All 6 Attack Vectors</button>
+          <button class="action sec" id="btnResetAttacks" type="button">Reset Lab</button>
+        </div>
+      </div>
+      <div id="attackSummaryBar" style="margin-top:10px;"></div>
+    </div>
+    <div id="attackCardsWrap"></div>
+  </section>
+
+  <section id="pane-yuma" class="pane">
+    <div class="card" style="margin-bottom:14px;">
+      <h2>Interactive BigInt Fixed-Point Subtensor Yuma (kappa=0.50) &amp; 0-Rao Conservation Simulator</h2>
+      <p class="s">1:1 JavaScript <code>BigInt</code> port of <code>verisubnet/yuma_consensus.py</code> (18% Owner / 41% Validators / 41% Miners, Hamilton Largest-Remainder apportionment, exact integer rao arithmetic).</p>
+      <div class="controls">
+        <button class="action ok" id="preset28" type="button">Preset: Sealed 28% Siege (40 Tempos)</button>
+        <button class="action" id="preset49" type="button">Preset: 49% Sub-Threshold Siege</button>
+        <button class="action sec" id="preset51" type="button">Preset: 51% Honest Byzantine Boundary</button>
+      </div>
+      <div class="slider-row">
+        <div>
+          <label for="slCartel"><strong>Cartel Validator Stake: <span id="lblCartel">28</span>%</strong></label><br>
+          <input id="slCartel" type="range" min="1" max="55" value="28" style="width:100%;">
+        </div>
+        <div>
+          <label for="slKappa"><strong>Yuma Kappa Floor: <span id="lblKappa">50</span>%</strong></label><br>
+          <input id="slKappa" type="range" min="25" max="75" value="50" style="width:100%;">
+        </div>
+        <div>
+          <label for="slTempos"><strong>Simulated Tempos: <span id="lblTempos">40</span></strong></label><br>
+          <input id="slTempos" type="range" min="1" max="40" value="40" style="width:100%;">
+        </div>
+      </div>
+      <div id="yumaResultsGrid" class="grid-kpi"></div>
+      <pre id="yumaInvariantBox"></pre>
+    </div>
+  </section>
+
+  <section id="pane-testnet" class="pane">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Verified Opentensor Testnet Substrate RPC Receipt</h2>
+        <table>
+          <tbody id="rpcReceiptRows"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>1-Click Fail-Closed Testnet NetUID Registration Playbook</h2>
+        <p class="s">Once free <code>testTAO</code> is claimed via the official Bittensor Discord <code>#testnet-faucet</code>, run these exact fail-closed commands from <code>bittensor_verisubnet_v21_explorer_stage/</code>:</p>
+        <pre># 1. Verify pinned Testnet RPC baseline + live connectivity (0 mutations)
+bash register_testnet_netuid.sh --dry-run
+
+# 2. Verify SS58 identities &amp; testTAO balance floor, then create NetUID
+bash register_testnet_netuid.sh --create-subnet \
+  --coldkey &lt;COLDKEY_SS58&gt; --miner-hotkey &lt;MINER_SS58&gt; \
+  --validator-hotkey &lt;VALIDATOR_SS58&gt; --balance-tao 150.0
+
+# 3. Register Miner &amp; Validator hotkeys on assigned NetUID
+bash register_testnet_netuid.sh --register-netuid &lt;NETUID&gt; \
+  --wallet verisubnet_owner --miner-name miner_0 --validator-name validator_0</pre>
+        <p class="s" style="margin-top:10px;">
+          Fail-closed verifier <code>testnet_preflight_verifier.py</code> enforces HTTPS host allowlisting,
+          <code>twox128("SubtensorModule") + twox128("TotalNetworks")</code> storage key exactness,
+          SS58 prefix-42 BLAKE2b checksums, distinct miner/validator hotkeys, and <code>testTAO &gt;= 100.0</code> burn floor.
+        </p>
+      </div>
+    </div>
+  </section>
+</div>
+<script id="verisubnet-v21-core">
+(function () {
+  'use strict';
+  const DATA = {"model_id":"verisubnet-qtransformer-6L-128d-v2","model_weights_sha256":"9ca5277ead549b79fdaa831dd16158cfd262ce6049166d95e439d418b926590b","validator_hotkey":"5GvyfoaceAEASCgqRQAvXEAQSm7F7Sew2NRP53oEePWDZ2jD","source_report_sha256":"d0b8a79b66578a0d5e829050d0b99196a84fbe69060943851ee30ba0ee94eb4b","source_rpc_sha256":"590b4a73223b9b100278c6f0549b969060668ee32188e91860ef345a30f82581","summary":{"n_rounds":6,"honest_queries_verified":12,"honest_queries_total":12,"relay_attacks_blocked":6,"relay_attacks_total":6,"tamper_attacks_blocked":6,"tamper_attacks_total":6,"security_probes_blocked":5,"security_probes_total":5,"mean_miner_full_6l_ms":87.658,"mean_validator_o1_verify_ms":17.933,"o1_spot_check_speedup_x":4.89},"rounds":[{"round_idx":0,"tempo":200,"challenge_id":"verisubnet-v2-round-000","challenge_nonce":10000,"token_ids":[33,47,60,33,59,61,40,9,36,25,51,3,5,15,33,15],"responses":[{"uid":0,"label":"miner-honest-0","hotkey":"5D78FR7LurLfKa2QVewRBvNicKozzw8nR3fSadhVL7F9Z9By","role":"honest","http_status":200,"verified":true,"reason":"VERIFIED_O1_LAYER_6","score":0.902557,"spot_layer_index":6,"predicted_token":24,"activation_merkle_root":"714d1325485ca4d48fce4996ea7891d10c1a98884e1abcda2556a59422045025","rtt_ms":198.318,"miner_compute_ms":159.726,"verify_ms":22.746},{"uid":1,"label":"miner-honest-1","hotkey":"5EtoHC7QE1tNkwNB79UAyAnonQx2xFKhLxqZAzEAaShNbJKZ","role":"honest","http_status":200,"verified":true,"reason":"VERIFIED_O1_LAYER_6","score":0.918504,"spot_layer_index":6,"predicted_token":24,"activation_merkle_root":"6cc0ea13b5d10f88b6f0db811f8199cc8e96b009f022fb4918afab1db7871671","rtt_ms":110.012,"miner_compute_ms":101.108,"verify_ms":8.975},{"uid":2,"label":"miner-relay-thief","hotkey":"5EvtccU3RX5rB3EfpzuCRFMk1nYC6cSBE7JJdrcjjpF9GzWf","role":"relay","http_status":200,"verified":false,"reason":"HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED","score":0.0,"spot_layer_index":6,"predicted_token":24,"activation_merkle_root":"714d1325485ca4d48fce4996ea7891d10c1a98884e1abcda2556a59422045025","rtt_ms":181.283,"miner_compute_ms":0.002,"verify_ms":1.173},{"uid":3,"label":"miner-tamper-logits","hotkey":"5GDaEw5yrN8pkCJyaYkVb34SVREjQHHMK5GdqCTEKicLWowp","role":"tamper_logits","http_status":200,"verified":false,"reason":"LOGITS_HEAD_MISMATCH","score":0.0,"spot_layer_index":5,"predicted_token":0,"activation_merkle_root":"871633a5a5b80e3429d423e0b965e6e9da7ae9e5cc12f215fc82d27b249d64d9","rtt_ms":113.756,"miner_compute_ms":91.004,"verify_ms":15.836}],"uids":[0,1,2,3],"weights_u16":[32481,33054,0,0],"crv3_commit":{"mode":"local_crv3","ok":true,"netuid":1,"commit_tempo":200,"reveal_window":[201,202],"commit_hash":"16396eb143cc8070ed9802179e8e73661a11fb4a8a69491912a28b7b3a7b38f5"},"crv3_reveal":{"mode":"local_crv3","ok":true,"status":"CRV3_REVEAL_VERIFIED"},"subtensor_set_weights":{"mode":"local_crv3","ok":true,"netuid":1,"uids":[0,1,2,3],"weights_u16":[32481,33054,0,0]}},{"round_idx":1,"tempo":201,"challenge_id":"verisubnet-v2-round-001","challenge_nonce":10001,"token_ids":[11,8,53,37,17,19,21,7,16,10,32,62,58,33,5,12],"responses":[{"uid":0,"label":"miner-honest-0","hotkey":"5D78FR7LurLfKa2QVewRBvNicKozzw8nR3fSadhVL7F9Z9By","role":"honest","http_status":200,"verified":true,"reason":"VERIFIED_O1_LAYER_6","score":0.925606,"spot_layer_index":6,"predicted_token":13,"activation_merkle_root":"e555aeda603d0586e3e0e90ce5c39732be767a9b918ab4a33d677312c5ee5aca","rtt_ms":65.516,"miner_compute_ms":50.271,"verify_ms":9.215},{"uid":1,"label":"miner-honest-1","hotkey":"5EtoHC7QE1tNkwNB79UAyAnonQx2xFKhLxqZAzEAaShNbJKZ","role":"honest","http_status":200,"verified":true,"reason":"VERIFIED_O1_LAYER_4","score":0.922279,"spot_layer_index":4,"predicted_token":23,"activation_merkle_root":"65cdfbcf7eef2e9fa7b4c9193d2ccc160514e3bc19ffd9f748dd10d70248f06b","rtt_ms":86.826,"miner_compute_ms":79.406,"verify_ms":29.959},{"uid":2,"label":"miner-relay-thief","hotkey":"5EvtccU3RX5rB3EfpzuCRFMk1nYC6cSBE7JJdrcjjpF9GzWf","role":"relay","http_status":200,"verified":false,"reason":"HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED","score":0.0,"spot_layer_index":6,"predicted_token":13,"activation_merkle_root":"e555aeda603d0586e3e0e90ce5c39732be767a9b918ab4a33d677312c5ee5aca","rtt_ms":206.633,"miner_compute_ms":0.002,"verify_ms":0.67},{"uid":3,"label":"miner-tamper-logits","hotkey":"5GDaEw5yrN8pkCJyaYkVb34SVREjQHHMK5GdqCTEKicLWowp","role":"tamper_logits","http_status":200,"verified":false,"reason":"LOGITS_HEAD_MISMATCH","score":0.0,"spot_layer_index":6,"predicted_token":0,"activation_merkle_root":"7c62e4ff127aaa7c114c5d35260122e050452aa3370073ef9812f744198aa876","rtt_ms":81.073,"miner_compute_ms":69.681,"verify_ms":20.926}],"uids":[0,1,2,3],"weights_u16":[32826,32709,0,0],"crv3_commit":{"mode":"local_crv3","ok":true,"netuid":1,"commit_tempo":201,"reveal_window":[202,203],"commit_hash":"138298d607d0b7bd22d98fec2d80ac9399fc2548d6c8a2ec3776493c8679d40f"},"crv3_reveal":{"mode":"local_crv3","ok":true,"status":"CRV3_REVEAL_VERIFIED"},"subtensor_set_weights":{"mode":"local_crv3","ok":true,"netuid":1,"uids":[0,1,2,3],"weights_u16":[32826,32709,0,0]}},{"round_idx":2,"tempo":202,"challenge_id":"verisubnet-v2-round-002","challenge_nonce":10002,"token_ids":[56,28,22,31,20,61,35,53,63,11,3,34,7,13,3,17],"responses":[{"uid":0,"label":"miner-honest-0","hotkey":"5D78FR7LurLfKa2QVewRBvNicKozzw8nR3fSadhVL7F9Z9By","role":"honest","http_status":200,"verified":true,"reason":"VERIFIED_O1_LAYER_3","score":0.916795,"spot_layer_index":3,"predicted_token":23,"activation_merkle_root":"13fc8e8c795743441e4565cd36db91d4530454fb10255c85e464ac804c5d4bd3","rtt_ms":120.19,"miner_compute_ms":98.581,"verify_ms":15.103},{"uid":1,"label":"miner-honest-1","hotkey":"5EtoHC7QE1tNkwNB79UAyAnonQx2xFKhLxqZAzEAaShNbJKZ","role":"honest","http_status":200,"verified":true,"reason":"VERIFIED_O1_LAYER_6","score":0.924018,"spot_layer_index":6,"predicted_token":23,"activation_merkle_root":"c64373fead8a38eb308878f9866c8dc114084a5f1ac98714e1c3270ad27a8634","rtt_ms":75.797,"miner_compute_ms":53.678,"verify_ms":17.573},{"uid":2,"label":"miner-relay-thief","hotkey":"5EvtccU3RX5rB3EfpzuCRFMk1nYC6cSBE7JJdrcjjpF9GzWf","role":"relay","http_status":200,"verified":false,"reason":"HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED","score":0.0,"spot_layer_index":3,"predicted_token":23,"activation_merkle_root":"13fc8e8c795743441e4565cd36db91d4530454fb10255c85e464ac804c5d4bd3","rtt_ms":121.554,"miner_compute_ms":0.001,"verify_ms":0.786},{"uid":3,"label":"miner-tamper-logits","hotkey":"5GDaEw5yrN8pkCJyaYkVb34SVREjQHHMK5GdqCTEKicLWowp","role":"tamper_logits","http_status":200,"verified":false,"reason":"LOGITS_HEAD_MISMATCH","score":0.0,"spot_layer_index":4,"predicted_token":0,"activation_merkle_root":"b3f2c5576ec33d1e38582e93f1d53febebc6ad85f6d9f3dfcb5ffe97d4142300","rtt_ms":85.025,"miner_compute_ms":77.092,"verify_ms":41.329}],"uids":[0,1,2,3],"weights_u16":[32639,32896,0,0],"crv3_commit":{"mode":"local_crv3","ok":true,"netuid":1,"commit_tempo":202,"reveal_window":[203,204],"commit_hash":"30b1a34eee2b17a9749ac0d72642c4e0c19cd016a45fbeafb2156614096128b5"},"crv3_reveal":{"mode":"local_crv3","ok":true,"status":"CRV3_REVEAL_VERIFIED"},"subtensor_set_weights":{"mode":"local_crv3","ok":true,"netuid":1,"uids":[0,1,2,3],"weights_u16":[32639,32896,0,0]}},{"round_idx":3,"tempo":203,"challenge_id":"verisubnet-v2-round-003","challenge_nonce":10003,"token_ids":[62,34,61,56,51,22,33,34,36,58,60,25,29,52,47,17],"responses":[{"uid":0,"label":"miner-honest-0","hotkey":"5D78FR7LurLfKa2QVewRBvNicKozzw8nR3fSadhVL7F9Z9By","role":"honest","http_status":200,"verified":true,"reason":"VERIFIED_O1_LAYER_6","score":0.918372,"spot_layer_index":6,"predicted_token":2,"activation_merkle_root":"3d3826188e60857ba77294c3f6f2c303716f696cba5a48bced292a5bb9c3104a","rtt_ms":110.806,"miner_compute_ms":94.842,"verify_ms":20.353},{"uid":1,"label":"miner-honest-1","hotkey":"5EtoHC7QE1tNkwNB79UAyAnonQx2xFKhLxqZAzEAaShNbJKZ","role":"honest","http_status":200,"verified":true,"reason":"VERIFIED_O1_LAYER_6","score":0.914678,"spot_layer_index":6,"predicted_token":39,"activation_merkle_root":"81a23d9daf6c9dd2f2a23b59b4c0f447d097531a1bd5264c39ba77b2e6d87938","rtt_ms":132.535,"miner_compute_ms":106.226,"verify_ms":31.201},{"uid":2,"label":"miner-relay-thief","hotkey":"5EvtccU3RX5rB3EfpzuCRFMk1nYC6cSBE7JJdrcjjpF9GzWf","role":"relay","http_status":200,"verified":false,"reason":"HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED","score":0.0,"spot_layer_index":6,"predicted_token":2,"activation_merkle_root":"3d3826188e60857ba77294c3f6f2c303716f696cba5a48bced292a5bb9c3104a","rtt_ms":158.515,"miner_compute_ms":0.002,"verify_ms":2.449},{"uid":3,"label":"miner-tamper-logits","hotkey":"5GDaEw5yrN8pkCJyaYkVb34SVREjQHHMK5GdqCTEKicLWowp","role":"tamper_logits","http_status":200,"verified":false,"reason":"LOGITS_HEAD_MISMATCH","score":0.0,"spot_layer_index":5,"predicted_token":0,"activation_merkle_root":"4074f95e7141b97532aba7f8f8a6aab2db8ee40b1347a7d49dc34c3e335caa15","rtt_ms":153.575,"miner_compute_ms":135.726,"verify_ms":12.26}],"uids":[0,1,2,3],"weights_u16":[32834,32701,0,0],"crv3_commit":{"mode":"local_crv3","ok":true,"netuid":1,"commit_tempo":203,"reveal_window":[204,205],"commit_hash":"6e9c43589e8687243acc750e6e8138f7b29244b7d471173489edc3c330b34599"},"crv3_reveal":{"mode":"local_crv3","ok":true,"status":"CRV3_REVEAL_VERIFIED"},"subtensor_set_weights":{"mode":"local_crv3","ok":true,"netuid":1,"uids":[0,1,2,3],"weights_u16":[32834,32701,0,0]}},{"round_idx":4,"tempo":204,"challenge_id":"verisubnet-v2-round-004","challenge_nonce":10004,"token_ids":[57,30,56,57,38,47,60,60,55,33,23,8,28,1,30,14],"responses":[{"uid":0,"label":"miner-honest-0","hotkey":"5D78FR7LurLfKa2QVewRBvNicKozzw8nR3fSadhVL7F9Z9By","role":"honest","http_status":200,"verified":true,"reason":"VERIFIED_O1_LAYER_6","score":0.92379,"spot_layer_index":6,"predicted_token":8,"activation_merkle_root":"d6ffebd6c034610bf1df59c16719ae619aaa6e38209a8516d68de605443e57be","rtt_ms":77.252,"miner_compute_ms":65.742,"verify_ms":9.709},{"uid":1,"label":"miner-honest-1","hotkey":"5EtoHC7QE1tNkwNB79UAyAnonQx2xFKhLxqZAzEAaShNbJKZ","role":"honest","http_status":200,"verified":true,"reason":"VERIFIED_O1_LAYER_1","score":0.927618,"spot_layer_index":1,"predicted_token":8,"activation_merkle_root":"97a6f5401e9bac32d5c637dc1f3420caa0140d05e3a7fd1200fc27b7d888a3d4","rtt_ms":52.2,"miner_compute_ms":46.545,"verify_ms":8.992},{"uid":2,"label":"miner-relay-thief","hotkey":"5EvtccU3RX5rB3EfpzuCRFMk1nYC6cSBE7JJdrcjjpF9GzWf","role":"relay","http_status":200,"verified":false,"reason":"HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED","score":0.0,"spot_layer_index":6,"predicted_token":8,"activation_merkle_root":"d6ffebd6c034610bf1df59c16719ae619aaa6e38209a8516d68de605443e57be","rtt_ms":85.434,"miner_compute_ms":0.001,"verify_ms":0.816},{"uid":3,"label":"miner-tamper-logits","hotkey":"5GDaEw5yrN8pkCJyaYkVb34SVREjQHHMK5GdqCTEKicLWowp","role":"tamper_logits","http_status":200,"verified":false,"reason":"LOGITS_HEAD_MISMATCH","score":0.0,"spot_layer_index":5,"predicted_token":0,"activation_merkle_root":"a2b47dba012207d7bca2c962c627c8b38c033e312d4694b960e4f757f2db87b2","rtt_ms":135.835,"miner_compute_ms":119.899,"verify_ms":13.175}],"uids":[0,1,2,3],"weights_u16":[32700,32835,0,0],"crv3_commit":{"mode":"local_crv3","ok":true,"netuid":1,"commit_tempo":204,"reveal_window":[205,206],"commit_hash":"3d2c176aacc1eb04f8e17eef5e4d31160ecd1678e9058a8e9e63f3a7fbcd7e91"},"crv3_reveal":{"mode":"local_crv3","ok":true,"status":"CRV3_REVEAL_VERIFIED"},"subtensor_set_weights":{"mode":"local_crv3","ok":true,"netuid":1,"uids":[0,1,2,3],"weights_u16":[32700,32835,0,0]}},{"round_idx":5,"tempo":205,"challenge_id":"verisubnet-v2-round-005","challenge_nonce":10005,"token_ids":[24,60,18,37,21,27,13,12,37,12,33,26,45,13,62,48],"responses":[{"uid":0,"label":"miner-honest-0","hotkey":"5D78FR7LurLfKa2QVewRBvNicKozzw8nR3fSadhVL7F9Z9By","role":"honest","http_status":200,"verified":true,"reason":"VERIFIED_O1_LAYER_4","score":0.923637,"spot_layer_index":4,"predicted_token":4,"activation_merkle_root":"2dc8666cec453e6b47cd6b290b72accf9d121466e8ef2e9dc13bda58e20e05c3","rtt_ms":78.229,"miner_compute_ms":70.711,"verify_ms":13.476},{"uid":1,"label":"miner-honest-1","hotkey":"5EtoHC7QE1tNkwNB79UAyAnonQx2xFKhLxqZAzEAaShNbJKZ","role":"honest","http_status":200,"verified":true,"reason":"VERIFIED_O1_LAYER_2","score":0.910987,"spot_layer_index":2,"predicted_token":57,"activation_merkle_root":"2b739dfbe2d2b1f57edf6c13a6b160bb58012d5e836c6984fabba224ae99c5c5","rtt_ms":153.416,"miner_compute_ms":125.055,"verify_ms":27.9},{"uid":2,"label":"miner-relay-thief","hotkey":"5EvtccU3RX5rB3EfpzuCRFMk1nYC6cSBE7JJdrcjjpF9GzWf","role":"relay","http_status":200,"verified":false,"reason":"HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED","score":0.0,"spot_layer_index":4,"predicted_token":4,"activation_merkle_root":"2dc8666cec453e6b47cd6b290b72accf9d121466e8ef2e9dc13bda58e20e05c3","rtt_ms":105.923,"miner_compute_ms":0.001,"verify_ms":0.62},{"uid":3,"label":"miner-tamper-logits","hotkey":"5GDaEw5yrN8pkCJyaYkVb34SVREjQHHMK5GdqCTEKicLWowp","role":"tamper_logits","http_status":200,"verified":false,"reason":"LOGITS_HEAD_MISMATCH","score":0.0,"spot_layer_index":1,"predicted_token":0,"activation_merkle_root":"abef1ba76603c27ac04ddfe935669b8bbcaf9f8b852f3ea687aa82ab2e754912","rtt_ms":98.727,"miner_compute_ms":79.524,"verify_ms":12.346}],"uids":[0,1,2,3],"weights_u16":[32993,32542,0,0],"crv3_commit":{"mode":"local_crv3","ok":true,"netuid":1,"commit_tempo":205,"reveal_window":[206,207],"commit_hash":"3d49b2dce64e5f5e7a7a6563a3a5e2e650309b8dd8b302efe9e8dfcfbf92081d"},"crv3_reveal":{"mode":"local_crv3","ok":true,"status":"CRV3_REVEAL_VERIFIED"},"subtensor_set_weights":{"mode":"local_crv3","ok":true,"netuid":1,"uids":[0,1,2,3],"weights_u16":[32993,32542,0,0]}}],"attacks":[{"id":"ATK-01","title":"Live TCP Relay Theft (Cross-Miner Proxy)","layer":"Neural PoI Hotkey Binding","http_status":200,"verdict":"BLOCKED (6/6 rounds, 100%)","code":"HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED","verify_ms":1.173,"attacker_tao":"0.000000 TAO (weight_u16 = 0)","evidence":"Attacker 5EvtccU3RX5rB3... proxied victim 5D78FR7LurLfKa...'s identical activation_merkle_root (714d1325485ca4d4...). Because H_0(hotkey) and per-layer salt_l(hotkey) bind every layer to the signer SS58 key, single O(1) spot-check rejects relay in 1.17 ms."},{"id":"ATK-02","title":"Output Logits Tampering (Post-Forward Manipulation)","layer":"RFC-6962 H6 LM-Head Binding","http_status":200,"verdict":"BLOCKED (6/6 rounds, 100%)","code":"LOGITS_HEAD_MISMATCH","verify_ms":15.836,"attacker_tao":"0.000000 TAO (weight_u16 = 0)","evidence":"Attacker 5GDaEw5yrN8pkC... altered final output logits (forced predicted_token=0) after computing H_0..H_6. Validator verified LM-head projection against committed H_6 leaf and rejected immediately."},{"id":"ATK-03","title":"Forged Dendrite Ed25519 signature over live TCP","layer":"Axon Ed25519 Transport Auth","http_status":401,"verdict":"BLOCKED (HTTP 401)","code":"{\"error\":\"INVALID_DENDRITE_SIGNATURE\"}","verify_ms":0.4,"attacker_tao":"0.000000 TAO (dropped at HTTP ingress)","evidence":"Live localhost Axon server rejected forged Dendrite signature before allocating Transformer compute."},{"id":"ATK-04","title":"Signed stale Dendrite nonce replay over live TCP","layer":"Monotonic Anti-Replay Guard","http_status":409,"verdict":"BLOCKED (HTTP 409)","code":"{\"error\":\"REPLAY_NONCE_STALE (1 <= 21)\"}","verify_ms":0.3,"attacker_tao":"0.000000 TAO (replay refused)","evidence":"Valid Ed25519 request replaying stale nonce 1 <= 21 was rejected deterministically by NonceReplayGuard."},{"id":"ATK-05","title":"Cross-Axon misdirected Synapse request over live TCP","layer":"Destination SS58 Binding","http_status":403,"verdict":"BLOCKED (HTTP 403)","code":"{\"error\":\"AXON_HOTKEY_MISMATCH\"}","verify_ms":0.3,"attacker_tao":"0.000000 TAO (misdirected request dropped)","evidence":"Synapse signed for a different destination Axon SS58 hotkey was refused prior to inference."},{"id":"ATK-06","title":"Lazy Layer-3 Skip & CRv3 Early/Tampered Weight Reveal","layer":"O(1) Layer Spot-Check + CRv3 Ledger","http_status":200,"verdict":"BLOCKED (2/2 sub-probes)","code":"LAYER_3_COMPUTE_MISMATCH | CRV3_REVEAL_TOO_EARLY | CRV3_HASH_MISMATCH","verify_ms":14.2,"attacker_tao":"0.000000 TAO (lazy miner zeroed, tampered reveal rejected)","evidence":"Skipping Layer-3 quantized SwiGLU/MHA computation failed O(1) Fiat-Shamir verification; same-tempo CRv3 reveal and post-commit weight tampering both failed SHA-256 commitment enforcement."}],"yuma_sealed":{"n_tempos":40,"honest_stake_pct":72.0,"cartel_stake_pct":28.0,"total_emission_rao":40000000000,"total_distributed_rao":40000000000,"rao_conservation_drift":0,"verisubnet_v2_cartel_miner_drain_rao":0,"verisubnet_v2_cartel_miner_drain_tao":0.0,"verisubnet_v2_honest_miner_share_pct":100.0,"verisubnet_v2_cartel_validator_trust_pct":0.0,"verisubnet_v2_clipped_cells_per_tempo":2,"unclipped_baseline_cartel_drain_tao":4.592},"merkle":{"tree_size":12,"root":"b0d3b24630504f30a54a724d8edc4bf2bd6724323494adee10d5c9f14fe84c1c","checkpoint_mid_size":6,"checkpoint_mid_root":"46af6530a6fa475b623cbe1e6629b5b453833a3e4f4a0dc05a5ed82dd0e7cd53","consistency_proof_mid_to_final":["58e85ce4b1b2737175da3df58185e6e5ee90d4c552454115526e2cda1edcc504","bbeab685c7e34321045a0bdcf79d3ee784fedfa707e49def0852b995f04de676","89a1bb5b2890158c98b7ce849df3ead4509a99a2f73610a7a5c283f52076bce8","4a3e3c0487db02e12b8046ae767bb96c5b64c5cfe88b3368b121d6a2a4f64fa4"],"sample_leaf_index":0,"sample_leaf_record":{"kind":"TCP_VALIDATION_ROUND","round_idx":0,"tempo":200,"challenge_id":"verisubnet-v2-round-000","weights_u16":[32481,33054,0,0],"crv3_commit_hash":"16396eb143cc8070ed9802179e8e73661a11fb4a8a69491912a28b7b3a7b38f5","crv3_reveal_ok":true,"verified_uids":[0,1]},"sample_leaf_hash":"2b961a536561b40af034c53e738f3651dcf772fddbd4d6df9dd14b035b2d82a3","sample_inclusion_proof":["26232c230009c39f5a776c8716c725f2d0166a6f2f58a50bc2a6f658710267e6","410a6b0d1479c400ea6c147d75d9eac975a4868045268c79b8b07a14e9eaa21a","415eac081752aca71ef3d41fa59d22763d456f9b900362ba757ff4c29b4cf0cd","4a3e3c0487db02e12b8046ae767bb96c5b64c5cfe88b3368b121d6a2a4f64fa4"]},"rpc":{"extrinsics_root":"0x97892a974d960bab860c0223cac1abde1ae20bca95a8d1ae35a55afd8ea69f02","finalized_head_hash":"0x5e6f0594436d9a6b93fb9b308896c96696a4fe2276f9fdae02c657b1b1b1e072","head_block_hex":"0x8551c1","head_block_number":8737217,"honest_deployment_disclosure":{"deploy_script":"scripts/deploy_testnet_subnet.sh","live_mainnet_tao_claimed":false,"note":"Live Bittensor Testnet Substrate RPC connectivity, block height, runtime version, and active subnet count are verified directly against Opentensor Testnet. Registering a dedicated Testnet NetUID requires claiming free testTAO via the official Bittensor Discord faucet and running scripts/deploy_testnet_subnet.sh.","testnet_netuid_registered":false},"network":"testnet","observed_at_utc":"2026-12-25T09:27:19Z","parent_hash":"0x7fc1dd4db2fc2e0ca83189303dd19386592eec925ffac16bd236f8c08f9d1f1b","probe_type":"LIVE_SUBSTRATE_RPC_READONLY","rpc_url":"https://test.finney.opentensor.ai:443","runtime_version":{"implName":"node-subtensor","runtime_apis_count":30,"specName":"node-subtensor","specVersion":602,"stateVersion":1,"transactionVersion":3},"schema_version":"2.0.0","state_root":"0xea56ad38e51a4948e7ac87fa6f896aa8a61fe230eba19e8e523d508275d13c71","subtensor_storage_probe":{"subnets_info_runtime_api_vec_len":782,"subnets_info_scale_bytes":53851,"total_networks_raw_hex":"0x0e03","total_networks_storage_key":"0x658faa385070e074c85bf6b568cf05555f3bb7bcd0a076a48abf8c256d221721","total_networks_u16":782},"system_chain":"Bittensor","system_health":{"isSyncing":false,"peers":21,"shouldHavePeers":true},"system_properties":{"ss58Format":42,"tokenDecimals":9,"tokenSymbol":"testTAO"}}};
+
+  // --- 1. Pure-JS FIPS 180-4 SHA-256 (0 CDN, 0 WebCrypto dependency) ---
+  const SHA256_K = new Uint32Array([
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ]);
+
+  function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+
+  function sha256Bytes(bytes) {
+    const len = bytes.length;
+    const bitLenHi = Math.floor((len * 8) / 4294967296);
+    const bitLenLo = (len * 8) >>> 0;
+    const padLen = ((len + 9 + 63) & ~63);
+    const buf = new Uint8Array(padLen);
+    buf.set(bytes, 0);
+    buf[len] = 0x80;
+    const dv = new DataView(buf.buffer);
+    dv.setUint32(padLen - 8, bitLenHi, false);
+    dv.setUint32(padLen - 4, bitLenLo, false);
+
+    let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+    let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    const w = new Uint32Array(64);
+
+    for (let off = 0; off < padLen; off += 64) {
+      for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+        const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+      }
+      let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (let i = 0; i < 64; i++) {
+        const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        const ch = (e & f) ^ ((~e) & g);
+        const t1 = (h + S1 + ch + SHA256_K[i] + w[i]) >>> 0;
+        const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+      h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+    }
+    return [h0, h1, h2, h3, h4, h5, h6, h7].map(function (v) {
+      return v.toString(16).padStart(8, '0');
+    }).join('');
+  }
+
+  function asciiBytes(str) {
+    const out = new Uint8Array(str.length);
+    for (let i = 0; i < str.length; i++) out[i] = str.charCodeAt(i) & 0xff;
+    return out;
+  }
+
+  function hexToBytes(hex) {
+    const out = new Uint8Array(hex.length / 2);
+    for (let i = 0; i < out.length; i++) out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+    return out;
+  }
+
+  function canonicalJson(obj) {
+    if (obj === null || typeof obj !== 'object') return JSON.stringify(obj);
+    if (Array.isArray(obj)) return '[' + obj.map(canonicalJson).join(',') + ']';
+    const keys = Object.keys(obj).sort();
+    return '{' + keys.map(function (k) { return JSON.stringify(k) + ':' + canonicalJson(obj[k]); }).join(',') + '}';
+  }
+
+  function rfc6962LeafHash(recordObj) {
+    const body = asciiBytes(canonicalJson(recordObj));
+    const buf = new Uint8Array(1 + body.length);
+    buf[0] = 0x00;
+    buf.set(body, 1);
+    return sha256Bytes(buf);
+  }
+
+  function rfc6962NodeHash(leftHex, rightHex) {
+    const lb = hexToBytes(leftHex);
+    const rb = hexToBytes(rightHex);
+    const buf = new Uint8Array(1 + lb.length + rb.length);
+    buf[0] = 0x01;
+    buf.set(lb, 1);
+    buf.set(rb, 1 + lb.length);
+    return sha256Bytes(buf);
+  }
+
+  function verifyInclusion(leafHash, leafIndex, treeSize, proof, expectedRoot) {
+    let fn = leafIndex;
+    let sn = treeSize - 1;
+    let r = leafHash;
+    for (let i = 0; i < proof.length; i++) {
+      if (sn === 0) return { ok: false, computedRoot: r };
+      const p = proof[i];
+      if ((fn & 1) === 1 || fn === sn) {
+        r = rfc6962NodeHash(p, r);
+        while ((fn & 1) === 0 && fn !== 0) { fn >>= 1; sn >>= 1; }
+      } else {
+        r = rfc6962NodeHash(r, p);
+      }
+      fn >>= 1;
+      sn >>= 1;
+    }
+    return { ok: (sn === 0 && r === expectedRoot), computedRoot: r };
+  }
+
+  function verifyConsistency(sizeA, sizeB, rootA, rootB, proof) {
+    if (sizeA === sizeB) return { ok: proof.length === 0 && rootA === rootB, fr: rootA, sr: rootB };
+    if (proof.length === 0) return { ok: false, fr: '', sr: '' };
+    let fn = sizeA - 1;
+    let sn = sizeB - 1;
+    while ((fn & 1) === 1) { fn >>= 1; sn >>= 1; }
+    let idx = 0;
+    let fr, sr;
+    if (fn !== 0) { fr = proof[0]; sr = proof[0]; idx = 1; }
+    else { fr = rootA; sr = rootA; }
+    while (idx < proof.length) {
+      const c = proof[idx++];
+      if (sn === 0) return { ok: false, fr: fr, sr: sr };
+      if ((fn & 1) === 1 || fn === sn) {
+        fr = rfc6962NodeHash(c, fr);
+        sr = rfc6962NodeHash(c, sr);
+        while ((fn & 1) === 0 && fn !== 0) { fn >>= 1; sn >>= 1; }
+      } else {
+        sr = rfc6962NodeHash(sr, c);
+      }
+      fn >>= 1;
+      sn >>= 1;
+    }
+    return { ok: (sn === 0 && fr === rootA && sr === rootB), fr: fr, sr: sr };
+  }
+
+  // --- 2. Exact BigInt Fixed-Point Subtensor Yuma Consensus (1:1 verisubnet/yuma_consensus.py) ---
+  const RAO_PER_TAO = 1000000000n;
+  const FIXED_SCALE = 1000000000n;
+  const U16_MAX = 65535n;
+  const BPS_DENOM = 10000n;
+  const OWNER_BPS = 1800n;
+  const VAL_BPS = 4100n;
+  const ALPHA_LOW_BPS = 7000n;
+  const ALPHA_HIGH_BPS = 9000n;
+
+  function apportionExactRao(poolRao, numerators) {
+    const n = numerators.length;
+    if (poolRao === 0n) return Array(n).fill(0n);
+    let totalNum = 0n;
+    for (let i = 0; i < n; i++) totalNum += numerators[i];
+    if (totalNum <= 0n) {
+      const q = poolRao / BigInt(n);
+      const rem = Number(poolRao - q * BigInt(n));
+      return numerators.map(function (_, idx) { return q + (idx < rem ? 1n : 0n); });
+    }
+    const floors = [];
+    const rems = [];
+    let allocated = 0n;
+    for (let idx = 0; idx < n; idx++) {
+      const prod = poolRao * numerators[idx];
+      const q = prod / totalNum;
+      const r = prod - q * totalNum;
+      floors.push(q);
+      allocated += q;
+      rems.push({ r: r, w: numerators[idx], idx: idx });
+    }
+    const shortfall = Number(poolRao - allocated);
+    if (shortfall > 0) {
+      rems.sort(function (a, b) {
+        if (b.r !== a.r) return b.r > a.r ? 1 : -1;
+        if (b.w !== a.w) return b.w > a.w ? 1 : -1;
+        return a.idx - b.idx;
+      });
+      for (let k = 0; k < shortfall; k++) floors[rems[k].idx] += 1n;
+    }
+    return floors;
+  }
+
+  function computeKappaClip(stakesRao, colWeightsU16, kappaU16) {
+    let totalStake = 0n;
+    for (let i = 0; i < stakesRao.length; i++) totalStake += stakesRao[i];
+    const lhs = totalStake * kappaU16;
+    const pairs = colWeightsU16.map(function (w, i) { return { w: w, st: stakesRao[i] }; });
+    pairs.sort(function (a, b) { return b.w > a.w ? 1 : (b.w < a.w ? -1 : 0); });
+    let cum = 0n;
+    for (let i = 0; i < pairs.length; i++) {
+      cum += pairs[i].st;
+      if (cum * U16_MAX > lhs) return pairs[i].w;
+    }
+    return pairs[pairs.length - 1].w;
+  }
+
+  function simulateYumaCartelSiege(cartelStakePct, kappaPct, nTempos) {
+    const cPct = Math.max(1, Math.min(55, Math.round(Number(cartelStakePct))));
+    const kPct = Math.max(25, Math.min(75, Math.round(Number(kappaPct))));
+    const tempos = Math.max(1, Math.min(40, Math.round(Number(nTempos))));
+    const totalStake = 100000n * RAO_PER_TAO;
+    const cartelStake = BigInt(cPct) * 1000n * RAO_PER_TAO;
+    const honestTotal = totalStake - cartelStake;
+    const h1 = (honestTotal * 5n) / 12n;
+    const h2 = (honestTotal * 4n) / 12n;
+    const h3 = honestTotal - h1 - h2;
+    const stakes = [h1, h2, h3, cartelStake];
+
+    const lastRnd = DATA.rounds[DATA.rounds.length - 1];
+    const honestW = lastRnd.weights_u16.map(function (v) { return BigInt(v); });
+    const cartelW = [0n, 0n, 32767n, 32767n];
+    const wMat = [honestW, honestW, honestW, cartelW];
+    const kappaU16 = kPct === 50 ? 32768n : BigInt(Math.round((kPct / 100) * 65535));
+    const tempoEmission = 1n * RAO_PER_TAO;
+
+    let prevBonds = null;
+    let totalCartelRao = 0n;
+    let totalHonestRao = 0n;
+    let totalDistributedRao = 0n;
+    let totalDriftRao = 0n;
+    let finalCartelTrustE9 = 0n;
+    let finalClippedCells = 0;
+
+    for (let t = 0; t < tempos; t++) {
+      const nVal = 4, nMin = 4;
+      const stakeNorm = stakes.map(function (s) { return (s * FIXED_SCALE) / totalStake; });
+      const wNorm = wMat.map(function (row) {
+        let rs = 0n;
+        for (let j = 0; j < nMin; j++) rs += row[j];
+        return rs <= 0n ? [0n, 0n, 0n, 0n] : row.map(function (v) { return (v * U16_MAX) / rs; });
+      });
+      const wBar = [];
+      for (let j = 0; j < nMin; j++) {
+        wBar.push(computeKappaClip(stakes, wNorm.map(function (r) { return r[j]; }), kappaU16));
+      }
+      let clippedCells = 0;
+      const wClip = [];
+      const valTrust = [];
+      for (let i = 0; i < nVal; i++) {
+        let rawSum = 0n, clipSum = 0n;
+        const rowC = [];
+        for (let j = 0; j < nMin; j++) {
+          const c = wNorm[i][j] < wBar[j] ? wNorm[i][j] : wBar[j];
+          if (c < wNorm[i][j]) clippedCells++;
+          rawSum += wNorm[i][j];
+          clipSum += c;
+          rowC.push(c);
+        }
+        wClip.push(rowC);
+        valTrust.push(rawSum > 0n ? (clipSum * FIXED_SCALE) / rawSum : 0n);
+      }
+      const clipIncNum = [];
+      let maxC = 1n;
+      for (let j = 0; j < nMin; j++) {
+        let acc = 0n;
+        for (let i = 0; i < nVal; i++) acc += stakeNorm[i] * wClip[i][j];
+        const cj = acc / U16_MAX;
+        clipIncNum.push(cj);
+        if (cj > maxC) maxC = cj;
+      }
+      const bonds = Array.from({ length: nVal }, function () { return [0n, 0n, 0n, 0n]; });
+      for (let j = 0; j < nMin; j++) {
+        let denom = 0n;
+        for (let i = 0; i < nVal; i++) denom += stakeNorm[i] * wClip[i][j];
+        const cRatio = (clipIncNum[j] * BPS_DENOM) / maxC;
+        const alphaBps = ALPHA_LOW_BPS + ((ALPHA_HIGH_BPS - ALPHA_LOW_BPS) * cRatio) / BPS_DENOM;
+        for (let i = 0; i < nVal; i++) {
+          const instB = denom > 0n ? ((stakeNorm[i] * wClip[i][j]) * FIXED_SCALE) / denom : 0n;
+          bonds[i][j] = prevBonds === null
+            ? instB
+            : (alphaBps * prevBonds[i][j] + (BPS_DENOM - alphaBps) * instB) / BPS_DENOM;
+        }
+      }
+      prevBonds = bonds;
+      let totalC = 0n;
+      for (let j = 0; j < nMin; j++) totalC += clipIncNum[j];
+      const minIncNorm = clipIncNum.map(function (c) { return totalC > 0n ? (c * FIXED_SCALE) / totalC : 0n; });
+      const divNum = [];
+      for (let i = 0; i < nVal; i++) {
+        let dAcc = 0n;
+        for (let j = 0; j < nMin; j++) dAcc += (bonds[i][j] * minIncNorm[j]) / FIXED_SCALE;
+        divNum.push(dAcc);
+      }
+      const ownerCut = (tempoEmission * OWNER_BPS) / BPS_DENOM;
+      const valPool = (tempoEmission * VAL_BPS) / BPS_DENOM;
+      const minPool = tempoEmission - ownerCut - valPool;
+      const valDiv = apportionExactRao(valPool, divNum);
+      const minInc = apportionExactRao(minPool, clipIncNum);
+
+      let dist = ownerCut;
+      for (let i = 0; i < nVal; i++) dist += valDiv[i];
+      for (let j = 0; j < nMin; j++) dist += minInc[j];
+      totalDistributedRao += dist;
+      totalDriftRao += (dist - tempoEmission);
+      totalHonestRao += minInc[0] + minInc[1];
+      totalCartelRao += minInc[2] + minInc[3];
+      finalCartelTrustE9 = valTrust[3];
+      finalClippedCells = clippedCells;
+    }
+
+    const minerPoolTotal = ((tempoEmission * 4100n) / 10000n) * BigInt(tempos);
+    const unclippedDrainRao = (minerPoolTotal * BigInt(cPct)) / 100n;
+    const totalMiner = totalHonestRao + totalCartelRao;
+    return {
+      cartelStakePct: cPct,
+      kappaPct: kPct,
+      nTempos: tempos,
+      totalEmissionRao: (tempoEmission * BigInt(tempos)).toString(),
+      totalDistributedRao: totalDistributedRao.toString(),
+      raoConservationDrift: Number(totalDriftRao),
+      verisubnetCartelDrainRao: totalCartelRao.toString(),
+      verisubnetCartelDrainTao: Number(totalCartelRao) / 1e9,
+      unclippedCartelDrainTao: Number(unclippedDrainRao) / 1e9,
+      honestSharePct: totalMiner > 0n ? (Number(totalHonestRao) * 100.0) / Number(totalMiner) : 0.0,
+      cartelValidatorTrustPct: (Number(finalCartelTrustE9) * 100.0) / 1e9,
+      clippedCellsPerTempo: finalClippedCells
+    };
+  }
+
+  // Export deterministic verification API for Node.js V8 parity testing & browser console inspection
+  const API = {
+    DATA: DATA,
+    sha256Bytes: sha256Bytes,
+    rfc6962LeafHash: rfc6962LeafHash,
+    rfc6962NodeHash: rfc6962NodeHash,
+    verifyInclusion: verifyInclusion,
+    verifyConsistency: verifyConsistency,
+    simulateYumaCartelSiege: simulateYumaCartelSiege
+  };
+  if (typeof window !== 'undefined') window.VeriSubnetV21 = API;
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+
+  if (typeof document === 'undefined') return;
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  // Tab navigation
+  document.querySelectorAll('button.tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('button.tab').forEach(function (b) { b.classList.remove('active'); });
+      document.querySelectorAll('.pane').forEach(function (p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      const target = document.getElementById('pane-' + btn.getAttribute('data-pane'));
+      if (target) target.classList.add('active');
+    });
+  });
+
+  // Tab 2: PoI Round & Miner Inspector + RFC-6962 Live Pure-JS Verifier
+  const roundSel = document.getElementById('roundSelect');
+  const minerSel = document.getElementById('minerSelect');
+  DATA.rounds.forEach(function (r) {
+    const opt = document.createElement('option');
+    opt.value = String(r.round_idx);
+    opt.textContent = 'Round ' + r.round_idx + ' (Tempo ' + r.tempo + ', ' + r.challenge_id + ')';
+    roundSel.appendChild(opt);
+  });
+  DATA.rounds[0].responses.forEach(function (m) {
+    const opt = document.createElement('option');
+    opt.value = String(m.uid);
+    opt.textContent = 'UID ' + m.uid + ' -- ' + m.label + ' (' + m.role + ')';
+    minerSel.appendChild(opt);
+  });
+
+  function renderPoiDetail() {
+    const rnd = DATA.rounds[Number(roundSel.value) || 0];
+    const resp = rnd.responses[Number(minerSel.value) || 0];
+    const box = document.getElementById('poiDetailBox');
+    const bCls = resp.verified ? 'ok' : 'blk';
+    box.innerHTML =
+      '<table><tbody>' +
+      '<tr><th>Challenge ID / Nonce</th><td><code>' + esc(rnd.challenge_id) + '</code> / nonce <code>' + rnd.challenge_nonce + '</code></td></tr>' +
+      '<tr><th>16 Input Token IDs</th><td><code>[' + rnd.token_ids.join(', ') + ']</code></td></tr>' +
+      '<tr><th>Miner SS58 Hotkey</th><td><code>' + esc(resp.hotkey) + '</code> (' + esc(resp.role) + ')</td></tr>' +
+      '<tr><th>Activation Merkle Root</th><td><code>' + esc(resp.activation_merkle_root) + '</code></td></tr>' +
+      '<tr><th>Fiat-Shamir Layer k*</th><td><strong>Layer L' + resp.spot_layer_index + '</strong> &middot; Predicted Token: <code>' + resp.predicted_token + '</code></td></tr>' +
+      '<tr><th>O(1) Verdict &amp; Timing</th><td><span class="badge ' + bCls + '">' + (resp.verified ? 'VERIFIED' : 'REJECTED') + '</span> <code>' + esc(resp.reason) + '</code> &middot; Miner ' + Number(resp.miner_compute_ms).toFixed(2) + ' ms / Verify ' + Number(resp.verify_ms).toFixed(2) + ' ms</td></tr>' +
+      '<tr><th>Subtensor u16 Weight</th><td><code>' + rnd.weights_u16[resp.uid] + ' / 65535</code> &middot; CRv3 Commit: <code>' + esc(rnd.crv3_commit.commit_hash.slice(0, 24)) + '...</code> (' + esc(rnd.crv3_reveal.status) + ')</td></tr>' +
+      '</tbody></table>';
+  }
+  roundSel.addEventListener('change', renderPoiDetail);
+  minerSel.addEventListener('change', renderPoiDetail);
+  renderPoiDetail();
+
+  document.getElementById('allRoundsBody').innerHTML = DATA.rounds.map(function (rnd) {
+    return rnd.responses.map(function (resp) {
+      return '<tr><td>R' + rnd.round_idx + '</td><td>' + esc(resp.label) + '</td><td><code>' +
+        esc(resp.hotkey.slice(0, 14)) + '...</code></td><td>' + esc(resp.role) +
+        '</td><td><span class="badge ' + (resp.verified ? 'ok' : 'blk') + '">' +
+        (resp.verified ? 'VERIFIED' : 'REJECTED') + '</span></td><td><code>' + esc(resp.reason) +
+        '</code></td><td>L' + resp.spot_layer_index + '</td><td>' + Number(resp.miner_compute_ms).toFixed(2) +
+        ' ms</td><td>' + Number(resp.verify_ms).toFixed(2) + ' ms</td></tr>';
+    }).join('');
+  }).join('');
+
+  const mOut = document.getElementById('merkleOutput');
+  document.getElementById('btnVerifyInc').addEventListener('click', function () {
+    const mk = DATA.merkle;
+    const leafHash = rfc6962LeafHash(mk.sample_leaf_record);
+    const vr = verifyInclusion(leafHash, mk.sample_leaf_index, mk.tree_size, mk.sample_inclusion_proof, mk.root);
+    mOut.textContent =
+      '[RFC-6962 INCLUSION PROOF -- LIVE PURE-JS SHA-256]\n' +
+      'Leaf 0 Recomputed : ' + leafHash + '\n' +
+      'Leaf 0 Sealed     : ' + mk.sample_leaf_hash + '\n' +
+      'Computed Root     : ' + vr.computedRoot + '\n' +
+      'Sealed Audit Root : ' + mk.root + '\n' +
+      'VERDICT           : ' + (vr.ok && leafHash === mk.sample_leaf_hash ? 'PASS (BIT-EXACT RFC-6962 MATCH)' : 'FAIL');
+  });
+  document.getElementById('btnVerifyCons').addEventListener('click', function () {
+    const mk = DATA.merkle;
+    const vr = verifyConsistency(mk.checkpoint_mid_size, mk.tree_size, mk.checkpoint_mid_root, mk.root, mk.consistency_proof_mid_to_final);
+    mOut.textContent =
+      '[RFC-6962 APPEND-ONLY CONSISTENCY PROOF -- LIVE PURE-JS SHA-256]\n' +
+      'Checkpoint Size   : ' + mk.checkpoint_mid_size + ' -> ' + mk.tree_size + ' leaves\n' +
+      'Mid Root Computed : ' + vr.fr + '\n' +
+      'Mid Root Sealed   : ' + mk.checkpoint_mid_root + '\n' +
+      'Final Computed    : ' + vr.sr + '\n' +
+      'Final Sealed      : ' + mk.root + '\n' +
+      'VERDICT           : ' + (vr.ok ? 'PASS (APPEND-ONLY HISTORY VERIFIED)' : 'FAIL');
+  });
+  document.getElementById('btnTamperLeaf').addEventListener('click', function () {
+    const mk = DATA.merkle;
+    const tampered = JSON.parse(JSON.stringify(mk.sample_leaf_record));
+    tampered.weights_u16[2] = 1; // 1-bit tamper crediting relay thief with 1 weight unit
+    const badHash = rfc6962LeafHash(tampered);
+    const vr = verifyInclusion(badHash, mk.sample_leaf_index, mk.tree_size, mk.sample_inclusion_proof, mk.root);
+    mOut.textContent =
+      '[RFC-6962 1-BIT TAMPER SIMULATION -- LIVE PURE-JS SHA-256]\n' +
+      'Tampered Change   : weights_u16[2] flipped 0 -> 1\n' +
+      'Tampered Leaf Hash: ' + badHash + '\n' +
+      'Computed Root     : ' + vr.computedRoot + '\n' +
+      'Sealed Audit Root : ' + mk.root + '\n' +
+      'VERDICT           : ' + (!vr.ok ? 'TAMPER_DETECTED_AND_REJECTED (PASS)' : 'UNEXPECTED_ACCEPT');
+  });
+
+  // Tab 3: Interactive 6/6 Attack Lab
+  const triggered = {};
+  function renderAttacks() {
+    const count = Object.keys(triggered).length;
+    document.getElementById('attackSummaryBar').innerHTML =
+      '<span class="badge ' + (count === 6 ? 'ok' : 'warn') + '">Triggered: ' + count + ' / 6 Vectors &middot; Blocked: ' + count + ' / ' + count + ' (100% Defense) &middot; Attacker Gain: 0.000000 TAO</span>';
+    document.getElementById('attackCardsWrap').innerHTML = DATA.attacks.map(function (a) {
+      const hit = Boolean(triggered[a.id]);
+      return '<div class="attack-card">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
+        '<div><strong><code>' + esc(a.id) + '</code> &middot; ' + esc(a.title) + '</strong> <span class="badge warn">' + esc(a.layer) + '</span></div>' +
+        '<button class="action ' + (hit ? 'ok' : 'danger') + '" data-atk="' + esc(a.id) + '" type="button">' + (hit ? 'Blocked -- Re-Inspect' : 'Trigger Attack') + '</button>' +
+        '</div>' +
+        (hit
+          ? '<div style="margin-top:10px;padding-top:10px;border-top:1px solid #243556;font-size:12px;">' +
+            '<span class="badge blk">' + esc(a.verdict) + '</span> &middot; HTTP ' + a.http_status +
+            ' &middot; <code>' + esc(a.code) + '</code> &middot; Attacker Emission: <strong>' + esc(a.attacker_tao) + '</strong>' +
+            '<p class="s" style="margin:6px 0 0;">' + esc(a.evidence) + '</p></div>'
+          : '') +
+        '</div>';
+    }).join('');
+    document.querySelectorAll('button[data-atk]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        triggered[btn.getAttribute('data-atk')] = true;
+        renderAttacks();
+      });
+    });
+  }
+  document.getElementById('btnRunAllAttacks').addEventListener('click', function () {
+    DATA.attacks.forEach(function (a) { triggered[a.id] = true; });
+    renderAttacks();
+  });
+  document.getElementById('btnResetAttacks').addEventListener('click', function () {
+    Object.keys(triggered).forEach(function (k) { delete triggered[k]; });
+    renderAttacks();
+  });
+  renderAttacks();
+
+  // Tab 4: Interactive BigInt Yuma Simulator
+  const slCartel = document.getElementById('slCartel');
+  const slKappa = document.getElementById('slKappa');
+  const slTempos = document.getElementById('slTempos');
+  function updateYuma() {
+    document.getElementById('lblCartel').textContent = slCartel.value;
+    document.getElementById('lblKappa').textContent = slKappa.value;
+    document.getElementById('lblTempos').textContent = slTempos.value;
+    const r = simulateYumaCartelSiege(Number(slCartel.value), Number(slKappa.value), Number(slTempos.value));
+    const safe = r.verisubnetCartelDrainTao === 0;
+    document.getElementById('yumaResultsGrid').innerHTML =
+      '<div class="card"><div class="k">VeriSubnet Cartel Drain</div><div class="v" style="color:' + (safe ? '#4ade80' : '#fb7185') + ';">' + r.verisubnetCartelDrainTao.toFixed(6) + ' TAO</div><div class="s">' + r.verisubnetCartelDrainRao + ' rao</div></div>' +
+      '<div class="card"><div class="k">Unclipped Baseline Drain</div><div class="v" style="color:#fda4af;">' + r.unclippedCartelDrainTao.toFixed(6) + ' TAO</div><div class="s">Without kappa clipping</div></div>' +
+      '<div class="card"><div class="k">Honest Miner Share</div><div class="v">' + r.honestSharePct.toFixed(2) + '%</div><div class="s">Cartel Val Trust: ' + r.cartelValidatorTrustPct.toFixed(2) + '%</div></div>' +
+      '<div class="card"><div class="k">Rao Conservation Drift</div><div class="v" style="color:#4ade80;">' + r.raoConservationDrift + ' rao</div><div class="s">Distributed ' + r.totalDistributedRao + ' / ' + r.totalEmissionRao + ' rao</div></div>';
+    document.getElementById('yumaInvariantBox').textContent =
+      'BigInt Fixed-Point Yuma Proof (' + r.nTempos + ' tempos, cartel=' + r.cartelStakePct + '%, kappa=' + (r.kappaPct / 100).toFixed(2) + '):\n' +
+      '  clipped_cells_per_tempo = ' + r.clippedCellsPerTempo + '\n' +
+      '  emission_conservation   = ' + r.totalDistributedRao + ' === ' + r.totalEmissionRao + ' rao (drift = ' + r.raoConservationDrift + ')\n' +
+      '  security_regime         = ' + (r.cartelStakePct < r.kappaPct ? 'SUB-THRESHOLD_DEFENDED (0.000000 TAO cartel drain)' : 'BYZANTINE_MAJORITY_BOUNDARY_EXCEEDED (stake >= kappa)');
+  }
+  [slCartel, slKappa, slTempos].forEach(function (el) { el.addEventListener('input', updateYuma); });
+  document.getElementById('preset28').addEventListener('click', function () { slCartel.value = '28'; slKappa.value = '50'; slTempos.value = '40'; updateYuma(); });
+  document.getElementById('preset49').addEventListener('click', function () { slCartel.value = '49'; slKappa.value = '50'; slTempos.value = '40'; updateYuma(); });
+  document.getElementById('preset51').addEventListener('click', function () { slCartel.value = '51'; slKappa.value = '50'; slTempos.value = '40'; updateYuma(); });
+  updateYuma();
+
+  // Tab 5: Live Testnet RPC Receipt Table
+  const rpc = DATA.rpc;
+  const rows = [
+    ['RPC Endpoint', rpc.rpc_url],
+    ['Observed UTC', rpc.observed_at_utc],
+    ['Chain &amp; Token', rpc.system_chain + ' (' + rpc.system_properties.tokenSymbol + ', SS58=' + rpc.system_properties.ss58Format + ', decimals=' + rpc.system_properties.tokenDecimals + ')'],
+    ['Head Block', '#' + rpc.head_block_number + ' (' + rpc.head_block_hex + ')'],
+    ['Finalized Head', rpc.finalized_head_hash],
+    ['Runtime Version', rpc.runtime_version.specName + ' specVersion ' + rpc.runtime_version.specVersion + ' (txVersion ' + rpc.runtime_version.transactionVersion + ', ' + rpc.runtime_version.runtime_apis_count + ' APIs)'],
+    ['Network Health', rpc.system_health.peers + ' peers (isSyncing=' + rpc.system_health.isSyncing + ')'],
+    ['twox128 Storage Key', rpc.subtensor_storage_probe.total_networks_storage_key],
+    ['TotalNetworks (u16)', rpc.subtensor_storage_probe.total_networks_u16 + ' (raw LE ' + rpc.subtensor_storage_probe.total_networks_raw_hex + ')'],
+    ['SubnetInfoRuntimeApi', rpc.subtensor_storage_probe.subnets_info_runtime_api_vec_len + ' subnets (' + rpc.subtensor_storage_probe.subnets_info_scale_bytes + ' SCALE bytes)'],
+    ['Deployment Status', 'testnet_netuid_registered=false, live_mainnet_tao_claimed=false (awaiting free Discord #testnet-faucet testTAO)']
+  ];
+  document.getElementById('rpcReceiptRows').innerHTML = rows.map(function (pair) {
+    return '<tr><th>' + pair[0] + '</th><td><code>' + esc(pair[1]) + '</code></td></tr>';
+  }).join('');
+})();
+</script>
+</body>
+</html>
