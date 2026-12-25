@@ -1,0 +1,231 @@
+name: "VeriSubnet V2.6 -- Bittensor Yuma SARIF 2.1.0 & 64-Miner Adversarial Stress Gate"
+description: "Zero-dependency Bittensor subnet security CI gate: exports strict GitHub Code Scanning OASIS SARIF v2.1.0 findings (ruleIndex, security-severity, CWE tags, 64-hex fingerprints) from verisubnet-audit snapshots and verifies the 64-miner x 100-tempo Byzantine adversarial stress benchmark."
+author: "Nguyen Quang Huy"
+
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  mode:
+    description: "Execution mode: 'both' (default), 'sarif', or 'stress'"
+    required: false
+    default: "both"
+  audit-input:
+    description: "Optional path to verisubnet-audit JSON, Finney snapshot JSON, legacy SARIF, or findings JSON"
+    required: false
+    default: ""
+  sarif-output:
+    description: "Safe relative output file path for strict OASIS SARIF v2.1.0 report"
+    required: false
+    default: "verisubnet.sarif.json"
+  stress-report-output:
+    description: "Safe relative output file path for 64-miner x 100-tempo stress report JSON"
+    required: false
+    default: "verisubnet_stress_report.json"
+  verify-committed-stress:
+    description: "Verify bit-exact parity against committed 64-miner x 100-tempo stress report ('true' or 'false')"
+    required: false
+    default: "true"
+  fail-on:
+    description: "CI severity gate threshold: 'critical', 'high', 'moderate', 'low', or 'none'"
+    required: false
+    default: "critical"
+  artifact-uri:
+    description: "Optional safe relative artifactLocation.uri override for emitted SARIF locations"
+    required: false
+    default: ""
+
+outputs:
+  sarif-file:
+    description: "Path to the generated and validated OASIS SARIF v2.1.0 report"
+    value: ${{ steps.verisubnet-gate.outputs.sarif-file }}
+  stress-report-file:
+    description: "Path to the generated 64-miner x 100-tempo stress verification report JSON"
+    value: ${{ steps.verisubnet-gate.outputs.stress-report-file }}
+  exit-code:
+    description: "Exit code returned by the VeriSubnet V2.6 security gate (0 = passed, 1 = severity gate breached)"
+    value: ${{ steps.verisubnet-gate.outputs.exit-code }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run VeriSubnet V2.6 SARIF 2.1.0 Exporter & 64-Miner Adversarial Stress Gate
+      id: verisubnet-gate
+      shell: bash
+      env:
+        VERISUBNET_ACTION_PATH: ${{ github.action_path }}
+        INPUT_MODE: ${{ inputs.mode }}
+        INPUT_AUDIT_INPUT: ${{ inputs.audit-input }}
+        INPUT_SARIF_OUTPUT: ${{ inputs.sarif-output }}
+        INPUT_STRESS_REPORT_OUTPUT: ${{ inputs.stress-report-output }}
+        INPUT_VERIFY_COMMITTED_STRESS: ${{ inputs.verify-committed-stress }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_ARTIFACT_URI: ${{ inputs.artifact-uri }}
+      run: |
+        set -euo pipefail
+
+        # Fail-closed validation (strict env:-only binding, strict bash arrays, zero unquoted expansion)
+        if [ -z "${VERISUBNET_ACTION_PATH}" ] || [ ! -d "${VERISUBNET_ACTION_PATH}/tools" ]; then
+          echo "ERROR: VeriSubnet tools directory not found under action path" >&2
+          exit 2
+        fi
+
+        case "${INPUT_MODE}" in
+          both|sarif|stress) ;;
+          *)
+            echo "ERROR: invalid mode '${INPUT_MODE}' (allowed: both, sarif, stress)" >&2
+            exit 2
+            ;;
+        esac
+
+        case "${INPUT_FAIL_ON}" in
+          critical|high|moderate|low|none) ;;
+          *)
+            echo "ERROR: invalid fail-on '${INPUT_FAIL_ON}' (allowed: critical, high, moderate, low, none)" >&2
+            exit 2
+            ;;
+        esac
+
+        case "${INPUT_VERIFY_COMMITTED_STRESS}" in
+          true|false) ;;
+          *)
+            echo "ERROR: invalid verify-committed-stress '${INPUT_VERIFY_COMMITTED_STRESS}' (allowed: true, false)" >&2
+            exit 2
+            ;;
+        esac
+
+        validate_safe_rel_path() {
+          local label="$1"
+          local val="$2"
+          local lower
+          if [ -z "${val}" ]; then
+            echo "ERROR: empty ${label}" >&2
+            exit 2
+          fi
+          case "${val}" in
+            /*|*..*|*\\*|*$'\n'*|*$'\r'*)
+              echo "ERROR: unsafe absolute, traversal, or control characters in ${label}" >&2
+              exit 2
+              ;;
+          esac
+          if ! printf '%s' "${val}" | grep -Eq '^[A-Za-z0-9._/-]+$'; then
+            echo "ERROR: invalid characters in ${label}" >&2
+            exit 2
+          fi
+          lower="$(printf '%s' "${val}" | tr '[:upper:]' '[:lower:]')"
+          for tok in kaggle token secret key env cred passwd; do
+            case "${lower}" in
+              *"${tok}"*)
+                echo "ERROR: refusing sensitive output path for ${label} matching '${tok}'" >&2
+                exit 2
+                ;;
+            esac
+          done
+          if [ -L "${val}" ]; then
+            echo "ERROR: refusing symlink target for ${label}" >&2
+            exit 2
+          fi
+        }
+
+        validate_safe_input_path() {
+          local label="$1"
+          local val="$2"
+          case "${val}" in
+            *..*|*\\*|*$'\n'*|*$'\r'*)
+              echo "ERROR: unsafe traversal or control characters in ${label}" >&2
+              exit 2
+              ;;
+          esac
+          if ! printf '%s' "${val}" | grep -Eq '^[A-Za-z0-9._/@:+-]+$'; then
+            echo "ERROR: invalid characters in ${label}" >&2
+            exit 2
+          fi
+          if [ -L "${val}" ] || [ ! -f "${val}" ]; then
+            echo "ERROR: ${label} must be an existing regular non-symlink file" >&2
+            exit 2
+          fi
+        }
+
+        PYTHON_BIN="${VERISUBNET_PYTHON_BIN:-python3}"
+        if ! command -v "${PYTHON_BIN}" >/dev/null 2>&1; then
+          echo "ERROR: python3 interpreter not found" >&2
+          exit 2
+        fi
+
+        STRESS_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v26_adversarial_stress_bench.py"
+        SARIF_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v26_sarif_exporter.py"
+        COMMITTED_STRESS="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v26_64miner_100tempo_stress_report.json"
+        COMMITTED_SARIF="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v26_finney_code_scanning.sarif.json"
+
+        EMITTED_SARIF=""
+        EMITTED_STRESS=""
+        FINAL_RC=0
+
+        if [ "${INPUT_MODE}" = "both" ] || [ "${INPUT_MODE}" = "stress" ]; then
+          validate_safe_rel_path "stress-report-output" "${INPUT_STRESS_REPORT_OUTPUT}"
+          if [ ! -f "${STRESS_SCRIPT}" ]; then
+            echo "ERROR: stress benchmark script missing" >&2
+            exit 2
+          fi
+          STRESS_ARGS=(-O -B -W error "${STRESS_SCRIPT}")
+          if [ "${INPUT_VERIFY_COMMITTED_STRESS}" = "true" ]; then
+            if [ ! -f "${COMMITTED_STRESS}" ]; then
+              echo "ERROR: committed stress report missing" >&2
+              exit 2
+            fi
+            STRESS_ARGS+=(--verify-report "${COMMITTED_STRESS}" --out-json "${INPUT_STRESS_REPORT_OUTPUT}")
+          else
+            STRESS_ARGS+=(--run-bench --out-json "${INPUT_STRESS_REPORT_OUTPUT}")
+          fi
+          "${PYTHON_BIN}" "${STRESS_ARGS[@]}" >/dev/null
+          EMITTED_STRESS="${INPUT_STRESS_REPORT_OUTPUT}"
+        fi
+
+        if [ "${INPUT_MODE}" = "both" ] || [ "${INPUT_MODE}" = "sarif" ]; then
+          validate_safe_rel_path "sarif-output" "${INPUT_SARIF_OUTPUT}"
+          if [ ! -f "${SARIF_SCRIPT}" ]; then
+            echo "ERROR: SARIF exporter script missing" >&2
+            exit 2
+          fi
+
+          EFF_AUDIT_INPUT="${INPUT_AUDIT_INPUT}"
+          if [ -n "${EFF_AUDIT_INPUT}" ]; then
+            validate_safe_input_path "audit-input" "${EFF_AUDIT_INPUT}"
+          elif [ -f "artifacts/live_opentensor_yuma_audit_snapshot.json" ]; then
+            EFF_AUDIT_INPUT="artifacts/live_opentensor_yuma_audit_snapshot.json"
+          elif [ -f "${COMMITTED_SARIF}" ]; then
+            EFF_AUDIT_INPUT="${COMMITTED_SARIF}"
+          else
+            echo "ERROR: audit-input unset and no default Finney snapshot or SARIF found" >&2
+            exit 2
+          fi
+
+          SARIF_ARGS=(-O -B -W error "${SARIF_SCRIPT}" --input "${EFF_AUDIT_INPUT}" --out-sarif "${INPUT_SARIF_OUTPUT}" --fail-on "${INPUT_FAIL_ON}" --quiet)
+          if [ -n "${INPUT_ARTIFACT_URI}" ]; then
+            validate_safe_rel_path "artifact-uri" "${INPUT_ARTIFACT_URI}"
+            SARIF_ARGS+=(--artifact-uri "${INPUT_ARTIFACT_URI}")
+          fi
+
+          set +e
+          "${PYTHON_BIN}" "${SARIF_ARGS[@]}"
+          SARIF_RC=$?
+          set -e
+
+          if [ "${SARIF_RC}" -ne 0 ] && [ "${SARIF_RC}" -ne 1 ]; then
+            exit "${SARIF_RC}"
+          fi
+
+          # Strictly validate the emitted SARIF 2.1.0 artifact before exposing outputs
+          "${PYTHON_BIN}" -O -B -W error "${SARIF_SCRIPT}" --validate-sarif "${INPUT_SARIF_OUTPUT}" >/dev/null
+          EMITTED_SARIF="${INPUT_SARIF_OUTPUT}"
+          FINAL_RC="${SARIF_RC}"
+        fi
+
+        if [ -n "${GITHUB_OUTPUT:-}" ]; then
+          printf 'sarif-file=%s\n' "${EMITTED_SARIF}" >> "${GITHUB_OUTPUT}"
+          printf 'stress-report-file=%s\n' "${EMITTED_STRESS}" >> "${GITHUB_OUTPUT}"
+          printf 'exit-code=%s\n' "${FINAL_RC}" >> "${GITHUB_OUTPUT}"
+        fi
+
+        exit "${FINAL_RC}"
