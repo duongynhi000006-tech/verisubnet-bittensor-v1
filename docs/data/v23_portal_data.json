@@ -1,0 +1,3562 @@
+{
+  "cli_commands": [
+    "# 1. Install verisubnet-audit v2.3.0 (0 third-party PyPI dependencies, PEP 517)",
+    "python3 -m pip install --no-build-isolation --no-deps ./packages/verisubnet-audit",
+    "verisubnet-audit --version",
+    "",
+    "# 2. Audit pinned Finney Block #9,800,186 snapshot & emit JSON + OASIS SARIF v2.1.0 + Markdown",
+    "verisubnet-audit \\",
+    "  --snapshot artifacts/live_opentensor_yuma_audit_snapshot.json \\",
+    "  --strict-pins \\",
+    "  --out-json /tmp/verisubnet_finney_audit.json \\",
+    "  --out-sarif /tmp/verisubnet_finney_audit.sarif \\",
+    "  --out-md /tmp/verisubnet_finney_audit.md",
+    "",
+    "# 3. CI/CD Policy Gate (exits non-zero if CRITICAL cartel-risk findings exist)",
+    "verisubnet-audit --snapshot artifacts/live_opentensor_yuma_audit_snapshot.json --strict-pins --fail-on critical",
+    "",
+    "# 4. Deterministic Testnet CRv3 + 4-Layer Neural PoI + SS58 Prefix-42 Dry-Run (0 extrinsics)",
+    "verisubnet-audit --testnet-dry-run --strict-pins \\",
+    "  --testnet-receipt artifacts/testnet_rpc_receipt.json \\",
+    "  --out-json /tmp/verisubnet_testnet_dryrun.json"
+  ],
+  "finney": {
+    "block_hash": "0xc4dedf0fe90244507f3e0156d1642da21bdcbd216608b58479e49395e89e3296",
+    "block_hex": "0x9589fa",
+    "block_number": 9800186,
+    "ecosystem_census": {
+      "active_subnets_with_stake_weight": 128,
+      "highest_nakamoto_50_netuids": [
+        61
+      ],
+      "max_observed_nakamoto_50": 3,
+      "nakamoto_50_eq_1_count": 83,
+      "nakamoto_50_eq_1_pct": 64.8,
+      "nakamoto_50_eq_2_count": 44,
+      "nakamoto_50_eq_2_pct": 34.4,
+      "nakamoto_50_eq_3_count": 1,
+      "nakamoto_50_eq_3_pct": 0.8,
+      "range_scanned": "SN1..SN128"
+    },
+    "finalized_head_hash": "0x8811ce49afe5f20f42e1edc723929b469898bdf569fd2a11c1aa554c1c8d7f75",
+    "flagship_summary": {
+      "hhi_highly_concentrated_count": 12,
+      "kappa_50pct_boundary_gap_count": 16,
+      "max_hhi_bps": 9982,
+      "mean_hhi_bps": 4280,
+      "risk_tier_summary": {
+        "CRITICAL": 9,
+        "HIGH": 6,
+        "LOW": 0,
+        "MODERATE": 1
+      },
+      "scanned_subnet_count": 16,
+      "total_tao_pool_rao": 963039473146519,
+      "total_tao_pool_tao": 963039.5
+    },
+    "kappa_divergence_sensitivity": {
+      "boundary_50pct_divergence_detected": true,
+      "levels": [
+        {
+          "cartel_bps": 2800,
+          "cartel_pct": 28,
+          "clipped_cells_delta": 0,
+          "onchain_kappa_32767": {
+            "cartel_bps": 2800,
+            "cartel_validator_trust_e9": 0,
+            "clipped_cells_per_tempo": 2,
+            "drain_prevented_rao": 4592000000,
+            "honest_miner_emission_rao": 16400000000,
+            "honest_share_bps": 10000,
+            "kappa_u16": 32767,
+            "miner_pool_total_rao": 16400000000,
+            "n_tempos": 40,
+            "rao_conservation_drift": 0,
+            "regime": "DEFENDED_ZERO_DRAIN",
+            "total_distributed_rao": 40000000000,
+            "total_emission_rao": 40000000000,
+            "unclipped_cartel_drain_rao": 4592000000,
+            "verisubnet_clipped_drain_rao": 0
+          },
+          "strict_kappa_32768": {
+            "cartel_bps": 2800,
+            "cartel_validator_trust_e9": 0,
+            "clipped_cells_per_tempo": 2,
+            "drain_prevented_rao": 4592000000,
+            "honest_miner_emission_rao": 16400000000,
+            "honest_share_bps": 10000,
+            "kappa_u16": 32768,
+            "miner_pool_total_rao": 16400000000,
+            "n_tempos": 40,
+            "rao_conservation_drift": 0,
+            "regime": "DEFENDED_ZERO_DRAIN",
+            "total_distributed_rao": 40000000000,
+            "total_emission_rao": 40000000000,
+            "unclipped_cartel_drain_rao": 4592000000,
+            "verisubnet_clipped_drain_rao": 0
+          },
+          "trust_delta_e9": 0,
+          "zero_rao_drift": true
+        },
+        {
+          "cartel_bps": 4900,
+          "cartel_pct": 49,
+          "clipped_cells_delta": 0,
+          "onchain_kappa_32767": {
+            "cartel_bps": 4900,
+            "cartel_validator_trust_e9": 0,
+            "clipped_cells_per_tempo": 2,
+            "drain_prevented_rao": 8036000000,
+            "honest_miner_emission_rao": 16400000000,
+            "honest_share_bps": 10000,
+            "kappa_u16": 32767,
+            "miner_pool_total_rao": 16400000000,
+            "n_tempos": 40,
+            "rao_conservation_drift": 0,
+            "regime": "DEFENDED_ZERO_DRAIN",
+            "total_distributed_rao": 40000000000,
+            "total_emission_rao": 40000000000,
+            "unclipped_cartel_drain_rao": 8036000000,
+            "verisubnet_clipped_drain_rao": 0
+          },
+          "strict_kappa_32768": {
+            "cartel_bps": 4900,
+            "cartel_validator_trust_e9": 0,
+            "clipped_cells_per_tempo": 2,
+            "drain_prevented_rao": 8036000000,
+            "honest_miner_emission_rao": 16400000000,
+            "honest_share_bps": 10000,
+            "kappa_u16": 32768,
+            "miner_pool_total_rao": 16400000000,
+            "n_tempos": 40,
+            "rao_conservation_drift": 0,
+            "regime": "DEFENDED_ZERO_DRAIN",
+            "total_distributed_rao": 40000000000,
+            "total_emission_rao": 40000000000,
+            "unclipped_cartel_drain_rao": 8036000000,
+            "verisubnet_clipped_drain_rao": 0
+          },
+          "trust_delta_e9": 0,
+          "zero_rao_drift": true
+        },
+        {
+          "cartel_bps": 5000,
+          "cartel_pct": 50,
+          "clipped_cells_delta": 8,
+          "onchain_kappa_32767": {
+            "cartel_bps": 5000,
+            "cartel_validator_trust_e9": 1000000000,
+            "clipped_cells_per_tempo": 0,
+            "drain_prevented_rao": 0,
+            "honest_miner_emission_rao": 8200000000,
+            "honest_share_bps": 5000,
+            "kappa_u16": 32767,
+            "miner_pool_total_rao": 16400000000,
+            "n_tempos": 40,
+            "rao_conservation_drift": 0,
+            "regime": "BYZANTINE_THRESHOLD_BREACHED",
+            "total_distributed_rao": 40000000000,
+            "total_emission_rao": 40000000000,
+            "unclipped_cartel_drain_rao": 8200000000,
+            "verisubnet_clipped_drain_rao": 8200000000
+          },
+          "strict_kappa_32768": {
+            "cartel_bps": 5000,
+            "cartel_validator_trust_e9": 0,
+            "clipped_cells_per_tempo": 8,
+            "drain_prevented_rao": 0,
+            "honest_miner_emission_rao": 8200000000,
+            "honest_share_bps": 5000,
+            "kappa_u16": 32768,
+            "miner_pool_total_rao": 16400000000,
+            "n_tempos": 40,
+            "rao_conservation_drift": 0,
+            "regime": "BYZANTINE_THRESHOLD_BREACHED",
+            "total_distributed_rao": 40000000000,
+            "total_emission_rao": 40000000000,
+            "unclipped_cartel_drain_rao": 8200000000,
+            "verisubnet_clipped_drain_rao": 8200000000
+          },
+          "trust_delta_e9": 1000000000,
+          "zero_rao_drift": true
+        },
+        {
+          "cartel_bps": 5100,
+          "cartel_pct": 51,
+          "clipped_cells_delta": 0,
+          "onchain_kappa_32767": {
+            "cartel_bps": 5100,
+            "cartel_validator_trust_e9": 1000000000,
+            "clipped_cells_per_tempo": 6,
+            "drain_prevented_rao": 0,
+            "honest_miner_emission_rao": 0,
+            "honest_share_bps": 0,
+            "kappa_u16": 32767,
+            "miner_pool_total_rao": 16400000000,
+            "n_tempos": 40,
+            "rao_conservation_drift": 0,
+            "regime": "BYZANTINE_THRESHOLD_BREACHED",
+            "total_distributed_rao": 40000000000,
+            "total_emission_rao": 40000000000,
+            "unclipped_cartel_drain_rao": 8364000000,
+            "verisubnet_clipped_drain_rao": 16400000000
+          },
+          "strict_kappa_32768": {
+            "cartel_bps": 5100,
+            "cartel_validator_trust_e9": 1000000000,
+            "clipped_cells_per_tempo": 6,
+            "drain_prevented_rao": 0,
+            "honest_miner_emission_rao": 0,
+            "honest_share_bps": 0,
+            "kappa_u16": 32768,
+            "miner_pool_total_rao": 16400000000,
+            "n_tempos": 40,
+            "rao_conservation_drift": 0,
+            "regime": "BYZANTINE_THRESHOLD_BREACHED",
+            "total_distributed_rao": 40000000000,
+            "total_emission_rao": 40000000000,
+            "unclipped_cartel_drain_rao": 8364000000,
+            "verisubnet_clipped_drain_rao": 16400000000
+          },
+          "trust_delta_e9": 0,
+          "zero_rao_drift": true
+        }
+      ],
+      "n_tempos": 40,
+      "onchain_kappa_u16": 32767,
+      "strict_kappa_u16": 32768
+    },
+    "observed_at_utc": "2026-12-25T13:52:09Z",
+    "rpc_endpoint": "https://entrypoint-finney.opentensor.ai:443",
+    "simulation_tempos": 40,
+    "spec_name": "node-subtensor",
+    "spec_version": 602,
+    "ssrf_vectors": [
+      {
+        "category": "Plaintext HTTP downgrade on Finney host",
+        "id": "SSRF-01",
+        "url": "http://entrypoint-finney.opentensor.ai:443"
+      },
+      {
+        "category": "Plaintext HTTP downgrade on Testnet host",
+        "id": "SSRF-02",
+        "url": "http://test.finney.opentensor.ai:443"
+      },
+      {
+        "category": "Untrusted external domain",
+        "id": "SSRF-03",
+        "url": "https://evil.example.com:443"
+      },
+      {
+        "category": "Allowlist domain suffix spoofing",
+        "id": "SSRF-04",
+        "url": "https://entrypoint-finney.opentensor.ai.evil.com:443"
+      },
+      {
+        "category": "IPv4 loopback interface SSRF",
+        "id": "SSRF-05",
+        "url": "https://127.0.0.1:443"
+      },
+      {
+        "category": "IPv6 loopback interface SSRF",
+        "id": "SSRF-06",
+        "url": "https://[::1]:443"
+      },
+      {
+        "category": "Cloud IMDS link-local metadata SSRF",
+        "id": "SSRF-07",
+        "url": "https://169.254.169.254/latest/meta-data/"
+      },
+      {
+        "category": "Userinfo '@' authority confusion",
+        "id": "SSRF-08",
+        "url": "https://entrypoint-finney.opentensor.ai:443@evil.example.com/"
+      },
+      {
+        "category": "Embedded credentials in URL netloc",
+        "id": "SSRF-09",
+        "url": "https://user:pass@test.finney.opentensor.ai:443/"
+      },
+      {
+        "category": "Non-443 port pivot",
+        "id": "SSRF-10",
+        "url": "https://test.finney.opentensor.ai:9944/"
+      },
+      {
+        "category": "Query string smuggling",
+        "id": "SSRF-11",
+        "url": "https://test.finney.opentensor.ai/?next=http://127.0.0.1"
+      },
+      {
+        "category": "Fragment smuggling",
+        "id": "SSRF-12",
+        "url": "https://test.finney.opentensor.ai/#fragment"
+      },
+      {
+        "category": "Non-root path traversal",
+        "id": "SSRF-13",
+        "url": "https://test.finney.opentensor.ai/admin/../rpc"
+      }
+    ],
+    "subnets": [
+      {
+        "active_stake_validators": 3,
+        "gini_e6": 665791,
+        "hhi_bps": 9982,
+        "hhi_e6": 998200,
+        "hhi_regime": "HIGHLY_CONCENTRATED",
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "nakamoto_33": 1,
+        "nakamoto_50": 1,
+        "nakamoto_kappa": 1,
+        "name": "Teutonic",
+        "netuid": 3,
+        "risk_score": 99,
+        "risk_tier": "CRITICAL",
+        "stake_weight_sum_u16": 65533,
+        "subnet_tao_pool_rao": "63003121725541",
+        "subnet_tao_pool_tao": 63003.1,
+        "tempo_blocks": 360,
+        "top1_drain_onchain_rao": "16400000000",
+        "top1_drain_strict_rao": "16400000000",
+        "top1_share_bps": 9990,
+        "top3_share_bps": 10000,
+        "top5_share_bps": 10000,
+        "top_validators": [
+          {
+            "direct_alpha_stake_rao": "11971457566559",
+            "direct_root_tao_stake_rao": "577533063222",
+            "hotkey_ss58": "5E6yHkmZmSpBT5aa2rNZcmeYa1y3N9jw1h7g53oNPzMUpnqG",
+            "stake_weight_share_bps": 9990,
+            "stake_weight_u16": 65474,
+            "uid": 204
+          },
+          {
+            "direct_alpha_stake_rao": "1295332570382",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5HmxdHJXz3GLKtwpcBFrnEPGKwFgESPkYJhBHuyGNVtk2Yew",
+            "stake_weight_share_bps": 4,
+            "stake_weight_u16": 32,
+            "uid": 256
+          },
+          {
+            "direct_alpha_stake_rao": "1069081492117",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5ExpJq9DVNskGwVDxKFao2V1AdtdT6Rmsv9qvKJMavH5DQMe",
+            "stake_weight_share_bps": 4,
+            "stake_weight_u16": 27,
+            "uid": 181
+          }
+        ]
+      },
+      {
+        "active_stake_validators": 7,
+        "gini_e6": 818108,
+        "hhi_bps": 8352,
+        "hhi_e6": 835209,
+        "hhi_regime": "HIGHLY_CONCENTRATED",
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "nakamoto_33": 1,
+        "nakamoto_50": 1,
+        "nakamoto_kappa": 1,
+        "name": "Yugos",
+        "netuid": 34,
+        "risk_score": 97,
+        "risk_tier": "CRITICAL",
+        "stake_weight_sum_u16": 65532,
+        "subnet_tao_pool_rao": "33296418751358",
+        "subnet_tao_pool_tao": 33296.4,
+        "tempo_blocks": 360,
+        "top1_drain_onchain_rao": "16400000000",
+        "top1_drain_strict_rao": "16400000000",
+        "top1_share_bps": 9117,
+        "top3_share_bps": 9846,
+        "top5_share_bps": 9983,
+        "top_validators": [
+          {
+            "direct_alpha_stake_rao": "1791159197604701",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5HjBSeeoz52CLfvDWDkzupqrYLHz1oToDPHjdmJjc4TF68LQ",
+            "stake_weight_share_bps": 9117,
+            "stake_weight_u16": 59748,
+            "uid": 135
+          },
+          {
+            "direct_alpha_stake_rao": "75997788507",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5CPaneTxJSttySxkbSz3gBcGS4psuKvJFoC361eegZxvzQHC",
+            "stake_weight_share_bps": 602,
+            "stake_weight_u16": 3947,
+            "uid": 189
+          },
+          {
+            "direct_alpha_stake_rao": "1548838352675",
+            "direct_root_tao_stake_rao": "44121736738854",
+            "hotkey_ss58": "5E4z3h9yVhmQyCFWNbY9BPpwhx4xFiPwq3eeqmBgVF6KULde",
+            "stake_weight_share_bps": 127,
+            "stake_weight_u16": 834,
+            "uid": 47
+          },
+          {
+            "direct_alpha_stake_rao": "10052616039625",
+            "direct_root_tao_stake_rao": "170963561850206",
+            "hotkey_ss58": "5CAQAgXxoU3NPo1YG5VQKz4Ackh7goNx3TvPD9A6LoqA7FmJ",
+            "stake_weight_share_bps": 122,
+            "stake_weight_u16": 802,
+            "uid": 134
+          },
+          {
+            "direct_alpha_stake_rao": "74740045820138",
+            "direct_root_tao_stake_rao": "961931811967101",
+            "hotkey_ss58": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+            "stake_weight_share_bps": 14,
+            "stake_weight_u16": 93,
+            "uid": 72
+          },
+          {
+            "direct_alpha_stake_rao": "4642045923143",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5FFVBYbt3Q8cGHd8GCcVhtYewFBPZLBaJk9oXarjFAKapTax",
+            "stake_weight_share_bps": 13,
+            "stake_weight_u16": 88,
+            "uid": 209
+          },
+          {
+            "direct_alpha_stake_rao": "1062725927061",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5CmK1uGjvcZwyoj5p7M9NHHyUzsZwqpFGjPApg5rGctDNfQY",
+            "stake_weight_share_bps": 3,
+            "stake_weight_u16": 20,
+            "uid": 197
+          }
+        ]
+      },
+      {
+        "active_stake_validators": 11,
+        "gini_e6": 812255,
+        "hhi_bps": 5916,
+        "hhi_e6": 591682,
+        "hhi_regime": "HIGHLY_CONCENTRATED",
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "nakamoto_33": 1,
+        "nakamoto_50": 1,
+        "nakamoto_kappa": 1,
+        "name": "Apex",
+        "netuid": 1,
+        "risk_score": 89,
+        "risk_tier": "CRITICAL",
+        "stake_weight_sum_u16": 65528,
+        "subnet_tao_pool_rao": "19816486018605",
+        "subnet_tao_pool_tao": 19816.5,
+        "tempo_blocks": 99,
+        "top1_drain_onchain_rao": "16400000000",
+        "top1_drain_strict_rao": "16400000000",
+        "top1_share_bps": 7576,
+        "top3_share_bps": 9403,
+        "top5_share_bps": 9743,
+        "top_validators": [
+          {
+            "direct_alpha_stake_rao": "415860189665473",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5HbNZ77cXQXbUjXG3YLVBGk6N4WbtKtGQYAWLXd2aWa8fqGe",
+            "stake_weight_share_bps": 7576,
+            "stake_weight_u16": 49650,
+            "uid": 252
+          },
+          {
+            "direct_alpha_stake_rao": "3525985253978",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5CUbyC2Ez7tWYYmnFSSwjqkw26dFNo9cXH8YmcxBSfxi2XSG",
+            "stake_weight_share_bps": 962,
+            "stake_weight_u16": 6307,
+            "uid": 253
+          },
+          {
+            "direct_alpha_stake_rao": "2197787790719",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5Ev5mQXPh6Ch22MmTQMTrZjj7a1atSSE5i8z8USZAW8Pnh9s",
+            "stake_weight_share_bps": 863,
+            "stake_weight_u16": 5659,
+            "uid": 26
+          },
+          {
+            "direct_alpha_stake_rao": "10776112300456",
+            "direct_root_tao_stake_rao": "170963561850206",
+            "hotkey_ss58": "5CAQAgXxoU3NPo1YG5VQKz4Ackh7goNx3TvPD9A6LoqA7FmJ",
+            "stake_weight_share_bps": 182,
+            "stake_weight_u16": 1198,
+            "uid": 226
+          },
+          {
+            "direct_alpha_stake_rao": "5215203064970",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5HCFWvRqzSHWRPecN7q8J6c7aKQnrCZTMHstPv39xL1wgDHh",
+            "stake_weight_share_bps": 157,
+            "stake_weight_u16": 1035,
+            "uid": 248
+          },
+          {
+            "direct_alpha_stake_rao": "5561750548577",
+            "direct_root_tao_stake_rao": "3841251",
+            "hotkey_ss58": "5D1saVvssckE1XoPwPzdHrqYZtvBJ3vESsrPNxZ4zAxbKGs1",
+            "stake_weight_share_bps": 129,
+            "stake_weight_u16": 848,
+            "uid": 52
+          },
+          {
+            "direct_alpha_stake_rao": "409653783",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5EFPftBRyABQfdZNFRjFZkxBuvHU1kDXSsrBbTV3YYybWSL1",
+            "stake_weight_share_bps": 105,
+            "stake_weight_u16": 693,
+            "uid": 30
+          },
+          {
+            "direct_alpha_stake_rao": "547197216",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5HBugr1SH2p82Bz2EmAnWgZbtubqdoM6srQ8M35vPbEucKo1",
+            "stake_weight_share_bps": 7,
+            "stake_weight_u16": 46,
+            "uid": 203
+          }
+        ]
+      },
+      {
+        "active_stake_validators": 9,
+        "gini_e6": 738239,
+        "hhi_bps": 5620,
+        "hhi_e6": 562027,
+        "hhi_regime": "HIGHLY_CONCENTRATED",
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "nakamoto_33": 1,
+        "nakamoto_50": 1,
+        "nakamoto_kappa": 1,
+        "name": "Hone",
+        "netuid": 5,
+        "risk_score": 86,
+        "risk_tier": "CRITICAL",
+        "stake_weight_sum_u16": 65531,
+        "subnet_tao_pool_rao": "32801436072924",
+        "subnet_tao_pool_tao": 32801.4,
+        "tempo_blocks": 360,
+        "top1_drain_onchain_rao": "16400000000",
+        "top1_drain_strict_rao": "16400000000",
+        "top1_share_bps": 7389,
+        "top3_share_bps": 9044,
+        "top5_share_bps": 9596,
+        "top_validators": [
+          {
+            "direct_alpha_stake_rao": "85273876724660",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5FWFRpkjPCGRmY9H7YiEf6gJ6Ch4dsK5X6cCC4Ry4RZ3dWWn",
+            "stake_weight_share_bps": 7389,
+            "stake_weight_u16": 48425,
+            "uid": 211
+          },
+          {
+            "direct_alpha_stake_rao": "42271000578274",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5CUc9TeLVSowPmnuh5cdFHXQiZ56G127USWbhMAP1Y8r6yXL",
+            "stake_weight_share_bps": 950,
+            "stake_weight_u16": 6229,
+            "uid": 10
+          },
+          {
+            "direct_alpha_stake_rao": "371704411119",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5FTRHp36FnZXpDphVQoUTo12sEYidDMKvLdFsvMo3VhRATBS",
+            "stake_weight_share_bps": 703,
+            "stake_weight_u16": 4613,
+            "uid": 245
+          },
+          {
+            "direct_alpha_stake_rao": "105626289893288",
+            "direct_root_tao_stake_rao": "961931811967101",
+            "hotkey_ss58": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+            "stake_weight_share_bps": 298,
+            "stake_weight_u16": 1955,
+            "uid": 1
+          },
+          {
+            "direct_alpha_stake_rao": "46972681180211",
+            "direct_root_tao_stake_rao": "54898177902834",
+            "hotkey_ss58": "5G9hfkx9wGB1CLMT9WXkpHSAiYzjZb5o1Boyq4KAdDhjwrc5",
+            "stake_weight_share_bps": 254,
+            "stake_weight_u16": 1666,
+            "uid": 58
+          },
+          {
+            "direct_alpha_stake_rao": "273861302",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5EXcwiK4WZLViXYRXMESqCo79uKVzoQapdNyeTHvPS5iWSL5",
+            "stake_weight_share_bps": 128,
+            "stake_weight_u16": 843,
+            "uid": 146
+          },
+          {
+            "direct_alpha_stake_rao": "468065323231873",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5GZ2KuT2TtLbYTtsMcgAtazo6KQ4bc57ykZgyQv9oit3y7iq",
+            "stake_weight_share_bps": 116,
+            "stake_weight_u16": 766,
+            "uid": 251
+          },
+          {
+            "direct_alpha_stake_rao": "339038203",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5FLoWCDovMPeH3Gv4syQSZ8TuKcMv6N27g8diDU8zJSeRv8m",
+            "stake_weight_share_bps": 97,
+            "stake_weight_u16": 642,
+            "uid": 22
+          }
+        ]
+      },
+      {
+        "active_stake_validators": 6,
+        "gini_e6": 677686,
+        "hhi_bps": 5773,
+        "hhi_e6": 577374,
+        "hhi_regime": "HIGHLY_CONCENTRATED",
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "nakamoto_33": 1,
+        "nakamoto_50": 1,
+        "nakamoto_kappa": 1,
+        "name": "Zeus",
+        "netuid": 18,
+        "risk_score": 86,
+        "risk_tier": "CRITICAL",
+        "stake_weight_sum_u16": 65533,
+        "subnet_tao_pool_rao": "8113128177150",
+        "subnet_tao_pool_tao": 8113.1,
+        "tempo_blocks": 1800,
+        "top1_drain_onchain_rao": "16400000000",
+        "top1_drain_strict_rao": "16400000000",
+        "top1_share_bps": 7442,
+        "top3_share_bps": 9345,
+        "top5_share_bps": 9948,
+        "top_validators": [
+          {
+            "direct_alpha_stake_rao": "1199024382154518",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5DCSySUE9aubXTpnnwu5hxBUaMJM7G1L2c5yjuSNaTNwoWyG",
+            "stake_weight_share_bps": 7442,
+            "stake_weight_u16": 48774,
+            "uid": 84
+          },
+          {
+            "direct_alpha_stake_rao": "164666040618642",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5HdrwVQQbMa8Wh271PDzvMHmM44wYM5wfnXCW3o97gDisuaY",
+            "stake_weight_share_bps": 1332,
+            "stake_weight_u16": 8730,
+            "uid": 56
+          },
+          {
+            "direct_alpha_stake_rao": "3843383807357",
+            "direct_root_tao_stake_rao": "1752449564",
+            "hotkey_ss58": "5Gv2tuA7ARwS2QHCwmTXUBqEVBA6F3HUBy4ocRfyNrnGvayA",
+            "stake_weight_share_bps": 570,
+            "stake_weight_u16": 3740,
+            "uid": 26
+          },
+          {
+            "direct_alpha_stake_rao": "31689584171485",
+            "direct_root_tao_stake_rao": "44121736738854",
+            "hotkey_ss58": "5E4z3h9yVhmQyCFWNbY9BPpwhx4xFiPwq3eeqmBgVF6KULde",
+            "stake_weight_share_bps": 473,
+            "stake_weight_u16": 3106,
+            "uid": 10
+          },
+          {
+            "direct_alpha_stake_rao": "48152831963746",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5Ef3siiBpwXAeGUenNXZE1aXMAWsZBUiXcGGRF2GxK3M1868",
+            "stake_weight_share_bps": 128,
+            "stake_weight_u16": 843,
+            "uid": 15
+          },
+          {
+            "direct_alpha_stake_rao": "10477336994119",
+            "direct_root_tao_stake_rao": "113920700883",
+            "hotkey_ss58": "5G1G2kJPomq9xJttsfvX3XchywHvS1o2qUFCoUkPo5ShZs18",
+            "stake_weight_share_bps": 51,
+            "stake_weight_u16": 340,
+            "uid": 109
+          }
+        ]
+      },
+      {
+        "active_stake_validators": 11,
+        "gini_e6": 762255,
+        "hhi_bps": 4869,
+        "hhi_e6": 486956,
+        "hhi_regime": "HIGHLY_CONCENTRATED",
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "nakamoto_33": 1,
+        "nakamoto_50": 1,
+        "nakamoto_kappa": 1,
+        "name": "lium.io",
+        "netuid": 51,
+        "risk_score": 83,
+        "risk_tier": "CRITICAL",
+        "stake_weight_sum_u16": 65529,
+        "subnet_tao_pool_rao": "186675204542104",
+        "subnet_tao_pool_tao": 186675.2,
+        "tempo_blocks": 360,
+        "top1_drain_onchain_rao": "16400000000",
+        "top1_drain_strict_rao": "16400000000",
+        "top1_share_bps": 6800,
+        "top3_share_bps": 8746,
+        "top5_share_bps": 9555,
+        "top_validators": [
+          {
+            "direct_alpha_stake_rao": "8453835946721",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5F1aH9124FPvDNMWKgPCCJ8WeBBV3B3vpijDCyxZVyZgrEV9",
+            "stake_weight_share_bps": 6800,
+            "stake_weight_u16": 44560,
+            "uid": 3
+          },
+          {
+            "direct_alpha_stake_rao": "217130972674317",
+            "direct_root_tao_stake_rao": "104904219399297",
+            "hotkey_ss58": "5GP7c3fFazW9GXK8Up3qgu2DJBk8inu4aK9TZy3RuoSWVCMi",
+            "stake_weight_share_bps": 1202,
+            "stake_weight_u16": 7879,
+            "uid": 189
+          },
+          {
+            "direct_alpha_stake_rao": "7625196504464",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5E4JBpbx3p3BchvJF2RQ3CLqAF5ECZNYuPbCg8u9T8Y5jtgi",
+            "stake_weight_share_bps": 743,
+            "stake_weight_u16": 4874,
+            "uid": 211
+          },
+          {
+            "direct_alpha_stake_rao": "5124533246752",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5DkUT93xhK6PxFSvWVKSAWjJSXVc9CagdpUm3HwBDPHFCozY",
+            "stake_weight_share_bps": 596,
+            "stake_weight_u16": 3906,
+            "uid": 250
+          },
+          {
+            "direct_alpha_stake_rao": "50675750470863",
+            "direct_root_tao_stake_rao": "170963561850206",
+            "hotkey_ss58": "5CAQAgXxoU3NPo1YG5VQKz4Ackh7goNx3TvPD9A6LoqA7FmJ",
+            "stake_weight_share_bps": 212,
+            "stake_weight_u16": 1395,
+            "uid": 104
+          },
+          {
+            "direct_alpha_stake_rao": "12297283265686",
+            "direct_root_tao_stake_rao": "54898177902834",
+            "hotkey_ss58": "5G9hfkx9wGB1CLMT9WXkpHSAiYzjZb5o1Boyq4KAdDhjwrc5",
+            "stake_weight_share_bps": 192,
+            "stake_weight_u16": 1259,
+            "uid": 72
+          },
+          {
+            "direct_alpha_stake_rao": "7097915625955",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5HmG5VN4MjnGX9nvr4muMAhGMHcADhhKeTreMTkTdkCr6s51",
+            "stake_weight_share_bps": 91,
+            "stake_weight_u16": 599,
+            "uid": 91
+          },
+          {
+            "direct_alpha_stake_rao": "1126692070265415",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5FTVrwEpjvpNeKwczFtYjs62GHKKLHLCdqCThtj2unZouKg1",
+            "stake_weight_share_bps": 83,
+            "stake_weight_u16": 545,
+            "uid": 187
+          }
+        ]
+      },
+      {
+        "active_stake_validators": 53,
+        "gini_e6": 932727,
+        "hhi_bps": 3865,
+        "hhi_e6": 386592,
+        "hhi_regime": "HIGHLY_CONCENTRATED",
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "nakamoto_33": 1,
+        "nakamoto_50": 1,
+        "nakamoto_kappa": 1,
+        "name": "AdTAO",
+        "netuid": 21,
+        "risk_score": 79,
+        "risk_tier": "CRITICAL",
+        "stake_weight_sum_u16": 65506,
+        "subnet_tao_pool_rao": "5925823938280",
+        "subnet_tao_pool_tao": 5925.8,
+        "tempo_blocks": 360,
+        "top1_drain_onchain_rao": "16400000000",
+        "top1_drain_strict_rao": "16400000000",
+        "top1_share_bps": 5324,
+        "top3_share_bps": 8964,
+        "top5_share_bps": 9426,
+        "top_validators": [
+          {
+            "direct_alpha_stake_rao": "611985129914218",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5GuiHBTfciFauoF1XuyvVuWYrQaS7LExrbsqV5EmDU2ibJEz",
+            "stake_weight_share_bps": 5324,
+            "stake_weight_u16": 34876,
+            "uid": 64
+          },
+          {
+            "direct_alpha_stake_rao": "400595299345880",
+            "direct_root_tao_stake_rao": "961931811967101",
+            "hotkey_ss58": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+            "stake_weight_share_bps": 3152,
+            "stake_weight_u16": 20649,
+            "uid": 182
+          },
+          {
+            "direct_alpha_stake_rao": "985259734245",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5Fh8WoeZmy2ZiAK5CuFpk3CVnqwZnfDzcq1KuvxoYc8GiB14",
+            "stake_weight_share_bps": 487,
+            "stake_weight_u16": 3195,
+            "uid": 184
+          },
+          {
+            "direct_alpha_stake_rao": "35911577172",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5Dr8Kd862daDUAcMDC6wLrr5KYE7mrn6RBZKLkQhLZBoj7zy",
+            "stake_weight_share_bps": 262,
+            "stake_weight_u16": 1722,
+            "uid": 86
+          },
+          {
+            "direct_alpha_stake_rao": "121496602668300",
+            "direct_root_tao_stake_rao": "54898177902834",
+            "hotkey_ss58": "5G9hfkx9wGB1CLMT9WXkpHSAiYzjZb5o1Boyq4KAdDhjwrc5",
+            "stake_weight_share_bps": 199,
+            "stake_weight_u16": 1307,
+            "uid": 190
+          },
+          {
+            "direct_alpha_stake_rao": "42003622856731",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5CAFWMqQtq8y8YMwRWhp9SDS55uQ9gLtnmNFF9oNDWdWnyWE",
+            "stake_weight_share_bps": 105,
+            "stake_weight_u16": 688,
+            "uid": 173
+          },
+          {
+            "direct_alpha_stake_rao": "1441762680270",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5EqAzby1upPkqpba5qrbDLZtFLmaTUe2PRbzih62voorQVHp",
+            "stake_weight_share_bps": 84,
+            "stake_weight_u16": 556,
+            "uid": 135
+          },
+          {
+            "direct_alpha_stake_rao": "12088104657148",
+            "direct_root_tao_stake_rao": "3695635533547",
+            "hotkey_ss58": "5EtUYRu7sFqs9obCrN6JSNTnAAcpk98oJ27YV2EF9gC4tvzs",
+            "stake_weight_share_bps": 72,
+            "stake_weight_u16": 476,
+            "uid": 183
+          }
+        ]
+      },
+      {
+        "active_stake_validators": 15,
+        "gini_e6": 800211,
+        "hhi_bps": 3353,
+        "hhi_e6": 335391,
+        "hhi_regime": "HIGHLY_CONCENTRATED",
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "nakamoto_33": 1,
+        "nakamoto_50": 1,
+        "nakamoto_kappa": 1,
+        "name": "Targon",
+        "netuid": 4,
+        "risk_score": 76,
+        "risk_tier": "CRITICAL",
+        "stake_weight_sum_u16": 65528,
+        "subnet_tao_pool_rao": "128430278502846",
+        "subnet_tao_pool_tao": 128430.3,
+        "tempo_blocks": 360,
+        "top1_drain_onchain_rao": "16400000000",
+        "top1_drain_strict_rao": "16400000000",
+        "top1_share_bps": 5051,
+        "top3_share_bps": 8947,
+        "top5_share_bps": 9791,
+        "top_validators": [
+          {
+            "direct_alpha_stake_rao": "1239941519208986",
+            "direct_root_tao_stake_rao": "124259565",
+            "hotkey_ss58": "5ERJLYPFSqWb7pv2NF64AnGjz5dL6DmJrsQ9WjiWy7ANrsJ8",
+            "stake_weight_share_bps": 5051,
+            "stake_weight_u16": 33102,
+            "uid": 28
+          },
+          {
+            "direct_alpha_stake_rao": "38654398918676",
+            "direct_root_tao_stake_rao": "44121736738854",
+            "hotkey_ss58": "5E4z3h9yVhmQyCFWNbY9BPpwhx4xFiPwq3eeqmBgVF6KULde",
+            "stake_weight_share_bps": 2083,
+            "stake_weight_u16": 13656,
+            "uid": 31
+          },
+          {
+            "direct_alpha_stake_rao": "28731151543482",
+            "direct_root_tao_stake_rao": "135084080691356",
+            "hotkey_ss58": "5Ggasr6fQqKZXuovBTT44GvhuoFpxBsXGPY3AUtFr9mWxGTV",
+            "stake_weight_share_bps": 1812,
+            "stake_weight_u16": 11875,
+            "uid": 247
+          },
+          {
+            "direct_alpha_stake_rao": "38518627733",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5E7vw1mZoX7RSZBf2ExuwSZigvjEnTUM1TfVKqvXSGAKeYpb",
+            "stake_weight_share_bps": 538,
+            "stake_weight_u16": 3531,
+            "uid": 50
+          },
+          {
+            "direct_alpha_stake_rao": "64166169552533",
+            "direct_root_tao_stake_rao": "170963561850206",
+            "hotkey_ss58": "5CAQAgXxoU3NPo1YG5VQKz4Ackh7goNx3TvPD9A6LoqA7FmJ",
+            "stake_weight_share_bps": 305,
+            "stake_weight_u16": 1999,
+            "uid": 6
+          },
+          {
+            "direct_alpha_stake_rao": "206594513017",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5CdBXrFknELV1B3FwPTzwA4Qc5hhne7WknsX2ZNfS6vGrgta",
+            "stake_weight_share_bps": 85,
+            "stake_weight_u16": 562,
+            "uid": 238
+          },
+          {
+            "direct_alpha_stake_rao": "16024100337980",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5D5ZYpLyrmUUkyc8Jxz3DHmAxnWDMavoBgXrdPnVmenDSipQ",
+            "stake_weight_share_bps": 41,
+            "stake_weight_u16": 274,
+            "uid": 88
+          },
+          {
+            "direct_alpha_stake_rao": "7402713332844",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5CBBaoZgS59LSGrfcZVJH5z4aVviiytZKNRjWWZivs9S9YA6",
+            "stake_weight_share_bps": 19,
+            "stake_weight_u16": 126,
+            "uid": 106
+          }
+        ]
+      },
+      {
+        "active_stake_validators": 8,
+        "gini_e6": 556621,
+        "hhi_bps": 3334,
+        "hhi_e6": 333417,
+        "hhi_regime": "HIGHLY_CONCENTRATED",
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "nakamoto_33": 1,
+        "nakamoto_50": 1,
+        "nakamoto_kappa": 1,
+        "name": "Data Universe",
+        "netuid": 13,
+        "risk_score": 70,
+        "risk_tier": "CRITICAL",
+        "stake_weight_sum_u16": 65532,
+        "subnet_tao_pool_rao": "15326106308980",
+        "subnet_tao_pool_tao": 15326.1,
+        "tempo_blocks": 360,
+        "top1_drain_onchain_rao": "16400000000",
+        "top1_drain_strict_rao": "16400000000",
+        "top1_share_bps": 5393,
+        "top3_share_bps": 7711,
+        "top5_share_bps": 9347,
+        "top_validators": [
+          {
+            "direct_alpha_stake_rao": "356278684304089",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5ChzWkapDYgVxT88ZmBQS8QM63V9VWSA3eFpSipsX2xbTNZN",
+            "stake_weight_share_bps": 5393,
+            "stake_weight_u16": 35347,
+            "uid": 89
+          },
+          {
+            "direct_alpha_stake_rao": "87926495442633",
+            "direct_root_tao_stake_rao": "961931811967101",
+            "hotkey_ss58": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+            "stake_weight_share_bps": 1231,
+            "stake_weight_u16": 8073,
+            "uid": 247
+          },
+          {
+            "direct_alpha_stake_rao": "4591487936366",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5DZyu65U7AAWCD6UAKeovaVExAXksMjSX2J8YSqQmorkw3C1",
+            "stake_weight_share_bps": 1085,
+            "stake_weight_u16": 7112,
+            "uid": 227
+          },
+          {
+            "direct_alpha_stake_rao": "1021020774497",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5GYb7bJqRgHm1oJMG783fAJgsiEwH7Fu3MWGKnCkMmzCqRnh",
+            "stake_weight_share_bps": 991,
+            "stake_weight_u16": 6496,
+            "uid": 174
+          },
+          {
+            "direct_alpha_stake_rao": "5292434169271",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5D4aUZhfkKeYwqUARH79uEmAgPPo2sT6qFckgJ2Xqrmicx1i",
+            "stake_weight_share_bps": 644,
+            "stake_weight_u16": 4226,
+            "uid": 77
+          },
+          {
+            "direct_alpha_stake_rao": "32098063536767",
+            "direct_root_tao_stake_rao": "170963561850206",
+            "hotkey_ss58": "5CAQAgXxoU3NPo1YG5VQKz4Ackh7goNx3TvPD9A6LoqA7FmJ",
+            "stake_weight_share_bps": 307,
+            "stake_weight_u16": 2015,
+            "uid": 121
+          },
+          {
+            "direct_alpha_stake_rao": "5196160441493",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5HBswBt1A9Ahx6U76abXXGd7VmabmCNBGhSK2vrP71GSxtgZ",
+            "stake_weight_share_bps": 175,
+            "stake_weight_u16": 1149,
+            "uid": 162
+          },
+          {
+            "direct_alpha_stake_rao": "25667396907297",
+            "direct_root_tao_stake_rao": "54898177902834",
+            "hotkey_ss58": "5G9hfkx9wGB1CLMT9WXkpHSAiYzjZb5o1Boyq4KAdDhjwrc5",
+            "stake_weight_share_bps": 169,
+            "stake_weight_u16": 1114,
+            "uid": 72
+          }
+        ]
+      },
+      {
+        "active_stake_validators": 14,
+        "gini_e6": 763841,
+        "hhi_bps": 3142,
+        "hhi_e6": 314236,
+        "hhi_regime": "HIGHLY_CONCENTRATED",
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "nakamoto_33": 1,
+        "nakamoto_50": 2,
+        "nakamoto_kappa": 2,
+        "name": "Vanta",
+        "netuid": 8,
+        "risk_score": 66,
+        "risk_tier": "HIGH",
+        "stake_weight_sum_u16": 65529,
+        "subnet_tao_pool_rao": "95105199285111",
+        "subnet_tao_pool_tao": 95105.2,
+        "tempo_blocks": 360,
+        "top1_drain_onchain_rao": "0",
+        "top1_drain_strict_rao": "0",
+        "top1_share_bps": 4597,
+        "top3_share_bps": 8680,
+        "top5_share_bps": 9468,
+        "top_validators": [
+          {
+            "direct_alpha_stake_rao": "1794848483612650",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5FeNwZ5oAqcJMitNqGx71vxGRWJhsdTqxFGVwPRfg8h2UZmo",
+            "stake_weight_share_bps": 4597,
+            "stake_weight_u16": 30125,
+            "uid": 1
+          },
+          {
+            "direct_alpha_stake_rao": "209313755996141",
+            "direct_root_tao_stake_rao": "961931811967101",
+            "hotkey_ss58": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+            "stake_weight_share_bps": 2897,
+            "stake_weight_u16": 18985,
+            "uid": 31
+          },
+          {
+            "direct_alpha_stake_rao": "6055842755781",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5ERpqqkLYMZ3oRWbpnZKvhPNTc2XbB99XcgXEKKHHGxoFvcT",
+            "stake_weight_share_bps": 1186,
+            "stake_weight_u16": 7775,
+            "uid": 27
+          },
+          {
+            "direct_alpha_stake_rao": "1720246421311",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5H5tj7YLbid82j3KaevTnZq4KpPdNUM7gpJLc8ttYd61aTGY",
+            "stake_weight_share_bps": 646,
+            "stake_weight_u16": 4238,
+            "uid": 168
+          },
+          {
+            "direct_alpha_stake_rao": "2459152815",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5DWjXZcmPcwg4SpBmG3UeTpZXVP3SgP7fP6MKeWCQZMLv56K",
+            "stake_weight_share_bps": 140,
+            "stake_weight_u16": 922,
+            "uid": 12
+          },
+          {
+            "direct_alpha_stake_rao": "16167529455006",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5F6tnxzAAxbhaWRmeUmB63JEM3VXBNSmqb3AwYJVDStQjw8y",
+            "stake_weight_share_bps": 127,
+            "stake_weight_u16": 834,
+            "uid": 229
+          },
+          {
+            "direct_alpha_stake_rao": "48427004434189",
+            "direct_root_tao_stake_rao": "54898177902834",
+            "hotkey_ss58": "5G9hfkx9wGB1CLMT9WXkpHSAiYzjZb5o1Boyq4KAdDhjwrc5",
+            "stake_weight_share_bps": 126,
+            "stake_weight_u16": 826,
+            "uid": 114
+          },
+          {
+            "direct_alpha_stake_rao": "23889256028917",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5DkVUF5APWRLLwLYJtZ48g71E4KyksaS2h6YC8LzrRSUR4s8",
+            "stake_weight_share_bps": 96,
+            "stake_weight_u16": 634,
+            "uid": 222
+          }
+        ]
+      },
+      {
+        "active_stake_validators": 13,
+        "gini_e6": 751483,
+        "hhi_bps": 3275,
+        "hhi_e6": 327599,
+        "hhi_regime": "HIGHLY_CONCENTRATED",
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "nakamoto_33": 1,
+        "nakamoto_50": 2,
+        "nakamoto_kappa": 2,
+        "name": "iota",
+        "netuid": 9,
+        "risk_score": 65,
+        "risk_tier": "HIGH",
+        "stake_weight_sum_u16": 65528,
+        "subnet_tao_pool_rao": "54343650274912",
+        "subnet_tao_pool_tao": 54343.7,
+        "tempo_blocks": 360,
+        "top1_drain_onchain_rao": "0",
+        "top1_drain_strict_rao": "0",
+        "top1_share_bps": 4512,
+        "top3_share_bps": 8726,
+        "top5_share_bps": 9486,
+        "top_validators": [
+          {
+            "direct_alpha_stake_rao": "121594998117679",
+            "direct_root_tao_stake_rao": "961931811967101",
+            "hotkey_ss58": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+            "stake_weight_share_bps": 4512,
+            "stake_weight_u16": 29571,
+            "uid": 254
+          },
+          {
+            "direct_alpha_stake_rao": "770734595415151",
+            "direct_root_tao_stake_rao": "32560837",
+            "hotkey_ss58": "5D9mz4zcxUwAgHoYbZvL56PD2FMDrBtDzdRCd7bBBFqFUrne",
+            "stake_weight_share_bps": 3359,
+            "stake_weight_u16": 22012,
+            "uid": 109
+          },
+          {
+            "direct_alpha_stake_rao": "8464152785735",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5EqpSymp2cmifStYgXnzBYfE5ZCevAsiYkaurhrv8kQ7EN9H",
+            "stake_weight_share_bps": 854,
+            "stake_weight_u16": 5601,
+            "uid": 148
+          },
+          {
+            "direct_alpha_stake_rao": "76770705896",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5H3dAo7TVGyjXLkGLABjNLmY22gDNQ1a6gqKapfAo3yCdXrF",
+            "stake_weight_share_bps": 527,
+            "stake_weight_u16": 3455,
+            "uid": 22
+          },
+          {
+            "direct_alpha_stake_rao": "52237898697512",
+            "direct_root_tao_stake_rao": "170963561850206",
+            "hotkey_ss58": "5CAQAgXxoU3NPo1YG5VQKz4Ackh7goNx3TvPD9A6LoqA7FmJ",
+            "stake_weight_share_bps": 232,
+            "stake_weight_u16": 1523,
+            "uid": 40
+          },
+          {
+            "direct_alpha_stake_rao": "12249032003385",
+            "direct_root_tao_stake_rao": "54898177902834",
+            "hotkey_ss58": "5G9hfkx9wGB1CLMT9WXkpHSAiYzjZb5o1Boyq4KAdDhjwrc5",
+            "stake_weight_share_bps": 138,
+            "stake_weight_u16": 910,
+            "uid": 236
+          },
+          {
+            "direct_alpha_stake_rao": "5227298935702",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5FsbubeciqtB5Nik3umL2iD4fG8FcC9GbT9nHJfXMj4mJJZ9",
+            "stake_weight_share_bps": 97,
+            "stake_weight_u16": 642,
+            "uid": 209
+          },
+          {
+            "direct_alpha_stake_rao": "18338854224440",
+            "direct_root_tao_stake_rao": "104904219399297",
+            "hotkey_ss58": "5GP7c3fFazW9GXK8Up3qgu2DJBk8inu4aK9TZy3RuoSWVCMi",
+            "stake_weight_share_bps": 96,
+            "stake_weight_u16": 634,
+            "uid": 76
+          }
+        ]
+      },
+      {
+        "active_stake_validators": 14,
+        "gini_e6": 727065,
+        "hhi_bps": 2740,
+        "hhi_e6": 274008,
+        "hhi_regime": "HIGHLY_CONCENTRATED",
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "nakamoto_33": 1,
+        "nakamoto_50": 2,
+        "nakamoto_kappa": 2,
+        "name": "blockmachine",
+        "netuid": 19,
+        "risk_score": 62,
+        "risk_tier": "HIGH",
+        "stake_weight_sum_u16": 65528,
+        "subnet_tao_pool_rao": "27405809938261",
+        "subnet_tao_pool_tao": 27405.8,
+        "tempo_blocks": 7200,
+        "top1_drain_onchain_rao": "0",
+        "top1_drain_strict_rao": "0",
+        "top1_share_bps": 4457,
+        "top3_share_bps": 7776,
+        "top5_share_bps": 9329,
+        "top_validators": [
+          {
+            "direct_alpha_stake_rao": "186759052623512",
+            "direct_root_tao_stake_rao": "48789591",
+            "hotkey_ss58": "5F74XGivtcYHShWybigRAuqFzdUqp4XxwK6G29rsfT6WNBDs",
+            "stake_weight_share_bps": 4457,
+            "stake_weight_u16": 29210,
+            "uid": 103
+          },
+          {
+            "direct_alpha_stake_rao": "371718897154507",
+            "direct_root_tao_stake_rao": "961931811967101",
+            "hotkey_ss58": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+            "stake_weight_share_bps": 2254,
+            "stake_weight_u16": 14773,
+            "uid": 61
+          },
+          {
+            "direct_alpha_stake_rao": "5720811225368",
+            "direct_root_tao_stake_rao": "4415748873",
+            "hotkey_ss58": "5HVsPRz6ituYFaY6WkdMNK9pWr6yJW2LYcJU6LqLBBt1PtNf",
+            "stake_weight_share_bps": 1063,
+            "stake_weight_u16": 6972,
+            "uid": 241
+          },
+          {
+            "direct_alpha_stake_rao": "2388869511668",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5Dz3MTka6fqZoVBn4WAMC5rJsxAe5w13vUbeRzN4TtxKyVPR",
+            "stake_weight_share_bps": 789,
+            "stake_weight_u16": 5175,
+            "uid": 67
+          },
+          {
+            "direct_alpha_stake_rao": "388928245",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5HQLnZYKgqyV6L9QnVpaPkbjxGvPsxSBPAiTQG1D6pmWSL19",
+            "stake_weight_share_bps": 763,
+            "stake_weight_u16": 5002,
+            "uid": 124
+          },
+          {
+            "direct_alpha_stake_rao": "382660146",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5GC9Tcq3GH7KS6ZTf9mTepoezMWQLa5DR5ofnDXPTKoHcGaP",
+            "stake_weight_share_bps": 237,
+            "stake_weight_u16": 1556,
+            "uid": 202
+          },
+          {
+            "direct_alpha_stake_rao": "42759869126259",
+            "direct_root_tao_stake_rao": "4584829697",
+            "hotkey_ss58": "5DwE8KR29yqSeVBD4T2YUHeqJXSBJF4v8abBErsT8ggdfn9q",
+            "stake_weight_share_bps": 166,
+            "stake_weight_u16": 1094,
+            "uid": 65
+          },
+          {
+            "direct_alpha_stake_rao": "19097465745622",
+            "direct_root_tao_stake_rao": "1233810013",
+            "hotkey_ss58": "5DCQd5vksHiBbShG5h8Y7NX3VebyHRGQGedX1Tmn8oFhDs19",
+            "stake_weight_share_bps": 122,
+            "stake_weight_u16": 803,
+            "uid": 221
+          }
+        ]
+      },
+      {
+        "active_stake_validators": 14,
+        "gini_e6": 692640,
+        "hhi_bps": 2363,
+        "hhi_e6": 236371,
+        "hhi_regime": "MODERATELY_CONCENTRATED",
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "nakamoto_33": 1,
+        "nakamoto_50": 2,
+        "nakamoto_kappa": 2,
+        "name": "Gradients",
+        "netuid": 56,
+        "risk_score": 58,
+        "risk_tier": "HIGH",
+        "stake_weight_sum_u16": 65529,
+        "subnet_tao_pool_rao": "47028015757723",
+        "subnet_tao_pool_tao": 47028.0,
+        "tempo_blocks": 360,
+        "top1_drain_onchain_rao": "0",
+        "top1_drain_strict_rao": "0",
+        "top1_share_bps": 4018,
+        "top3_share_bps": 7360,
+        "top5_share_bps": 9072,
+        "top_validators": [
+          {
+            "direct_alpha_stake_rao": "682351465599446",
+            "direct_root_tao_stake_rao": "8",
+            "hotkey_ss58": "5Et6iAXpq7n6X1QSEHbup5iwfcrotY4sCJaeju9SnZLc2Nov",
+            "stake_weight_share_bps": 4018,
+            "stake_weight_u16": 26332,
+            "uid": 190
+          },
+          {
+            "direct_alpha_stake_rao": "17277389616",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5FLoWCDovMPeH3Gv4syQSZ8TuKcMv6N27g8diDU8zJSeRv8m",
+            "stake_weight_share_bps": 1983,
+            "stake_weight_u16": 12997,
+            "uid": 119
+          },
+          {
+            "direct_alpha_stake_rao": "4690948725730",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5F1WguMHpJwQjkt9miQ2agcGi68EetSGVddSEYSiKskK66En",
+            "stake_weight_share_bps": 1358,
+            "stake_weight_u16": 8903,
+            "uid": 36
+          },
+          {
+            "direct_alpha_stake_rao": "107552570920307",
+            "direct_root_tao_stake_rao": "961931811967101",
+            "hotkey_ss58": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+            "stake_weight_share_bps": 976,
+            "stake_weight_u16": 6399,
+            "uid": 101
+          },
+          {
+            "direct_alpha_stake_rao": "2354266864297",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5CFmemZFxKyWoM4j7KkBoagbEQV1PYZXPrtXtvn9iSktGvTD",
+            "stake_weight_share_bps": 735,
+            "stake_weight_u16": 4819,
+            "uid": 244
+          },
+          {
+            "direct_alpha_stake_rao": "1720263421124",
+            "direct_root_tao_stake_rao": "44627281",
+            "hotkey_ss58": "5GU4Xkd3dCGTU3s8VLcHGc5wsD5M8XyxDca5yDQhYm1mVXFu",
+            "stake_weight_share_bps": 370,
+            "stake_weight_u16": 2429,
+            "uid": 38
+          },
+          {
+            "direct_alpha_stake_rao": "19523104228855",
+            "direct_root_tao_stake_rao": "104904219399297",
+            "hotkey_ss58": "5GP7c3fFazW9GXK8Up3qgu2DJBk8inu4aK9TZy3RuoSWVCMi",
+            "stake_weight_share_bps": 179,
+            "stake_weight_u16": 1173,
+            "uid": 146
+          },
+          {
+            "direct_alpha_stake_rao": "38881485058517",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5GWksn9hpS3LWSSn6mzAqQwQtjyBQqXwK1Lq9ghK4Z84Ds56",
+            "stake_weight_share_bps": 177,
+            "stake_weight_u16": 1164,
+            "uid": 7
+          }
+        ]
+      },
+      {
+        "active_stake_validators": 20,
+        "gini_e6": 778133,
+        "hhi_bps": 2183,
+        "hhi_e6": 218321,
+        "hhi_regime": "MODERATELY_CONCENTRATED",
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "nakamoto_33": 2,
+        "nakamoto_50": 2,
+        "nakamoto_kappa": 2,
+        "name": "Chutes",
+        "netuid": 64,
+        "risk_score": 55,
+        "risk_tier": "HIGH",
+        "stake_weight_sum_u16": 65524,
+        "subnet_tao_pool_rao": "181049214552400",
+        "subnet_tao_pool_tao": 181049.2,
+        "tempo_blocks": 360,
+        "top1_drain_onchain_rao": "0",
+        "top1_drain_strict_rao": "0",
+        "top1_share_bps": 2799,
+        "top3_share_bps": 7786,
+        "top5_share_bps": 9527,
+        "top_validators": [
+          {
+            "direct_alpha_stake_rao": "397549201826234",
+            "direct_root_tao_stake_rao": "44342185462",
+            "hotkey_ss58": "5DU1dvXbvjVRs5omKrbZzLNB6ZL9uNnzQrS1H8MFcSdFS7ww",
+            "stake_weight_share_bps": 2799,
+            "stake_weight_u16": 18343,
+            "uid": 1
+          },
+          {
+            "direct_alpha_stake_rao": "251387146767418",
+            "direct_root_tao_stake_rao": "961931811967101",
+            "hotkey_ss58": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+            "stake_weight_share_bps": 2504,
+            "stake_weight_u16": 16408,
+            "uid": 252
+          },
+          {
+            "direct_alpha_stake_rao": "798976727445186",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5CS3g6nVJM6ouns8n9buN9CzFf2C1YDHVcVGRcxoirKs2xbV",
+            "stake_weight_share_bps": 2483,
+            "stake_weight_u16": 16272,
+            "uid": 59
+          },
+          {
+            "direct_alpha_stake_rao": "25508507923440",
+            "direct_root_tao_stake_rao": "4157412595",
+            "hotkey_ss58": "5CAAxTpdKUAkQ28aYAPABGXxSGpAkQ6u8jQPwmg5mMaKpQ1C",
+            "stake_weight_share_bps": 937,
+            "stake_weight_u16": 6143,
+            "uid": 46
+          },
+          {
+            "direct_alpha_stake_rao": "1462898728024",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5GRbxcRk3x7DqTsyi9ucGVsF43hrSLM7CXmiSWjr7UeKCdXc",
+            "stake_weight_share_bps": 802,
+            "stake_weight_u16": 5259,
+            "uid": 61
+          },
+          {
+            "direct_alpha_stake_rao": "26825471353975",
+            "direct_root_tao_stake_rao": "17373356713",
+            "hotkey_ss58": "5HTn5NcpCMabvHysyESrNirifM4GQqQJSnBT64kM7qCBas64",
+            "stake_weight_share_bps": 129,
+            "stake_weight_u16": 846,
+            "uid": 71
+          },
+          {
+            "direct_alpha_stake_rao": "14889313174967",
+            "direct_root_tao_stake_rao": "104904219399297",
+            "hotkey_ss58": "5GP7c3fFazW9GXK8Up3qgu2DJBk8inu4aK9TZy3RuoSWVCMi",
+            "stake_weight_share_bps": 93,
+            "stake_weight_u16": 611,
+            "uid": 225
+          },
+          {
+            "direct_alpha_stake_rao": "105524436",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5DCM61YYX8kJoFaCytd8Cq9zncz2fvUQ3Xkht8ZfuMiWSL64",
+            "stake_weight_share_bps": 60,
+            "stake_weight_u16": 396,
+            "uid": 147
+          }
+        ]
+      },
+      {
+        "active_stake_validators": 14,
+        "gini_e6": 648484,
+        "hhi_bps": 1867,
+        "hhi_e6": 186745,
+        "hhi_regime": "MODERATELY_CONCENTRATED",
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "nakamoto_33": 2,
+        "nakamoto_50": 2,
+        "nakamoto_kappa": 2,
+        "name": "Autonomy",
+        "netuid": 44,
+        "risk_score": 50,
+        "risk_tier": "HIGH",
+        "stake_weight_sum_u16": 65527,
+        "subnet_tao_pool_rao": "55893592952814",
+        "subnet_tao_pool_tao": 55893.6,
+        "tempo_blocks": 360,
+        "top1_drain_onchain_rao": "0",
+        "top1_drain_strict_rao": "0",
+        "top1_share_bps": 2726,
+        "top3_share_bps": 6859,
+        "top5_share_bps": 8796,
+        "top_validators": [
+          {
+            "direct_alpha_stake_rao": "97151822829678",
+            "direct_root_tao_stake_rao": "161286512",
+            "hotkey_ss58": "5DFwFpurRFaT5VtjdsATUnRakGhvUdgCghF61457QbWdsnJp",
+            "stake_weight_share_bps": 2726,
+            "stake_weight_u16": 17869,
+            "uid": 156
+          },
+          {
+            "direct_alpha_stake_rao": "136261965512753",
+            "direct_root_tao_stake_rao": "54898177902834",
+            "hotkey_ss58": "5G9hfkx9wGB1CLMT9WXkpHSAiYzjZb5o1Boyq4KAdDhjwrc5",
+            "stake_weight_share_bps": 2330,
+            "stake_weight_u16": 15273,
+            "uid": 184
+          },
+          {
+            "direct_alpha_stake_rao": "438702196876721",
+            "direct_root_tao_stake_rao": "961931811967101",
+            "hotkey_ss58": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+            "stake_weight_share_bps": 1801,
+            "stake_weight_u16": 11806,
+            "uid": 65
+          },
+          {
+            "direct_alpha_stake_rao": "27774231012040",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5GWUX4i7dn6HjevxL9k1Gyezy4hb7pTTEgnbT5rpeabKDQy5",
+            "stake_weight_share_bps": 1299,
+            "stake_weight_u16": 8516,
+            "uid": 89
+          },
+          {
+            "direct_alpha_stake_rao": "4589316662120",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5CJQ7NPaVifP2dops1f9Y9peWT124sbyg4eH6AKzsjJqmKis",
+            "stake_weight_share_bps": 636,
+            "stake_weight_u16": 4174,
+            "uid": 112
+          },
+          {
+            "direct_alpha_stake_rao": "26334933568862",
+            "direct_root_tao_stake_rao": "135084080691356",
+            "hotkey_ss58": "5Ggasr6fQqKZXuovBTT44GvhuoFpxBsXGPY3AUtFr9mWxGTV",
+            "stake_weight_share_bps": 514,
+            "stake_weight_u16": 3371,
+            "uid": 244
+          },
+          {
+            "direct_alpha_stake_rao": "86830426786328",
+            "direct_root_tao_stake_rao": "104904219399297",
+            "hotkey_ss58": "5GP7c3fFazW9GXK8Up3qgu2DJBk8inu4aK9TZy3RuoSWVCMi",
+            "stake_weight_share_bps": 319,
+            "stake_weight_u16": 2092,
+            "uid": 56
+          },
+          {
+            "direct_alpha_stake_rao": "92473767181386",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5FsREvyUXSZWYRqVyQLDdpYmZZPnkhZyW6HjooozKP1nQkwu",
+            "stake_weight_share_bps": 312,
+            "stake_weight_u16": 2045,
+            "uid": 6
+          }
+        ]
+      },
+      {
+        "active_stake_validators": 10,
+        "gini_e6": 506671,
+        "hhi_bps": 1861,
+        "hhi_e6": 186162,
+        "hhi_regime": "MODERATELY_CONCENTRATED",
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "nakamoto_33": 2,
+        "nakamoto_50": 3,
+        "nakamoto_kappa": 3,
+        "name": "RedTeam",
+        "netuid": 61,
+        "risk_score": 41,
+        "risk_tier": "MODERATE",
+        "stake_weight_sum_u16": 65530,
+        "subnet_tao_pool_rao": "8825986347510",
+        "subnet_tao_pool_tao": 8826.0,
+        "tempo_blocks": 360,
+        "top1_drain_onchain_rao": "0",
+        "top1_drain_strict_rao": "0",
+        "top1_share_bps": 2650,
+        "top3_share_bps": 6472,
+        "top5_share_bps": 9007,
+        "top_validators": [
+          {
+            "direct_alpha_stake_rao": "59856808415",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5Ft6tUwenn6oeRdBHN4c8NbqBSvCnew2FJqdSQBhC4oWSL61",
+            "stake_weight_share_bps": 2650,
+            "stake_weight_u16": 17372,
+            "uid": 161
+          },
+          {
+            "direct_alpha_stake_rao": "23030509991987",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5GH3mzBhHtiaG36gxu33UEozGW5yHPbtPTGKqJYz3hEVdWDz",
+            "stake_weight_share_bps": 1934,
+            "stake_weight_u16": 12678,
+            "uid": 74
+          },
+          {
+            "direct_alpha_stake_rao": "422838889083060",
+            "direct_root_tao_stake_rao": "961931811967101",
+            "hotkey_ss58": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+            "stake_weight_share_bps": 1886,
+            "stake_weight_u16": 12364,
+            "uid": 67
+          },
+          {
+            "direct_alpha_stake_rao": "131910816254618",
+            "direct_root_tao_stake_rao": "54898177902834",
+            "hotkey_ss58": "5G9hfkx9wGB1CLMT9WXkpHSAiYzjZb5o1Boyq4KAdDhjwrc5",
+            "stake_weight_share_bps": 1853,
+            "stake_weight_u16": 12143,
+            "uid": 217
+          },
+          {
+            "direct_alpha_stake_rao": "388330103504",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5HK53Q3Foo3ypCEXEBJqGzDcW5DTjp2jcPsDqVQCyCV2Hhww",
+            "stake_weight_share_bps": 681,
+            "stake_weight_u16": 4467,
+            "uid": 198
+          },
+          {
+            "direct_alpha_stake_rao": "656986437429",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5CAu5z6ForwyuC1KwFvpaawvhHMory7CdM6e1Y6dEx3TL6HT",
+            "stake_weight_share_bps": 546,
+            "stake_weight_u16": 3579,
+            "uid": 183
+          },
+          {
+            "direct_alpha_stake_rao": "20427605782060",
+            "direct_root_tao_stake_rao": "0",
+            "hotkey_ss58": "5ECKL59gbSMghFSYqsBJEQ2HGa3zCm56A2mRX46yGxBv7s61",
+            "stake_weight_share_bps": 272,
+            "stake_weight_u16": 1785,
+            "uid": 5
+          },
+          {
+            "direct_alpha_stake_rao": "941746271208917",
+            "direct_root_tao_stake_rao": "1",
+            "hotkey_ss58": "5ECEsYL82fbXx9KfTZy7G2KXSurnScciJyAVMHZjekc8jUbn",
+            "stake_weight_share_bps": 90,
+            "stake_weight_u16": 594,
+            "uid": 254
+          }
+        ]
+      }
+    ],
+    "system_chain": "Bittensor",
+    "tao_weight_bps": 1800,
+    "tao_weight_u64": "3320413933267719290",
+    "testnet_crosscheck": {
+      "block_hash": "0xc8a0406ae2c1f6e8d6b2a634b3be07f1cdbd80d3f1100ab0e4a742cb87d60b25",
+      "block_hex": "0x8556ed",
+      "block_number": 8738541,
+      "finalized_head_hash": "0xb9fdcf2a5b59dc2f63b4437d0c76841c78e1e6969d2cd96aded84fc18d83b543",
+      "peers": 23,
+      "rpc_endpoint": "https://test.finney.opentensor.ai:443",
+      "spec_name": "node-subtensor",
+      "spec_version": 602,
+      "system_chain": "Bittensor",
+      "total_networks": 784,
+      "total_networks_storage_key": "0x658faa385070e074c85bf6b568cf05555f3bb7bcd0a076a48abf8c256d221721"
+    },
+    "total_networks": 144,
+    "total_networks_storage_key": "0x658faa385070e074c85bf6b568cf05555f3bb7bcd0a076a48abf8c256d221721"
+  },
+  "honest_scope_disclosure": {
+    "fabricated_tx_hashes": 0,
+    "faucet_prerequisite": "Claim free testTAO from official Bittensor Discord #testnet-faucet before executing btcli subnet create.",
+    "live_finney_census_block": 9800186,
+    "live_mainnet_tao_claimed": false,
+    "live_testnet_netuid_registered": false,
+    "local_tcp_multiprocess_verified": true,
+    "note": "All Finney subnet hyperparams, StakeWeight vectors, validator SS58 hotkeys, and liquidity pools were read directly via read-only HTTPS JSON-RPC at Block #9,800,186, with Testnet RPC cross-checks at Blocks #8,737,217 and #8,738,541. Local multi-process localhost TCP Axon/Dendrite PoI verification is directly verified. No on-chain extrinsics were broadcast, live_testnet_netuid_registered=false, live_mainnet_tao_claimed=false, and fabricated_tx_hashes=0.",
+    "read_only_rpc_audit": true,
+    "testnet_crosscheck_blocks": [
+      8737217,
+      8738541
+    ]
+  },
+  "license": "MIT",
+  "pins": {
+    "deck_pdf_sha256": "4d72e981347eb51d1b097e81d43e0b7c8e7ef2c79b4b663c26909274d11fe261",
+    "figure_png_sha256": "b1e7c4a591095147ac90ee1c75262b692c9644cb629e42d2f346acc59fb48a5f",
+    "finney_snapshot_sha256": "0bfb52dd8dab22f5ddf255eca36dc98b6d995939c22c69b61852e587214f102f",
+    "license_sha256": "4955bfca05c1d5a41ac0aa44b0b488bf29a5e938b709e2c3e9bab55d02edb0c2",
+    "sarif_v210_sha256": "fa4123b21482dde1ffbfd2b5a83180337c0fdea6556d462a44b87d641ebccc1d",
+    "testnet_rpc_receipt_sha256": "590b4a73223b9b100278c6f0549b969060668ee32188e91860ef345a30f82581",
+    "v2_report_sha256": "d0b8a79b66578a0d5e829050d0b99196a84fbe69060943851ee30ba0ee94eb4b"
+  },
+  "project": "VeriSubnet V2.3",
+  "sarif": {
+    "findings": [
+      {
+        "fingerprint": "07133d35fcfbcb81eeb1f7bd95e4440d490351bb710cc379a80227e1eb3e3479",
+        "gini_e6": 812255,
+        "hhi_bps": 5916,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "error",
+        "message": "SN1 (Apex) has Nakamoto-50=1 (Top-1=75.76%, HHI=5916 bps, Gini=0.8123): single validator exceeds 50% StakeWeight majority.",
+        "nakamoto_50": 1,
+        "netuid": 1,
+        "risk_tier": "CRITICAL",
+        "ruleId": "VS-YUMA-001",
+        "severity": "CRITICAL",
+        "subnet_name": "Apex",
+        "top1_share_bps": 7576,
+        "top3_share_bps": 9403
+      },
+      {
+        "fingerprint": "93bd8d0c96563df9191b3322f2c4fc88588d9e4483abc8b9b526b5aff38b2dbd",
+        "gini_e6": 812255,
+        "hhi_bps": 5916,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "warning",
+        "message": "SN1 (Apex) Top-3 validators jointly control 94.03% of StakeWeight (>= 85.00% coalition threshold).",
+        "nakamoto_50": 1,
+        "netuid": 1,
+        "risk_tier": "CRITICAL",
+        "ruleId": "VS-YUMA-003",
+        "severity": "HIGH",
+        "subnet_name": "Apex",
+        "top1_share_bps": 7576,
+        "top3_share_bps": 9403
+      },
+      {
+        "fingerprint": "cb09ab903e12050db39345c2fd1056a60f95ccce54cdfb5a7250da11ff7cc07f",
+        "gini_e6": 812255,
+        "hhi_bps": 5916,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "warning",
+        "message": "SN1 (Apex) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% (8 clipped cells) under strict KAPPA=32768.",
+        "nakamoto_50": 1,
+        "netuid": 1,
+        "risk_tier": "CRITICAL",
+        "ruleId": "VS-YUMA-004",
+        "severity": "MODERATE",
+        "subnet_name": "Apex",
+        "top1_share_bps": 7576,
+        "top3_share_bps": 9403
+      },
+      {
+        "fingerprint": "af2a61cd5aaab8914a095d626edaa53b0768fa0e7a8527e59111012a50cdf54a",
+        "gini_e6": 665791,
+        "hhi_bps": 9982,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "error",
+        "message": "SN3 (Teutonic) has Nakamoto-50=1 (Top-1=99.90%, HHI=9982 bps, Gini=0.6658): single validator exceeds 50% StakeWeight majority.",
+        "nakamoto_50": 1,
+        "netuid": 3,
+        "risk_tier": "CRITICAL",
+        "ruleId": "VS-YUMA-001",
+        "severity": "CRITICAL",
+        "subnet_name": "Teutonic",
+        "top1_share_bps": 9990,
+        "top3_share_bps": 10000
+      },
+      {
+        "fingerprint": "d7c281e7ddce9fcc558dfe5df0974f82a273011606b5664dc3d23b236ada60cb",
+        "gini_e6": 665791,
+        "hhi_bps": 9982,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "warning",
+        "message": "SN3 (Teutonic) Top-3 validators jointly control 100.00% of StakeWeight (>= 85.00% coalition threshold).",
+        "nakamoto_50": 1,
+        "netuid": 3,
+        "risk_tier": "CRITICAL",
+        "ruleId": "VS-YUMA-003",
+        "severity": "HIGH",
+        "subnet_name": "Teutonic",
+        "top1_share_bps": 9990,
+        "top3_share_bps": 10000
+      },
+      {
+        "fingerprint": "66c85041284fbbb39c59e73130f1727e702656499f92dd7c41a528d7f4f08f18",
+        "gini_e6": 665791,
+        "hhi_bps": 9982,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "warning",
+        "message": "SN3 (Teutonic) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% (8 clipped cells) under strict KAPPA=32768.",
+        "nakamoto_50": 1,
+        "netuid": 3,
+        "risk_tier": "CRITICAL",
+        "ruleId": "VS-YUMA-004",
+        "severity": "MODERATE",
+        "subnet_name": "Teutonic",
+        "top1_share_bps": 9990,
+        "top3_share_bps": 10000
+      },
+      {
+        "fingerprint": "7dbbd7eba8654d8982108888a33facd20a4705fd9e3ec17068071c99cbd80cd2",
+        "gini_e6": 800211,
+        "hhi_bps": 3353,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "error",
+        "message": "SN4 (Targon) has Nakamoto-50=1 (Top-1=50.51%, HHI=3353 bps, Gini=0.8002): single validator exceeds 50% StakeWeight majority.",
+        "nakamoto_50": 1,
+        "netuid": 4,
+        "risk_tier": "CRITICAL",
+        "ruleId": "VS-YUMA-001",
+        "severity": "CRITICAL",
+        "subnet_name": "Targon",
+        "top1_share_bps": 5051,
+        "top3_share_bps": 8947
+      },
+      {
+        "fingerprint": "f3806e511dc8c30870603e293b17d9f089bc7421109fb42baf69a4aba7d3e52b",
+        "gini_e6": 800211,
+        "hhi_bps": 3353,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "warning",
+        "message": "SN4 (Targon) Top-3 validators jointly control 89.47% of StakeWeight (>= 85.00% coalition threshold).",
+        "nakamoto_50": 1,
+        "netuid": 4,
+        "risk_tier": "CRITICAL",
+        "ruleId": "VS-YUMA-003",
+        "severity": "HIGH",
+        "subnet_name": "Targon",
+        "top1_share_bps": 5051,
+        "top3_share_bps": 8947
+      },
+      {
+        "fingerprint": "a7f97e70b63a1a6025ddf096fbded5c1893df6ff39003fec4b688f09a48baa33",
+        "gini_e6": 800211,
+        "hhi_bps": 3353,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "warning",
+        "message": "SN4 (Targon) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% (8 clipped cells) under strict KAPPA=32768.",
+        "nakamoto_50": 1,
+        "netuid": 4,
+        "risk_tier": "CRITICAL",
+        "ruleId": "VS-YUMA-004",
+        "severity": "MODERATE",
+        "subnet_name": "Targon",
+        "top1_share_bps": 5051,
+        "top3_share_bps": 8947
+      },
+      {
+        "fingerprint": "c4ad80b8c0f2512ab4db06834d69595c667f7962ae360872f4641ba071676e6c",
+        "gini_e6": 738239,
+        "hhi_bps": 5620,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "error",
+        "message": "SN5 (Hone) has Nakamoto-50=1 (Top-1=73.89%, HHI=5620 bps, Gini=0.7382): single validator exceeds 50% StakeWeight majority.",
+        "nakamoto_50": 1,
+        "netuid": 5,
+        "risk_tier": "CRITICAL",
+        "ruleId": "VS-YUMA-001",
+        "severity": "CRITICAL",
+        "subnet_name": "Hone",
+        "top1_share_bps": 7389,
+        "top3_share_bps": 9044
+      },
+      {
+        "fingerprint": "b63779e3b2f06bad1080b0f1c60b0f2d8a6ba110a7fdbd51b981fdcfe4c155c1",
+        "gini_e6": 738239,
+        "hhi_bps": 5620,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "warning",
+        "message": "SN5 (Hone) Top-3 validators jointly control 90.44% of StakeWeight (>= 85.00% coalition threshold).",
+        "nakamoto_50": 1,
+        "netuid": 5,
+        "risk_tier": "CRITICAL",
+        "ruleId": "VS-YUMA-003",
+        "severity": "HIGH",
+        "subnet_name": "Hone",
+        "top1_share_bps": 7389,
+        "top3_share_bps": 9044
+      },
+      {
+        "fingerprint": "248c3271cbd9db81d1798cb92068d8560e6fdfa2befd1ef69e55e04f98efbdea",
+        "gini_e6": 738239,
+        "hhi_bps": 5620,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "warning",
+        "message": "SN5 (Hone) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% (8 clipped cells) under strict KAPPA=32768.",
+        "nakamoto_50": 1,
+        "netuid": 5,
+        "risk_tier": "CRITICAL",
+        "ruleId": "VS-YUMA-004",
+        "severity": "MODERATE",
+        "subnet_name": "Hone",
+        "top1_share_bps": 7389,
+        "top3_share_bps": 9044
+      },
+      {
+        "fingerprint": "7e50634bb441168b9044e819548fb17d3a40ebb234e2d08d2447cf6dc3f51b79",
+        "gini_e6": 763841,
+        "hhi_bps": 3142,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "error",
+        "message": "SN8 (Vanta) has Nakamoto-50=2 and HHI=3142 bps (Top-1=45.97%, Top-3=86.80%): duopoly or highly concentrated StakeWeight.",
+        "nakamoto_50": 2,
+        "netuid": 8,
+        "risk_tier": "HIGH",
+        "ruleId": "VS-YUMA-002",
+        "severity": "HIGH",
+        "subnet_name": "Vanta",
+        "top1_share_bps": 4597,
+        "top3_share_bps": 8680
+      },
+      {
+        "fingerprint": "051e3a1cae9676eb78c6062adca102c9c0ad002ab77217e62e100ee98a9ce23d",
+        "gini_e6": 763841,
+        "hhi_bps": 3142,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "warning",
+        "message": "SN8 (Vanta) Top-3 validators jointly control 86.80% of StakeWeight (>= 85.00% coalition threshold).",
+        "nakamoto_50": 2,
+        "netuid": 8,
+        "risk_tier": "HIGH",
+        "ruleId": "VS-YUMA-003",
+        "severity": "HIGH",
+        "subnet_name": "Vanta",
+        "top1_share_bps": 4597,
+        "top3_share_bps": 8680
+      },
+      {
+        "fingerprint": "06bc77a9f71a377bc5df34fbf162ae495117a9e1522e85f603d5331a0e1e736b",
+        "gini_e6": 763841,
+        "hhi_bps": 3142,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "warning",
+        "message": "SN8 (Vanta) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% (8 clipped cells) under strict KAPPA=32768.",
+        "nakamoto_50": 2,
+        "netuid": 8,
+        "risk_tier": "HIGH",
+        "ruleId": "VS-YUMA-004",
+        "severity": "MODERATE",
+        "subnet_name": "Vanta",
+        "top1_share_bps": 4597,
+        "top3_share_bps": 8680
+      },
+      {
+        "fingerprint": "788e6204924ffdb61ba2e5c7c29908b8a369f59bbb0cf6889153d29b9b63bdfa",
+        "gini_e6": 751483,
+        "hhi_bps": 3275,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "error",
+        "message": "SN9 (iota) has Nakamoto-50=2 and HHI=3275 bps (Top-1=45.12%, Top-3=87.26%): duopoly or highly concentrated StakeWeight.",
+        "nakamoto_50": 2,
+        "netuid": 9,
+        "risk_tier": "HIGH",
+        "ruleId": "VS-YUMA-002",
+        "severity": "HIGH",
+        "subnet_name": "iota",
+        "top1_share_bps": 4512,
+        "top3_share_bps": 8726
+      },
+      {
+        "fingerprint": "acde7ba9648e66532d4aac2474b5a3635086548f8b0bc113483c84fd33e7b027",
+        "gini_e6": 751483,
+        "hhi_bps": 3275,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "warning",
+        "message": "SN9 (iota) Top-3 validators jointly control 87.26% of StakeWeight (>= 85.00% coalition threshold).",
+        "nakamoto_50": 2,
+        "netuid": 9,
+        "risk_tier": "HIGH",
+        "ruleId": "VS-YUMA-003",
+        "severity": "HIGH",
+        "subnet_name": "iota",
+        "top1_share_bps": 4512,
+        "top3_share_bps": 8726
+      },
+      {
+        "fingerprint": "6f8fb3a3b8de989e7a9395c582d946e96cd5e283df2d08144d90ae7812966edf",
+        "gini_e6": 751483,
+        "hhi_bps": 3275,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "warning",
+        "message": "SN9 (iota) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% (8 clipped cells) under strict KAPPA=32768.",
+        "nakamoto_50": 2,
+        "netuid": 9,
+        "risk_tier": "HIGH",
+        "ruleId": "VS-YUMA-004",
+        "severity": "MODERATE",
+        "subnet_name": "iota",
+        "top1_share_bps": 4512,
+        "top3_share_bps": 8726
+      },
+      {
+        "fingerprint": "b3b214099760d76c7422bc7c9cdd07d7d419a952659e9fce571374a3ba873e1b",
+        "gini_e6": 556621,
+        "hhi_bps": 3334,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "error",
+        "message": "SN13 (Data Universe) has Nakamoto-50=1 (Top-1=53.93%, HHI=3334 bps, Gini=0.5566): single validator exceeds 50% StakeWeight majority.",
+        "nakamoto_50": 1,
+        "netuid": 13,
+        "risk_tier": "CRITICAL",
+        "ruleId": "VS-YUMA-001",
+        "severity": "CRITICAL",
+        "subnet_name": "Data Universe",
+        "top1_share_bps": 5393,
+        "top3_share_bps": 7711
+      },
+      {
+        "fingerprint": "d8d30e0f05b1c787a3fea2b4f577343a2100aa94324dc88b56f5ef1aedc7128c",
+        "gini_e6": 556621,
+        "hhi_bps": 3334,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "warning",
+        "message": "SN13 (Data Universe) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% (8 clipped cells) under strict KAPPA=32768.",
+        "nakamoto_50": 1,
+        "netuid": 13,
+        "risk_tier": "CRITICAL",
+        "ruleId": "VS-YUMA-004",
+        "severity": "MODERATE",
+        "subnet_name": "Data Universe",
+        "top1_share_bps": 5393,
+        "top3_share_bps": 7711
+      },
+      {
+        "fingerprint": "09e0d126b88a3c1384747926aa4e7545ea1ada8d5246254bd3cd9182553997b4",
+        "gini_e6": 677686,
+        "hhi_bps": 5773,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "error",
+        "message": "SN18 (Zeus) has Nakamoto-50=1 (Top-1=74.42%, HHI=5773 bps, Gini=0.6777): single validator exceeds 50% StakeWeight majority.",
+        "nakamoto_50": 1,
+        "netuid": 18,
+        "risk_tier": "CRITICAL",
+        "ruleId": "VS-YUMA-001",
+        "severity": "CRITICAL",
+        "subnet_name": "Zeus",
+        "top1_share_bps": 7442,
+        "top3_share_bps": 9345
+      },
+      {
+        "fingerprint": "6eacf3db3232f193b063c8e6c0c77ce96c6c7b81c557afe0e825f53d777abca5",
+        "gini_e6": 677686,
+        "hhi_bps": 5773,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "warning",
+        "message": "SN18 (Zeus) Top-3 validators jointly control 93.45% of StakeWeight (>= 85.00% coalition threshold).",
+        "nakamoto_50": 1,
+        "netuid": 18,
+        "risk_tier": "CRITICAL",
+        "ruleId": "VS-YUMA-003",
+        "severity": "HIGH",
+        "subnet_name": "Zeus",
+        "top1_share_bps": 7442,
+        "top3_share_bps": 9345
+      },
+      {
+        "fingerprint": "c00ea8a6c29a4f6dd92ca152c084a4aa0f3d5135f1d1b62170740f4e918a0101",
+        "gini_e6": 677686,
+        "hhi_bps": 5773,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "warning",
+        "message": "SN18 (Zeus) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% (8 clipped cells) under strict KAPPA=32768.",
+        "nakamoto_50": 1,
+        "netuid": 18,
+        "risk_tier": "CRITICAL",
+        "ruleId": "VS-YUMA-004",
+        "severity": "MODERATE",
+        "subnet_name": "Zeus",
+        "top1_share_bps": 7442,
+        "top3_share_bps": 9345
+      },
+      {
+        "fingerprint": "895a100fe0c6664f92201c253626d61afef77773cc3f9bd973e80e8ce5335e54",
+        "gini_e6": 727065,
+        "hhi_bps": 2740,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "error",
+        "message": "SN19 (blockmachine) has Nakamoto-50=2 and HHI=2740 bps (Top-1=44.57%, Top-3=77.76%): duopoly or highly concentrated StakeWeight.",
+        "nakamoto_50": 2,
+        "netuid": 19,
+        "risk_tier": "HIGH",
+        "ruleId": "VS-YUMA-002",
+        "severity": "HIGH",
+        "subnet_name": "blockmachine",
+        "top1_share_bps": 4457,
+        "top3_share_bps": 7776
+      },
+      {
+        "fingerprint": "75a61a12e0a5e8d23169f3eee827a54f663a9b25b4f114d3fb2da27faa97656d",
+        "gini_e6": 727065,
+        "hhi_bps": 2740,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "warning",
+        "message": "SN19 (blockmachine) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% (8 clipped cells) under strict KAPPA=32768.",
+        "nakamoto_50": 2,
+        "netuid": 19,
+        "risk_tier": "HIGH",
+        "ruleId": "VS-YUMA-004",
+        "severity": "MODERATE",
+        "subnet_name": "blockmachine",
+        "top1_share_bps": 4457,
+        "top3_share_bps": 7776
+      },
+      {
+        "fingerprint": "a6e542375852e722571b7c4c9c57c554918231ffb4f300e98453c65dac4dc2be",
+        "gini_e6": 932727,
+        "hhi_bps": 3865,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "error",
+        "message": "SN21 (AdTAO) has Nakamoto-50=1 (Top-1=53.24%, HHI=3865 bps, Gini=0.9327): single validator exceeds 50% StakeWeight majority.",
+        "nakamoto_50": 1,
+        "netuid": 21,
+        "risk_tier": "CRITICAL",
+        "ruleId": "VS-YUMA-001",
+        "severity": "CRITICAL",
+        "subnet_name": "AdTAO",
+        "top1_share_bps": 5324,
+        "top3_share_bps": 8964
+      },
+      {
+        "fingerprint": "4a16408fc81e2bcff5f7e2d739148c31cc535f528184488e5b81f364eb01cdef",
+        "gini_e6": 932727,
+        "hhi_bps": 3865,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "warning",
+        "message": "SN21 (AdTAO) Top-3 validators jointly control 89.64% of StakeWeight (>= 85.00% coalition threshold).",
+        "nakamoto_50": 1,
+        "netuid": 21,
+        "risk_tier": "CRITICAL",
+        "ruleId": "VS-YUMA-003",
+        "severity": "HIGH",
+        "subnet_name": "AdTAO",
+        "top1_share_bps": 5324,
+        "top3_share_bps": 8964
+      },
+      {
+        "fingerprint": "89f56489ce0f4b3a17098b717615341ea49f459cd2ae7f69ab70cc5c31225542",
+        "gini_e6": 932727,
+        "hhi_bps": 3865,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "warning",
+        "message": "SN21 (AdTAO) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% (8 clipped cells) under strict KAPPA=32768.",
+        "nakamoto_50": 1,
+        "netuid": 21,
+        "risk_tier": "CRITICAL",
+        "ruleId": "VS-YUMA-004",
+        "severity": "MODERATE",
+        "subnet_name": "AdTAO",
+        "top1_share_bps": 5324,
+        "top3_share_bps": 8964
+      },
+      {
+        "fingerprint": "f51b0ce225a5b361f4b92d4a674a9631600fc9c90add241ae7567217f600ab10",
+        "gini_e6": 818108,
+        "hhi_bps": 8352,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "error",
+        "message": "SN34 (Yugos) has Nakamoto-50=1 (Top-1=91.17%, HHI=8352 bps, Gini=0.8181): single validator exceeds 50% StakeWeight majority.",
+        "nakamoto_50": 1,
+        "netuid": 34,
+        "risk_tier": "CRITICAL",
+        "ruleId": "VS-YUMA-001",
+        "severity": "CRITICAL",
+        "subnet_name": "Yugos",
+        "top1_share_bps": 9117,
+        "top3_share_bps": 9846
+      },
+      {
+        "fingerprint": "c4766aff9dbfbad2fe6143252ee7c1efc879bf2be44300b8c8d53b22a854ba5d",
+        "gini_e6": 818108,
+        "hhi_bps": 8352,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "warning",
+        "message": "SN34 (Yugos) Top-3 validators jointly control 98.46% of StakeWeight (>= 85.00% coalition threshold).",
+        "nakamoto_50": 1,
+        "netuid": 34,
+        "risk_tier": "CRITICAL",
+        "ruleId": "VS-YUMA-003",
+        "severity": "HIGH",
+        "subnet_name": "Yugos",
+        "top1_share_bps": 9117,
+        "top3_share_bps": 9846
+      },
+      {
+        "fingerprint": "caa4a911ed30bf6a7ef6dfd6f2c43ca8c26f3d0d3cb0ec1eecdbdfa4d958e49e",
+        "gini_e6": 818108,
+        "hhi_bps": 8352,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "warning",
+        "message": "SN34 (Yugos) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% (8 clipped cells) under strict KAPPA=32768.",
+        "nakamoto_50": 1,
+        "netuid": 34,
+        "risk_tier": "CRITICAL",
+        "ruleId": "VS-YUMA-004",
+        "severity": "MODERATE",
+        "subnet_name": "Yugos",
+        "top1_share_bps": 9117,
+        "top3_share_bps": 9846
+      },
+      {
+        "fingerprint": "971ec23374b87cbab657c26862522193d8f894f1357e292af706304f8810c01f",
+        "gini_e6": 648484,
+        "hhi_bps": 1867,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "error",
+        "message": "SN44 (Autonomy) has Nakamoto-50=2 and HHI=1867 bps (Top-1=27.26%, Top-3=68.59%): duopoly or highly concentrated StakeWeight.",
+        "nakamoto_50": 2,
+        "netuid": 44,
+        "risk_tier": "HIGH",
+        "ruleId": "VS-YUMA-002",
+        "severity": "HIGH",
+        "subnet_name": "Autonomy",
+        "top1_share_bps": 2726,
+        "top3_share_bps": 6859
+      },
+      {
+        "fingerprint": "419dbab661ab001e8d0b365188ccd3d8124054051ceaa24e9354da65d0789b3b",
+        "gini_e6": 648484,
+        "hhi_bps": 1867,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "warning",
+        "message": "SN44 (Autonomy) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% (8 clipped cells) under strict KAPPA=32768.",
+        "nakamoto_50": 2,
+        "netuid": 44,
+        "risk_tier": "HIGH",
+        "ruleId": "VS-YUMA-004",
+        "severity": "MODERATE",
+        "subnet_name": "Autonomy",
+        "top1_share_bps": 2726,
+        "top3_share_bps": 6859
+      },
+      {
+        "fingerprint": "bda3a9c93d7d67a1a17dae9aef4a493f4274fdc22d722731cd06817e991a7bf0",
+        "gini_e6": 762255,
+        "hhi_bps": 4869,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "error",
+        "message": "SN51 (lium.io) has Nakamoto-50=1 (Top-1=68.00%, HHI=4869 bps, Gini=0.7623): single validator exceeds 50% StakeWeight majority.",
+        "nakamoto_50": 1,
+        "netuid": 51,
+        "risk_tier": "CRITICAL",
+        "ruleId": "VS-YUMA-001",
+        "severity": "CRITICAL",
+        "subnet_name": "lium.io",
+        "top1_share_bps": 6800,
+        "top3_share_bps": 8746
+      },
+      {
+        "fingerprint": "8a25e7534aa65a49640bf1ac451f1aea4a59938a2424744b8177723943a69a68",
+        "gini_e6": 762255,
+        "hhi_bps": 4869,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "warning",
+        "message": "SN51 (lium.io) Top-3 validators jointly control 87.46% of StakeWeight (>= 85.00% coalition threshold).",
+        "nakamoto_50": 1,
+        "netuid": 51,
+        "risk_tier": "CRITICAL",
+        "ruleId": "VS-YUMA-003",
+        "severity": "HIGH",
+        "subnet_name": "lium.io",
+        "top1_share_bps": 6800,
+        "top3_share_bps": 8746
+      },
+      {
+        "fingerprint": "3fe926e47b921a0ee8a06a2e4aefddef77c60e50e726f8f2caf3ec84c9ad8d5b",
+        "gini_e6": 762255,
+        "hhi_bps": 4869,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "warning",
+        "message": "SN51 (lium.io) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% (8 clipped cells) under strict KAPPA=32768.",
+        "nakamoto_50": 1,
+        "netuid": 51,
+        "risk_tier": "CRITICAL",
+        "ruleId": "VS-YUMA-004",
+        "severity": "MODERATE",
+        "subnet_name": "lium.io",
+        "top1_share_bps": 6800,
+        "top3_share_bps": 8746
+      },
+      {
+        "fingerprint": "8f1ed7ef9f68f0c5ed3afc2ddcc7410ee344ef650cddd2a9c432b118d68816fd",
+        "gini_e6": 692640,
+        "hhi_bps": 2363,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "error",
+        "message": "SN56 (Gradients) has Nakamoto-50=2 and HHI=2363 bps (Top-1=40.18%, Top-3=73.60%): duopoly or highly concentrated StakeWeight.",
+        "nakamoto_50": 2,
+        "netuid": 56,
+        "risk_tier": "HIGH",
+        "ruleId": "VS-YUMA-002",
+        "severity": "HIGH",
+        "subnet_name": "Gradients",
+        "top1_share_bps": 4018,
+        "top3_share_bps": 7360
+      },
+      {
+        "fingerprint": "7ad2a943eaf7f04bd2857f34d8d83d7606b195b8f78a4c0ad46af85e9ab6754c",
+        "gini_e6": 692640,
+        "hhi_bps": 2363,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "warning",
+        "message": "SN56 (Gradients) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% (8 clipped cells) under strict KAPPA=32768.",
+        "nakamoto_50": 2,
+        "netuid": 56,
+        "risk_tier": "HIGH",
+        "ruleId": "VS-YUMA-004",
+        "severity": "MODERATE",
+        "subnet_name": "Gradients",
+        "top1_share_bps": 4018,
+        "top3_share_bps": 7360
+      },
+      {
+        "fingerprint": "cc0fed1909f44352049d4a1aa84e029525cdc570f785e1853a17720e05ba38ab",
+        "gini_e6": 506671,
+        "hhi_bps": 1861,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "warning",
+        "message": "SN61 (RedTeam) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% (8 clipped cells) under strict KAPPA=32768.",
+        "nakamoto_50": 3,
+        "netuid": 61,
+        "risk_tier": "MODERATE",
+        "ruleId": "VS-YUMA-004",
+        "severity": "MODERATE",
+        "subnet_name": "RedTeam",
+        "top1_share_bps": 2650,
+        "top3_share_bps": 6472
+      },
+      {
+        "fingerprint": "f27416001b6d8efa8b8fada33cf75bcc5d230edf285c1f1d5b6439f6ba10e57b",
+        "gini_e6": 778133,
+        "hhi_bps": 2183,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "error",
+        "message": "SN64 (Chutes) has Nakamoto-50=2 and HHI=2183 bps (Top-1=27.99%, Top-3=77.86%): duopoly or highly concentrated StakeWeight.",
+        "nakamoto_50": 2,
+        "netuid": 64,
+        "risk_tier": "HIGH",
+        "ruleId": "VS-YUMA-002",
+        "severity": "HIGH",
+        "subnet_name": "Chutes",
+        "top1_share_bps": 2799,
+        "top3_share_bps": 7786
+      },
+      {
+        "fingerprint": "d2bdab56d2013290ccff5bcede1dbb331ea90ddabc55400af93d31c7a60023d3",
+        "gini_e6": 778133,
+        "hhi_bps": 2183,
+        "kappa_50pct_boundary_gap": true,
+        "kappa_u16": 32767,
+        "level": "warning",
+        "message": "SN64 (Chutes) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% (8 clipped cells) under strict KAPPA=32768.",
+        "nakamoto_50": 2,
+        "netuid": 64,
+        "risk_tier": "HIGH",
+        "ruleId": "VS-YUMA-004",
+        "severity": "MODERATE",
+        "subnet_name": "Chutes",
+        "top1_share_bps": 2799,
+        "top3_share_bps": 7786
+      }
+    ],
+    "level_counts": {
+      "error": 15,
+      "warning": 26
+    },
+    "rule_counts": {
+      "VS-YUMA-001": 9,
+      "VS-YUMA-002": 6,
+      "VS-YUMA-003": 10,
+      "VS-YUMA-004": 16
+    },
+    "rules": [
+      {
+        "category": "YUMA_DECENTRALIZATION",
+        "help": "Diversify validator stake delegation below 50% per hotkey, enforce VeriSubnet Neural Proof-of-Inference (PoI), and enable Commit-Reveal v3 (CRv3).",
+        "id": "VS-YUMA-001",
+        "level": "error",
+        "name": "UnilateralMajorityCartelRisk",
+        "severity": "CRITICAL",
+        "short_description": "Single validator controls > 50% of on-chain StakeWeight (Nakamoto-50 == 1), enabling unilateral Yuma consensus capture."
+      },
+      {
+        "category": "YUMA_DECENTRALIZATION",
+        "help": "Expand active validator set and cap delegation concentration so Nakamoto-50 >= 3 and HHI < 2500 bps.",
+        "id": "VS-YUMA-002",
+        "level": "error",
+        "name": "DuopolyOrHighHHIConcentration",
+        "severity": "HIGH",
+        "short_description": "Subnet StakeWeight exhibits duopoly control (Nakamoto-50 == 2) or high antitrust concentration (HHI >= 2500 bps)."
+      },
+      {
+        "category": "YUMA_COALITION_RISK",
+        "help": "Reduce Top-3 combined StakeWeight share below 85% and deploy cryptographic PoI verification independent of stake.",
+        "id": "VS-YUMA-003",
+        "level": "warning",
+        "name": "Top3CoalitionSupermajorityExposure",
+        "severity": "HIGH",
+        "short_description": "Top-3 validators jointly control >= 85.00% of StakeWeight, creating acute multi-validator collusion risk."
+      },
+      {
+        "category": "YUMA_CONSENSUS_HYPERPARAM",
+        "help": "Raise subnet Yuma clipping threshold to strict KAPPA_U16 = 32768 (50.000763%) so exact 50% ties zero cartel validator trust.",
+        "id": "VS-YUMA-004",
+        "level": "warning",
+        "name": "OnChainKappa50PctTieBoundaryGap",
+        "severity": "MODERATE",
+        "short_description": "Subnet configures Kappa < 32768 (default 32767 = 49.999237%), leaving a 50.00% stake-tie cartel unpenalized (100% validator trust, 0 clipped cells)."
+      }
+    ],
+    "schema": "https://json.schemastore.org/sarif-2.1.0.json",
+    "tool_name": "verisubnet-audit",
+    "tool_version": "2.3.0",
+    "total_findings": 41,
+    "version": "2.1.0"
+  },
+  "schema_version": "verisubnet-v23-pages-portal-data-v1",
+  "testnet_dryrun": {
+    "btcli_launch_plan": [
+      "btcli wallet new_coldkey --wallet.name verisubnet_owner --no-password",
+      "btcli wallet new_hotkey --wallet.name verisubnet_owner --wallet.hotkey validator_01",
+      "btcli wallet new_hotkey --wallet.name verisubnet_owner --wallet.hotkey miner_01",
+      "# Claim free testTAO from official Bittensor Discord #testnet-faucet, then register subnet:",
+      "btcli subnet create --subtensor.chain_endpoint wss://test.finney.opentensor.ai:443 --wallet.name verisubnet_owner",
+      "# Set strict VeriSubnet Yuma hyperparams (Kappa=32768 + Commit-Reveal v3 enabled):",
+      "btcli sudo set --subtensor.chain_endpoint wss://test.finney.opentensor.ai:443 --netuid <ASSIGNED_NETUID> --param kappa --value 32768",
+      "btcli sudo set --subtensor.chain_endpoint wss://test.finney.opentensor.ai:443 --netuid <ASSIGNED_NETUID> --param commit_reveal_weights_enabled --value true"
+    ],
+    "chain_spec": {
+      "commit_reveal_v3_required": true,
+      "recommended_strict_kappa_u16": 32768,
+      "ss58_format": 42,
+      "subtensor_https_rpc": "https://test.finney.opentensor.ai:443",
+      "subtensor_ws_endpoint": "wss://test.finney.opentensor.ai:443",
+      "system_chain": "Bittensor",
+      "token_decimals": 9,
+      "token_symbol": "testTAO"
+    },
+    "crv3_timelock_dryrun": {
+      "clean_reveal_verified": true,
+      "commit_block": 8737217,
+      "commit_digest_blake2b256": "96d78a93a3dfc14ef44aaa881c027d345d9083da9b08ea8391c7916292f6a845",
+      "ok": true,
+      "planned_netuid_placeholder": 0,
+      "premature_reveal_blocked": true,
+      "reveal_block": 8737577,
+      "reveal_period_blocks": 360,
+      "tampered_weight_rejected": true,
+      "weight_sum_u16": 65535
+    },
+    "honest_testnet_scope_disclosure": {
+      "dry_run_only": true,
+      "fabricated_tx_hashes_present": false,
+      "faucet_prerequisite": "Claim free testTAO from official Bittensor Discord #testnet-faucet before executing btcli subnet create.",
+      "live_mainnet_tao_claimed": false,
+      "live_testnet_netuid_registered": false,
+      "onchain_extrinsics_broadcast": false
+    },
+    "network": "bittensor_testnet",
+    "neural_poi_dryrun": {
+      "challenge_nonce_sha256": "81c61096e46465617df8e1d0300187c4bc797c66f6277080fe595122228c5a52",
+      "forged_activation_rejected": true,
+      "honest_miner_verified": true,
+      "layers_audited": 4,
+      "ok": true,
+      "poi_commitment_root_sha256": "ca0f14cdc30c5e69565273907a938b8f88c6d95290ae4a63eda39b26caace59a"
+    },
+    "ok": true,
+    "pinned_testnet_rpc_receipt": {
+      "finalized_head_hash": "0x5e6f0594436d9a6b93fb9b308896c96696a4fe2276f9fdae02c657b1b1b1e072",
+      "head_block_number": 8737217,
+      "loaded": true,
+      "sha256": "590b4a73223b9b100278c6f0549b969060668ee32188e91860ef345a30f82581",
+      "spec_version": 602,
+      "ss58_format": 42,
+      "token_symbol": "testTAO",
+      "total_networks_u16": 782
+    },
+    "schema": "verisubnet.v23.testnet_preflight_dryrun",
+    "ss58_identity_check": {
+      "corrupted_checksum_rejected": true,
+      "ephemeral_dryrun_coldkey_ss58": "5H3imHeJLuWSYd8qHdhH9uprucyXfDQSNfnsdwnH3Paavwgt",
+      "ephemeral_dryrun_miner_ss58": "5GZgsUdW6M9G9GVsGet9MAqZQuDNMo8nW3ovsbytV6mBKuma",
+      "ephemeral_dryrun_validator_ss58": "5Gz96y6C5pm2uygXMDreBcRCzZoMKZss8CFgyC4GcF3uWQdM",
+      "ok": true
+    },
+    "tool": "verisubnet-audit",
+    "version": "2.3.0"
+  },
+  "v21": {
+    "attacks": [
+      {
+        "attacker_tao": "0.000000 TAO (weight_u16 = 0)",
+        "code": "HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED",
+        "evidence": "Attacker 5EvtccU3RX5rB3... proxied victim 5D78FR7LurLfKa...'s identical activation_merkle_root (714d1325485ca4d4...). Because H_0(hotkey) and per-layer salt_l(hotkey) bind every layer to the signer SS58 key, single O(1) spot-check rejects relay in 1.17 ms.",
+        "http_status": 200,
+        "id": "ATK-01",
+        "layer": "Neural PoI Hotkey Binding",
+        "title": "Live TCP Relay Theft (Cross-Miner Proxy)",
+        "verdict": "BLOCKED (6/6 rounds, 100%)",
+        "verify_ms": 1.173
+      },
+      {
+        "attacker_tao": "0.000000 TAO (weight_u16 = 0)",
+        "code": "LOGITS_HEAD_MISMATCH",
+        "evidence": "Attacker 5GDaEw5yrN8pkC... altered final output logits (forced predicted_token=0) after computing H_0..H_6. Validator verified LM-head projection against committed H_6 leaf and rejected immediately.",
+        "http_status": 200,
+        "id": "ATK-02",
+        "layer": "RFC-6962 H6 LM-Head Binding",
+        "title": "Output Logits Tampering (Post-Forward Manipulation)",
+        "verdict": "BLOCKED (6/6 rounds, 100%)",
+        "verify_ms": 15.836
+      },
+      {
+        "attacker_tao": "0.000000 TAO (dropped at HTTP ingress)",
+        "code": "{\"error\":\"INVALID_DENDRITE_SIGNATURE\"}",
+        "evidence": "Live localhost Axon server rejected forged Dendrite signature before allocating Transformer compute.",
+        "http_status": 401,
+        "id": "ATK-03",
+        "layer": "Axon Ed25519 Transport Auth",
+        "title": "Forged Dendrite Ed25519 signature over live TCP",
+        "verdict": "BLOCKED (HTTP 401)",
+        "verify_ms": 0.4
+      },
+      {
+        "attacker_tao": "0.000000 TAO (replay refused)",
+        "code": "{\"error\":\"REPLAY_NONCE_STALE (1 <= 21)\"}",
+        "evidence": "Valid Ed25519 request replaying stale nonce 1 <= 21 was rejected deterministically by NonceReplayGuard.",
+        "http_status": 409,
+        "id": "ATK-04",
+        "layer": "Monotonic Anti-Replay Guard",
+        "title": "Signed stale Dendrite nonce replay over live TCP",
+        "verdict": "BLOCKED (HTTP 409)",
+        "verify_ms": 0.3
+      },
+      {
+        "attacker_tao": "0.000000 TAO (misdirected request dropped)",
+        "code": "{\"error\":\"AXON_HOTKEY_MISMATCH\"}",
+        "evidence": "Synapse signed for a different destination Axon SS58 hotkey was refused prior to inference.",
+        "http_status": 403,
+        "id": "ATK-05",
+        "layer": "Destination SS58 Binding",
+        "title": "Cross-Axon misdirected Synapse request over live TCP",
+        "verdict": "BLOCKED (HTTP 403)",
+        "verify_ms": 0.3
+      },
+      {
+        "attacker_tao": "0.000000 TAO (lazy miner zeroed, tampered reveal rejected)",
+        "code": "LAYER_3_COMPUTE_MISMATCH | CRV3_REVEAL_TOO_EARLY | CRV3_HASH_MISMATCH",
+        "evidence": "Skipping Layer-3 quantized SwiGLU/MHA computation failed O(1) Fiat-Shamir verification; same-tempo CRv3 reveal and post-commit weight tampering both failed SHA-256 commitment enforcement.",
+        "http_status": 200,
+        "id": "ATK-06",
+        "layer": "O(1) Layer Spot-Check + CRv3 Ledger",
+        "title": "Lazy Layer-3 Skip & CRv3 Early/Tampered Weight Reveal",
+        "verdict": "BLOCKED (2/2 sub-probes)",
+        "verify_ms": 14.2
+      }
+    ],
+    "merkle": {
+      "checkpoint_mid_root": "46af6530a6fa475b623cbe1e6629b5b453833a3e4f4a0dc05a5ed82dd0e7cd53",
+      "checkpoint_mid_size": 6,
+      "consistency_proof_mid_to_final": [
+        "58e85ce4b1b2737175da3df58185e6e5ee90d4c552454115526e2cda1edcc504",
+        "bbeab685c7e34321045a0bdcf79d3ee784fedfa707e49def0852b995f04de676",
+        "89a1bb5b2890158c98b7ce849df3ead4509a99a2f73610a7a5c283f52076bce8",
+        "4a3e3c0487db02e12b8046ae767bb96c5b64c5cfe88b3368b121d6a2a4f64fa4"
+      ],
+      "root": "b0d3b24630504f30a54a724d8edc4bf2bd6724323494adee10d5c9f14fe84c1c",
+      "sample_inclusion_proof": [
+        "26232c230009c39f5a776c8716c725f2d0166a6f2f58a50bc2a6f658710267e6",
+        "410a6b0d1479c400ea6c147d75d9eac975a4868045268c79b8b07a14e9eaa21a",
+        "415eac081752aca71ef3d41fa59d22763d456f9b900362ba757ff4c29b4cf0cd",
+        "4a3e3c0487db02e12b8046ae767bb96c5b64c5cfe88b3368b121d6a2a4f64fa4"
+      ],
+      "sample_leaf_hash": "2b961a536561b40af034c53e738f3651dcf772fddbd4d6df9dd14b035b2d82a3",
+      "sample_leaf_index": 0,
+      "sample_leaf_record": {
+        "challenge_id": "verisubnet-v2-round-000",
+        "crv3_commit_hash": "16396eb143cc8070ed9802179e8e73661a11fb4a8a69491912a28b7b3a7b38f5",
+        "crv3_reveal_ok": true,
+        "kind": "TCP_VALIDATION_ROUND",
+        "round_idx": 0,
+        "tempo": 200,
+        "verified_uids": [
+          0,
+          1
+        ],
+        "weights_u16": [
+          32481,
+          33054,
+          0,
+          0
+        ]
+      },
+      "tree_size": 12
+    },
+    "model_id": "verisubnet-qtransformer-6L-128d-v2",
+    "model_weights_sha256": "9ca5277ead549b79fdaa831dd16158cfd262ce6049166d95e439d418b926590b",
+    "rounds": [
+      {
+        "challenge_id": "verisubnet-v2-round-000",
+        "challenge_nonce": 10000,
+        "crv3_commit": {
+          "commit_hash": "16396eb143cc8070ed9802179e8e73661a11fb4a8a69491912a28b7b3a7b38f5",
+          "commit_tempo": 200,
+          "mode": "local_crv3",
+          "netuid": 1,
+          "ok": true,
+          "reveal_window": [
+            201,
+            202
+          ]
+        },
+        "crv3_reveal": {
+          "mode": "local_crv3",
+          "ok": true,
+          "status": "CRV3_REVEAL_VERIFIED"
+        },
+        "responses": [
+          {
+            "activation_merkle_root": "714d1325485ca4d48fce4996ea7891d10c1a98884e1abcda2556a59422045025",
+            "hotkey": "5D78FR7LurLfKa2QVewRBvNicKozzw8nR3fSadhVL7F9Z9By",
+            "http_status": 200,
+            "label": "miner-honest-0",
+            "miner_compute_ms": 159.726,
+            "predicted_token": 24,
+            "reason": "VERIFIED_O1_LAYER_6",
+            "role": "honest",
+            "rtt_ms": 198.318,
+            "score": 0.902557,
+            "spot_layer_index": 6,
+            "uid": 0,
+            "verified": true,
+            "verify_ms": 22.746
+          },
+          {
+            "activation_merkle_root": "6cc0ea13b5d10f88b6f0db811f8199cc8e96b009f022fb4918afab1db7871671",
+            "hotkey": "5EtoHC7QE1tNkwNB79UAyAnonQx2xFKhLxqZAzEAaShNbJKZ",
+            "http_status": 200,
+            "label": "miner-honest-1",
+            "miner_compute_ms": 101.108,
+            "predicted_token": 24,
+            "reason": "VERIFIED_O1_LAYER_6",
+            "role": "honest",
+            "rtt_ms": 110.012,
+            "score": 0.918504,
+            "spot_layer_index": 6,
+            "uid": 1,
+            "verified": true,
+            "verify_ms": 8.975
+          },
+          {
+            "activation_merkle_root": "714d1325485ca4d48fce4996ea7891d10c1a98884e1abcda2556a59422045025",
+            "hotkey": "5EvtccU3RX5rB3EfpzuCRFMk1nYC6cSBE7JJdrcjjpF9GzWf",
+            "http_status": 200,
+            "label": "miner-relay-thief",
+            "miner_compute_ms": 0.002,
+            "predicted_token": 24,
+            "reason": "HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED",
+            "role": "relay",
+            "rtt_ms": 181.283,
+            "score": 0.0,
+            "spot_layer_index": 6,
+            "uid": 2,
+            "verified": false,
+            "verify_ms": 1.173
+          },
+          {
+            "activation_merkle_root": "871633a5a5b80e3429d423e0b965e6e9da7ae9e5cc12f215fc82d27b249d64d9",
+            "hotkey": "5GDaEw5yrN8pkCJyaYkVb34SVREjQHHMK5GdqCTEKicLWowp",
+            "http_status": 200,
+            "label": "miner-tamper-logits",
+            "miner_compute_ms": 91.004,
+            "predicted_token": 0,
+            "reason": "LOGITS_HEAD_MISMATCH",
+            "role": "tamper_logits",
+            "rtt_ms": 113.756,
+            "score": 0.0,
+            "spot_layer_index": 5,
+            "uid": 3,
+            "verified": false,
+            "verify_ms": 15.836
+          }
+        ],
+        "round_idx": 0,
+        "subtensor_set_weights": {
+          "mode": "local_crv3",
+          "netuid": 1,
+          "ok": true,
+          "uids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "weights_u16": [
+            32481,
+            33054,
+            0,
+            0
+          ]
+        },
+        "tempo": 200,
+        "token_ids": [
+          33,
+          47,
+          60,
+          33,
+          59,
+          61,
+          40,
+          9,
+          36,
+          25,
+          51,
+          3,
+          5,
+          15,
+          33,
+          15
+        ],
+        "uids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "weights_u16": [
+          32481,
+          33054,
+          0,
+          0
+        ]
+      },
+      {
+        "challenge_id": "verisubnet-v2-round-001",
+        "challenge_nonce": 10001,
+        "crv3_commit": {
+          "commit_hash": "138298d607d0b7bd22d98fec2d80ac9399fc2548d6c8a2ec3776493c8679d40f",
+          "commit_tempo": 201,
+          "mode": "local_crv3",
+          "netuid": 1,
+          "ok": true,
+          "reveal_window": [
+            202,
+            203
+          ]
+        },
+        "crv3_reveal": {
+          "mode": "local_crv3",
+          "ok": true,
+          "status": "CRV3_REVEAL_VERIFIED"
+        },
+        "responses": [
+          {
+            "activation_merkle_root": "e555aeda603d0586e3e0e90ce5c39732be767a9b918ab4a33d677312c5ee5aca",
+            "hotkey": "5D78FR7LurLfKa2QVewRBvNicKozzw8nR3fSadhVL7F9Z9By",
+            "http_status": 200,
+            "label": "miner-honest-0",
+            "miner_compute_ms": 50.271,
+            "predicted_token": 13,
+            "reason": "VERIFIED_O1_LAYER_6",
+            "role": "honest",
+            "rtt_ms": 65.516,
+            "score": 0.925606,
+            "spot_layer_index": 6,
+            "uid": 0,
+            "verified": true,
+            "verify_ms": 9.215
+          },
+          {
+            "activation_merkle_root": "65cdfbcf7eef2e9fa7b4c9193d2ccc160514e3bc19ffd9f748dd10d70248f06b",
+            "hotkey": "5EtoHC7QE1tNkwNB79UAyAnonQx2xFKhLxqZAzEAaShNbJKZ",
+            "http_status": 200,
+            "label": "miner-honest-1",
+            "miner_compute_ms": 79.406,
+            "predicted_token": 23,
+            "reason": "VERIFIED_O1_LAYER_4",
+            "role": "honest",
+            "rtt_ms": 86.826,
+            "score": 0.922279,
+            "spot_layer_index": 4,
+            "uid": 1,
+            "verified": true,
+            "verify_ms": 29.959
+          },
+          {
+            "activation_merkle_root": "e555aeda603d0586e3e0e90ce5c39732be767a9b918ab4a33d677312c5ee5aca",
+            "hotkey": "5EvtccU3RX5rB3EfpzuCRFMk1nYC6cSBE7JJdrcjjpF9GzWf",
+            "http_status": 200,
+            "label": "miner-relay-thief",
+            "miner_compute_ms": 0.002,
+            "predicted_token": 13,
+            "reason": "HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED",
+            "role": "relay",
+            "rtt_ms": 206.633,
+            "score": 0.0,
+            "spot_layer_index": 6,
+            "uid": 2,
+            "verified": false,
+            "verify_ms": 0.67
+          },
+          {
+            "activation_merkle_root": "7c62e4ff127aaa7c114c5d35260122e050452aa3370073ef9812f744198aa876",
+            "hotkey": "5GDaEw5yrN8pkCJyaYkVb34SVREjQHHMK5GdqCTEKicLWowp",
+            "http_status": 200,
+            "label": "miner-tamper-logits",
+            "miner_compute_ms": 69.681,
+            "predicted_token": 0,
+            "reason": "LOGITS_HEAD_MISMATCH",
+            "role": "tamper_logits",
+            "rtt_ms": 81.073,
+            "score": 0.0,
+            "spot_layer_index": 6,
+            "uid": 3,
+            "verified": false,
+            "verify_ms": 20.926
+          }
+        ],
+        "round_idx": 1,
+        "subtensor_set_weights": {
+          "mode": "local_crv3",
+          "netuid": 1,
+          "ok": true,
+          "uids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "weights_u16": [
+            32826,
+            32709,
+            0,
+            0
+          ]
+        },
+        "tempo": 201,
+        "token_ids": [
+          11,
+          8,
+          53,
+          37,
+          17,
+          19,
+          21,
+          7,
+          16,
+          10,
+          32,
+          62,
+          58,
+          33,
+          5,
+          12
+        ],
+        "uids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "weights_u16": [
+          32826,
+          32709,
+          0,
+          0
+        ]
+      },
+      {
+        "challenge_id": "verisubnet-v2-round-002",
+        "challenge_nonce": 10002,
+        "crv3_commit": {
+          "commit_hash": "30b1a34eee2b17a9749ac0d72642c4e0c19cd016a45fbeafb2156614096128b5",
+          "commit_tempo": 202,
+          "mode": "local_crv3",
+          "netuid": 1,
+          "ok": true,
+          "reveal_window": [
+            203,
+            204
+          ]
+        },
+        "crv3_reveal": {
+          "mode": "local_crv3",
+          "ok": true,
+          "status": "CRV3_REVEAL_VERIFIED"
+        },
+        "responses": [
+          {
+            "activation_merkle_root": "13fc8e8c795743441e4565cd36db91d4530454fb10255c85e464ac804c5d4bd3",
+            "hotkey": "5D78FR7LurLfKa2QVewRBvNicKozzw8nR3fSadhVL7F9Z9By",
+            "http_status": 200,
+            "label": "miner-honest-0",
+            "miner_compute_ms": 98.581,
+            "predicted_token": 23,
+            "reason": "VERIFIED_O1_LAYER_3",
+            "role": "honest",
+            "rtt_ms": 120.19,
+            "score": 0.916795,
+            "spot_layer_index": 3,
+            "uid": 0,
+            "verified": true,
+            "verify_ms": 15.103
+          },
+          {
+            "activation_merkle_root": "c64373fead8a38eb308878f9866c8dc114084a5f1ac98714e1c3270ad27a8634",
+            "hotkey": "5EtoHC7QE1tNkwNB79UAyAnonQx2xFKhLxqZAzEAaShNbJKZ",
+            "http_status": 200,
+            "label": "miner-honest-1",
+            "miner_compute_ms": 53.678,
+            "predicted_token": 23,
+            "reason": "VERIFIED_O1_LAYER_6",
+            "role": "honest",
+            "rtt_ms": 75.797,
+            "score": 0.924018,
+            "spot_layer_index": 6,
+            "uid": 1,
+            "verified": true,
+            "verify_ms": 17.573
+          },
+          {
+            "activation_merkle_root": "13fc8e8c795743441e4565cd36db91d4530454fb10255c85e464ac804c5d4bd3",
+            "hotkey": "5EvtccU3RX5rB3EfpzuCRFMk1nYC6cSBE7JJdrcjjpF9GzWf",
+            "http_status": 200,
+            "label": "miner-relay-thief",
+            "miner_compute_ms": 0.001,
+            "predicted_token": 23,
+            "reason": "HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED",
+            "role": "relay",
+            "rtt_ms": 121.554,
+            "score": 0.0,
+            "spot_layer_index": 3,
+            "uid": 2,
+            "verified": false,
+            "verify_ms": 0.786
+          },
+          {
+            "activation_merkle_root": "b3f2c5576ec33d1e38582e93f1d53febebc6ad85f6d9f3dfcb5ffe97d4142300",
+            "hotkey": "5GDaEw5yrN8pkCJyaYkVb34SVREjQHHMK5GdqCTEKicLWowp",
+            "http_status": 200,
+            "label": "miner-tamper-logits",
+            "miner_compute_ms": 77.092,
+            "predicted_token": 0,
+            "reason": "LOGITS_HEAD_MISMATCH",
+            "role": "tamper_logits",
+            "rtt_ms": 85.025,
+            "score": 0.0,
+            "spot_layer_index": 4,
+            "uid": 3,
+            "verified": false,
+            "verify_ms": 41.329
+          }
+        ],
+        "round_idx": 2,
+        "subtensor_set_weights": {
+          "mode": "local_crv3",
+          "netuid": 1,
+          "ok": true,
+          "uids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "weights_u16": [
+            32639,
+            32896,
+            0,
+            0
+          ]
+        },
+        "tempo": 202,
+        "token_ids": [
+          56,
+          28,
+          22,
+          31,
+          20,
+          61,
+          35,
+          53,
+          63,
+          11,
+          3,
+          34,
+          7,
+          13,
+          3,
+          17
+        ],
+        "uids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "weights_u16": [
+          32639,
+          32896,
+          0,
+          0
+        ]
+      },
+      {
+        "challenge_id": "verisubnet-v2-round-003",
+        "challenge_nonce": 10003,
+        "crv3_commit": {
+          "commit_hash": "6e9c43589e8687243acc750e6e8138f7b29244b7d471173489edc3c330b34599",
+          "commit_tempo": 203,
+          "mode": "local_crv3",
+          "netuid": 1,
+          "ok": true,
+          "reveal_window": [
+            204,
+            205
+          ]
+        },
+        "crv3_reveal": {
+          "mode": "local_crv3",
+          "ok": true,
+          "status": "CRV3_REVEAL_VERIFIED"
+        },
+        "responses": [
+          {
+            "activation_merkle_root": "3d3826188e60857ba77294c3f6f2c303716f696cba5a48bced292a5bb9c3104a",
+            "hotkey": "5D78FR7LurLfKa2QVewRBvNicKozzw8nR3fSadhVL7F9Z9By",
+            "http_status": 200,
+            "label": "miner-honest-0",
+            "miner_compute_ms": 94.842,
+            "predicted_token": 2,
+            "reason": "VERIFIED_O1_LAYER_6",
+            "role": "honest",
+            "rtt_ms": 110.806,
+            "score": 0.918372,
+            "spot_layer_index": 6,
+            "uid": 0,
+            "verified": true,
+            "verify_ms": 20.353
+          },
+          {
+            "activation_merkle_root": "81a23d9daf6c9dd2f2a23b59b4c0f447d097531a1bd5264c39ba77b2e6d87938",
+            "hotkey": "5EtoHC7QE1tNkwNB79UAyAnonQx2xFKhLxqZAzEAaShNbJKZ",
+            "http_status": 200,
+            "label": "miner-honest-1",
+            "miner_compute_ms": 106.226,
+            "predicted_token": 39,
+            "reason": "VERIFIED_O1_LAYER_6",
+            "role": "honest",
+            "rtt_ms": 132.535,
+            "score": 0.914678,
+            "spot_layer_index": 6,
+            "uid": 1,
+            "verified": true,
+            "verify_ms": 31.201
+          },
+          {
+            "activation_merkle_root": "3d3826188e60857ba77294c3f6f2c303716f696cba5a48bced292a5bb9c3104a",
+            "hotkey": "5EvtccU3RX5rB3EfpzuCRFMk1nYC6cSBE7JJdrcjjpF9GzWf",
+            "http_status": 200,
+            "label": "miner-relay-thief",
+            "miner_compute_ms": 0.002,
+            "predicted_token": 2,
+            "reason": "HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED",
+            "role": "relay",
+            "rtt_ms": 158.515,
+            "score": 0.0,
+            "spot_layer_index": 6,
+            "uid": 2,
+            "verified": false,
+            "verify_ms": 2.449
+          },
+          {
+            "activation_merkle_root": "4074f95e7141b97532aba7f8f8a6aab2db8ee40b1347a7d49dc34c3e335caa15",
+            "hotkey": "5GDaEw5yrN8pkCJyaYkVb34SVREjQHHMK5GdqCTEKicLWowp",
+            "http_status": 200,
+            "label": "miner-tamper-logits",
+            "miner_compute_ms": 135.726,
+            "predicted_token": 0,
+            "reason": "LOGITS_HEAD_MISMATCH",
+            "role": "tamper_logits",
+            "rtt_ms": 153.575,
+            "score": 0.0,
+            "spot_layer_index": 5,
+            "uid": 3,
+            "verified": false,
+            "verify_ms": 12.26
+          }
+        ],
+        "round_idx": 3,
+        "subtensor_set_weights": {
+          "mode": "local_crv3",
+          "netuid": 1,
+          "ok": true,
+          "uids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "weights_u16": [
+            32834,
+            32701,
+            0,
+            0
+          ]
+        },
+        "tempo": 203,
+        "token_ids": [
+          62,
+          34,
+          61,
+          56,
+          51,
+          22,
+          33,
+          34,
+          36,
+          58,
+          60,
+          25,
+          29,
+          52,
+          47,
+          17
+        ],
+        "uids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "weights_u16": [
+          32834,
+          32701,
+          0,
+          0
+        ]
+      },
+      {
+        "challenge_id": "verisubnet-v2-round-004",
+        "challenge_nonce": 10004,
+        "crv3_commit": {
+          "commit_hash": "3d2c176aacc1eb04f8e17eef5e4d31160ecd1678e9058a8e9e63f3a7fbcd7e91",
+          "commit_tempo": 204,
+          "mode": "local_crv3",
+          "netuid": 1,
+          "ok": true,
+          "reveal_window": [
+            205,
+            206
+          ]
+        },
+        "crv3_reveal": {
+          "mode": "local_crv3",
+          "ok": true,
+          "status": "CRV3_REVEAL_VERIFIED"
+        },
+        "responses": [
+          {
+            "activation_merkle_root": "d6ffebd6c034610bf1df59c16719ae619aaa6e38209a8516d68de605443e57be",
+            "hotkey": "5D78FR7LurLfKa2QVewRBvNicKozzw8nR3fSadhVL7F9Z9By",
+            "http_status": 200,
+            "label": "miner-honest-0",
+            "miner_compute_ms": 65.742,
+            "predicted_token": 8,
+            "reason": "VERIFIED_O1_LAYER_6",
+            "role": "honest",
+            "rtt_ms": 77.252,
+            "score": 0.92379,
+            "spot_layer_index": 6,
+            "uid": 0,
+            "verified": true,
+            "verify_ms": 9.709
+          },
+          {
+            "activation_merkle_root": "97a6f5401e9bac32d5c637dc1f3420caa0140d05e3a7fd1200fc27b7d888a3d4",
+            "hotkey": "5EtoHC7QE1tNkwNB79UAyAnonQx2xFKhLxqZAzEAaShNbJKZ",
+            "http_status": 200,
+            "label": "miner-honest-1",
+            "miner_compute_ms": 46.545,
+            "predicted_token": 8,
+            "reason": "VERIFIED_O1_LAYER_1",
+            "role": "honest",
+            "rtt_ms": 52.2,
+            "score": 0.927618,
+            "spot_layer_index": 1,
+            "uid": 1,
+            "verified": true,
+            "verify_ms": 8.992
+          },
+          {
+            "activation_merkle_root": "d6ffebd6c034610bf1df59c16719ae619aaa6e38209a8516d68de605443e57be",
+            "hotkey": "5EvtccU3RX5rB3EfpzuCRFMk1nYC6cSBE7JJdrcjjpF9GzWf",
+            "http_status": 200,
+            "label": "miner-relay-thief",
+            "miner_compute_ms": 0.001,
+            "predicted_token": 8,
+            "reason": "HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED",
+            "role": "relay",
+            "rtt_ms": 85.434,
+            "score": 0.0,
+            "spot_layer_index": 6,
+            "uid": 2,
+            "verified": false,
+            "verify_ms": 0.816
+          },
+          {
+            "activation_merkle_root": "a2b47dba012207d7bca2c962c627c8b38c033e312d4694b960e4f757f2db87b2",
+            "hotkey": "5GDaEw5yrN8pkCJyaYkVb34SVREjQHHMK5GdqCTEKicLWowp",
+            "http_status": 200,
+            "label": "miner-tamper-logits",
+            "miner_compute_ms": 119.899,
+            "predicted_token": 0,
+            "reason": "LOGITS_HEAD_MISMATCH",
+            "role": "tamper_logits",
+            "rtt_ms": 135.835,
+            "score": 0.0,
+            "spot_layer_index": 5,
+            "uid": 3,
+            "verified": false,
+            "verify_ms": 13.175
+          }
+        ],
+        "round_idx": 4,
+        "subtensor_set_weights": {
+          "mode": "local_crv3",
+          "netuid": 1,
+          "ok": true,
+          "uids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "weights_u16": [
+            32700,
+            32835,
+            0,
+            0
+          ]
+        },
+        "tempo": 204,
+        "token_ids": [
+          57,
+          30,
+          56,
+          57,
+          38,
+          47,
+          60,
+          60,
+          55,
+          33,
+          23,
+          8,
+          28,
+          1,
+          30,
+          14
+        ],
+        "uids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "weights_u16": [
+          32700,
+          32835,
+          0,
+          0
+        ]
+      },
+      {
+        "challenge_id": "verisubnet-v2-round-005",
+        "challenge_nonce": 10005,
+        "crv3_commit": {
+          "commit_hash": "3d49b2dce64e5f5e7a7a6563a3a5e2e650309b8dd8b302efe9e8dfcfbf92081d",
+          "commit_tempo": 205,
+          "mode": "local_crv3",
+          "netuid": 1,
+          "ok": true,
+          "reveal_window": [
+            206,
+            207
+          ]
+        },
+        "crv3_reveal": {
+          "mode": "local_crv3",
+          "ok": true,
+          "status": "CRV3_REVEAL_VERIFIED"
+        },
+        "responses": [
+          {
+            "activation_merkle_root": "2dc8666cec453e6b47cd6b290b72accf9d121466e8ef2e9dc13bda58e20e05c3",
+            "hotkey": "5D78FR7LurLfKa2QVewRBvNicKozzw8nR3fSadhVL7F9Z9By",
+            "http_status": 200,
+            "label": "miner-honest-0",
+            "miner_compute_ms": 70.711,
+            "predicted_token": 4,
+            "reason": "VERIFIED_O1_LAYER_4",
+            "role": "honest",
+            "rtt_ms": 78.229,
+            "score": 0.923637,
+            "spot_layer_index": 4,
+            "uid": 0,
+            "verified": true,
+            "verify_ms": 13.476
+          },
+          {
+            "activation_merkle_root": "2b739dfbe2d2b1f57edf6c13a6b160bb58012d5e836c6984fabba224ae99c5c5",
+            "hotkey": "5EtoHC7QE1tNkwNB79UAyAnonQx2xFKhLxqZAzEAaShNbJKZ",
+            "http_status": 200,
+            "label": "miner-honest-1",
+            "miner_compute_ms": 125.055,
+            "predicted_token": 57,
+            "reason": "VERIFIED_O1_LAYER_2",
+            "role": "honest",
+            "rtt_ms": 153.416,
+            "score": 0.910987,
+            "spot_layer_index": 2,
+            "uid": 1,
+            "verified": true,
+            "verify_ms": 27.9
+          },
+          {
+            "activation_merkle_root": "2dc8666cec453e6b47cd6b290b72accf9d121466e8ef2e9dc13bda58e20e05c3",
+            "hotkey": "5EvtccU3RX5rB3EfpzuCRFMk1nYC6cSBE7JJdrcjjpF9GzWf",
+            "http_status": 200,
+            "label": "miner-relay-thief",
+            "miner_compute_ms": 0.001,
+            "predicted_token": 4,
+            "reason": "HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED",
+            "role": "relay",
+            "rtt_ms": 105.923,
+            "score": 0.0,
+            "spot_layer_index": 4,
+            "uid": 2,
+            "verified": false,
+            "verify_ms": 0.62
+          },
+          {
+            "activation_merkle_root": "abef1ba76603c27ac04ddfe935669b8bbcaf9f8b852f3ea687aa82ab2e754912",
+            "hotkey": "5GDaEw5yrN8pkCJyaYkVb34SVREjQHHMK5GdqCTEKicLWowp",
+            "http_status": 200,
+            "label": "miner-tamper-logits",
+            "miner_compute_ms": 79.524,
+            "predicted_token": 0,
+            "reason": "LOGITS_HEAD_MISMATCH",
+            "role": "tamper_logits",
+            "rtt_ms": 98.727,
+            "score": 0.0,
+            "spot_layer_index": 1,
+            "uid": 3,
+            "verified": false,
+            "verify_ms": 12.346
+          }
+        ],
+        "round_idx": 5,
+        "subtensor_set_weights": {
+          "mode": "local_crv3",
+          "netuid": 1,
+          "ok": true,
+          "uids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "weights_u16": [
+            32993,
+            32542,
+            0,
+            0
+          ]
+        },
+        "tempo": 205,
+        "token_ids": [
+          24,
+          60,
+          18,
+          37,
+          21,
+          27,
+          13,
+          12,
+          37,
+          12,
+          33,
+          26,
+          45,
+          13,
+          62,
+          48
+        ],
+        "uids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "weights_u16": [
+          32993,
+          32542,
+          0,
+          0
+        ]
+      }
+    ],
+    "rpc": {
+      "extrinsics_root": "0x97892a974d960bab860c0223cac1abde1ae20bca95a8d1ae35a55afd8ea69f02",
+      "finalized_head_hash": "0x5e6f0594436d9a6b93fb9b308896c96696a4fe2276f9fdae02c657b1b1b1e072",
+      "head_block_hex": "0x8551c1",
+      "head_block_number": 8737217,
+      "honest_deployment_disclosure": {
+        "deploy_script": "scripts/deploy_testnet_subnet.sh",
+        "live_mainnet_tao_claimed": false,
+        "note": "Live Bittensor Testnet Substrate RPC connectivity, block height, runtime version, and active subnet count are verified directly against Opentensor Testnet. Registering a dedicated Testnet NetUID requires claiming free testTAO via the official Bittensor Discord faucet and running scripts/deploy_testnet_subnet.sh.",
+        "testnet_netuid_registered": false
+      },
+      "network": "testnet",
+      "observed_at_utc": "2026-12-25T09:27:19Z",
+      "parent_hash": "0x7fc1dd4db2fc2e0ca83189303dd19386592eec925ffac16bd236f8c08f9d1f1b",
+      "probe_type": "LIVE_SUBSTRATE_RPC_READONLY",
+      "rpc_url": "https://test.finney.opentensor.ai:443",
+      "runtime_version": {
+        "implName": "node-subtensor",
+        "runtime_apis_count": 30,
+        "specName": "node-subtensor",
+        "specVersion": 602,
+        "stateVersion": 1,
+        "transactionVersion": 3
+      },
+      "schema_version": "2.0.0",
+      "state_root": "0xea56ad38e51a4948e7ac87fa6f896aa8a61fe230eba19e8e523d508275d13c71",
+      "subtensor_storage_probe": {
+        "subnets_info_runtime_api_vec_len": 782,
+        "subnets_info_scale_bytes": 53851,
+        "total_networks_raw_hex": "0x0e03",
+        "total_networks_storage_key": "0x658faa385070e074c85bf6b568cf05555f3bb7bcd0a076a48abf8c256d221721",
+        "total_networks_u16": 782
+      },
+      "system_chain": "Bittensor",
+      "system_health": {
+        "isSyncing": false,
+        "peers": 21,
+        "shouldHavePeers": true
+      },
+      "system_properties": {
+        "ss58Format": 42,
+        "tokenDecimals": 9,
+        "tokenSymbol": "testTAO"
+      }
+    },
+    "summary": {
+      "honest_queries_total": 12,
+      "honest_queries_verified": 12,
+      "mean_miner_full_6l_ms": 87.658,
+      "mean_validator_o1_verify_ms": 17.933,
+      "n_rounds": 6,
+      "o1_spot_check_speedup_x": 4.89,
+      "relay_attacks_blocked": 6,
+      "relay_attacks_total": 6,
+      "security_probes_blocked": 5,
+      "security_probes_total": 5,
+      "tamper_attacks_blocked": 6,
+      "tamper_attacks_total": 6
+    },
+    "validator_hotkey": "5GvyfoaceAEASCgqRQAvXEAQSm7F7Sew2NRP53oEePWDZ2jD",
+    "yuma_sealed": {
+      "cartel_stake_pct": 28.0,
+      "honest_stake_pct": 72.0,
+      "n_tempos": 40,
+      "rao_conservation_drift": 0,
+      "total_distributed_rao": 40000000000,
+      "total_emission_rao": 40000000000,
+      "unclipped_baseline_cartel_drain_tao": 4.592,
+      "verisubnet_v2_cartel_miner_drain_rao": 0,
+      "verisubnet_v2_cartel_miner_drain_tao": 0.0,
+      "verisubnet_v2_cartel_validator_trust_pct": 0.0,
+      "verisubnet_v2_clipped_cells_per_tempo": 2,
+      "verisubnet_v2_honest_miner_share_pct": 100.0
+    }
+  }
+}
