@@ -1,0 +1,63 @@
+1
+00:00:00,100 --> 00:00:07,847
+VeriSubnet V2.5: Live Multi-Node O(1) PoI + 30-Byte SCALE set_weights + Finney #9,800,186 Yuma Audit
+
+2
+00:00:08,067 --> 00:00:16,780
+Live Terminal (0 PyPI deps): 1 Validator + 4 HTTP Miners (127.0.0.1:0) | 9/9 Honest OK | 3/3 Relay Blocked
+
+3
+00:00:17,000 --> 00:00:26,013
+Figure 1 (300 DPI): Hotkey-Bound H_0 + Full H_0..H_6 Fiat-Shamir + H_6/H_(l*-1) Preimage Locks (4.89x-9.09x)
+
+4
+00:00:26,233 --> 00:00:35,113
+Live Terminal: RFC-6962 Consistency OK | 30-Byte SCALE Decoded (netuid=1, v250) | 10/10 Unit Tests PASS
+
+5
+00:00:35,333 --> 00:00:47,047
+Figure 2 (300 DPI): u16=[65535, 62556, 59577, 0] | Colluder = 0.000000 TAO (0-Rao Drift) | 30 B SCALE Layout
+
+6
+00:00:47,267 --> 00:00:56,113
+Live App #1 (docs/index.html): Strict default-src 'self' CSP (0 Inline, 0 CDN) | V2.5 Judge Quickstart
+
+7
+00:00:56,333 --> 00:01:04,947
+Live Browser Pure-JS SHA-256: RFC-6962 Inclusion & Consistency PASS -> 1-Bit Leaf Tamper REJECTED
+
+8
+00:01:05,167 --> 00:01:13,213
+Live Tab 3 Red-Team Lab: 6 / 6 Adversarial Vectors Blocked (100% Defense, 0.000000 TAO to Attackers)
+
+9
+00:01:13,433 --> 00:01:22,847
+Live Tab 6: V2.5 Localnet Compose + 30B SCALE + V2.4 Testnet Block #8,740,118 (specVersion=602, 56B Account)
+
+10
+00:01:23,067 --> 00:01:34,047
+Live App #2 (yuma-scanner.html): Finney #9,800,186 Census | 83/128 (64.8%) Nakamoto-50 = 1 | 963,039.5 TAO
+
+11
+00:01:34,267 --> 00:01:43,180
+Live SARIF Explorer (#sarif): 41 Deterministic Findings (15 Error / 26 Warning) | verisubnet-audit v2.3.0 CLI
+
+12
+00:01:43,400 --> 00:01:54,280
+50.00% Stake Split Proof: Finney Kappa=32767 (100% Trust, 0 Clipped) -> Strict Kappa=32768 (0.0% Trust, 8 Clipped)
+
+13
+00:01:54,500 --> 00:02:03,280
+Live Tab 4 Security Shield: 13 / 13 SSRF Bypass Vectors Blocked (Strict Opentensor HTTPS:443 Allowlist)
+
+14
+00:02:03,500 --> 00:02:12,713
+Q1-Q4 2027 Roadmap: Testnet NetUID -> GPU INT8/FP8 CUDA PoI -> Finney Mainnet -> Ecosystem SARIF CI
+
+15
+00:02:12,933 --> 00:02:21,713
+Honest Scope: local_loopback_http_e2e_verified=TRUE | live_testnet_netuid_registered=FALSE | 0 Fabricated TX
+
+16
+00:02:21,933 --> 00:02:29,880
+VeriSubnet V2.5 (MIT, 0 Deps) | github.com/duongynhi000006-tech/verisubnet-bittensor-v1 | Ready for Judges
