@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VeriSubnet V2.4 -- Bittensor Verifiable Neural Inference, Audit CLI &amp; Testnet SCALE Portal</title>
+<title>VeriSubnet V2.5 -- Bittensor Live Multi-Node PoI, SCALE set_weights, Audit CLI &amp; Testnet Portal</title>
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="stylesheet" href="./styles.css">
 <script src="./lib/verisubnet-crypto.js" defer></script>
@@ -16,14 +16,14 @@
     <div class="brand-group">
       <img class="brand-logo" src="./favicon.svg" alt="VeriSubnet Logo">
       <span class="brand-name">VeriSubnet</span>
-      <span class="brand-ver">V2.4 Portal</span>
+      <span class="brand-ver">V2.5 Flagship</span>
     </div>
     <div class="nav-links">
       <a class="nav-link active" href="./index.html">1. Unified PoI Portal</a>
       <a class="nav-link" href="./yuma-scanner.html">2. Finney Yuma Scanner &amp; SARIF</a>
       <a class="nav-link external" id="navDemoVideoLink" href="https://assets.hackquest.io/hackathons/projects/demoVideo/UNNbrVRaxb_lTiMeST9JX.mp4" target="_blank" rel="noopener noreferrer">150s Demo Video</a>
-      <a class="nav-link external" id="navDeckPdfLink" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v22_bittensor_judge_deck.pdf" target="_blank" rel="noopener noreferrer">Judge Deck PDF</a>
-      <a class="nav-link external" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_AUDIT_CLI.md" target="_blank" rel="noopener noreferrer">Audit CLI v2.3</a>
+      <a class="nav-link external" id="navDeckPdfLink" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v25_hackquest_pitch_deck.pdf" target="_blank" rel="noopener noreferrer">V2.5 Pitch Deck PDF</a>
+      <a class="nav-link external" id="navV25ProtoLink" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_VALIDATOR_MINER_E2E.md" target="_blank" rel="noopener noreferrer">V2.5 Multi-Node E2E</a>
       <a class="nav-link external" id="navTestnetV24Link" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_TESTNET_ONCHAIN.md" target="_blank" rel="noopener noreferrer">Testnet SCALE v2.4</a>
       <a class="nav-link external" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
     </div>
@@ -31,14 +31,14 @@
 
   <header class="site-header">
     <div class="title-block">
-      <h1>VeriSubnet V2.4 -- Bittensor Verifiable Neural Inference, Audit CLI &amp; Testnet SCALE Portal</h1>
-      <p class="sub">Bit-Exact 6-Layer int32/int64 Transformer PoI &middot; Hotkey-Bound Anti-Relay &middot; Pure-JS RFC-6962 Merkle Verifier &middot; Fixed-Point Yuma (0-Rao Drift) &middot; verisubnet-audit v2.3.0 &amp; V2.4 Testnet SCALE/RPC Verifier</p>
+      <h1>VeriSubnet V2.5 -- Bittensor Live Multi-Node PoI, SCALE set_weights &amp; Finney Audit Portal</h1>
+      <p class="sub">1 Validator + 4 Live Loopback HTTP Miners &middot; Hardened O(1) Fiat-Shamir PoI (H_0..H_6) &middot; Pure-JS RFC-6962 Merkle Verifier &middot; Fixed-Point Yuma (0-Rao Drift) &middot; 30-Byte SCALE set_weights &middot; verisubnet-audit v2.3.0 &amp; V2.4 Testnet Verifier</p>
     </div>
     <div class="pill-row">
       <span class="pill green">Strict CSP default-src &apos;self&apos; &middot; 0 Inline</span>
-      <span class="pill">Finney #9,800,186 &middot; 128 Subnets</span>
-      <span class="pill violet">SARIF v2.1.0 &middot; 41 Findings</span>
-      <span class="pill amber">Testnet #8,740,118 &middot; Faucet Ready</span>
+      <span class="pill">V2.5 Loopback E2E &middot; [65535,62556,59577,0]</span>
+      <span class="pill violet">Finney #9,800,186 &middot; 41 SARIF</span>
+      <span class="pill amber">Testnet #8,740,118 &middot; NetUID: false</span>
     </div>
   </header>
 
@@ -49,13 +49,13 @@
 
   <section class="judge-strip" aria-label="Judge Quickstart Links">
     <div>
-      <strong>HackQuest Bittensor Judge Quickstart:</strong> Watch the 150s 1080p Demo Video, open the 10-Slide Vector Pitch Deck PDF, inspect 41 live SARIF findings, or review the V2.4 Zero-Dep Testnet SCALE/RPC Verifier (commit <code>ec5d2976</code>).
+      <strong>HackQuest Bittensor V2.5 Judge Quickstart:</strong> Open the 10-Slide V2.5 Vector Pitch Deck PDF, watch the 150s 1080p Demo Video, explore 41 live SARIF findings, or inspect the V2.5 Live Multi-Node Loopback Protocol &amp; 30-Byte SCALE <code>set_weights</code> codec.
     </div>
     <div class="strip-actions">
-      <a class="action-link emerald" href="https://assets.hackquest.io/hackathons/projects/demoVideo/UNNbrVRaxb_lTiMeST9JX.mp4" target="_blank" rel="noopener noreferrer">Watch 150s Demo Video</a>
-      <a class="action-link" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v22_bittensor_judge_deck.pdf" target="_blank" rel="noopener noreferrer">10-Slide Pitch Deck PDF</a>
+      <a class="action-link emerald" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v25_hackquest_pitch_deck.pdf" target="_blank" rel="noopener noreferrer">V2.5 Pitch Deck PDF</a>
+      <a class="action-link" href="https://assets.hackquest.io/hackathons/projects/demoVideo/UNNbrVRaxb_lTiMeST9JX.mp4" target="_blank" rel="noopener noreferrer">Watch 150s Demo Video</a>
       <a class="action-link violet" href="./yuma-scanner.html#sarif">41-Finding SARIF Explorer</a>
-      <a class="action-link sec" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/tools/verisubnet_testnet_onchain.py" target="_blank" rel="noopener noreferrer">V2.4 SCALE Verifier (.py)</a>
+      <a class="action-link sec" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/tools/verisubnet_v25_live_e2e_protocol.py" target="_blank" rel="noopener noreferrer">V2.5 Live E2E (.py)</a>
     </div>
   </section>
 
@@ -63,17 +63,17 @@
     <div class="card">
       <div class="k">O(1) Spot-Check Speedup</div>
       <div class="v text-cyan" id="kpiSpeedup">4.89x</div>
-      <div class="s" id="kpiSpeedupSub">Miner 87.66 ms vs Verify 17.93 ms</div>
+      <div class="s" id="kpiSpeedupSub">Miner 87.66 ms vs Verify 17.93 ms (V2.5: 8.11x-9.09x)</div>
     </div>
     <div class="card">
       <div class="k">Honest TCP PoI Verified</div>
       <div class="v text-ok" id="kpiHonest">12 / 12</div>
-      <div class="s">4 OS subprocesses &middot; Ed25519 + SS58</div>
+      <div class="s">4 OS subprocesses + V2.5 9/9 live loopback</div>
     </div>
     <div class="card">
       <div class="k">Live Attacks Blocked</div>
       <div class="v text-ok" id="kpiAttacks">17 / 17 (100%)</div>
-      <div class="s">6 relay + 6 logits + 5 sec probes</div>
+      <div class="s">+ V2.5 3/3 live HTTP relay + 401/403/409</div>
     </div>
     <div class="card">
       <div class="k">Finney Nakamoto-50 = 1</div>
@@ -88,17 +88,17 @@
     <div class="card">
       <div class="k">Yuma Cartel Drain (28%)</div>
       <div class="v text-ok" id="kpiCartelDrain">0.000000 TAO</div>
-      <div class="s">vs 4.592 TAO unclipped &middot; 0-rao drift</div>
+      <div class="s">V2.5 colluder u16=0 &middot; 0-rao drift</div>
     </div>
   </section>
 
   <nav class="tabs" role="tablist">
-    <button class="tab active" type="button" data-pane="overview">1. Overview, 300-DPI Census &amp; Judge Kit</button>
+    <button class="tab active" type="button" data-pane="overview">1. Overview, 300-DPI Census &amp; V2.5 Judge Kit</button>
     <button class="tab" type="button" data-pane="poi">2. 6L Transformer PoI &amp; RFC-6962 Verifier</button>
     <button class="tab" type="button" data-pane="attacks">3. 6/6 Anti-Relay &amp; Red-Team Lab</button>
     <button class="tab" type="button" data-pane="yuma">4. Fixed-Point Yuma &amp; 0-Rao Simulator</button>
     <button class="tab" type="button" data-pane="cli">5. verisubnet-audit v2.3.0 CLI &amp; SARIF</button>
-    <button class="tab" type="button" data-pane="testnet">6. Testnet RPC &amp; V2.4 SCALE/RPC Verifier</button>
+    <button class="tab" type="button" data-pane="testnet">6. V2.5 Loopback E2E, SCALE set_weights &amp; Testnet V2.4</button>
   </nav>
 
   <section id="pane-overview" class="pane active">
@@ -112,22 +112,22 @@
           <text x="453" y="38" fill="#f8fafc" font-size="12" font-weight="700">87.66 ms</text>
           <text x="14" y="88" fill="#cbd5e1" font-size="12" font-weight="700">Validator O(1)</text>
           <rect x="125" y="72" width="65" height="24" fill="#22c55e" rx="4"/>
-          <text x="198" y="88" fill="#4ade80" font-size="12" font-weight="700">17.93 ms (4.89x faster)</text>
+          <text x="198" y="88" fill="#4ade80" font-size="12" font-weight="700">17.93 ms (4.89x | V2.5: 8.11x-9.09x)</text>
         </svg>
         <p class="s mt-8" id="overviewModelMeta">Pinned quantized 6-layer Transformer weights &amp; deterministic int32/int64 PoI.</p>
       </div>
       <div class="card">
-        <h2>40-Tempo Cartel Siege (28% Malicious Stake): Emission Drain</h2>
+        <h2>40-Tempo Cartel Siege &amp; V2.5 Colluder Slash: Emission Drain</h2>
         <svg class="svg-chart" viewBox="0 0 540 132" role="img" aria-label="Yuma cartel defense chart">
           <rect x="0" y="0" width="540" height="132" fill="#081020" rx="8"/>
           <text x="14" y="38" fill="#cbd5e1" font-size="12" font-weight="700">Unclipped Yuma</text>
           <rect x="125" y="22" width="320" height="24" fill="#f43f5e" rx="4"/>
           <text x="453" y="38" fill="#fda4af" font-size="12" font-weight="700">4.592 TAO</text>
-          <text x="14" y="88" fill="#cbd5e1" font-size="12" font-weight="700">VeriSubnet V2</text>
+          <text x="14" y="88" fill="#cbd5e1" font-size="12" font-weight="700">VeriSubnet V2.5</text>
           <rect x="125" y="72" width="4" height="24" fill="#22c55e" rx="4"/>
-          <text x="137" y="88" fill="#4ade80" font-size="12" font-weight="700">0.000000 TAO (0-rao drift)</text>
+          <text x="137" y="88" fill="#4ade80" font-size="12" font-weight="700">0.000000 TAO (u16=[65535,62556,59577,0])</text>
         </svg>
-        <p class="s mt-8">40 tempos &middot; 40,000,000,000 rao distributed &middot; 100.0% honest miner share &middot; 0.0% cartel trust.</p>
+        <p class="s mt-8">40 tempos &middot; 40,000,000,000 rao distributed &middot; 100.0% honest miner share &middot; 0.0% cartel/colluder drain.</p>
       </div>
     </div>
 
@@ -152,50 +152,50 @@
     </div>
 
     <div class="panel">
-      <h2>Complete V2.4 Judge Artifacts, Demo Video &amp; Zero-Dep Tools</h2>
+      <h2>Complete V2.5 Flagship Judge Artifacts, Demo Video &amp; Zero-Dep Tools</h2>
       <div id="overviewSarifStrip" class="controls"></div>
       <div class="resource-grid">
+        <div class="resource-card">
+          <div>
+            <h3>V2.5 Flagship 10-Slide Pitch Deck (PDF)</h3>
+            <p>Upgraded 1440x810pt pure-vector HackQuest deck covering V2.5 live multi-node loopback E2E, hardened <code>H_0..H_6</code> PoI, <code>30 B</code> SCALE <code>set_weights</code>, Finney #9,800,186 census, and 2027 roadmap (plus archived V2.2 deck <code>4d72e981...</code>).</p>
+          </div>
+          <a class="action-link emerald" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v25_hackquest_pitch_deck.pdf" target="_blank" rel="noopener noreferrer">Open V2.5 Pitch Deck PDF</a>
+        </div>
+        <div class="resource-card">
+          <div>
+            <h3>V2.5 Multi-Node Loopback Protocol &amp; SCALE</h3>
+            <p>Zero-dep <code>1</code> Validator + <code>4</code> live HTTP miners (<code>tools/verisubnet_v25_live_e2e_protocol.py</code>, <code>98847617...</code>): weights <code>[65535,62556,59577,0]</code>, <code>0</code> TAO colluder drain, RFC-6962 consistency, <code>30 B</code> SCALE &amp; <code>docker-compose.localnet.yml</code>.</p>
+          </div>
+          <a class="action-link violet" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_VALIDATOR_MINER_E2E.md" target="_blank" rel="noopener noreferrer">Read README_VALIDATOR_MINER_E2E.md</a>
+        </div>
         <div class="resource-card">
           <div>
             <h3>150s Hosted Product Demo Video</h3>
             <p>Full 1080p walkthrough of 6L Neural PoI anti-relay defense, live Finney #9,800,186 census, Kappa=32767 vs 32768 proof, and Strict-CSP portal (<code>8,284,194 B</code>).</p>
           </div>
-          <a class="action-link emerald" href="https://assets.hackquest.io/hackathons/projects/demoVideo/UNNbrVRaxb_lTiMeST9JX.mp4" target="_blank" rel="noopener noreferrer">Watch 150s Demo Video (MP4)</a>
-        </div>
-        <div class="resource-card">
-          <div>
-            <h3>10-Slide Judge Pitch Deck (PDF)</h3>
-            <p>1440x810pt pure-vector deck (<code>4d72e981...</code>) covering Neural PoI, CRv3, Finney #9,800,186 census, Kappa=32767 vs 32768 discovery, and 2027 roadmap.</p>
-          </div>
-          <a class="action-link" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v22_bittensor_judge_deck.pdf" target="_blank" rel="noopener noreferrer">Open Judge Deck PDF (GitHub)</a>
+          <a class="action-link" href="https://assets.hackquest.io/hackathons/projects/demoVideo/UNNbrVRaxb_lTiMeST9JX.mp4" target="_blank" rel="noopener noreferrer">Watch 150s Demo Video (MP4)</a>
         </div>
         <div class="resource-card">
           <div>
             <h3>V2.4 Testnet SCALE/RPC Verifier</h3>
-            <p>Pure Python stdlib (<code>tools/verisubnet_testnet_onchain.py</code>, <code>d73eca95...</code>, commit <code>ec5d2976</code>): verified live at Testnet Block #8,740,118 (<code>specVersion=602</code>, <code>56</code>-byte <code>u64</code> Account, <code>0600</code> wallet binding).</p>
+            <p>Pure Python stdlib (<code>tools/verisubnet_testnet_onchain.py</code>, <code>d73eca95...</code>): verified live read-only at Testnet Block #8,740,118 (<code>specVersion=602</code>, <code>56</code>-byte <code>u64</code> Account, <code>0600</code> wallet binding).</p>
           </div>
-          <a class="action-link violet" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_TESTNET_ONCHAIN.md" target="_blank" rel="noopener noreferrer">Read README_TESTNET_ONCHAIN.md</a>
+          <a class="action-link" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_TESTNET_ONCHAIN.md" target="_blank" rel="noopener noreferrer">Read README_TESTNET_ONCHAIN.md</a>
         </div>
         <div class="resource-card">
           <div>
-            <h3>verisubnet-audit v2.3.0 CLI</h3>
-            <p>Zero-dependency PEP 517 Python package (<code>pip install .</code>) emitting exact JSON, OASIS SARIF v2.1.0 (41 findings, <code>fa4123b2...</code>), Markdown, and Testnet dry-run checks.</p>
+            <h3>verisubnet-audit v2.3.0 CLI &amp; SARIF UI</h3>
+            <p>Zero-dependency PEP 517 CLI emitting exact JSON + 41 OASIS SARIF v2.1.0 findings (<code>fa4123b2...</code>), paired with our interactive Finney Yuma Scanner &amp; BigInt lab.</p>
           </div>
-          <a class="action-link" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_AUDIT_CLI.md" target="_blank" rel="noopener noreferrer">Read README_AUDIT_CLI.md</a>
+          <a class="action-link" href="./yuma-scanner.html#sarif">Open Yuma Scanner &amp; SARIF UI</a>
         </div>
         <div class="resource-card">
           <div>
-            <h3>Live Finney Scanner &amp; SARIF UI</h3>
-            <p>Interactive 16-subnet HHI/Gini leaderboard, 41-finding OASIS SARIF v2.1.0 browser explorer, BigInt Kappa=32767 vs 32768 lab, and 13/13 SSRF shield.</p>
+            <h3>V2.5 300-DPI Architecture Figures</h3>
+            <p>Publication plates (<code>3600x2100 @ 300 DPI</code>) detailing the V2.5 1-Val/4-Miner PoI protocol (<code>media/fig1_verisubnet_v25_validator_miner_poi_300dpi.png</code>) and Yuma colluder slash + 30B SCALE layout (<code>media/fig2_...</code>).</p>
           </div>
-          <a class="action-link" href="./yuma-scanner.html">Open Yuma Scanner &amp; SARIF UI</a>
-        </div>
-        <div class="resource-card">
-          <div>
-            <h3>Pitch Deck &amp; Figure Specification</h3>
-            <p>Reproducible deterministic renderer provenance, 300-DPI figure SHA-256 pins (<code>b1e7c4a5...</code>), and full open-source MIT artifact index.</p>
-          </div>
-          <a class="action-link sec" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_PITCH_DECK.md" target="_blank" rel="noopener noreferrer">Read README_PITCH_DECK.md</a>
+          <a class="action-link sec" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/tree/main/media" target="_blank" rel="noopener noreferrer">View 300-DPI Figures (GitHub)</a>
         </div>
       </div>
     </div>
@@ -203,13 +203,12 @@
     <div class="panel">
       <h2>End-to-End Cryptographic Protocol Flow &amp; Honest Deployment Scope</h2>
       <p class="s">
-        <code>1. Dendrite Ed25519 + Nonce</code> -&gt;
-        <code>2. Axon Hotkey-Bound H_0 + 6L int32/int64 Transformer (salt_1..6)</code> -&gt;
-        <code>3. RFC-6962 Activation Merkle Tree</code> -&gt;
-        <code>4. Fiat-Shamir k* O(1) Single-Layer Spot-Check</code> -&gt;
-        <code>5. CRv3 Commit-Reveal [T+1, T+2]</code> -&gt;
-        <code>6. Fixed-Point Yuma (Kappa=32768, 0-rao Hamilton Apportionment)</code> -&gt;
-        <code>7. V2.4 Testnet SCALE/RPC Verifier (Twox128 + Blake2b128Concat + SS58-42)</code>
+        <code>1. HMAC-SHA256 / Ed25519 + Nonce (401/403/409)</code> -&gt;
+        <code>2. Hotkey-Bound H_0 + 6L int32/int64 Transformer (salt_1..6)</code> -&gt;
+        <code>3. Hardened Fiat-Shamir l* over H_0..H_6 + H_6/H_{l*-1} Preimages</code> -&gt;
+        <code>4. RFC-6962 Inclusion + Consistency Proof</code> -&gt;
+        <code>5. CRv3 Commit-Reveal + Fixed-Point Yuma (u16=[65535,62556,59577,0])</code> -&gt;
+        <code>6. 30-Byte SCALE SubtensorModule.set_weights + V2.4 Testnet SCALE/RPC Verifier</code>
       </p>
       <div class="disclosure" id="overviewDisclosure"></div>
     </div>
@@ -358,8 +357,52 @@
     <div class="panel">
       <div class="flex-between">
         <div>
+          <h2>V2.5 Live Multi-Node Loopback Validator/Miner Protocol &amp; 30-Byte SCALE set_weights</h2>
+          <p class="sub">Zero-dependency Python 3.10+ stdlib (<code>tools/verisubnet_v25_live_e2e_protocol.py</code> <code>98847617...</code> + <code>tools/verisubnet_v25_crypto_scale.py</code> <code>408b3220...</code> + <code>docker-compose.localnet.yml</code> <code>e42ea392...</code>): boots <strong>1 Validator + 4 Live HTTP/1.1 Loopback Miners</strong> (<code>127.0.0.1:0</code>), verifies hardened <code>H_0..H_6</code> Fiat-Shamir PoI + <code>H_6/H_{l*-1}</code> preimages, blocks <code>3/3</code> live relay thefts, verifies RFC-6962 inclusion &amp; Epoch-1 (<code>size=4</code>) -&gt; Final (<code>size=12</code>) consistency (<code>a61ab2433614b562...</code>), and emits exact <code>30</code>-byte Substrate SCALE <code>SubtensorModule.set_weights</code>.</p>
+        </div>
+        <div class="controls tight">
+          <a class="action-link emerald" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_VALIDATOR_MINER_E2E.md" target="_blank" rel="noopener noreferrer">README_VALIDATOR_MINER_E2E.md</a>
+          <a class="action-link sec" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/docker-compose.localnet.yml" target="_blank" rel="noopener noreferrer">docker-compose.localnet.yml</a>
+        </div>
+      </div>
+      <div class="grid-3 mt-12">
+        <div class="card">
+          <div class="k">Converged u16 Weights (V2.5)</div>
+          <div class="v text-ok">[65535, 62556, 59577, 0]</div>
+          <div class="s">Colluder UID 3 = 0 rao (0.000000 TAO drain)</div>
+        </div>
+        <div class="card">
+          <div class="k">Hardened PoI &amp; RFC-6962</div>
+          <div class="v text-cyan">8.11x-9.09x O(1)</div>
+          <div class="s">9/9 honest &middot; 3/3 relay blocked &middot; root a61ab243...</div>
+        </div>
+        <div class="card">
+          <div class="k">30-Byte SCALE set_weights</div>
+          <div class="v text-warn">netuid=1 &middot; v250</div>
+          <div class="s">Exact encode/decode roundtrip &middot; 0 broadcast</div>
+        </div>
+      </div>
+      <pre id="v25LoopbackCliPre"># 1. Run V2.5 live multi-node loopback E2E (1 Validator + 4 HTTP Miners, 0 PyPI deps)
+python3 -O -B -W error tools/verisubnet_v25_live_e2e_protocol.py \
+  --run-local-e2e --epochs 3 --netuid 1 --version-key 250 \
+  --out-json /tmp/verisubnet_v25_e2e_receipt.json
+
+# 2. Verify receipt (RFC-6962 inclusion + Epoch1->Final consistency, CRv3 4b3176b4..., 0 TAO colluder drain)
+python3 -O -B -W error tools/verisubnet_v25_live_e2e_protocol.py --verify-receipt /tmp/verisubnet_v25_e2e_receipt.json
+
+# 3. Decode the 30-byte Substrate SCALE SubtensorModule.set_weights payload
+python3 -O -B -W error tools/verisubnet_v25_live_e2e_protocol.py \
+  --decode-set-weights 0x0700010010000001000200030010ffff5cf4b9e80000fa00000000000000
+
+# 4. Run hardened optional localnet (127.0.0.1:9944, privileged: false, no-new-privileges:true)
+docker compose -f docker-compose.localnet.yml up -d subtensor-localnet</pre>
+    </div>
+
+    <div class="panel">
+      <div class="flex-between">
+        <div>
           <h2>V2.4 Zero-Dep Bittensor Testnet SCALE/RPC Verifier (tools/verisubnet_testnet_onchain.py)</h2>
-          <p class="sub">Live commit <code>ec5d2976</code> (<code>d73eca95...</code>, 0 third-party PyPI deps): pure Python stdlib Substrate <code>Twox128</code> / <code>Blake2b128Concat</code> / <code>Identity(u16_LE)</code> + exact <code>56</code>-byte Bittensor <code>Balance=u64</code> <code>System.Account</code> decoder + pre-exec <code>0600</code> local coldkey &amp; <code>coldkeypub.txt</code> constant-time binding. Verified live read-only at Testnet Block <strong>#8,740,118</strong> (<code>specVersion=602</code>, <code>total_networks_u16=786</code>).</p>
+          <p class="sub">Pure Python stdlib (<code>d73eca95...</code>, 0 third-party PyPI deps): Substrate <code>Twox128</code> / <code>Blake2b128Concat</code> / <code>Identity(u16_LE)</code> + exact <code>56</code>-byte Bittensor <code>Balance=u64</code> <code>System.Account</code> decoder + pre-exec <code>0600</code> local coldkey &amp; <code>coldkeypub.txt</code> constant-time binding. Verified live read-only at Testnet Block <strong>#8,740,118</strong> (<code>specVersion=602</code>, <code>total_networks_u16=786</code>).</p>
         </div>
         <div class="controls tight">
           <a class="action-link violet" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/tools/verisubnet_testnet_onchain.py" target="_blank" rel="noopener noreferrer">View Verifier Source</a>
@@ -380,7 +423,7 @@
         <div class="card">
           <div class="k">live_testnet_netuid_registered</div>
           <div class="v text-warn">FALSE (Honest)</div>
-          <div class="s">0 extrinsics broadcast &middot; 0 fabricated TX hashes</div>
+          <div class="s">onchain_extrinsics_broadcast=false &middot; 0 fabricated TX</div>
         </div>
       </div>
       <pre id="v24OnchainCliPre"># 1. Check live Bittensor Testnet balance &amp; subnet lock cost (read-only HTTPS RPC, 0 PyPI deps)
@@ -390,10 +433,7 @@ python3 -O -B -W error tools/verisubnet_testnet_onchain.py --check-balance --add
 python3 -O -B -W error tools/verisubnet_testnet_onchain.py --dry-run --address &lt;YOUR_SS58_PREFIX42_ADDRESS&gt;
 
 # 3. Verify on-chain netuid ownership &amp; Commit-Reveal v3 state after testTAO faucet registration
-python3 -O -B -W error tools/verisubnet_testnet_onchain.py --verify-netuid &lt;NETUID&gt; --owner &lt;YOUR_SS58_PREFIX42_ADDRESS&gt;
-
-# 4. Run full offline V2.4 clean-room unit test suite (7/7 tests, 0 network calls)
-python3 -O -B -W error -m unittest discover -s tests -p "test_testnet_onchain_*.py" -v</pre>
+python3 -O -B -W error tools/verisubnet_testnet_onchain.py --verify-netuid &lt;NETUID&gt; --owner &lt;YOUR_SS58_PREFIX42_ADDRESS&gt;</pre>
     </div>
 
     <div class="grid-2">
@@ -415,7 +455,7 @@ python3 -O -B -W error -m unittest discover -s tests -p "test_testnet_onchain_*.
   </section>
 
   <footer class="site-footer">
-    <span>VeriSubnet V2.4 &middot; MIT License &middot; Strict-CSP Zero-Inline Static Portal (0 external CDNs, 0 runtime external fetches)</span>
+    <span>VeriSubnet V2.5 &middot; MIT License &middot; Strict-CSP Zero-Inline Static Portal (0 external CDNs, 0 runtime external fetches)</span>
     <span id="footerHashes">Pinned hashes loading...</span>
   </footer>
 </div>
