@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VeriSubnet V2 -- Bittensor Verifiable Neural Inference Explorer</title>
+<style>
+:root {
+  --bg: #0b1120;
+  --panel: #111c33;
+  --border: #233457;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --green: #22c55e;
+  --amber: #f59e0b;
+  --red: #ef4444;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+.wrap { max-width: 1180px; margin: 0 auto; }
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+h1 { margin: 0 0 6px; font-size: 24px; color: #f8fafc; }
+.sub { margin: 0; color: var(--muted); font-size: 13px; }
+.pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #172554;
+  border: 1px solid #38bdf8;
+  color: #7dd3fc;
+  font-size: 12px;
+  font-weight: 600;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.card .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.card .v { font-size: 22px; font-weight: 700; margin-top: 4px; color: #f8fafc; }
+.card .s { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+button.tab {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+}
+button.tab.active {
+  background: #0c4a6e;
+  border-color: var(--accent);
+  color: #f0f9ff;
+}
+.pane { display: none; }
+.pane.active { display: block; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 12.5px;
+}
+th, td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+th { background: #0f172a; color: #cbd5e1; font-weight: 600; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; color: #bae6fd; }
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.badge.ok { background: rgba(34,197,94,0.16); color: #4ade80; border: 1px solid rgba(34,197,94,0.4); }
+.badge.blk { background: rgba(239,68,68,0.16); color: #f87171; border: 1px solid rgba(239,68,68,0.4); }
+.note {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: #0f172a;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>VeriSubnet V2 -- Bittensor Verifiable Neural Inference Subnet</h1>
+      <p class="sub">Quantized 6-Layer Transformer PoI + Hotkey-Bound Anti-Relay + Fiat-Shamir O(1) Spot-Check + CRv3 + Yuma Consensus</p>
+    </div>
+    <span class="pill">Live Testnet RPC Verified &middot; Local TCP E2E</span>
+  </header>
+
+  <section class="grid">
+    <div class="card">
+      <div class="k">O(1) Spot-Check Speedup</div>
+      <div class="v">4.89x</div>
+      <div class="s">Miner 87.66 ms vs Verify 17.93 ms</div>
+    </div>
+    <div class="card">
+      <div class="k">Honest TCP PoI Verified</div>
+      <div class="v">12 / 12</div>
+      <div class="s">Live Ed25519 Axon/Dendrite TCP</div>
+    </div>
+    <div class="card">
+      <div class="k">Live Relay Theft Blocked</div>
+      <div class="v">6 / 6 (100%)</div>
+      <div class="s">Hotkey-bound input &amp; layer salts</div>
+    </div>
+    <div class="card">
+      <div class="k">Logits Tamper Blocked</div>
+      <div class="v">6 / 6 (100%)</div>
+      <div class="s">RFC-6962 layer Merkle + LM head</div>
+    </div>
+    <div class="card">
+      <div class="k">Yuma Cartel Drain (28%)</div>
+      <div class="v">0.000000 TAO</div>
+      <div class="s">vs 4.59 TAO unclipped (0-rao drift)</div>
+    </div>
+    <div class="card">
+      <div class="k">Bittensor Testnet RPC</div>
+      <div class="v">#8737217</div>
+      <div class="s">spec v602 &middot; 21 peers &middot; 782 subnets</div>
+    </div>
+  </section>
+
+  <section class="charts">
+    <div class="card">
+      <div class="k">Compute Asymmetry: Full 6-Layer Forward vs O(1) 1-Layer Spot-Check</div>
+      <svg viewBox="0 0 520 120" width="100%" height="120" role="img" aria-label="PoI Verification Speedup">
+        <rect x="0" y="0" width="520" height="120" fill="#0f172a" rx="6"/>
+        <text x="14" y="34" fill="#cbd5e1" font-size="12">Miner Full 6L</text>
+        <rect x="130" y="20" width="360" height="20" fill="#38bdf8" rx="4"/>
+        <text x="498" y="34" fill="#f8fafc" font-size="12">87.66 ms</text>
+        <text x="14" y="78" fill="#cbd5e1" font-size="12">Validator O(1)</text>
+        <rect x="130" y="64" width="74" height="20" fill="#22c55e" rx="4"/>
+        <text x="212" y="78" fill="#4ade80" font-size="12">17.93 ms (4.89x faster)</text>
+      </svg>
+    </div>
+    <div class="card">
+      <div class="k">40-Tempo Cartel Siege (28% Malicious Stake): Emission Drain (TAO)</div>
+      <svg viewBox="0 0 520 120" width="100%" height="120" role="img" aria-label="Cartel Drain Comparison">
+        <rect x="0" y="0" width="520" height="120" fill="#0f172a" rx="6"/>
+        <text x="14" y="34" fill="#cbd5e1" font-size="12">Unclipped Yuma</text>
+        <rect x="130" y="20" width="360" height="20" fill="#ef4444" rx="4"/>
+        <text x="498" y="34" fill="#fca5a5" font-size="12">4.5920 TAO</text>
+        <text x="14" y="78" fill="#cbd5e1" font-size="12">VeriSubnet V2</text>
+        <rect x="130" y="64" width="4" height="20" fill="#22c55e" rx="4"/>
+        <text x="142" y="78" fill="#4ade80" font-size="12">0.000000 TAO (0-rao drift)</text>
+      </svg>
+    </div>
+  </section>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showPane('rounds', this)">Live TCP Axon/Dendrite Rounds</button>
+    <button class="tab" onclick="showPane('security', this)">TCP Security &amp; CRv3 Red-Team</button>
+    <button class="tab" onclick="showPane('merkle', this)">RFC-6962 &amp; Testnet Snapshot</button>
+  </div>
+
+  <div id="pane-rounds" class="pane active">
+    <table>
+      <thead>
+        <tr>
+          <th>Round</th><th>Miner</th><th>SS58 Hotkey</th><th>Role</th><th>Status</th><th>Verification Detail</th><th>Spot Layer</th><th>Miner ms</th><th>Verify ms</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>R0</td><td>miner-honest-0</td><td><code>5D78FR7LurLfKa...</code></td><td>honest</td><td><span class='badge ok'>VERIFIED</span></td><td><code>VERIFIED_O1_LAYER_6</code></td><td>L6</td><td>159.73 ms</td><td>22.75 ms</td></tr><tr><td>R0</td><td>miner-honest-1</td><td><code>5EtoHC7QE1tNkw...</code></td><td>honest</td><td><span class='badge ok'>VERIFIED</span></td><td><code>VERIFIED_O1_LAYER_6</code></td><td>L6</td><td>101.11 ms</td><td>8.97 ms</td></tr><tr><td>R0</td><td>miner-relay-thief</td><td><code>5EvtccU3RX5rB3...</code></td><td>relay</td><td><span class='badge blk'>REJECTED</span></td><td><code>HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED</code></td><td>L6</td><td>0.00 ms</td><td>1.17 ms</td></tr><tr><td>R0</td><td>miner-tamper-logits</td><td><code>5GDaEw5yrN8pkC...</code></td><td>tamper_logits</td><td><span class='badge blk'>REJECTED</span></td><td><code>LOGITS_HEAD_MISMATCH</code></td><td>L5</td><td>91.00 ms</td><td>15.84 ms</td></tr><tr><td>R1</td><td>miner-honest-0</td><td><code>5D78FR7LurLfKa...</code></td><td>honest</td><td><span class='badge ok'>VERIFIED</span></td><td><code>VERIFIED_O1_LAYER_6</code></td><td>L6</td><td>50.27 ms</td><td>9.21 ms</td></tr><tr><td>R1</td><td>miner-honest-1</td><td><code>5EtoHC7QE1tNkw...</code></td><td>honest</td><td><span class='badge ok'>VERIFIED</span></td><td><code>VERIFIED_O1_LAYER_4</code></td><td>L4</td><td>79.41 ms</td><td>29.96 ms</td></tr><tr><td>R1</td><td>miner-relay-thief</td><td><code>5EvtccU3RX5rB3...</code></td><td>relay</td><td><span class='badge blk'>REJECTED</span></td><td><code>HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED</code></td><td>L6</td><td>0.00 ms</td><td>0.67 ms</td></tr><tr><td>R1</td><td>miner-tamper-logits</td><td><code>5GDaEw5yrN8pkC...</code></td><td>tamper_logits</td><td><span class='badge blk'>REJECTED</span></td><td><code>LOGITS_HEAD_MISMATCH</code></td><td>L6</td><td>69.68 ms</td><td>20.93 ms</td></tr><tr><td>R2</td><td>miner-honest-0</td><td><code>5D78FR7LurLfKa...</code></td><td>honest</td><td><span class='badge ok'>VERIFIED</span></td><td><code>VERIFIED_O1_LAYER_3</code></td><td>L3</td><td>98.58 ms</td><td>15.10 ms</td></tr><tr><td>R2</td><td>miner-honest-1</td><td><code>5EtoHC7QE1tNkw...</code></td><td>honest</td><td><span class='badge ok'>VERIFIED</span></td><td><code>VERIFIED_O1_LAYER_6</code></td><td>L6</td><td>53.68 ms</td><td>17.57 ms</td></tr><tr><td>R2</td><td>miner-relay-thief</td><td><code>5EvtccU3RX5rB3...</code></td><td>relay</td><td><span class='badge blk'>REJECTED</span></td><td><code>HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED</code></td><td>L3</td><td>0.00 ms</td><td>0.79 ms</td></tr><tr><td>R2</td><td>miner-tamper-logits</td><td><code>5GDaEw5yrN8pkC...</code></td><td>tamper_logits</td><td><span class='badge blk'>REJECTED</span></td><td><code>LOGITS_HEAD_MISMATCH</code></td><td>L4</td><td>77.09 ms</td><td>41.33 ms</td></tr><tr><td>R3</td><td>miner-honest-0</td><td><code>5D78FR7LurLfKa...</code></td><td>honest</td><td><span class='badge ok'>VERIFIED</span></td><td><code>VERIFIED_O1_LAYER_6</code></td><td>L6</td><td>94.84 ms</td><td>20.35 ms</td></tr><tr><td>R3</td><td>miner-honest-1</td><td><code>5EtoHC7QE1tNkw...</code></td><td>honest</td><td><span class='badge ok'>VERIFIED</span></td><td><code>VERIFIED_O1_LAYER_6</code></td><td>L6</td><td>106.23 ms</td><td>31.20 ms</td></tr><tr><td>R3</td><td>miner-relay-thief</td><td><code>5EvtccU3RX5rB3...</code></td><td>relay</td><td><span class='badge blk'>REJECTED</span></td><td><code>HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED</code></td><td>L6</td><td>0.00 ms</td><td>2.45 ms</td></tr><tr><td>R3</td><td>miner-tamper-logits</td><td><code>5GDaEw5yrN8pkC...</code></td><td>tamper_logits</td><td><span class='badge blk'>REJECTED</span></td><td><code>LOGITS_HEAD_MISMATCH</code></td><td>L5</td><td>135.73 ms</td><td>12.26 ms</td></tr><tr><td>R4</td><td>miner-honest-0</td><td><code>5D78FR7LurLfKa...</code></td><td>honest</td><td><span class='badge ok'>VERIFIED</span></td><td><code>VERIFIED_O1_LAYER_6</code></td><td>L6</td><td>65.74 ms</td><td>9.71 ms</td></tr><tr><td>R4</td><td>miner-honest-1</td><td><code>5EtoHC7QE1tNkw...</code></td><td>honest</td><td><span class='badge ok'>VERIFIED</span></td><td><code>VERIFIED_O1_LAYER_1</code></td><td>L1</td><td>46.55 ms</td><td>8.99 ms</td></tr><tr><td>R4</td><td>miner-relay-thief</td><td><code>5EvtccU3RX5rB3...</code></td><td>relay</td><td><span class='badge blk'>REJECTED</span></td><td><code>HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED</code></td><td>L6</td><td>0.00 ms</td><td>0.82 ms</td></tr><tr><td>R4</td><td>miner-tamper-logits</td><td><code>5GDaEw5yrN8pkC...</code></td><td>tamper_logits</td><td><span class='badge blk'>REJECTED</span></td><td><code>LOGITS_HEAD_MISMATCH</code></td><td>L5</td><td>119.90 ms</td><td>13.18 ms</td></tr><tr><td>R5</td><td>miner-honest-0</td><td><code>5D78FR7LurLfKa...</code></td><td>honest</td><td><span class='badge ok'>VERIFIED</span></td><td><code>VERIFIED_O1_LAYER_4</code></td><td>L4</td><td>70.71 ms</td><td>13.48 ms</td></tr><tr><td>R5</td><td>miner-honest-1</td><td><code>5EtoHC7QE1tNkw...</code></td><td>honest</td><td><span class='badge ok'>VERIFIED</span></td><td><code>VERIFIED_O1_LAYER_2</code></td><td>L2</td><td>125.06 ms</td><td>27.90 ms</td></tr><tr><td>R5</td><td>miner-relay-thief</td><td><code>5EvtccU3RX5rB3...</code></td><td>relay</td><td><span class='badge blk'>REJECTED</span></td><td><code>HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED</code></td><td>L4</td><td>0.00 ms</td><td>0.62 ms</td></tr><tr><td>R5</td><td>miner-tamper-logits</td><td><code>5GDaEw5yrN8pkC...</code></td><td>tamper_logits</td><td><span class='badge blk'>REJECTED</span></td><td><code>LOGITS_HEAD_MISMATCH</code></td><td>L1</td><td>79.52 ms</td><td>12.35 ms</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="pane-security" class="pane">
+    <table>
+      <thead>
+        <tr>
+          <th>Probe ID</th><th>Attack Vector</th><th>HTTP Status</th><th>Verdict</th><th>Detail</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>TCP-SEC-01_forged_ed25519_sig</code></td><td>Forged Dendrite Ed25519 signature over live TCP</td><td>HTTP 401</td><td><span class='badge ok'>BLOCKED</span></td><td><code>{&quot;error&quot;:&quot;INVALID_DENDRITE_SIGNATURE&quot;}</code></td></tr><tr><td><code>TCP-SEC-02_stale_nonce_replay</code></td><td>Signed stale Dendrite nonce replay over live TCP</td><td>HTTP 409</td><td><span class='badge ok'>BLOCKED</span></td><td><code>{&quot;error&quot;:&quot;REPLAY_NONCE_STALE (1 &lt;= 21)&quot;}</code></td></tr><tr><td><code>TCP-SEC-03_axon_hotkey_mismatch</code></td><td>Cross-Axon misdirected Synapse request over live TCP</td><td>HTTP 403</td><td><span class='badge ok'>BLOCKED</span></td><td><code>{&quot;error&quot;:&quot;AXON_HOTKEY_MISMATCH&quot;}</code></td></tr><tr><td><code>POI-SEC-04_lazy_layer_skip</code></td><td>Miner skips Layer-3 Transformer compute; caught by O(1) spot-check</td><td>HTTP 200</td><td><span class='badge ok'>BLOCKED</span></td><td><code>LAYER_3_COMPUTE_MISMATCH</code></td></tr><tr><td><code>CRV3-SEC-05_early_and_tampered_reveal</code></td><td>CRv3 blocks same-tempo reveal &amp; post-commit weight alteration</td><td>HTTP 200</td><td><span class='badge ok'>BLOCKED</span></td><td><code>CRV3_REVEAL_TOO_EARLY | CRV3_HASH_MISMATCH</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="pane-merkle" class="pane">
+    <div class="card">
+      <p><strong>RFC-6962 Audit Root:</strong> <code>b0d3b24630504f30a54a724d8edc4bf2bd6724323494adee10d5c9f14fe84c1c</code> (leaves: 12)</p>
+      <p><strong>Live Testnet RPC Endpoint:</strong> <code>https://test.finney.opentensor.ai:443</code></p>
+      <p><strong>Head Block:</strong> #8737217 | <strong>Spec Version:</strong> 602 | <strong>Active Subnets (TotalNetworks):</strong> 782</p>
+      <p><strong>Honest Deployment Disclosure:</strong> Live Opentensor Testnet RPC telemetry is queried directly; Testnet NetUID registration awaits free Discord faucet testTAO via <code>scripts/deploy_testnet_subnet.sh</code>. No mainnet TAO emissions are claimed.</p>
+    </div>
+  </div>
+
+  <div class="note">
+    Strict-CSP offline explorer (zero external scripts, zero CDN calls). Embedded summary payload verified against report SHA-256 invariants.
+  </div>
+</div>
+<script>
+const VERISUBNET_SUMMARY = {"summary":{"n_rounds":6,"honest_queries_verified":12,"honest_queries_total":12,"relay_attacks_blocked":6,"relay_attacks_total":6,"tamper_attacks_blocked":6,"tamper_attacks_total":6,"security_probes_blocked":5,"security_probes_total":5,"mean_miner_full_6l_ms":87.658,"mean_validator_o1_verify_ms":17.933,"o1_spot_check_speedup_x":4.89},"yuma":{"n_tempos":40,"honest_stake_pct":72.0,"cartel_stake_pct":28.0,"total_emission_rao":40000000000,"total_distributed_rao":40000000000,"rao_conservation_drift":0,"verisubnet_v2_cartel_miner_drain_rao":0,"verisubnet_v2_cartel_miner_drain_tao":0.0,"verisubnet_v2_honest_miner_share_pct":100.0,"verisubnet_v2_cartel_validator_trust_pct":0.0,"verisubnet_v2_clipped_cells_per_tempo":2,"unclipped_baseline_cartel_drain_tao":4.592},"merkle_root":"b0d3b24630504f30a54a724d8edc4bf2bd6724323494adee10d5c9f14fe84c1c","tree_size":12};
+function showPane(name, btn) {
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('button.tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('pane-' + name).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+</script>
+</body>
+</html>

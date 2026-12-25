@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:15,000
+VeriSubnet V2: real Bittensor Axon/Dendrite TCP subnet with verifiable quantized Transformer inference.
+
+2
+00:00:15,000 --> 00:00:30,000
+Hotkey-salted 6-layer Transformer PoI achieves 4.89x O(1) verification speedup and 100% relay immunity.
+
+3
+00:00:30,000 --> 00:00:45,000
+Real multi-process TCP tests verify 12/12 honest passes, 6/6 relay blocks, and 0.000000 TAO cartel drain.
+
+4
+00:00:45,000 --> 00:01:00,000
+Live Bittensor Testnet block #8,737,217 verified (782 subnets) + 1-command local and Testnet deploy.

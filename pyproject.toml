@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=65.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verisubnet"
+version = "2.0.0"
+description = "VeriSubnet V2: Bittensor Verifiable Quantized Neural Inference & Anti-Collusion Subnet"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24.0",
+    "cryptography>=41.0.0",
+]
+
+[project.optional-dependencies]
+bittensor = ["bittensor>=8.0.0"]
+
+[project.scripts]
+verisubnet = "verisubnet.cli:main"
+verisubnet-miner = "neurons.miner:main"
+verisubnet-validator = "neurons.validator:main"
+
+[tool.setuptools.packages.find]
+include = ["verisubnet*", "neurons*"]

@@ -1,0 +1,4 @@
+numpy>=1.24.0
+cryptography>=41.0.0
+# Optional for direct on-chain Bittensor Testnet/Mainnet registration & live weight extrinsics:
+# bittensor>=8.0.0

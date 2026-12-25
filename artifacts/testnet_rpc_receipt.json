@@ -1,0 +1,45 @@
+{
+  "extrinsics_root": "0x97892a974d960bab860c0223cac1abde1ae20bca95a8d1ae35a55afd8ea69f02",
+  "finalized_head_hash": "0x5e6f0594436d9a6b93fb9b308896c96696a4fe2276f9fdae02c657b1b1b1e072",
+  "head_block_hex": "0x8551c1",
+  "head_block_number": 8737217,
+  "honest_deployment_disclosure": {
+    "deploy_script": "scripts/deploy_testnet_subnet.sh",
+    "live_mainnet_tao_claimed": false,
+    "note": "Live Bittensor Testnet Substrate RPC connectivity, block height, runtime version, and active subnet count are verified directly against Opentensor Testnet. Registering a dedicated Testnet NetUID requires claiming free testTAO via the official Bittensor Discord faucet and running scripts/deploy_testnet_subnet.sh.",
+    "testnet_netuid_registered": false
+  },
+  "network": "testnet",
+  "observed_at_utc": "2026-12-25T09:27:19Z",
+  "parent_hash": "0x7fc1dd4db2fc2e0ca83189303dd19386592eec925ffac16bd236f8c08f9d1f1b",
+  "probe_type": "LIVE_SUBSTRATE_RPC_READONLY",
+  "rpc_url": "https://test.finney.opentensor.ai:443",
+  "runtime_version": {
+    "implName": "node-subtensor",
+    "runtime_apis_count": 30,
+    "specName": "node-subtensor",
+    "specVersion": 602,
+    "stateVersion": 1,
+    "transactionVersion": 3
+  },
+  "schema_version": "2.0.0",
+  "state_root": "0xea56ad38e51a4948e7ac87fa6f896aa8a61fe230eba19e8e523d508275d13c71",
+  "subtensor_storage_probe": {
+    "subnets_info_runtime_api_vec_len": 782,
+    "subnets_info_scale_bytes": 53851,
+    "total_networks_raw_hex": "0x0e03",
+    "total_networks_storage_key": "0x658faa385070e074c85bf6b568cf05555f3bb7bcd0a076a48abf8c256d221721",
+    "total_networks_u16": 782
+  },
+  "system_chain": "Bittensor",
+  "system_health": {
+    "isSyncing": false,
+    "peers": 21,
+    "shouldHavePeers": true
+  },
+  "system_properties": {
+    "ss58Format": 42,
+    "tokenDecimals": 9,
+    "tokenSymbol": "testTAO"
+  }
+}

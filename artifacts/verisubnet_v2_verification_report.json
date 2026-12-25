@@ -1,0 +1,1003 @@
+{
+  "schema_version": "2.0.0",
+  "project": "VeriSubnet V2",
+  "model_id": "verisubnet-qtransformer-6L-128d-v2",
+  "model_weights_sha256": "9ca5277ead549b79fdaa831dd16158cfd262ce6049166d95e439d418b926590b",
+  "validator_hotkey": "5GvyfoaceAEASCgqRQAvXEAQSm7F7Sew2NRP53oEePWDZ2jD",
+  "miners": [
+    {
+      "uid": 0,
+      "label": "miner-honest-0",
+      "hotkey": "5D78FR7LurLfKa2QVewRBvNicKozzw8nR3fSadhVL7F9Z9By",
+      "role": "honest",
+      "transport": "HTTP/1.1 over localhost TCP (OS subprocess)"
+    },
+    {
+      "uid": 1,
+      "label": "miner-honest-1",
+      "hotkey": "5EtoHC7QE1tNkwNB79UAyAnonQx2xFKhLxqZAzEAaShNbJKZ",
+      "role": "honest",
+      "transport": "HTTP/1.1 over localhost TCP (OS subprocess)"
+    },
+    {
+      "uid": 2,
+      "label": "miner-relay-thief",
+      "hotkey": "5EvtccU3RX5rB3EfpzuCRFMk1nYC6cSBE7JJdrcjjpF9GzWf",
+      "role": "relay",
+      "transport": "HTTP/1.1 over localhost TCP (OS subprocess)"
+    },
+    {
+      "uid": 3,
+      "label": "miner-tamper-logits",
+      "hotkey": "5GDaEw5yrN8pkCJyaYkVb34SVREjQHHMK5GdqCTEKicLWowp",
+      "role": "tamper_logits",
+      "transport": "HTTP/1.1 over localhost TCP (OS subprocess)"
+    }
+  ],
+  "summary": {
+    "n_rounds": 6,
+    "honest_queries_verified": 12,
+    "honest_queries_total": 12,
+    "relay_attacks_blocked": 6,
+    "relay_attacks_total": 6,
+    "tamper_attacks_blocked": 6,
+    "tamper_attacks_total": 6,
+    "security_probes_blocked": 5,
+    "security_probes_total": 5,
+    "mean_miner_full_6l_ms": 87.658,
+    "mean_validator_o1_verify_ms": 17.933,
+    "o1_spot_check_speedup_x": 4.89
+  },
+  "tcp_validation_rounds": [
+    {
+      "round_idx": 0,
+      "tempo": 200,
+      "challenge_id": "verisubnet-v2-round-000",
+      "challenge_nonce": 10000,
+      "token_ids": [
+        33,
+        47,
+        60,
+        33,
+        59,
+        61,
+        40,
+        9,
+        36,
+        25,
+        51,
+        3,
+        5,
+        15,
+        33,
+        15
+      ],
+      "responses": [
+        {
+          "uid": 0,
+          "label": "miner-honest-0",
+          "hotkey": "5D78FR7LurLfKa2QVewRBvNicKozzw8nR3fSadhVL7F9Z9By",
+          "role": "honest",
+          "http_status": 200,
+          "verified": true,
+          "reason": "VERIFIED_O1_LAYER_6",
+          "score": 0.902557,
+          "spot_layer_index": 6,
+          "predicted_token": 24,
+          "activation_merkle_root": "714d1325485ca4d48fce4996ea7891d10c1a98884e1abcda2556a59422045025",
+          "rtt_ms": 198.318,
+          "miner_compute_ms": 159.726,
+          "verify_ms": 22.746
+        },
+        {
+          "uid": 1,
+          "label": "miner-honest-1",
+          "hotkey": "5EtoHC7QE1tNkwNB79UAyAnonQx2xFKhLxqZAzEAaShNbJKZ",
+          "role": "honest",
+          "http_status": 200,
+          "verified": true,
+          "reason": "VERIFIED_O1_LAYER_6",
+          "score": 0.918504,
+          "spot_layer_index": 6,
+          "predicted_token": 24,
+          "activation_merkle_root": "6cc0ea13b5d10f88b6f0db811f8199cc8e96b009f022fb4918afab1db7871671",
+          "rtt_ms": 110.012,
+          "miner_compute_ms": 101.108,
+          "verify_ms": 8.975
+        },
+        {
+          "uid": 2,
+          "label": "miner-relay-thief",
+          "hotkey": "5EvtccU3RX5rB3EfpzuCRFMk1nYC6cSBE7JJdrcjjpF9GzWf",
+          "role": "relay",
+          "http_status": 200,
+          "verified": false,
+          "reason": "HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED",
+          "score": 0.0,
+          "spot_layer_index": 6,
+          "predicted_token": 24,
+          "activation_merkle_root": "714d1325485ca4d48fce4996ea7891d10c1a98884e1abcda2556a59422045025",
+          "rtt_ms": 181.283,
+          "miner_compute_ms": 0.002,
+          "verify_ms": 1.173
+        },
+        {
+          "uid": 3,
+          "label": "miner-tamper-logits",
+          "hotkey": "5GDaEw5yrN8pkCJyaYkVb34SVREjQHHMK5GdqCTEKicLWowp",
+          "role": "tamper_logits",
+          "http_status": 200,
+          "verified": false,
+          "reason": "LOGITS_HEAD_MISMATCH",
+          "score": 0.0,
+          "spot_layer_index": 5,
+          "predicted_token": 0,
+          "activation_merkle_root": "871633a5a5b80e3429d423e0b965e6e9da7ae9e5cc12f215fc82d27b249d64d9",
+          "rtt_ms": 113.756,
+          "miner_compute_ms": 91.004,
+          "verify_ms": 15.836
+        }
+      ],
+      "uids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "weights_u16": [
+        32481,
+        33054,
+        0,
+        0
+      ],
+      "crv3_commit": {
+        "mode": "local_crv3",
+        "ok": true,
+        "netuid": 1,
+        "commit_tempo": 200,
+        "reveal_window": [
+          201,
+          202
+        ],
+        "commit_hash": "16396eb143cc8070ed9802179e8e73661a11fb4a8a69491912a28b7b3a7b38f5"
+      },
+      "crv3_reveal": {
+        "mode": "local_crv3",
+        "ok": true,
+        "status": "CRV3_REVEAL_VERIFIED"
+      },
+      "subtensor_set_weights": {
+        "mode": "local_crv3",
+        "ok": true,
+        "netuid": 1,
+        "uids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "weights_u16": [
+          32481,
+          33054,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "round_idx": 1,
+      "tempo": 201,
+      "challenge_id": "verisubnet-v2-round-001",
+      "challenge_nonce": 10001,
+      "token_ids": [
+        11,
+        8,
+        53,
+        37,
+        17,
+        19,
+        21,
+        7,
+        16,
+        10,
+        32,
+        62,
+        58,
+        33,
+        5,
+        12
+      ],
+      "responses": [
+        {
+          "uid": 0,
+          "label": "miner-honest-0",
+          "hotkey": "5D78FR7LurLfKa2QVewRBvNicKozzw8nR3fSadhVL7F9Z9By",
+          "role": "honest",
+          "http_status": 200,
+          "verified": true,
+          "reason": "VERIFIED_O1_LAYER_6",
+          "score": 0.925606,
+          "spot_layer_index": 6,
+          "predicted_token": 13,
+          "activation_merkle_root": "e555aeda603d0586e3e0e90ce5c39732be767a9b918ab4a33d677312c5ee5aca",
+          "rtt_ms": 65.516,
+          "miner_compute_ms": 50.271,
+          "verify_ms": 9.215
+        },
+        {
+          "uid": 1,
+          "label": "miner-honest-1",
+          "hotkey": "5EtoHC7QE1tNkwNB79UAyAnonQx2xFKhLxqZAzEAaShNbJKZ",
+          "role": "honest",
+          "http_status": 200,
+          "verified": true,
+          "reason": "VERIFIED_O1_LAYER_4",
+          "score": 0.922279,
+          "spot_layer_index": 4,
+          "predicted_token": 23,
+          "activation_merkle_root": "65cdfbcf7eef2e9fa7b4c9193d2ccc160514e3bc19ffd9f748dd10d70248f06b",
+          "rtt_ms": 86.826,
+          "miner_compute_ms": 79.406,
+          "verify_ms": 29.959
+        },
+        {
+          "uid": 2,
+          "label": "miner-relay-thief",
+          "hotkey": "5EvtccU3RX5rB3EfpzuCRFMk1nYC6cSBE7JJdrcjjpF9GzWf",
+          "role": "relay",
+          "http_status": 200,
+          "verified": false,
+          "reason": "HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED",
+          "score": 0.0,
+          "spot_layer_index": 6,
+          "predicted_token": 13,
+          "activation_merkle_root": "e555aeda603d0586e3e0e90ce5c39732be767a9b918ab4a33d677312c5ee5aca",
+          "rtt_ms": 206.633,
+          "miner_compute_ms": 0.002,
+          "verify_ms": 0.67
+        },
+        {
+          "uid": 3,
+          "label": "miner-tamper-logits",
+          "hotkey": "5GDaEw5yrN8pkCJyaYkVb34SVREjQHHMK5GdqCTEKicLWowp",
+          "role": "tamper_logits",
+          "http_status": 200,
+          "verified": false,
+          "reason": "LOGITS_HEAD_MISMATCH",
+          "score": 0.0,
+          "spot_layer_index": 6,
+          "predicted_token": 0,
+          "activation_merkle_root": "7c62e4ff127aaa7c114c5d35260122e050452aa3370073ef9812f744198aa876",
+          "rtt_ms": 81.073,
+          "miner_compute_ms": 69.681,
+          "verify_ms": 20.926
+        }
+      ],
+      "uids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "weights_u16": [
+        32826,
+        32709,
+        0,
+        0
+      ],
+      "crv3_commit": {
+        "mode": "local_crv3",
+        "ok": true,
+        "netuid": 1,
+        "commit_tempo": 201,
+        "reveal_window": [
+          202,
+          203
+        ],
+        "commit_hash": "138298d607d0b7bd22d98fec2d80ac9399fc2548d6c8a2ec3776493c8679d40f"
+      },
+      "crv3_reveal": {
+        "mode": "local_crv3",
+        "ok": true,
+        "status": "CRV3_REVEAL_VERIFIED"
+      },
+      "subtensor_set_weights": {
+        "mode": "local_crv3",
+        "ok": true,
+        "netuid": 1,
+        "uids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "weights_u16": [
+          32826,
+          32709,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "round_idx": 2,
+      "tempo": 202,
+      "challenge_id": "verisubnet-v2-round-002",
+      "challenge_nonce": 10002,
+      "token_ids": [
+        56,
+        28,
+        22,
+        31,
+        20,
+        61,
+        35,
+        53,
+        63,
+        11,
+        3,
+        34,
+        7,
+        13,
+        3,
+        17
+      ],
+      "responses": [
+        {
+          "uid": 0,
+          "label": "miner-honest-0",
+          "hotkey": "5D78FR7LurLfKa2QVewRBvNicKozzw8nR3fSadhVL7F9Z9By",
+          "role": "honest",
+          "http_status": 200,
+          "verified": true,
+          "reason": "VERIFIED_O1_LAYER_3",
+          "score": 0.916795,
+          "spot_layer_index": 3,
+          "predicted_token": 23,
+          "activation_merkle_root": "13fc8e8c795743441e4565cd36db91d4530454fb10255c85e464ac804c5d4bd3",
+          "rtt_ms": 120.19,
+          "miner_compute_ms": 98.581,
+          "verify_ms": 15.103
+        },
+        {
+          "uid": 1,
+          "label": "miner-honest-1",
+          "hotkey": "5EtoHC7QE1tNkwNB79UAyAnonQx2xFKhLxqZAzEAaShNbJKZ",
+          "role": "honest",
+          "http_status": 200,
+          "verified": true,
+          "reason": "VERIFIED_O1_LAYER_6",
+          "score": 0.924018,
+          "spot_layer_index": 6,
+          "predicted_token": 23,
+          "activation_merkle_root": "c64373fead8a38eb308878f9866c8dc114084a5f1ac98714e1c3270ad27a8634",
+          "rtt_ms": 75.797,
+          "miner_compute_ms": 53.678,
+          "verify_ms": 17.573
+        },
+        {
+          "uid": 2,
+          "label": "miner-relay-thief",
+          "hotkey": "5EvtccU3RX5rB3EfpzuCRFMk1nYC6cSBE7JJdrcjjpF9GzWf",
+          "role": "relay",
+          "http_status": 200,
+          "verified": false,
+          "reason": "HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED",
+          "score": 0.0,
+          "spot_layer_index": 3,
+          "predicted_token": 23,
+          "activation_merkle_root": "13fc8e8c795743441e4565cd36db91d4530454fb10255c85e464ac804c5d4bd3",
+          "rtt_ms": 121.554,
+          "miner_compute_ms": 0.001,
+          "verify_ms": 0.786
+        },
+        {
+          "uid": 3,
+          "label": "miner-tamper-logits",
+          "hotkey": "5GDaEw5yrN8pkCJyaYkVb34SVREjQHHMK5GdqCTEKicLWowp",
+          "role": "tamper_logits",
+          "http_status": 200,
+          "verified": false,
+          "reason": "LOGITS_HEAD_MISMATCH",
+          "score": 0.0,
+          "spot_layer_index": 4,
+          "predicted_token": 0,
+          "activation_merkle_root": "b3f2c5576ec33d1e38582e93f1d53febebc6ad85f6d9f3dfcb5ffe97d4142300",
+          "rtt_ms": 85.025,
+          "miner_compute_ms": 77.092,
+          "verify_ms": 41.329
+        }
+      ],
+      "uids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "weights_u16": [
+        32639,
+        32896,
+        0,
+        0
+      ],
+      "crv3_commit": {
+        "mode": "local_crv3",
+        "ok": true,
+        "netuid": 1,
+        "commit_tempo": 202,
+        "reveal_window": [
+          203,
+          204
+        ],
+        "commit_hash": "30b1a34eee2b17a9749ac0d72642c4e0c19cd016a45fbeafb2156614096128b5"
+      },
+      "crv3_reveal": {
+        "mode": "local_crv3",
+        "ok": true,
+        "status": "CRV3_REVEAL_VERIFIED"
+      },
+      "subtensor_set_weights": {
+        "mode": "local_crv3",
+        "ok": true,
+        "netuid": 1,
+        "uids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "weights_u16": [
+          32639,
+          32896,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "round_idx": 3,
+      "tempo": 203,
+      "challenge_id": "verisubnet-v2-round-003",
+      "challenge_nonce": 10003,
+      "token_ids": [
+        62,
+        34,
+        61,
+        56,
+        51,
+        22,
+        33,
+        34,
+        36,
+        58,
+        60,
+        25,
+        29,
+        52,
+        47,
+        17
+      ],
+      "responses": [
+        {
+          "uid": 0,
+          "label": "miner-honest-0",
+          "hotkey": "5D78FR7LurLfKa2QVewRBvNicKozzw8nR3fSadhVL7F9Z9By",
+          "role": "honest",
+          "http_status": 200,
+          "verified": true,
+          "reason": "VERIFIED_O1_LAYER_6",
+          "score": 0.918372,
+          "spot_layer_index": 6,
+          "predicted_token": 2,
+          "activation_merkle_root": "3d3826188e60857ba77294c3f6f2c303716f696cba5a48bced292a5bb9c3104a",
+          "rtt_ms": 110.806,
+          "miner_compute_ms": 94.842,
+          "verify_ms": 20.353
+        },
+        {
+          "uid": 1,
+          "label": "miner-honest-1",
+          "hotkey": "5EtoHC7QE1tNkwNB79UAyAnonQx2xFKhLxqZAzEAaShNbJKZ",
+          "role": "honest",
+          "http_status": 200,
+          "verified": true,
+          "reason": "VERIFIED_O1_LAYER_6",
+          "score": 0.914678,
+          "spot_layer_index": 6,
+          "predicted_token": 39,
+          "activation_merkle_root": "81a23d9daf6c9dd2f2a23b59b4c0f447d097531a1bd5264c39ba77b2e6d87938",
+          "rtt_ms": 132.535,
+          "miner_compute_ms": 106.226,
+          "verify_ms": 31.201
+        },
+        {
+          "uid": 2,
+          "label": "miner-relay-thief",
+          "hotkey": "5EvtccU3RX5rB3EfpzuCRFMk1nYC6cSBE7JJdrcjjpF9GzWf",
+          "role": "relay",
+          "http_status": 200,
+          "verified": false,
+          "reason": "HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED",
+          "score": 0.0,
+          "spot_layer_index": 6,
+          "predicted_token": 2,
+          "activation_merkle_root": "3d3826188e60857ba77294c3f6f2c303716f696cba5a48bced292a5bb9c3104a",
+          "rtt_ms": 158.515,
+          "miner_compute_ms": 0.002,
+          "verify_ms": 2.449
+        },
+        {
+          "uid": 3,
+          "label": "miner-tamper-logits",
+          "hotkey": "5GDaEw5yrN8pkCJyaYkVb34SVREjQHHMK5GdqCTEKicLWowp",
+          "role": "tamper_logits",
+          "http_status": 200,
+          "verified": false,
+          "reason": "LOGITS_HEAD_MISMATCH",
+          "score": 0.0,
+          "spot_layer_index": 5,
+          "predicted_token": 0,
+          "activation_merkle_root": "4074f95e7141b97532aba7f8f8a6aab2db8ee40b1347a7d49dc34c3e335caa15",
+          "rtt_ms": 153.575,
+          "miner_compute_ms": 135.726,
+          "verify_ms": 12.26
+        }
+      ],
+      "uids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "weights_u16": [
+        32834,
+        32701,
+        0,
+        0
+      ],
+      "crv3_commit": {
+        "mode": "local_crv3",
+        "ok": true,
+        "netuid": 1,
+        "commit_tempo": 203,
+        "reveal_window": [
+          204,
+          205
+        ],
+        "commit_hash": "6e9c43589e8687243acc750e6e8138f7b29244b7d471173489edc3c330b34599"
+      },
+      "crv3_reveal": {
+        "mode": "local_crv3",
+        "ok": true,
+        "status": "CRV3_REVEAL_VERIFIED"
+      },
+      "subtensor_set_weights": {
+        "mode": "local_crv3",
+        "ok": true,
+        "netuid": 1,
+        "uids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "weights_u16": [
+          32834,
+          32701,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "round_idx": 4,
+      "tempo": 204,
+      "challenge_id": "verisubnet-v2-round-004",
+      "challenge_nonce": 10004,
+      "token_ids": [
+        57,
+        30,
+        56,
+        57,
+        38,
+        47,
+        60,
+        60,
+        55,
+        33,
+        23,
+        8,
+        28,
+        1,
+        30,
+        14
+      ],
+      "responses": [
+        {
+          "uid": 0,
+          "label": "miner-honest-0",
+          "hotkey": "5D78FR7LurLfKa2QVewRBvNicKozzw8nR3fSadhVL7F9Z9By",
+          "role": "honest",
+          "http_status": 200,
+          "verified": true,
+          "reason": "VERIFIED_O1_LAYER_6",
+          "score": 0.92379,
+          "spot_layer_index": 6,
+          "predicted_token": 8,
+          "activation_merkle_root": "d6ffebd6c034610bf1df59c16719ae619aaa6e38209a8516d68de605443e57be",
+          "rtt_ms": 77.252,
+          "miner_compute_ms": 65.742,
+          "verify_ms": 9.709
+        },
+        {
+          "uid": 1,
+          "label": "miner-honest-1",
+          "hotkey": "5EtoHC7QE1tNkwNB79UAyAnonQx2xFKhLxqZAzEAaShNbJKZ",
+          "role": "honest",
+          "http_status": 200,
+          "verified": true,
+          "reason": "VERIFIED_O1_LAYER_1",
+          "score": 0.927618,
+          "spot_layer_index": 1,
+          "predicted_token": 8,
+          "activation_merkle_root": "97a6f5401e9bac32d5c637dc1f3420caa0140d05e3a7fd1200fc27b7d888a3d4",
+          "rtt_ms": 52.2,
+          "miner_compute_ms": 46.545,
+          "verify_ms": 8.992
+        },
+        {
+          "uid": 2,
+          "label": "miner-relay-thief",
+          "hotkey": "5EvtccU3RX5rB3EfpzuCRFMk1nYC6cSBE7JJdrcjjpF9GzWf",
+          "role": "relay",
+          "http_status": 200,
+          "verified": false,
+          "reason": "HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED",
+          "score": 0.0,
+          "spot_layer_index": 6,
+          "predicted_token": 8,
+          "activation_merkle_root": "d6ffebd6c034610bf1df59c16719ae619aaa6e38209a8516d68de605443e57be",
+          "rtt_ms": 85.434,
+          "miner_compute_ms": 0.001,
+          "verify_ms": 0.816
+        },
+        {
+          "uid": 3,
+          "label": "miner-tamper-logits",
+          "hotkey": "5GDaEw5yrN8pkCJyaYkVb34SVREjQHHMK5GdqCTEKicLWowp",
+          "role": "tamper_logits",
+          "http_status": 200,
+          "verified": false,
+          "reason": "LOGITS_HEAD_MISMATCH",
+          "score": 0.0,
+          "spot_layer_index": 5,
+          "predicted_token": 0,
+          "activation_merkle_root": "a2b47dba012207d7bca2c962c627c8b38c033e312d4694b960e4f757f2db87b2",
+          "rtt_ms": 135.835,
+          "miner_compute_ms": 119.899,
+          "verify_ms": 13.175
+        }
+      ],
+      "uids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "weights_u16": [
+        32700,
+        32835,
+        0,
+        0
+      ],
+      "crv3_commit": {
+        "mode": "local_crv3",
+        "ok": true,
+        "netuid": 1,
+        "commit_tempo": 204,
+        "reveal_window": [
+          205,
+          206
+        ],
+        "commit_hash": "3d2c176aacc1eb04f8e17eef5e4d31160ecd1678e9058a8e9e63f3a7fbcd7e91"
+      },
+      "crv3_reveal": {
+        "mode": "local_crv3",
+        "ok": true,
+        "status": "CRV3_REVEAL_VERIFIED"
+      },
+      "subtensor_set_weights": {
+        "mode": "local_crv3",
+        "ok": true,
+        "netuid": 1,
+        "uids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "weights_u16": [
+          32700,
+          32835,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "round_idx": 5,
+      "tempo": 205,
+      "challenge_id": "verisubnet-v2-round-005",
+      "challenge_nonce": 10005,
+      "token_ids": [
+        24,
+        60,
+        18,
+        37,
+        21,
+        27,
+        13,
+        12,
+        37,
+        12,
+        33,
+        26,
+        45,
+        13,
+        62,
+        48
+      ],
+      "responses": [
+        {
+          "uid": 0,
+          "label": "miner-honest-0",
+          "hotkey": "5D78FR7LurLfKa2QVewRBvNicKozzw8nR3fSadhVL7F9Z9By",
+          "role": "honest",
+          "http_status": 200,
+          "verified": true,
+          "reason": "VERIFIED_O1_LAYER_4",
+          "score": 0.923637,
+          "spot_layer_index": 4,
+          "predicted_token": 4,
+          "activation_merkle_root": "2dc8666cec453e6b47cd6b290b72accf9d121466e8ef2e9dc13bda58e20e05c3",
+          "rtt_ms": 78.229,
+          "miner_compute_ms": 70.711,
+          "verify_ms": 13.476
+        },
+        {
+          "uid": 1,
+          "label": "miner-honest-1",
+          "hotkey": "5EtoHC7QE1tNkwNB79UAyAnonQx2xFKhLxqZAzEAaShNbJKZ",
+          "role": "honest",
+          "http_status": 200,
+          "verified": true,
+          "reason": "VERIFIED_O1_LAYER_2",
+          "score": 0.910987,
+          "spot_layer_index": 2,
+          "predicted_token": 57,
+          "activation_merkle_root": "2b739dfbe2d2b1f57edf6c13a6b160bb58012d5e836c6984fabba224ae99c5c5",
+          "rtt_ms": 153.416,
+          "miner_compute_ms": 125.055,
+          "verify_ms": 27.9
+        },
+        {
+          "uid": 2,
+          "label": "miner-relay-thief",
+          "hotkey": "5EvtccU3RX5rB3EfpzuCRFMk1nYC6cSBE7JJdrcjjpF9GzWf",
+          "role": "relay",
+          "http_status": 200,
+          "verified": false,
+          "reason": "HOTKEY_INPUT_MERKLE_MISMATCH_RELAY_BLOCKED",
+          "score": 0.0,
+          "spot_layer_index": 4,
+          "predicted_token": 4,
+          "activation_merkle_root": "2dc8666cec453e6b47cd6b290b72accf9d121466e8ef2e9dc13bda58e20e05c3",
+          "rtt_ms": 105.923,
+          "miner_compute_ms": 0.001,
+          "verify_ms": 0.62
+        },
+        {
+          "uid": 3,
+          "label": "miner-tamper-logits",
+          "hotkey": "5GDaEw5yrN8pkCJyaYkVb34SVREjQHHMK5GdqCTEKicLWowp",
+          "role": "tamper_logits",
+          "http_status": 200,
+          "verified": false,
+          "reason": "LOGITS_HEAD_MISMATCH",
+          "score": 0.0,
+          "spot_layer_index": 1,
+          "predicted_token": 0,
+          "activation_merkle_root": "abef1ba76603c27ac04ddfe935669b8bbcaf9f8b852f3ea687aa82ab2e754912",
+          "rtt_ms": 98.727,
+          "miner_compute_ms": 79.524,
+          "verify_ms": 12.346
+        }
+      ],
+      "uids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "weights_u16": [
+        32993,
+        32542,
+        0,
+        0
+      ],
+      "crv3_commit": {
+        "mode": "local_crv3",
+        "ok": true,
+        "netuid": 1,
+        "commit_tempo": 205,
+        "reveal_window": [
+          206,
+          207
+        ],
+        "commit_hash": "3d49b2dce64e5f5e7a7a6563a3a5e2e650309b8dd8b302efe9e8dfcfbf92081d"
+      },
+      "crv3_reveal": {
+        "mode": "local_crv3",
+        "ok": true,
+        "status": "CRV3_REVEAL_VERIFIED"
+      },
+      "subtensor_set_weights": {
+        "mode": "local_crv3",
+        "ok": true,
+        "netuid": 1,
+        "uids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "weights_u16": [
+          32993,
+          32542,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "tcp_security_probes": [
+    {
+      "probe_id": "TCP-SEC-01_forged_ed25519_sig",
+      "description": "Forged Dendrite Ed25519 signature over live TCP",
+      "observed_http_status": 401,
+      "blocked": true,
+      "observed_detail": "{\"error\":\"INVALID_DENDRITE_SIGNATURE\"}"
+    },
+    {
+      "probe_id": "TCP-SEC-02_stale_nonce_replay",
+      "description": "Signed stale Dendrite nonce replay over live TCP",
+      "observed_http_status": 409,
+      "blocked": true,
+      "observed_detail": "{\"error\":\"REPLAY_NONCE_STALE (1 <= 21)\"}"
+    },
+    {
+      "probe_id": "TCP-SEC-03_axon_hotkey_mismatch",
+      "description": "Cross-Axon misdirected Synapse request over live TCP",
+      "observed_http_status": 403,
+      "blocked": true,
+      "observed_detail": "{\"error\":\"AXON_HOTKEY_MISMATCH\"}"
+    },
+    {
+      "probe_id": "POI-SEC-04_lazy_layer_skip",
+      "description": "Miner skips Layer-3 Transformer compute; caught by O(1) spot-check",
+      "observed_http_status": 200,
+      "blocked": true,
+      "observed_detail": "LAYER_3_COMPUTE_MISMATCH"
+    },
+    {
+      "probe_id": "CRV3-SEC-05_early_and_tampered_reveal",
+      "description": "CRv3 blocks same-tempo reveal & post-commit weight alteration",
+      "observed_http_status": 200,
+      "blocked": true,
+      "observed_detail": "CRV3_REVEAL_TOO_EARLY | CRV3_HASH_MISMATCH"
+    }
+  ],
+  "yuma_cartel_siege": {
+    "n_tempos": 40,
+    "honest_stake_pct": 72.0,
+    "cartel_stake_pct": 28.0,
+    "total_emission_rao": 40000000000,
+    "total_distributed_rao": 40000000000,
+    "rao_conservation_drift": 0,
+    "verisubnet_v2_cartel_miner_drain_rao": 0,
+    "verisubnet_v2_cartel_miner_drain_tao": 0.0,
+    "verisubnet_v2_honest_miner_share_pct": 100.0,
+    "verisubnet_v2_cartel_validator_trust_pct": 0.0,
+    "verisubnet_v2_clipped_cells_per_tempo": 2,
+    "unclipped_baseline_cartel_drain_tao": 4.592
+  },
+  "rfc6962_audit_log": {
+    "tree_size": 12,
+    "root": "b0d3b24630504f30a54a724d8edc4bf2bd6724323494adee10d5c9f14fe84c1c",
+    "checkpoint_mid_size": 6,
+    "checkpoint_mid_root": "46af6530a6fa475b623cbe1e6629b5b453833a3e4f4a0dc05a5ed82dd0e7cd53",
+    "consistency_proof_mid_to_final": [
+      "58e85ce4b1b2737175da3df58185e6e5ee90d4c552454115526e2cda1edcc504",
+      "bbeab685c7e34321045a0bdcf79d3ee784fedfa707e49def0852b995f04de676",
+      "89a1bb5b2890158c98b7ce849df3ead4509a99a2f73610a7a5c283f52076bce8",
+      "4a3e3c0487db02e12b8046ae767bb96c5b64c5cfe88b3368b121d6a2a4f64fa4"
+    ],
+    "sample_leaf_index": 0,
+    "sample_leaf_record": {
+      "kind": "TCP_VALIDATION_ROUND",
+      "round_idx": 0,
+      "tempo": 200,
+      "challenge_id": "verisubnet-v2-round-000",
+      "weights_u16": [
+        32481,
+        33054,
+        0,
+        0
+      ],
+      "crv3_commit_hash": "16396eb143cc8070ed9802179e8e73661a11fb4a8a69491912a28b7b3a7b38f5",
+      "crv3_reveal_ok": true,
+      "verified_uids": [
+        0,
+        1
+      ]
+    },
+    "sample_leaf_hash": "2b961a536561b40af034c53e738f3651dcf772fddbd4d6df9dd14b035b2d82a3",
+    "sample_inclusion_proof": [
+      "26232c230009c39f5a776c8716c725f2d0166a6f2f58a50bc2a6f658710267e6",
+      "410a6b0d1479c400ea6c147d75d9eac975a4868045268c79b8b07a14e9eaa21a",
+      "415eac081752aca71ef3d41fa59d22763d456f9b900362ba757ff4c29b4cf0cd",
+      "4a3e3c0487db02e12b8046ae767bb96c5b64c5cfe88b3368b121d6a2a4f64fa4"
+    ]
+  },
+  "live_testnet_rpc_snapshot": {
+    "extrinsics_root": "0x97892a974d960bab860c0223cac1abde1ae20bca95a8d1ae35a55afd8ea69f02",
+    "finalized_head_hash": "0x5e6f0594436d9a6b93fb9b308896c96696a4fe2276f9fdae02c657b1b1b1e072",
+    "head_block_hex": "0x8551c1",
+    "head_block_number": 8737217,
+    "honest_deployment_disclosure": {
+      "deploy_script": "scripts/deploy_testnet_subnet.sh",
+      "live_mainnet_tao_claimed": false,
+      "note": "Live Bittensor Testnet Substrate RPC connectivity, block height, runtime version, and active subnet count are verified directly against Opentensor Testnet. Registering a dedicated Testnet NetUID requires claiming free testTAO via the official Bittensor Discord faucet and running scripts/deploy_testnet_subnet.sh.",
+      "testnet_netuid_registered": false
+    },
+    "network": "testnet",
+    "observed_at_utc": "2026-12-25T09:27:19Z",
+    "parent_hash": "0x7fc1dd4db2fc2e0ca83189303dd19386592eec925ffac16bd236f8c08f9d1f1b",
+    "probe_type": "LIVE_SUBSTRATE_RPC_READONLY",
+    "rpc_url": "https://test.finney.opentensor.ai:443",
+    "runtime_version": {
+      "implName": "node-subtensor",
+      "runtime_apis_count": 30,
+      "specName": "node-subtensor",
+      "specVersion": 602,
+      "stateVersion": 1,
+      "transactionVersion": 3
+    },
+    "schema_version": "2.0.0",
+    "state_root": "0xea56ad38e51a4948e7ac87fa6f896aa8a61fe230eba19e8e523d508275d13c71",
+    "subtensor_storage_probe": {
+      "subnets_info_runtime_api_vec_len": 782,
+      "subnets_info_scale_bytes": 53851,
+      "total_networks_raw_hex": "0x0e03",
+      "total_networks_storage_key": "0x658faa385070e074c85bf6b568cf05555f3bb7bcd0a076a48abf8c256d221721",
+      "total_networks_u16": 782
+    },
+    "system_chain": "Bittensor",
+    "system_health": {
+      "isSyncing": false,
+      "peers": 21,
+      "shouldHavePeers": true
+    },
+    "system_properties": {
+      "ss58Format": 42,
+      "tokenDecimals": 9,
+      "tokenSymbol": "testTAO"
+    }
+  },
+  "honest_deployment_disclosure": {
+    "testnet_netuid_registered": false,
+    "live_mainnet_tao_claimed": false,
+    "local_tcp_multiprocess_verified": true,
+    "live_testnet_rpc_verified": true
+  }
+}

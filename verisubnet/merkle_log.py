@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 """
-VeriSubnet V1 (Bittensor Verifiable Inference & Anti-Collusion Subnet) -- 256-Leaf RFC-6962 Log.
+VeriSubnet V2 -- RFC-6962 Domain-Separated SHA-256 Merkle Trees & Audit Logs.
 
-Implements domain-separated SHA-256 Merkle hashing (0x00 leaf prefix, 0x01 internal node prefix),
-O(log N) inclusion proofs (RFC-6962 Section 2.1.1), and O(log N) append-only consistency proofs
-(RFC-6962 Section 2.1.2) across 256 deterministic Proof-of-Inference (PoI), Commit-Reveal Weights
-v3 (CRv3), Subtensor Yuma Consensus kappa-clipping, 0-rao TAO emission conservation, and subnet
-adversarial verification epochs.
-
-100% Pure Python 3.10+ stdlib (zero assert statements, zero bare except, zero control-flow jumps in finally).
+Provides:
+  1. Domain-separated SHA-256 hashing (0x00 leaf prefix, 0x01 internal node prefix)
+     preventing second-preimage attacks between leaf and internal tree nodes.
+  2. O(log N) inclusion proofs (RFC-6962 Section 2.1.1) used both for layer-wise
+     neural activation commitments in VeriInferenceSynapse and subnet audit epochs.
+  3. O(log N) append-only consistency proofs (RFC-6962 Section 2.1.2) guaranteeing
+     immutable validator audit history across tempos.
 """
 
 import sys
@@ -38,7 +38,9 @@ def canonical_leaf_bytes(record: Dict[str, Any]) -> bytes:
 
 
 def rfc6962_leaf_hash(data: bytes) -> str:
-    return hashlib.sha256(LEAF_PREFIX + data).hexdigest()
+    if not isinstance(data, (bytes, bytearray)):
+        raise ValueError("rfc6962_leaf_hash requires bytes")
+    return hashlib.sha256(LEAF_PREFIX + bytes(data)).hexdigest()
 
 
 def rfc6962_node_hash(left_hex: str, right_hex: str) -> str:
@@ -72,7 +74,7 @@ def compute_mth_from_leaf_hashes(leaf_hashes: Sequence[str]) -> str:
     return rfc6962_node_hash(left, right)
 
 
-def _audit_path(m: int, leaf_hashes: Sequence[str]) -> List[str]:
+def audit_path_from_hashes(m: int, leaf_hashes: Sequence[str]) -> List[str]:
     n = len(leaf_hashes)
     if not (0 <= m < n):
         raise ValueError(f"Leaf index {m} out of range for size {n}")
@@ -80,10 +82,10 @@ def _audit_path(m: int, leaf_hashes: Sequence[str]) -> List[str]:
         return []
     k = _largest_power_of_two_less_than(n)
     if m < k:
-        path = _audit_path(m, leaf_hashes[:k])
+        path = audit_path_from_hashes(m, leaf_hashes[:k])
         path.append(compute_mth_from_leaf_hashes(leaf_hashes[k:]))
         return path
-    path = _audit_path(m - k, leaf_hashes[k:])
+    path = audit_path_from_hashes(m - k, leaf_hashes[k:])
     path.append(compute_mth_from_leaf_hashes(leaf_hashes[:k]))
     return path
 
@@ -97,7 +99,9 @@ def verify_inclusion(
 ) -> bool:
     if not (is_hex64(leaf_hash) and is_hex64(expected_root)):
         return False
-    if not isinstance(leaf_index, int) or not isinstance(tree_size, int):
+    if not isinstance(leaf_index, int) or isinstance(leaf_index, bool):
+        return False
+    if not isinstance(tree_size, int) or isinstance(tree_size, bool):
         return False
     if tree_size <= 0 or not (0 <= leaf_index < tree_size):
         return False
@@ -161,7 +165,9 @@ def verify_consistency(
 ) -> bool:
     if not (is_hex64(root_a) and is_hex64(root_b)):
         return False
-    if not isinstance(size_a, int) or not isinstance(size_b, int):
+    if not isinstance(size_a, int) or isinstance(size_a, bool):
+        return False
+    if not isinstance(size_b, int) or isinstance(size_b, bool):
         return False
     if size_a <= 0 or size_b < size_a:
         return False
@@ -210,7 +216,9 @@ def verify_consistency(
     return sn == 0 and fr == root_a and sr == root_b
 
 
-class RFC6962VeriSubnetAuditLogV1:
+class RFC6962AuditLog:
+    """Append-only RFC-6962 transparency log for subnet epochs and neural PoI proofs."""
+
     def __init__(self) -> None:
         self._records: List[Dict[str, Any]] = []
         self._leaf_hashes: List[str] = []
@@ -220,45 +228,29 @@ class RFC6962VeriSubnetAuditLogV1:
         return len(self._leaf_hashes)
 
     @property
-    def records(self) -> List[Dict[str, Any]]:
-        return list(self._records)
+    def leaf_hashes(self) -> Tuple[str, ...]:
+        return tuple(self._leaf_hashes)
 
-    def append_record(self, record: Dict[str, Any]) -> Tuple[int, str]:
+    def append(self, record: Dict[str, Any]) -> Tuple[int, str]:
         raw = canonical_leaf_bytes(record)
-        lh = rfc6962_leaf_hash(raw)
+        leaf_hash = rfc6962_leaf_hash(raw)
         idx = len(self._leaf_hashes)
         self._records.append(dict(record))
-        self._leaf_hashes.append(lh)
-        return idx, lh
+        self._leaf_hashes.append(leaf_hash)
+        return idx, leaf_hash
 
-    def root_hash(self, tree_size: int = -1) -> str:
-        if tree_size < 0:
-            tree_size = len(self._leaf_hashes)
-        if not (0 <= tree_size <= len(self._leaf_hashes)):
-            raise ValueError(f"Invalid tree_size={tree_size}")
-        return compute_mth_from_leaf_hashes(self._leaf_hashes[:tree_size])
+    def root(self, tree_size: int | None = None) -> str:
+        n = self.size if tree_size is None else tree_size
+        if not (0 <= n <= self.size):
+            raise ValueError(f"Invalid tree_size {n} for log size {self.size}")
+        return compute_mth_from_leaf_hashes(self._leaf_hashes[:n])
 
-    def prove_inclusion(self, leaf_index: int, tree_size: int = -1) -> Dict[str, Any]:
-        if tree_size < 0:
-            tree_size = len(self._leaf_hashes)
-        if not (0 <= leaf_index < tree_size <= len(self._leaf_hashes)):
-            raise ValueError(f"Invalid inclusion index={leaf_index}, size={tree_size}")
-        proof = _audit_path(leaf_index, self._leaf_hashes[:tree_size])
-        root = self.root_hash(tree_size)
-        return {
-            "leaf_hash": self._leaf_hashes[leaf_index],
-            "leaf_index": leaf_index,
-            "proof": proof,
-            "root_hash": root,
-            "tree_size": tree_size,
-        }
+    def inclusion_proof(self, leaf_index: int, tree_size: int | None = None) -> List[str]:
+        n = self.size if tree_size is None else tree_size
+        if not (0 <= leaf_index < n <= self.size):
+            raise ValueError(f"Invalid leaf_index={leaf_index}, tree_size={n}")
+        return audit_path_from_hashes(leaf_index, self._leaf_hashes[:n])
 
-    def prove_consistency(self, size_a: int, size_b: int) -> Dict[str, Any]:
-        proof = prove_consistency_from_hashes(size_a, size_b, self._leaf_hashes)
-        return {
-            "proof": proof,
-            "root_a": self.root_hash(size_a),
-            "root_b": self.root_hash(size_b),
-            "size_a": size_a,
-            "size_b": size_b,
-        }
+    def consistency_proof(self, size_a: int, size_b: int | None = None) -> List[str]:
+        b = self.size if size_b is None else size_b
+        return prove_consistency_from_hashes(size_a, b, self._leaf_hashes)
