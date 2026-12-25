@@ -1,0 +1,16 @@
+[build-system]
+requires = []
+build-backend = "_pep517_backend"
+backend-path = ["."]
+
+[project]
+name = "verisubnet-audit"
+version = "2.3.0"
+description = "Zero-dependency Bittensor Subtensor Yuma Cartel-Risk, SARIF 2.1.0 CI Gate & CRv3/PoI Testnet Pre-Flight CLI"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+verisubnet-audit = "verisubnet_audit.cli:main"
