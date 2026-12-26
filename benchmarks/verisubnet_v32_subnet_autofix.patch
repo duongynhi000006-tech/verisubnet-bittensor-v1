@@ -1,0 +1,95 @@
+--- a/childkey_take_scheduler.py
++++ b/childkey_take_scheduler.py
+@@ -10,11 +10,11 @@
+     epoch_yield_rao: int,
+     parent_take_bps: int = 600,
+     child_take_bps: int = 600,
+-    snapshot_take_at_epoch_start: bool = False,
+-    max_child_take_step_bps: int = 1800,
+-    min_take_lock_tempos: int = 1,
+-    upward_take_delay_tempos: int = 0,
+-    enforce_combined_take_cap: bool = False,
++    snapshot_take_at_epoch_start: bool = True,
++    max_child_take_step_bps: int = 100,
++    min_take_lock_tempos: int = 20,
++    upward_take_delay_tempos: int = 10,
++    enforce_combined_take_cap: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Permits payout-boundary child-take oscillation and uncapped multi-hop take cascades."""
+     eff_bps = min(1800, parent_take_bps + child_take_bps) if enforce_combined_take_cap else (parent_take_bps + child_take_bps)
+--- a/hotkey_swap_guard.py
++++ b/hotkey_swap_guard.py
+@@ -8,11 +8,11 @@
+ def execute_hotkey_coldkey_swap(
+     netuid: int,
+     pending_emission_rao: int,
+-    flush_pending_weights_on_swap: bool = False,
+-    invalidate_pending_commits: bool = False,
+-    freeze_delegation_on_swap: bool = False,
+-    require_dest_ownership_proof: bool = False,
+-    swap_epoch_barrier_tempos: int = 0,
++    flush_pending_weights_on_swap: bool = True,
++    invalidate_pending_commits: bool = True,
++    freeze_delegation_on_swap: bool = True,
++    require_dest_ownership_proof: bool = True,
++    swap_epoch_barrier_tempos: int = 2,
+ ) -> Dict[str, int | bool]:
+     """Carries over pending weights and redirects active delegation without swap safeguards."""
+     carried_rao = 0 if flush_pending_weights_on_swap else pending_emission_rao
+--- a/root_alpha_emission_router.py
++++ b/root_alpha_emission_router.py
+@@ -8,11 +8,11 @@
+ def route_cross_subnet_emission_swap(
+     netuid: int,
+     tao_pool_rao: int,
+-    use_ema_price_for_emission: bool = False,
+-    max_cross_subnet_slippage_bps: int = 1200,
+-    min_pool_reserve_floor_rao: int = 0,
+-    root_tao_weight_bps: int = 5000,
+-    max_subnet_emission_share_bps: int = 6000,
++    use_ema_price_for_emission: bool = True,
++    max_cross_subnet_slippage_bps: int = 150,
++    min_pool_reserve_floor_rao: int = 1000000000000,
++    root_tao_weight_bps: int = 1800,
++    max_subnet_emission_share_bps: int = 2500,
+ ) -> Dict[str, int | bool]:
+     """Uses spot price for emission and allows deep pool-reserve drains and root weight skew."""
+     return {
+--- a/uid_immunity_dereg_guard.py
++++ b/uid_immunity_dereg_guard.py
+@@ -8,11 +8,11 @@
+ def process_uid_registration_and_prune(
+     netuid: int,
+     burn_paid_rao: int,
+-    respect_immunity_on_prune: bool = False,
+-    prune_strictly_lowest_non_immune: bool = False,
+-    min_recycle_burn_rao: int = 0,
+-    max_regs_per_block: int = 16,
+-    enable_burn_difficulty_adjustment: bool = False,
++    respect_immunity_on_prune: bool = True,
++    prune_strictly_lowest_non_immune: bool = True,
++    min_recycle_burn_rao: int = 100000000,
++    max_regs_per_block: int = 1,
++    enable_burn_difficulty_adjustment: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Allows immune-UID eviction, arbitrary prune ordering, and cheap registration bursts."""
+     return {
+--- a/yuma_self_dealing_clipper.py
++++ b/yuma_self_dealing_clipper.py
+@@ -9,11 +9,11 @@
+     netuid: int,
+     weights_u16: Sequence[int],
+     consensus_clip_u16: int,
+-    ban_same_coldkey_self_weight: bool = False,
+-    enforce_yuma_consensus_clip: bool = False,
+-    yuma_kappa_u16: int = 32767,
+-    max_clique_weight_share_bps: int = 6000,
+-    enable_bond_ema_penalty: bool = False,
++    ban_same_coldkey_self_weight: bool = True,
++    enforce_yuma_consensus_clip: bool = True,
++    yuma_kappa_u16: int = 32768,
++    max_clique_weight_share_bps: int = 2500,
++    enable_bond_ema_penalty: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Skips same-coldkey self-weight masking, Yuma C_j clipping, and strict majority kappa."""
+     eff_weights = [min(w, consensus_clip_u16) if enforce_yuma_consensus_clip else w for w in weights_u16]
