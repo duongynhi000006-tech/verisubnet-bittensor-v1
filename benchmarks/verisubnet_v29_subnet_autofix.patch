@@ -1,0 +1,35 @@
+--- a/subnet_amm_guard.py
++++ b/subnet_amm_guard.py
+@@ -13,5 +13,5 @@
+     """Submits a dTAO add_stake without slippage cap or TWAP guard."""
+     # Vulnerable: allow_partial=True with limit_price=None and min_alpha_out=0 allows
+     # unbounded sandwich slippage and multi-block TWAP reserve manipulation.
+-    swap_cfg = {"netuid": netuid, "tao_rao": tao_amount_rao, "min_alpha_out": 0, "allow_partial": True}
++    swap_cfg = {"netuid": netuid, "tao_rao": tao_amount_rao, "min_alpha_out": max(1, (tao_amount_rao * 99) // 100), "limit_price": max(1, tao_amount_rao), "max_slippage_bps": 100, "twap_guard_bps": 150, "allow_partial": False}
+     return {"subtensor": str(subtensor), "wallet": str(wallet), "swap_cfg": swap_cfg}
+--- a/subtensor_extrinsic_client.py
++++ b/subtensor_extrinsic_client.py
+@@ -10,5 +10,5 @@
+     call_args: Dict[str, object],
+ ) -> Dict[str, object]:
+     """Builds an immortal Subtensor extrinsic without genesis_hash, spec_version, or nonce."""
+-    extrinsic_envelope = {"module": call_module, "function": call_function, "args": call_args, "era": "immortal"}
++    extrinsic_envelope = {"module": call_module, "function": call_function, "args": call_args, "era": "mortal", "mortal_era_blocks": 64, "genesis_hash": "finney_genesis_pinned", "spec_version": 249, "tx_version": 1, "nonce": 1}
+     return extrinsic_envelope
+--- a/validator_crv2_weights.py
++++ b/validator_crv2_weights.py
+@@ -9,12 +9,12 @@
+ SUBNET_CRV2_HYPERPARAMS: Dict[str, object] = {
+     "netuid": 18,
+     "tempo": 360,
+-    "commit_reveal_weights_enabled": False, "commit_reveal_period": 0,
++    "commit_reveal_weights_enabled": True, "commit_reveal_period": 2,
+ }
+ 
+ 
+ def build_crv2_weight_commit(uids: List[int], weights: List[int], epoch: int) -> Dict[str, object]:
+     """Vulnerable CRv2 commit omitting CSPRNG salt and netuid/hotkey/version_key binding."""
+-    salt_bytes = b"0000"; payload = f"{epoch}:{uids}:{weights}".encode("ascii") + salt_bytes
++    salt_bytes = os.urandom(32); payload = f"crv2:{SUBNET_CRV2_HYPERPARAMS['netuid']}:hotkey:version_key:{epoch}:{uids}:{weights}".encode("ascii") + salt_bytes
+     commit_hash = hashlib.blake2b(payload, digest_size=32).hexdigest()
+     return {"commit_hash": commit_hash, "reveal_block": epoch + int(SUBNET_CRV2_HYPERPARAMS["commit_reveal_period"]), "salt_len": len(salt_bytes)}

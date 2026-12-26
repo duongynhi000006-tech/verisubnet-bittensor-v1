@@ -1,0 +1,363 @@
+{
+  "deterministic_core": {
+    "commit_reveal_v2_audit": {
+      "all_crv2_attacks_blocked": true,
+      "copycat_avg_cosine_bps": [
+        10000,
+        10000
+      ],
+      "copycat_validators": 2,
+      "copycats_detected": 2,
+      "cross_subnet_blocked_by_v29": 24,
+      "cross_subnet_replay_attempts": 24,
+      "cross_subnet_unprotected_replays": 24,
+      "early_reveal_attempts": 24,
+      "early_reveal_rejected_by_v29": 24,
+      "honest_max_asymmetric_cosine_bps": 0,
+      "honest_validator_false_positives": 0,
+      "honest_validators": 6,
+      "miners": 64,
+      "tempos_simulated": 24,
+      "weak_salt_attempts": 24,
+      "weak_salt_cracked_offline": 24,
+      "weak_salt_rejected_by_v29": 24
+    },
+    "dtao_amm_pool_slippage_and_twap_audit": {
+      "adversarial_blocks_blocked": 256,
+      "adversarial_blocks_replayed": 256,
+      "guarded_manipulation_profit_rao": 0,
+      "high_impact_twap_exposed_count": 9,
+      "high_impact_twap_exposed_netuids": [
+        1,
+        5,
+        13,
+        18,
+        19,
+        21,
+        34,
+        56,
+        61
+      ],
+      "honest_liveness_bps": 10000,
+      "honest_trades_filled": 256,
+      "honest_trades_replayed": 256,
+      "k_monotonicity_swaps_verified": 1808,
+      "k_monotonicity_violations": 0,
+      "manipulation_reduction_bps": 10000,
+      "per_subnet": [
+        {
+          "adversarial_blocks_blocked": 16,
+          "alpha_in_rao": 4022332887869137,
+          "guarded_manipulation_profit_rao": 0,
+          "honest_trades_filled": 16,
+          "name": "Apex",
+          "netuid": 1,
+          "probe_500tao_impact_bps": 511,
+          "spot_price_e6": 4925,
+          "tao_pool_rao": 19812801680589,
+          "twap_manipulation_exposed": true,
+          "unprotected_manipulation_profit_rao": 1017869769574
+        },
+        {
+          "adversarial_blocks_blocked": 16,
+          "alpha_in_rao": 3150027949872692,
+          "guarded_manipulation_profit_rao": 0,
+          "honest_trades_filled": 16,
+          "name": "Teutonic",
+          "netuid": 3,
+          "probe_500tao_impact_bps": 158,
+          "spot_price_e6": 20010,
+          "tao_pool_rao": 63032774713831,
+          "twap_manipulation_exposed": false,
+          "unprotected_manipulation_profit_rao": 3180910741110
+        },
+        {
+          "adversarial_blocks_blocked": 16,
+          "alpha_in_rao": 2814740944818404,
+          "guarded_manipulation_profit_rao": 0,
+          "honest_trades_filled": 16,
+          "name": "Targon",
+          "netuid": 4,
+          "probe_500tao_impact_bps": 78,
+          "spot_price_e6": 45608,
+          "tao_pool_rao": 128377116049204,
+          "twap_manipulation_exposed": false,
+          "unprotected_manipulation_profit_rao": 6617780313349
+        },
+        {
+          "adversarial_blocks_blocked": 16,
+          "alpha_in_rao": 2829282620786569,
+          "guarded_manipulation_profit_rao": 0,
+          "honest_trades_filled": 16,
+          "name": "Hone",
+          "netuid": 5,
+          "probe_500tao_impact_bps": 306,
+          "spot_price_e6": 11629,
+          "tao_pool_rao": 32904457442758,
+          "twap_manipulation_exposed": true,
+          "unprotected_manipulation_profit_rao": 1631829393752
+        },
+        {
+          "adversarial_blocks_blocked": 16,
+          "alpha_in_rao": 2529015583907266,
+          "guarded_manipulation_profit_rao": 0,
+          "honest_trades_filled": 16,
+          "name": "Vanta",
+          "netuid": 8,
+          "probe_500tao_impact_bps": 105,
+          "spot_price_e6": 37597,
+          "tao_pool_rao": 95083646052454,
+          "twap_manipulation_exposed": false,
+          "unprotected_manipulation_profit_rao": 4739759923746
+        },
+        {
+          "adversarial_blocks_blocked": 16,
+          "alpha_in_rao": 2267160635886613,
+          "guarded_manipulation_profit_rao": 0,
+          "honest_trades_filled": 16,
+          "name": "iota",
+          "netuid": 9,
+          "probe_500tao_impact_bps": 184,
+          "spot_price_e6": 24006,
+          "tao_pool_rao": 54425965863584,
+          "twap_manipulation_exposed": false,
+          "unprotected_manipulation_profit_rao": 2773086671417
+        },
+        {
+          "adversarial_blocks_blocked": 16,
+          "alpha_in_rao": 3832776833124613,
+          "guarded_manipulation_profit_rao": 0,
+          "honest_trades_filled": 16,
+          "name": "Data Universe",
+          "netuid": 13,
+          "probe_500tao_impact_bps": 662,
+          "spot_price_e6": 4016,
+          "tao_pool_rao": 15396106832710,
+          "twap_manipulation_exposed": true,
+          "unprotected_manipulation_profit_rao": 758925810678
+        },
+        {
+          "adversarial_blocks_blocked": 16,
+          "alpha_in_rao": 3254588559471323,
+          "guarded_manipulation_profit_rao": 0,
+          "honest_trades_filled": 16,
+          "name": "Zeus",
+          "netuid": 18,
+          "probe_500tao_impact_bps": 1284,
+          "spot_price_e6": 2467,
+          "tao_pool_rao": 8031076099517,
+          "twap_manipulation_exposed": true,
+          "unprotected_manipulation_profit_rao": 414860449036
+        },
+        {
+          "adversarial_blocks_blocked": 16,
+          "alpha_in_rao": 3938933919529855,
+          "guarded_manipulation_profit_rao": 0,
+          "honest_trades_filled": 16,
+          "name": "blockmachine",
+          "netuid": 19,
+          "probe_500tao_impact_bps": 368,
+          "spot_price_e6": 6955,
+          "tao_pool_rao": 27396604518052,
+          "twap_manipulation_exposed": true,
+          "unprotected_manipulation_profit_rao": 1362131423071
+        },
+        {
+          "adversarial_blocks_blocked": 16,
+          "alpha_in_rao": 2878329819160270,
+          "guarded_manipulation_profit_rao": 0,
+          "honest_trades_filled": 16,
+          "name": "AdTAO",
+          "netuid": 21,
+          "probe_500tao_impact_bps": 1753,
+          "spot_price_e6": 2065,
+          "tao_pool_rao": 5944213783473,
+          "twap_manipulation_exposed": true,
+          "unprotected_manipulation_profit_rao": 308687468092
+        },
+        {
+          "adversarial_blocks_blocked": 16,
+          "alpha_in_rao": 3245823319035504,
+          "guarded_manipulation_profit_rao": 0,
+          "honest_trades_filled": 16,
+          "name": "Yugos",
+          "netuid": 34,
+          "probe_500tao_impact_bps": 302,
+          "spot_price_e6": 10261,
+          "tao_pool_rao": 33305544118825,
+          "twap_manipulation_exposed": true,
+          "unprotected_manipulation_profit_rao": 1698124566608
+        },
+        {
+          "adversarial_blocks_blocked": 16,
+          "alpha_in_rao": 2279978682352910,
+          "guarded_manipulation_profit_rao": 0,
+          "honest_trades_filled": 16,
+          "name": "Autonomy",
+          "netuid": 44,
+          "probe_500tao_impact_bps": 180,
+          "spot_price_e6": 24477,
+          "tao_pool_rao": 55809080273917,
+          "twap_manipulation_exposed": false,
+          "unprotected_manipulation_profit_rao": 2775945940099
+        },
+        {
+          "adversarial_blocks_blocked": 16,
+          "alpha_in_rao": 1610671906323432,
+          "guarded_manipulation_profit_rao": 0,
+          "honest_trades_filled": 16,
+          "name": "lium.io",
+          "netuid": 51,
+          "probe_500tao_impact_bps": 51,
+          "spot_price_e6": 120134,
+          "tao_pool_rao": 193496509609536,
+          "twap_manipulation_exposed": false,
+          "unprotected_manipulation_profit_rao": 9927285365936
+        },
+        {
+          "adversarial_blocks_blocked": 16,
+          "alpha_in_rao": 3244799401491340,
+          "guarded_manipulation_profit_rao": 0,
+          "honest_trades_filled": 16,
+          "name": "Gradients",
+          "netuid": 56,
+          "probe_500tao_impact_bps": 214,
+          "spot_price_e6": 14466,
+          "tao_pool_rao": 46942013062998,
+          "twap_manipulation_exposed": true,
+          "unprotected_manipulation_profit_rao": 2380341492677
+        },
+        {
+          "adversarial_blocks_blocked": 16,
+          "alpha_in_rao": 2156142641334231,
+          "guarded_manipulation_profit_rao": 0,
+          "honest_trades_filled": 16,
+          "name": "RedTeam",
+          "netuid": 61,
+          "probe_500tao_impact_bps": 1165,
+          "spot_price_e6": 4092,
+          "tao_pool_rao": 8823369076195,
+          "twap_manipulation_exposed": true,
+          "unprotected_manipulation_profit_rao": 442199072009
+        },
+        {
+          "adversarial_blocks_blocked": 16,
+          "alpha_in_rao": 3198359398126487,
+          "guarded_manipulation_profit_rao": 0,
+          "honest_trades_filled": 16,
+          "name": "Chutes",
+          "netuid": 64,
+          "probe_500tao_impact_bps": 55,
+          "spot_price_e6": 56804,
+          "tao_pool_rao": 181681488636415,
+          "twap_manipulation_exposed": false,
+          "unprotected_manipulation_profit_rao": 9141736063314
+        }
+      ],
+      "subnets_audited": 16,
+      "unprotected_manipulation_profit_rao": 49171474464468
+    },
+    "finney_t1_block_hash": "0x7c7850c31a8166972be3b11394e623e8fcc82bedaa0d0eb9bb0ab38a65bec6d0",
+    "finney_t1_block_number": 9803883,
+    "finney_t1_snapshot_sha256": "ab9ed4fa18d22626504d05f3403b381ff0c33d39e1f8282aa6aa3320c79fa972",
+    "subtensor_extrinsic_replay_audit": {
+      "all_replay_vectors_blocked": true,
+      "cross_network_genesis_replays_blocked": 16,
+      "immortal_era_replays_blocked": 16,
+      "nonce_spec_expired_replays_blocked": 16,
+      "replay_attack_envelopes": 48,
+      "replay_attacks_blocked": 48,
+      "total_envelopes_audited": 64,
+      "valid_envelopes": 16,
+      "valid_envelopes_accepted": 16,
+      "valid_false_rejects": 0
+    },
+    "v29_finney_findings": [
+      {
+        "message": "SN1 (Apex): 500-TAO probe causes 511 bps spot price impact (>= 200 bps TWAP manipulation floor); enforce limit_price + max_slippage_bps<=100 + twap_guard_bps<=150.",
+        "metric_bps": 511,
+        "netuid": 1,
+        "rule_id": "VS-DTAO-004",
+        "severity": "CRITICAL",
+        "subnet_name": "Apex"
+      },
+      {
+        "message": "SN5 (Hone): 500-TAO probe causes 306 bps spot price impact (>= 200 bps TWAP manipulation floor); enforce limit_price + max_slippage_bps<=100 + twap_guard_bps<=150.",
+        "metric_bps": 306,
+        "netuid": 5,
+        "rule_id": "VS-DTAO-004",
+        "severity": "CRITICAL",
+        "subnet_name": "Hone"
+      },
+      {
+        "message": "SN13 (Data Universe): 500-TAO probe causes 662 bps spot price impact (>= 200 bps TWAP manipulation floor); enforce limit_price + max_slippage_bps<=100 + twap_guard_bps<=150.",
+        "metric_bps": 662,
+        "netuid": 13,
+        "rule_id": "VS-DTAO-004",
+        "severity": "CRITICAL",
+        "subnet_name": "Data Universe"
+      },
+      {
+        "message": "SN18 (Zeus): 500-TAO probe causes 1284 bps spot price impact (>= 200 bps TWAP manipulation floor); enforce limit_price + max_slippage_bps<=100 + twap_guard_bps<=150.",
+        "metric_bps": 1284,
+        "netuid": 18,
+        "rule_id": "VS-DTAO-004",
+        "severity": "CRITICAL",
+        "subnet_name": "Zeus"
+      },
+      {
+        "message": "SN19 (blockmachine): 500-TAO probe causes 368 bps spot price impact (>= 200 bps TWAP manipulation floor); enforce limit_price + max_slippage_bps<=100 + twap_guard_bps<=150.",
+        "metric_bps": 368,
+        "netuid": 19,
+        "rule_id": "VS-DTAO-004",
+        "severity": "CRITICAL",
+        "subnet_name": "blockmachine"
+      },
+      {
+        "message": "SN21 (AdTAO): 500-TAO probe causes 1753 bps spot price impact (>= 200 bps TWAP manipulation floor); enforce limit_price + max_slippage_bps<=100 + twap_guard_bps<=150.",
+        "metric_bps": 1753,
+        "netuid": 21,
+        "rule_id": "VS-DTAO-004",
+        "severity": "CRITICAL",
+        "subnet_name": "AdTAO"
+      },
+      {
+        "message": "SN34 (Yugos): 500-TAO probe causes 302 bps spot price impact (>= 200 bps TWAP manipulation floor); enforce limit_price + max_slippage_bps<=100 + twap_guard_bps<=150.",
+        "metric_bps": 302,
+        "netuid": 34,
+        "rule_id": "VS-DTAO-004",
+        "severity": "CRITICAL",
+        "subnet_name": "Yugos"
+      },
+      {
+        "message": "SN56 (Gradients): 500-TAO probe causes 214 bps spot price impact (>= 200 bps TWAP manipulation floor); enforce limit_price + max_slippage_bps<=100 + twap_guard_bps<=150.",
+        "metric_bps": 214,
+        "netuid": 56,
+        "rule_id": "VS-DTAO-004",
+        "severity": "CRITICAL",
+        "subnet_name": "Gradients"
+      },
+      {
+        "message": "SN61 (RedTeam): 500-TAO probe causes 1165 bps spot price impact (>= 200 bps TWAP manipulation floor); enforce limit_price + max_slippage_bps<=100 + twap_guard_bps<=150.",
+        "metric_bps": 1165,
+        "netuid": 61,
+        "rule_id": "VS-DTAO-004",
+        "severity": "CRITICAL",
+        "subnet_name": "RedTeam"
+      }
+    ]
+  },
+  "deterministic_core_sha256": "916b6c7485cd866d7f4fdd38ca642468d7070b2b7d6f96156e737990d9dae23c",
+  "honest_scope_disclosure": {
+    "benchmark_classification": "LOCAL_SIMULATION_BENCHMARK",
+    "fabricated_tx_hashes": 0,
+    "finney_read_only_snapshot_audited": true,
+    "live_mainnet_tao_claimed": false,
+    "live_testnet_netuid_registered": false,
+    "onchain_extrinsics_broadcast": false,
+    "paid_gpu_usd": 0.0
+  },
+  "schema": "verisubnet_v29_dtao_crv2_extrinsic_report_v1",
+  "tool_name": "verisubnet-v29-dtao-crv2-extrinsic-auditor",
+  "tool_version": "2.9.0"
+}
