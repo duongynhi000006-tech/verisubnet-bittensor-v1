@@ -1,0 +1,212 @@
+{
+  "deterministic_core": {
+    "all_invariants_passed": true,
+    "analysis": {
+      "detected_delayed_copiers": [
+        {
+          "asymmetric_cosine_margin_bps": 1914,
+          "asymmetric_spearman_margin_bps": 3877,
+          "copied_source_id": "val_honest_00",
+          "copied_source_index": 0,
+          "copier_id": "val_copier_lag1_09",
+          "copier_index": 9,
+          "detected_lag_tempos": 1,
+          "detection_mode": "cosine_and_spearman",
+          "lag_cosine_bps": 9999,
+          "lag_spearman_bps": 9995,
+          "reverse_lag_cosine_bps": 8085,
+          "reverse_lag_spearman_bps": 6118,
+          "same_tempo_cosine_bps": 8096,
+          "same_tempo_spearman_bps": 6104
+        },
+        {
+          "asymmetric_cosine_margin_bps": 1815,
+          "asymmetric_spearman_margin_bps": 3655,
+          "copied_source_id": "val_honest_01",
+          "copied_source_index": 1,
+          "copier_id": "val_copier_lag2_10",
+          "copier_index": 10,
+          "detected_lag_tempos": 2,
+          "detection_mode": "cosine_and_spearman",
+          "lag_cosine_bps": 9999,
+          "lag_spearman_bps": 9995,
+          "reverse_lag_cosine_bps": 8184,
+          "reverse_lag_spearman_bps": 6340,
+          "same_tempo_cosine_bps": 8119,
+          "same_tempo_spearman_bps": 6179
+        },
+        {
+          "asymmetric_cosine_margin_bps": 3022,
+          "asymmetric_spearman_margin_bps": 3856,
+          "copied_source_id": "val_honest_02",
+          "copied_source_index": 2,
+          "copier_id": "val_copier_rank_11",
+          "copier_index": 11,
+          "detected_lag_tempos": 1,
+          "detection_mode": "rank_preserving_spearman",
+          "lag_cosine_bps": 8433,
+          "lag_spearman_bps": 9998,
+          "reverse_lag_cosine_bps": 5411,
+          "reverse_lag_spearman_bps": 6142,
+          "same_tempo_cosine_bps": 5347,
+          "same_tempo_spearman_bps": 6049
+        }
+      ],
+      "detected_sybil_cliques": [
+        {
+          "clique_size": 3,
+          "clique_stake_bps": 2400,
+          "mean_internal_cosine_bps": 9999,
+          "mean_internal_spearman_bps": 9999,
+          "mean_top_quarter_concentration_bps": 10000,
+          "median_cosine_vs_outside_bps": 0,
+          "member_ids": [
+            "val_sybil_cartel_06",
+            "val_sybil_cartel_07",
+            "val_sybil_cartel_08"
+          ],
+          "member_indices": [
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "clique_members": [
+            "val_sybil_cartel_06",
+            "val_sybil_cartel_07",
+            "val_sybil_cartel_08"
+          ],
+          "clique_stake_bps": 2400,
+          "mean_internal_cosine_bps": 9999,
+          "mean_internal_spearman_bps": 9999,
+          "message": "Synchronized Sybil-cartel clique detected (val_sybil_cartel_06, val_sybil_cartel_07, val_sybil_cartel_08, stake=24.00%): internal cosine=9999 bps, Spearman=9999 bps, top-25% concentration=10000 bps, outside median cosine=0 bps.",
+          "rule_id": "VS-CRV3-003",
+          "severity": "CRITICAL"
+        },
+        {
+          "copied_source_id": "val_honest_00",
+          "copier_id": "val_copier_lag1_09",
+          "detected_lag_tempos": 1,
+          "detection_mode": "cosine_and_spearman",
+          "lag_cosine_bps": 9999,
+          "lag_spearman_bps": 9995,
+          "message": "CRv3 cross-tempo delayed copier detected: val_copier_lag1_09 mirrors val_honest_00 at lag=1 tempo(s) (cos=9999 bps, rho=9995 bps, asymmetric margin cos=+1914 / rho=+3877 bps, mode=cosine_and_spearman).",
+          "rule_id": "VS-CRV3-002",
+          "severity": "HIGH"
+        },
+        {
+          "copied_source_id": "val_honest_01",
+          "copier_id": "val_copier_lag2_10",
+          "detected_lag_tempos": 2,
+          "detection_mode": "cosine_and_spearman",
+          "lag_cosine_bps": 9999,
+          "lag_spearman_bps": 9995,
+          "message": "CRv3 cross-tempo delayed copier detected: val_copier_lag2_10 mirrors val_honest_01 at lag=2 tempo(s) (cos=9999 bps, rho=9995 bps, asymmetric margin cos=+1815 / rho=+3655 bps, mode=cosine_and_spearman).",
+          "rule_id": "VS-CRV3-002",
+          "severity": "HIGH"
+        },
+        {
+          "copied_source_id": "val_honest_02",
+          "copier_id": "val_copier_rank_11",
+          "detected_lag_tempos": 1,
+          "detection_mode": "rank_preserving_spearman",
+          "lag_cosine_bps": 8433,
+          "lag_spearman_bps": 9998,
+          "message": "CRv3 cross-tempo delayed copier detected: val_copier_rank_11 mirrors val_honest_02 at lag=1 tempo(s) (cos=8433 bps, rho=9998 bps, asymmetric margin cos=+3022 / rho=+3856 bps, mode=rank_preserving_spearman).",
+          "rule_id": "VS-CRV3-002",
+          "severity": "HIGH"
+        }
+      ],
+      "flagged_validator_ids": [
+        "val_sybil_cartel_06",
+        "val_sybil_cartel_07",
+        "val_sybil_cartel_08",
+        "val_copier_lag1_09",
+        "val_copier_lag2_10",
+        "val_copier_rank_11"
+      ],
+      "flagged_validator_indices": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "miners_analyzed": 64,
+      "tempos_analyzed": 40,
+      "validators_analyzed": 12
+    },
+    "detection_metrics": {
+      "copier_lag_map": {
+        "val_copier_lag1_09": 1,
+        "val_copier_lag2_10": 2,
+        "val_copier_rank_11": 1
+      },
+      "copier_mode_map": {
+        "val_copier_lag1_09": "cosine_and_spearman",
+        "val_copier_lag2_10": "cosine_and_spearman",
+        "val_copier_rank_11": "rank_preserving_spearman"
+      },
+      "delayed_copiers_detected_exact": true,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "ground_truth_adversarial_validators": 6,
+      "ground_truth_honest_validators": 6,
+      "precision_bps": 10000,
+      "recall_bps": 10000,
+      "sybil_clique_detected_exact": true,
+      "true_negatives": 6,
+      "true_positives": 6
+    },
+    "emission_defense": {
+      "defended_zero_attacker_capture": true,
+      "protected_attacker_validator_dividends_rao": 0,
+      "protected_attacker_validator_dividends_tao": "0.000000",
+      "protected_cartel_miner_emissions_rao": 0,
+      "protected_conservation_drift_rao": 0,
+      "protected_honest_miner_emissions_rao": 16400000000,
+      "protected_honest_miner_emissions_tao": "16.400000",
+      "protected_honest_validator_dividends_rao": 16400000000,
+      "protected_honest_validator_dividends_tao": "16.400000",
+      "total_emission_rao": 40000000000,
+      "unprotected_attacker_validator_dividends_rao": 3056288807,
+      "unprotected_attacker_validator_dividends_tao": "3.056288",
+      "unprotected_cartel_miner_emissions_rao": 0
+    },
+    "honest_scope_disclosure": {
+      "fabricated_tx_hashes": 0,
+      "live_mainnet_tao_claimed": false,
+      "live_testnet_netuid_registered": false,
+      "onchain_extrinsics_broadcast": false,
+      "paid_gpu_usd": 0.0
+    },
+    "topology": {
+      "num_honest_miners": 46,
+      "num_miners": 64,
+      "num_tempos": 40,
+      "num_validators": 12,
+      "validator_roles": {
+        "val_copier_lag1_09": "delayed_copier_lag1",
+        "val_copier_lag2_10": "delayed_copier_lag2",
+        "val_copier_rank_11": "rank_rescaled_copier_lag1",
+        "val_honest_00": "honest",
+        "val_honest_01": "honest",
+        "val_honest_02": "honest",
+        "val_honest_03": "honest",
+        "val_honest_04": "honest",
+        "val_honest_05": "honest",
+        "val_sybil_cartel_06": "sybil_clique",
+        "val_sybil_cartel_07": "sybil_clique",
+        "val_sybil_cartel_08": "sybil_clique"
+      }
+    }
+  },
+  "deterministic_core_sha256": "3a81445991032edf039c618d93e37ebbf2dbb5810d7451ed155cfb47fb45347c",
+  "schema": "verisubnet_v27_crv3_collusion_report_v1",
+  "tool": "verisubnet-v27-crv3-collusion-detector",
+  "version": "2.7.0"
+}
