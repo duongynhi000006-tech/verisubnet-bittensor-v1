@@ -1,5 +1,5 @@
-name: "VeriSubnet V2.7 -- Bittensor dTAO AMM, CRv3 Collusion, Yuma SARIF 2.1.0 & Stress Gate"
-description: "Zero-dependency Bittensor subnet security CI gate: audits Dynamic-TAO (dTAO) alpha-pool AMM invariants/slippage/emission-drain, detects Commit-Reveal v3 (CRv3) cross-tempo weight-copying and Sybil-cartel cliques, verifies the 64-miner x 100-tempo stress benchmark, and exports strict 12-rule GitHub Code Scanning OASIS SARIF v2.1.0."
+name: "VeriSubnet V2.8 -- Bittensor Multi-Block Finney Delta, dTAO MEV-Replay, CRv3, Stress & 14-Rule SARIF Gate"
+description: "Zero-dependency Bittensor subnet security CI gate: audits multi-block Finney Mainnet reserve velocity and stake-concentration deltas, replays block-level dTAO MEV-sandwich defenses (adaptive slippage cap + dynamic volatility fee + TWAP circuit breaker), verifies dTAO AMM, CRv3 collusion, and 64-miner x 100-tempo stress invariants, and exports strict 14-rule GitHub Code Scanning OASIS SARIF v2.1.0."
 author: "Nguyen Quang Huy"
 
 branding:
@@ -8,11 +8,11 @@ branding:
 
 inputs:
   mode:
-    description: "Execution mode: 'both' (v2.6 stress+sarif), 'sarif', 'stress', 'all' (v2.6+v2.7 full gate), 'v27' (dTAO+CRv3+12-rule SARIF), 'dtao', or 'crv3'"
+    description: "Execution mode: 'full' (v2.6+v2.7+v2.8 + 14-rule SARIF), 'v28' (Finney delta+MEV+14-rule SARIF), 'delta' (Finney delta+MEV only), 'all' (v2.6+v2.7+12-rule SARIF), 'v27', 'dtao', 'crv3', 'both' (v2.6), 'sarif', or 'stress'"
     required: false
-    default: "all"
+    default: "full"
   audit-input:
-    description: "Optional path to verisubnet-audit JSON, Finney snapshot JSON, legacy SARIF, or findings JSON"
+    description: "Optional path to Finney snapshot JSON, verisubnet-audit JSON, legacy SARIF, or findings JSON"
     required: false
     default: ""
   sarif-output:
@@ -20,7 +20,7 @@ inputs:
     required: false
     default: "verisubnet.sarif.json"
   sarif-version:
-    description: "SARIF exporter catalog: 'auto' (v27 for all/v27, v26 for both/sarif), 'v27' (12 rules), or 'v26' (8 rules)"
+    description: "SARIF catalog: 'auto' (v28 for full/v28, v27 for all/v27, v26 for both/sarif), 'v28' (14 rules), 'v27' (12 rules), or 'v26' (8 rules)"
     required: false
     default: "auto"
   stress-report-output:
@@ -35,12 +35,20 @@ inputs:
     description: "Safe relative output file path for V2.7 CRv3 cross-tempo collusion report JSON"
     required: false
     default: "verisubnet_v27_crv3_report.json"
+  delta-report-output:
+    description: "Safe relative output file path for V2.8 multi-block Finney delta & MEV-replay report JSON"
+    required: false
+    default: "verisubnet_v28_delta_mev_report.json"
   verify-committed-stress:
     description: "Verify bit-exact parity against committed 64-miner x 100-tempo stress report ('true' or 'false')"
     required: false
     default: "true"
   verify-committed-v27:
     description: "Verify bit-exact parity against committed V2.7 dTAO AMM and CRv3 reports ('true' or 'false')"
+    required: false
+    default: "true"
+  verify-committed-v28:
+    description: "Verify bit-exact parity against committed V2.8 Finney delta & MEV-replay report ('true' or 'false')"
     required: false
     default: "true"
   fail-on:
@@ -65,14 +73,17 @@ outputs:
   crv3-report-file:
     description: "Path to the generated V2.7 CRv3 collusion verification report JSON"
     value: ${{ steps.verisubnet-gate.outputs.crv3-report-file }}
+  delta-report-file:
+    description: "Path to the generated V2.8 multi-block Finney delta & MEV-replay verification report JSON"
+    value: ${{ steps.verisubnet-gate.outputs.delta-report-file }}
   exit-code:
-    description: "Exit code returned by the VeriSubnet V2.7 security gate (0 = passed, 1 = severity gate breached)"
+    description: "Exit code returned by the VeriSubnet V2.8 security gate (0 = passed, 1 = severity gate breached)"
     value: ${{ steps.verisubnet-gate.outputs.exit-code }}
 
 runs:
   using: "composite"
   steps:
-    - name: Run VeriSubnet V2.7 dTAO AMM, CRv3 Collusion, Stress & 12-Rule SARIF 2.1.0 Gate
+    - name: Run VeriSubnet V2.8 Multi-Block Finney Delta, MEV-Replay, dTAO, CRv3, Stress & 14-Rule SARIF Gate
       id: verisubnet-gate
       shell: bash
       env:
@@ -84,8 +95,10 @@ runs:
         INPUT_STRESS_REPORT_OUTPUT: ${{ inputs.stress-report-output }}
         INPUT_DTAO_REPORT_OUTPUT: ${{ inputs.dtao-report-output }}
         INPUT_CRV3_REPORT_OUTPUT: ${{ inputs.crv3-report-output }}
+        INPUT_DELTA_REPORT_OUTPUT: ${{ inputs.delta-report-output }}
         INPUT_VERIFY_COMMITTED_STRESS: ${{ inputs.verify-committed-stress }}
         INPUT_VERIFY_COMMITTED_V27: ${{ inputs.verify-committed-v27 }}
+        INPUT_VERIFY_COMMITTED_V28: ${{ inputs.verify-committed-v28 }}
         INPUT_FAIL_ON: ${{ inputs.fail-on }}
         INPUT_ARTIFACT_URI: ${{ inputs.artifact-uri }}
       run: |
@@ -100,12 +113,14 @@ runs:
         EFF_SARIF_VER="${INPUT_SARIF_VERSION:-auto}"
         EFF_DTAO_OUT="${INPUT_DTAO_REPORT_OUTPUT:-verisubnet_v27_dtao_report.json}"
         EFF_CRV3_OUT="${INPUT_CRV3_REPORT_OUTPUT:-verisubnet_v27_crv3_report.json}"
+        EFF_DELTA_OUT="${INPUT_DELTA_REPORT_OUTPUT:-verisubnet_v28_delta_mev_report.json}"
         EFF_VERIFY_V27="${INPUT_VERIFY_COMMITTED_V27:-true}"
+        EFF_VERIFY_V28="${INPUT_VERIFY_COMMITTED_V28:-true}"
 
         case "${INPUT_MODE}" in
-          both|sarif|stress|all|v27|dtao|crv3) ;;
+          both|sarif|stress|all|v27|dtao|crv3|full|v28|delta) ;;
           *)
-            echo "ERROR: invalid mode '${INPUT_MODE}' (allowed: both, sarif, stress, all, v27, dtao, crv3)" >&2
+            echo "ERROR: invalid mode '${INPUT_MODE}' (allowed: full, v28, delta, all, v27, dtao, crv3, both, sarif, stress)" >&2
             exit 2
             ;;
         esac
@@ -134,10 +149,18 @@ runs:
             ;;
         esac
 
-        case "${EFF_SARIF_VER}" in
-          auto|v26|v27) ;;
+        case "${EFF_VERIFY_V28}" in
+          true|false) ;;
           *)
-            echo "ERROR: invalid sarif-version '${EFF_SARIF_VER}' (allowed: auto, v26, v27)" >&2
+            echo "ERROR: invalid verify-committed-v28 '${EFF_VERIFY_V28}' (allowed: true, false)" >&2
+            exit 2
+            ;;
+        esac
+
+        case "${EFF_SARIF_VER}" in
+          auto|v26|v27|v28) ;;
+          *)
+            echo "ERROR: invalid sarif-version '${EFF_SARIF_VER}' (allowed: auto, v26, v27, v28)" >&2
             exit 2
             ;;
         esac
@@ -203,22 +226,28 @@ runs:
         STRESS_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v26_adversarial_stress_bench.py"
         DTAO_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v27_dtao_amm_auditor.py"
         CRV3_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v27_crv3_collusion_detector.py"
+        DELTA_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v28_finney_delta_and_mev_replay.py"
         SARIF_V26_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v26_sarif_exporter.py"
         SARIF_V27_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v27_sarif_exporter.py"
+        SARIF_V28_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v28_sarif_exporter.py"
 
         COMMITTED_STRESS="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v26_64miner_100tempo_stress_report.json"
         COMMITTED_DTAO="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v27_dtao_amm_audit_report.json"
         COMMITTED_CRV3="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v27_crv3_collusion_report.json"
+        COMMITTED_DELTA="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v28_finney_delta_mev_report.json"
+        COMMITTED_T1_SNAP="${VERISUBNET_ACTION_PATH}/benchmarks/finney_block_9803883_live_snapshot.json"
         COMMITTED_SARIF_V26="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v26_finney_code_scanning.sarif.json"
         COMMITTED_SARIF_V27="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v27_finney_12rule_code_scanning.sarif.json"
+        COMMITTED_SARIF_V28="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v28_finney_14rule_code_scanning.sarif.json"
 
         EMITTED_SARIF=""
         EMITTED_STRESS=""
         EMITTED_DTAO=""
         EMITTED_CRV3=""
+        EMITTED_DELTA=""
         FINAL_RC=0
 
-        if [ "${INPUT_MODE}" = "both" ] || [ "${INPUT_MODE}" = "stress" ] || [ "${INPUT_MODE}" = "all" ]; then
+        if [ "${INPUT_MODE}" = "both" ] || [ "${INPUT_MODE}" = "stress" ] || [ "${INPUT_MODE}" = "all" ] || [ "${INPUT_MODE}" = "full" ]; then
           validate_safe_rel_path "stress-report-output" "${INPUT_STRESS_REPORT_OUTPUT}"
           if [ ! -f "${STRESS_SCRIPT}" ]; then
             echo "ERROR: stress benchmark script missing" >&2
@@ -238,7 +267,7 @@ runs:
           EMITTED_STRESS="${INPUT_STRESS_REPORT_OUTPUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "all" ] || [ "${INPUT_MODE}" = "v27" ] || [ "${INPUT_MODE}" = "dtao" ]; then
+        if [ "${INPUT_MODE}" = "all" ] || [ "${INPUT_MODE}" = "v27" ] || [ "${INPUT_MODE}" = "dtao" ] || [ "${INPUT_MODE}" = "full" ]; then
           validate_safe_rel_path "dtao-report-output" "${EFF_DTAO_OUT}"
           if [ ! -f "${DTAO_SCRIPT}" ]; then
             echo "ERROR: V2.7 dTAO AMM auditor script missing" >&2
@@ -258,7 +287,7 @@ runs:
           EMITTED_DTAO="${EFF_DTAO_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "all" ] || [ "${INPUT_MODE}" = "v27" ] || [ "${INPUT_MODE}" = "crv3" ]; then
+        if [ "${INPUT_MODE}" = "all" ] || [ "${INPUT_MODE}" = "v27" ] || [ "${INPUT_MODE}" = "crv3" ] || [ "${INPUT_MODE}" = "full" ]; then
           validate_safe_rel_path "crv3-report-output" "${EFF_CRV3_OUT}"
           if [ ! -f "${CRV3_SCRIPT}" ]; then
             echo "ERROR: V2.7 CRv3 collusion detector script missing" >&2
@@ -278,18 +307,43 @@ runs:
           EMITTED_CRV3="${EFF_CRV3_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "both" ] || [ "${INPUT_MODE}" = "sarif" ] || [ "${INPUT_MODE}" = "all" ] || [ "${INPUT_MODE}" = "v27" ]; then
+        if [ "${INPUT_MODE}" = "full" ] || [ "${INPUT_MODE}" = "v28" ] || [ "${INPUT_MODE}" = "delta" ]; then
+          validate_safe_rel_path "delta-report-output" "${EFF_DELTA_OUT}"
+          if [ ! -f "${DELTA_SCRIPT}" ]; then
+            echo "ERROR: V2.8 Finney delta & MEV-replay script missing" >&2
+            exit 2
+          fi
+          DELTA_ARGS=(-O -B -W error "${DELTA_SCRIPT}")
+          if [ "${EFF_VERIFY_V28}" = "true" ]; then
+            if [ ! -f "${COMMITTED_DELTA}" ]; then
+              echo "ERROR: committed V2.8 delta report missing" >&2
+              exit 2
+            fi
+            DELTA_ARGS+=(--verify-report "${COMMITTED_DELTA}" --out-json "${EFF_DELTA_OUT}")
+          else
+            DELTA_ARGS+=(--run-bench --out-json "${EFF_DELTA_OUT}")
+          fi
+          "${PYTHON_BIN}" "${DELTA_ARGS[@]}" >/dev/null
+          EMITTED_DELTA="${EFF_DELTA_OUT}"
+        fi
+
+        if [ "${INPUT_MODE}" = "both" ] || [ "${INPUT_MODE}" = "sarif" ] || [ "${INPUT_MODE}" = "all" ] || [ "${INPUT_MODE}" = "v27" ] || [ "${INPUT_MODE}" = "full" ] || [ "${INPUT_MODE}" = "v28" ]; then
           validate_safe_rel_path "sarif-output" "${INPUT_SARIF_OUTPUT}"
-          USE_V27_SARIF="false"
-          if [ "${EFF_SARIF_VER}" = "v27" ]; then
-            USE_V27_SARIF="true"
-          elif [ "${EFF_SARIF_VER}" = "auto" ]; then
-            if [ "${INPUT_MODE}" = "all" ] || [ "${INPUT_MODE}" = "v27" ]; then
-              USE_V27_SARIF="true"
+          RESOLVED_SARIF_VER="${EFF_SARIF_VER}"
+          if [ "${RESOLVED_SARIF_VER}" = "auto" ]; then
+            if [ "${INPUT_MODE}" = "full" ] || [ "${INPUT_MODE}" = "v28" ]; then
+              RESOLVED_SARIF_VER="v28"
+            elif [ "${INPUT_MODE}" = "all" ] || [ "${INPUT_MODE}" = "v27" ]; then
+              RESOLVED_SARIF_VER="v27"
+            else
+              RESOLVED_SARIF_VER="v26"
             fi
           fi
 
-          if [ "${USE_V27_SARIF}" = "true" ]; then
+          if [ "${RESOLVED_SARIF_VER}" = "v28" ]; then
+            SARIF_SCRIPT="${SARIF_V28_SCRIPT}"
+            COMMITTED_SARIF="${COMMITTED_SARIF_V28}"
+          elif [ "${RESOLVED_SARIF_VER}" = "v27" ]; then
             SARIF_SCRIPT="${SARIF_V27_SCRIPT}"
             COMMITTED_SARIF="${COMMITTED_SARIF_V27}"
           else
@@ -303,8 +357,12 @@ runs:
           fi
 
           EFF_AUDIT_INPUT="${INPUT_AUDIT_INPUT}"
+          MERGE_DELTA="false"
           if [ -n "${EFF_AUDIT_INPUT}" ]; then
             validate_safe_input_path "audit-input" "${EFF_AUDIT_INPUT}"
+          elif [ "${RESOLVED_SARIF_VER}" = "v28" ] && [ -f "${COMMITTED_T1_SNAP}" ] && [ -f "${COMMITTED_DELTA}" ]; then
+            EFF_AUDIT_INPUT="${COMMITTED_T1_SNAP}"
+            MERGE_DELTA="true"
           elif [ -f "artifacts/live_opentensor_yuma_audit_snapshot.json" ]; then
             EFF_AUDIT_INPUT="artifacts/live_opentensor_yuma_audit_snapshot.json"
           elif [ -f "${COMMITTED_SARIF}" ]; then
@@ -318,6 +376,11 @@ runs:
           if [ -n "${INPUT_ARTIFACT_URI}" ]; then
             validate_safe_rel_path "artifact-uri" "${INPUT_ARTIFACT_URI}"
             SARIF_ARGS+=(--artifact-uri "${INPUT_ARTIFACT_URI}")
+          elif [ "${MERGE_DELTA}" = "true" ]; then
+            SARIF_ARGS+=(--artifact-uri "benchmarks/finney_block_9803883_live_snapshot.json")
+          fi
+          if [ "${MERGE_DELTA}" = "true" ]; then
+            SARIF_ARGS+=(--delta-report "${COMMITTED_DELTA}" --delta-artifact-uri "benchmarks/verisubnet_v28_finney_delta_mev_report.json")
           fi
 
           set +e
@@ -340,6 +403,7 @@ runs:
           printf 'stress-report-file=%s\n' "${EMITTED_STRESS}" >> "${GITHUB_OUTPUT}"
           printf 'dtao-report-file=%s\n' "${EMITTED_DTAO}" >> "${GITHUB_OUTPUT}"
           printf 'crv3-report-file=%s\n' "${EMITTED_CRV3}" >> "${GITHUB_OUTPUT}"
+          printf 'delta-report-file=%s\n' "${EMITTED_DELTA}" >> "${GITHUB_OUTPUT}"
           printf 'exit-code=%s\n' "${FINAL_RC}" >> "${GITHUB_OUTPUT}"
         fi
 

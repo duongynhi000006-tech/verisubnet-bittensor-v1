@@ -1,0 +1,3074 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "results": [
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 43,
+                  "snippet": {
+                    "text": "\"netuid\": 1,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 43
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN1 (Apex) has Nakamoto-50=1 (Top-1=75.76%, HHI=5915 bps, Gini=0.8121): single validator exceeds 50% StakeWeight majority."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "55ba3bd4bdeac58aff29b4ac397b07630380f791337c5602df3ca9d195d56b87"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_DECENTRALIZATION",
+            "cwe": "CWE-284",
+            "gini_e6": 812098,
+            "hhi_bps": 5915,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 1,
+            "risk_tier": "CRITICAL",
+            "security-severity": "9.5",
+            "severity": "CRITICAL",
+            "subnet_name": "Apex",
+            "top1_share_bps": 7576,
+            "top3_share_bps": 9398
+          },
+          "ruleId": "VS-YUMA-001",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 43,
+                  "snippet": {
+                    "text": "\"netuid\": 1,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 43
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN1 (Apex) Top-3 validators jointly control 93.98% of StakeWeight (>= 85.00% coalition threshold)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ef9e2021b30218bab6b3efa50d9ac3c6fb58d289ab702a7c8f650b6ef1a3a3c6"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_COALITION_RISK",
+            "cwe": "CWE-693",
+            "gini_e6": 812098,
+            "hhi_bps": 5915,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 1,
+            "risk_tier": "CRITICAL",
+            "security-severity": "7.5",
+            "severity": "HIGH",
+            "subnet_name": "Apex",
+            "top1_share_bps": 7576,
+            "top3_share_bps": 9398
+          },
+          "ruleId": "VS-YUMA-003",
+          "ruleIndex": 2
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 43,
+                  "snippet": {
+                    "text": "\"netuid\": 1,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 43
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN1 (Apex) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% under strict KAPPA=32768."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a0c013dd8b4b4f1b68b7d62981937b4c1e75a07304b156dbcdec708fcc0bd125"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_CONSENSUS_HYPERPARAM",
+            "cwe": "CWE-682",
+            "gini_e6": 812098,
+            "hhi_bps": 5915,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 1,
+            "risk_tier": "CRITICAL",
+            "security-severity": "5.8",
+            "severity": "MODERATE",
+            "subnet_name": "Apex",
+            "top1_share_bps": 7576,
+            "top3_share_bps": 9398
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 43,
+                  "snippet": {
+                    "text": "\"netuid\": 1,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 43
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN1 (Apex) dTAO pool holds 19812.801680 TAO: a 1,000-TAO stake induces 10.34% price impact and exposes 49.775619 TAO to unprotected 500-TAO sandwich MEV."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8ebee1f591396e5b056f127e00171c393d1f9501b5860487df36fb7172038e5d"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "DTAO_AMM_SLIPPAGE_MEV",
+            "cwe": "CWE-682",
+            "gini_e6": 812098,
+            "hhi_bps": 5915,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 1,
+            "risk_tier": "CRITICAL",
+            "security-severity": "8.4",
+            "severity": "HIGH",
+            "subnet_name": "Apex",
+            "subnet_tao_pool_rao": 19812801680589,
+            "top1_share_bps": 7576,
+            "top3_share_bps": 9398,
+            "unprotected_sandwich_profit_rao": 49775619217,
+            "whale_1000tao_price_impact_bps": 1034
+          },
+          "ruleId": "VS-DTAO-001",
+          "ruleIndex": 8
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 351,
+                  "snippet": {
+                    "text": "\"netuid\": 3,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 351
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN3 (Teutonic) has Nakamoto-50=1 (Top-1=99.90%, HHI=9980 bps, Gini=0.6657): single validator exceeds 50% StakeWeight majority."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "87639f3bf1206dc0234a604db8b853331b32efabd29f983ca500d6b71b7de450"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_DECENTRALIZATION",
+            "cwe": "CWE-284",
+            "gini_e6": 665730,
+            "hhi_bps": 9980,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 3,
+            "risk_tier": "CRITICAL",
+            "security-severity": "9.5",
+            "severity": "CRITICAL",
+            "subnet_name": "Teutonic",
+            "top1_share_bps": 9990,
+            "top3_share_bps": 10000
+          },
+          "ruleId": "VS-YUMA-001",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 351,
+                  "snippet": {
+                    "text": "\"netuid\": 3,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 351
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN3 (Teutonic) Top-3 validators jointly control 100.00% of StakeWeight (>= 85.00% coalition threshold)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b6642f62e5aa0a7a6696427968e10302096a4a5ab3d6b2ce936b561e278250cc"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_COALITION_RISK",
+            "cwe": "CWE-693",
+            "gini_e6": 665730,
+            "hhi_bps": 9980,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 3,
+            "risk_tier": "CRITICAL",
+            "security-severity": "7.5",
+            "severity": "HIGH",
+            "subnet_name": "Teutonic",
+            "top1_share_bps": 9990,
+            "top3_share_bps": 10000
+          },
+          "ruleId": "VS-YUMA-003",
+          "ruleIndex": 2
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 351,
+                  "snippet": {
+                    "text": "\"netuid\": 3,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 351
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN3 (Teutonic) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% under strict KAPPA=32768."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "aae19917c27c954032e8d461bdb357cd9691265ebad9173d2479d816e94278fd"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_CONSENSUS_HYPERPARAM",
+            "cwe": "CWE-682",
+            "gini_e6": 665730,
+            "hhi_bps": 9980,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 3,
+            "risk_tier": "CRITICAL",
+            "security-severity": "5.8",
+            "severity": "MODERATE",
+            "subnet_name": "Teutonic",
+            "top1_share_bps": 9990,
+            "top3_share_bps": 10000
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 611,
+                  "snippet": {
+                    "text": "\"netuid\": 4,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 611
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN4 (Targon) has Nakamoto-50=1 (Top-1=50.54%, HHI=3355 bps, Gini=0.8001): single validator exceeds 50% StakeWeight majority."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "834d87a9ce81fb92c0d33045dda664825432b261fd0406041c75b3e17c70c452"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_DECENTRALIZATION",
+            "cwe": "CWE-284",
+            "gini_e6": 800089,
+            "hhi_bps": 3355,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 4,
+            "risk_tier": "CRITICAL",
+            "security-severity": "9.5",
+            "severity": "CRITICAL",
+            "subnet_name": "Targon",
+            "top1_share_bps": 5054,
+            "top3_share_bps": 8948
+          },
+          "ruleId": "VS-YUMA-001",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 611,
+                  "snippet": {
+                    "text": "\"netuid\": 4,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 611
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN4 (Targon) Top-3 validators jointly control 89.48% of StakeWeight (>= 85.00% coalition threshold)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "799640e0c2078248bd3406b2cf0969e0befd06a6fdc494b70158d29e4e393448"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_COALITION_RISK",
+            "cwe": "CWE-693",
+            "gini_e6": 800089,
+            "hhi_bps": 3355,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 4,
+            "risk_tier": "CRITICAL",
+            "security-severity": "7.5",
+            "severity": "HIGH",
+            "subnet_name": "Targon",
+            "top1_share_bps": 5054,
+            "top3_share_bps": 8948
+          },
+          "ruleId": "VS-YUMA-003",
+          "ruleIndex": 2
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 611,
+                  "snippet": {
+                    "text": "\"netuid\": 4,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 611
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN4 (Targon) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% under strict KAPPA=32768."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "dac76523f3de18959d01552e839e0f3b5f349c4529f99f256f5c6f1c8e3b924d"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_CONSENSUS_HYPERPARAM",
+            "cwe": "CWE-682",
+            "gini_e6": 800089,
+            "hhi_bps": 3355,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 4,
+            "risk_tier": "CRITICAL",
+            "security-severity": "5.8",
+            "severity": "MODERATE",
+            "subnet_name": "Targon",
+            "top1_share_bps": 5054,
+            "top3_share_bps": 8948
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 611,
+                  "snippet": {
+                    "text": "\"netuid\": 4,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 611
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN4 (Targon) dTAO reserve-drain exposure: top-1 validator unstake drains 30.58% of TAO pool (39261.074322 TAO, -51.81% spot price)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d3e14fdfa5dcb9655f51c730a4c08264d65c1c3b1605d17c28da15a8af83b2f9"
+          },
+          "properties": {
+            "alpha_overhang_bps": 14975,
+            "block_number": 9803883,
+            "category": "DTAO_AMM_RESERVE_DRAIN",
+            "cwe": "CWE-682",
+            "gini_e6": 800089,
+            "hhi_bps": 3355,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 4,
+            "risk_tier": "CRITICAL",
+            "security-severity": "9.2",
+            "severity": "CRITICAL",
+            "subnet_name": "Targon",
+            "top1_pool_drain_bps": 3058,
+            "top1_price_crash_bps": 5181,
+            "top1_share_bps": 5054,
+            "top3_share_bps": 8948
+          },
+          "ruleId": "VS-DTAO-002",
+          "ruleIndex": 9
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 923,
+                  "snippet": {
+                    "text": "\"netuid\": 5,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 923
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN5 (Hone) has Nakamoto-50=1 (Top-1=73.89%, HHI=5620 bps, Gini=0.7381): single validator exceeds 50% StakeWeight majority."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "31bdb7d40128806b7916e819ca121fbbbfbbc522df8eff57270a914af9910e14"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_DECENTRALIZATION",
+            "cwe": "CWE-284",
+            "gini_e6": 738070,
+            "hhi_bps": 5620,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 5,
+            "risk_tier": "CRITICAL",
+            "security-severity": "9.5",
+            "severity": "CRITICAL",
+            "subnet_name": "Hone",
+            "top1_share_bps": 7389,
+            "top3_share_bps": 9040
+          },
+          "ruleId": "VS-YUMA-001",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 923,
+                  "snippet": {
+                    "text": "\"netuid\": 5,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 923
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN5 (Hone) Top-3 validators jointly control 90.40% of StakeWeight (>= 85.00% coalition threshold)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f17e2ca9b65c54253160d6d4144af8b77e031526e9d544367a0ee9a73466bff3"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_COALITION_RISK",
+            "cwe": "CWE-693",
+            "gini_e6": 738070,
+            "hhi_bps": 5620,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 5,
+            "risk_tier": "CRITICAL",
+            "security-severity": "7.5",
+            "severity": "HIGH",
+            "subnet_name": "Hone",
+            "top1_share_bps": 7389,
+            "top3_share_bps": 9040
+          },
+          "ruleId": "VS-YUMA-003",
+          "ruleIndex": 2
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 923,
+                  "snippet": {
+                    "text": "\"netuid\": 5,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 923
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN5 (Hone) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% under strict KAPPA=32768."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b6da7b06d7763931b38a9ac4ace7a1d8179ff86f843d88707d32684161b089e9"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_CONSENSUS_HYPERPARAM",
+            "cwe": "CWE-682",
+            "gini_e6": 738070,
+            "hhi_bps": 5620,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 5,
+            "risk_tier": "CRITICAL",
+            "security-severity": "5.8",
+            "severity": "MODERATE",
+            "subnet_name": "Hone",
+            "top1_share_bps": 7389,
+            "top3_share_bps": 9040
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 1229,
+                  "snippet": {
+                    "text": "\"netuid\": 8,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 1229
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN8 (Vanta) has Nakamoto-50=2 and HHI=3136 bps (Top-1=45.90%, Top-3=86.77%): duopoly or highly concentrated StakeWeight."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d51e5c133c1ca4ccb68c0dced507ebf222c0f9c611fa5b55998c98d13712f44c"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_DECENTRALIZATION",
+            "cwe": "CWE-284",
+            "gini_e6": 763150,
+            "hhi_bps": 3136,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 2,
+            "netuid": 8,
+            "risk_tier": "HIGH",
+            "security-severity": "8.2",
+            "severity": "HIGH",
+            "subnet_name": "Vanta",
+            "top1_share_bps": 4590,
+            "top3_share_bps": 8677
+          },
+          "ruleId": "VS-YUMA-002",
+          "ruleIndex": 1
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 1229,
+                  "snippet": {
+                    "text": "\"netuid\": 8,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 1229
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN8 (Vanta) Top-3 validators jointly control 86.77% of StakeWeight (>= 85.00% coalition threshold)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e1e019cff17387ac1b5f9ded62f8f80c5f8bbe989dfb08ef721aca007e049caa"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_COALITION_RISK",
+            "cwe": "CWE-693",
+            "gini_e6": 763150,
+            "hhi_bps": 3136,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 2,
+            "netuid": 8,
+            "risk_tier": "HIGH",
+            "security-severity": "7.5",
+            "severity": "HIGH",
+            "subnet_name": "Vanta",
+            "top1_share_bps": 4590,
+            "top3_share_bps": 8677
+          },
+          "ruleId": "VS-YUMA-003",
+          "ruleIndex": 2
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 1229,
+                  "snippet": {
+                    "text": "\"netuid\": 8,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 1229
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN8 (Vanta) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% under strict KAPPA=32768."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7ad10fdc475c019d94e9ad3d77cc4ad3df10ee136c7e167ed73d45cb8ff465ee"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_CONSENSUS_HYPERPARAM",
+            "cwe": "CWE-682",
+            "gini_e6": 763150,
+            "hhi_bps": 3136,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 2,
+            "netuid": 8,
+            "risk_tier": "HIGH",
+            "security-severity": "5.8",
+            "severity": "MODERATE",
+            "subnet_name": "Vanta",
+            "top1_share_bps": 4590,
+            "top3_share_bps": 8677
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 1229,
+                  "snippet": {
+                    "text": "\"netuid\": 8,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 1229
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN8 (Vanta) dTAO reserve-drain exposure: top-1 validator unstake drains 41.46% of TAO pool (39424.986488 TAO, -65.73% spot price)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b3e3d31096b2bcda7b106afc8ccea49028bc9a7a39ce91c04f1d1daca8f15dcf"
+          },
+          "properties": {
+            "alpha_overhang_bps": 17132,
+            "block_number": 9803883,
+            "category": "DTAO_AMM_RESERVE_DRAIN",
+            "cwe": "CWE-682",
+            "gini_e6": 763150,
+            "hhi_bps": 3136,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 2,
+            "netuid": 8,
+            "risk_tier": "HIGH",
+            "security-severity": "9.2",
+            "severity": "CRITICAL",
+            "subnet_name": "Vanta",
+            "top1_pool_drain_bps": 4146,
+            "top1_price_crash_bps": 6573,
+            "top1_share_bps": 4590,
+            "top3_share_bps": 8677
+          },
+          "ruleId": "VS-DTAO-002",
+          "ruleIndex": 9
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 1540,
+                  "snippet": {
+                    "text": "\"netuid\": 9,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 1540
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN9 (iota) has Nakamoto-50=2 and HHI=3396 bps (Top-1=49.04%, Top-3=87.28%): duopoly or highly concentrated StakeWeight."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b8c550cd576ac4b2fe354c109b9a6b616cb806592450764368cf230a4bd43b45"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_DECENTRALIZATION",
+            "cwe": "CWE-284",
+            "gini_e6": 757465,
+            "hhi_bps": 3396,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 2,
+            "netuid": 9,
+            "risk_tier": "HIGH",
+            "security-severity": "8.2",
+            "severity": "HIGH",
+            "subnet_name": "iota",
+            "top1_share_bps": 4904,
+            "top3_share_bps": 8728
+          },
+          "ruleId": "VS-YUMA-002",
+          "ruleIndex": 1
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 1540,
+                  "snippet": {
+                    "text": "\"netuid\": 9,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 1540
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN9 (iota) Top-3 validators jointly control 87.28% of StakeWeight (>= 85.00% coalition threshold)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "789da4409479e0555a5728adec1f18ab9ffe2d1570d6836479ae9c62a48e2e51"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_COALITION_RISK",
+            "cwe": "CWE-693",
+            "gini_e6": 757465,
+            "hhi_bps": 3396,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 2,
+            "netuid": 9,
+            "risk_tier": "HIGH",
+            "security-severity": "7.5",
+            "severity": "HIGH",
+            "subnet_name": "iota",
+            "top1_share_bps": 4904,
+            "top3_share_bps": 8728
+          },
+          "ruleId": "VS-YUMA-003",
+          "ruleIndex": 2
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 1540,
+                  "snippet": {
+                    "text": "\"netuid\": 9,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 1540
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN9 (iota) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% under strict KAPPA=32768."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b744a1bfd2c4fec956df54095bd478c38183e5da06be30e41caccb57a2039fdf"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_CONSENSUS_HYPERPARAM",
+            "cwe": "CWE-682",
+            "gini_e6": 757465,
+            "hhi_bps": 3396,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 2,
+            "netuid": 9,
+            "risk_tier": "HIGH",
+            "security-severity": "5.8",
+            "severity": "MODERATE",
+            "subnet_name": "iota",
+            "top1_share_bps": 4904,
+            "top3_share_bps": 8728
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 1540,
+                  "snippet": {
+                    "text": "\"netuid\": 9,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 1540
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN9 (iota) dTAO reserve-drain exposure: circulating Alpha_out/Alpha_in overhang reaches 2.04x (>= 2.00x)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "aaab996b1788d19e56da10a1354521deb4e222d0c4b9ee5f568104d4d7c81215"
+          },
+          "properties": {
+            "alpha_overhang_bps": 20402,
+            "block_number": 9803883,
+            "category": "DTAO_AMM_RESERVE_DRAIN",
+            "cwe": "CWE-682",
+            "gini_e6": 757465,
+            "hhi_bps": 3396,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 2,
+            "netuid": 9,
+            "risk_tier": "HIGH",
+            "security-severity": "9.2",
+            "severity": "CRITICAL",
+            "subnet_name": "iota",
+            "top1_pool_drain_bps": 508,
+            "top1_price_crash_bps": 990,
+            "top1_share_bps": 4904,
+            "top3_share_bps": 8728
+          },
+          "ruleId": "VS-DTAO-002",
+          "ruleIndex": 9
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 1850,
+                  "snippet": {
+                    "text": "\"netuid\": 13,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 1850
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN13 (Data Universe) has Nakamoto-50=1 (Top-1=53.93%, HHI=3333 bps, Gini=0.5563): single validator exceeds 50% StakeWeight majority."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "678ea1c8b495b1e66fdeec1e7c75de74accb6750fb105183e5e94bcf39086ad2"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_DECENTRALIZATION",
+            "cwe": "CWE-284",
+            "gini_e6": 556265,
+            "hhi_bps": 3333,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 13,
+            "risk_tier": "CRITICAL",
+            "security-severity": "9.5",
+            "severity": "CRITICAL",
+            "subnet_name": "Data Universe",
+            "top1_share_bps": 5393,
+            "top3_share_bps": 7710
+          },
+          "ruleId": "VS-YUMA-001",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 1850,
+                  "snippet": {
+                    "text": "\"netuid\": 13,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 1850
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN13 (Data Universe) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% under strict KAPPA=32768."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1b82e58840c5322947e336df159bcb1e73b4885988fcc336cfe64735f3c5aeb9"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_CONSENSUS_HYPERPARAM",
+            "cwe": "CWE-682",
+            "gini_e6": 556265,
+            "hhi_bps": 3333,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 13,
+            "risk_tier": "CRITICAL",
+            "security-severity": "5.8",
+            "severity": "MODERATE",
+            "subnet_name": "Data Universe",
+            "top1_share_bps": 5393,
+            "top3_share_bps": 7710
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 1850,
+                  "snippet": {
+                    "text": "\"netuid\": 13,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 1850
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN13 (Data Universe) dTAO pool holds 15396.106832 TAO: a 1,000-TAO stake induces 13.41% price impact and exposes 63.771667 TAO to unprotected 500-TAO sandwich MEV."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f01446f8b734c2caa98e166df7dec8d87b2c5f03531f9a29b692160b12117677"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "DTAO_AMM_SLIPPAGE_MEV",
+            "cwe": "CWE-682",
+            "gini_e6": 556265,
+            "hhi_bps": 3333,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 13,
+            "risk_tier": "CRITICAL",
+            "security-severity": "8.4",
+            "severity": "HIGH",
+            "subnet_name": "Data Universe",
+            "subnet_tao_pool_rao": 15396106832710,
+            "top1_share_bps": 5393,
+            "top3_share_bps": 7710,
+            "unprotected_sandwich_profit_rao": 63771667016,
+            "whale_1000tao_price_impact_bps": 1341
+          },
+          "ruleId": "VS-DTAO-001",
+          "ruleIndex": 8
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 2155,
+                  "snippet": {
+                    "text": "\"netuid\": 18,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 2155
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN18 (Zeus) has Nakamoto-50=1 (Top-1=74.42%, HHI=5774 bps, Gini=0.6777): single validator exceeds 50% StakeWeight majority."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4753d3e9eb58773b22e602fc11247bf60f1ca2ce708df929be6d4911df0c50c6"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_DECENTRALIZATION",
+            "cwe": "CWE-284",
+            "gini_e6": 677722,
+            "hhi_bps": 5774,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 18,
+            "risk_tier": "CRITICAL",
+            "security-severity": "9.5",
+            "severity": "CRITICAL",
+            "subnet_name": "Zeus",
+            "top1_share_bps": 7442,
+            "top3_share_bps": 9345
+          },
+          "ruleId": "VS-YUMA-001",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 2155,
+                  "snippet": {
+                    "text": "\"netuid\": 18,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 2155
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN18 (Zeus) Top-3 validators jointly control 93.45% of StakeWeight (>= 85.00% coalition threshold)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a287481d4d1db3f052b48e9b27ba5bc04292a0cbd327d37fec232082260af5ab"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_COALITION_RISK",
+            "cwe": "CWE-693",
+            "gini_e6": 677722,
+            "hhi_bps": 5774,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 18,
+            "risk_tier": "CRITICAL",
+            "security-severity": "7.5",
+            "severity": "HIGH",
+            "subnet_name": "Zeus",
+            "top1_share_bps": 7442,
+            "top3_share_bps": 9345
+          },
+          "ruleId": "VS-YUMA-003",
+          "ruleIndex": 2
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 2155,
+                  "snippet": {
+                    "text": "\"netuid\": 18,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 2155
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN18 (Zeus) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% under strict KAPPA=32768."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d6641bab5f8216828fce6d77aa2e97b10537a0dca92b36ec07af7ea99c24f1ad"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_CONSENSUS_HYPERPARAM",
+            "cwe": "CWE-682",
+            "gini_e6": 677722,
+            "hhi_bps": 5774,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 18,
+            "risk_tier": "CRITICAL",
+            "security-severity": "5.8",
+            "severity": "MODERATE",
+            "subnet_name": "Zeus",
+            "top1_share_bps": 7442,
+            "top3_share_bps": 9345
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 2155,
+                  "snippet": {
+                    "text": "\"netuid\": 18,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 2155
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN18 (Zeus) dTAO pool holds 8031.076099 TAO: a 1,000-TAO stake induces 26.45% price impact and exposes 119.830306 TAO to unprotected 500-TAO sandwich MEV."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "32787adafd5664f556871a0141f3b7f1535349e9dc94119743afab61bf4d623d"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "DTAO_AMM_SLIPPAGE_MEV",
+            "cwe": "CWE-682",
+            "gini_e6": 677722,
+            "hhi_bps": 5774,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 18,
+            "risk_tier": "CRITICAL",
+            "security-severity": "8.4",
+            "severity": "HIGH",
+            "subnet_name": "Zeus",
+            "subnet_tao_pool_rao": 8031076099517,
+            "top1_share_bps": 7442,
+            "top3_share_bps": 9345,
+            "unprotected_sandwich_profit_rao": 119830306276,
+            "whale_1000tao_price_impact_bps": 2645
+          },
+          "ruleId": "VS-DTAO-001",
+          "ruleIndex": 8
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 2155,
+                  "snippet": {
+                    "text": "\"netuid\": 18,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 2155
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN18 (Zeus) dTAO reserve-drain exposure: top-1 validator unstake drains 26.95% of TAO pool (2165.105809 TAO, -46.65% spot price)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b67ef4047053929796bc3d140e696319d2f5c989a47f5bf9e0b55b8f9358e24b"
+          },
+          "properties": {
+            "alpha_overhang_bps": 9946,
+            "block_number": 9803883,
+            "category": "DTAO_AMM_RESERVE_DRAIN",
+            "cwe": "CWE-682",
+            "gini_e6": 677722,
+            "hhi_bps": 5774,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 18,
+            "risk_tier": "CRITICAL",
+            "security-severity": "9.2",
+            "severity": "CRITICAL",
+            "subnet_name": "Zeus",
+            "top1_pool_drain_bps": 2695,
+            "top1_price_crash_bps": 4665,
+            "top1_share_bps": 7442,
+            "top3_share_bps": 9345
+          },
+          "ruleId": "VS-DTAO-002",
+          "ruleIndex": 9
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 2442,
+                  "snippet": {
+                    "text": "\"netuid\": 19,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 2442
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN19 (blockmachine) has Nakamoto-50=2 and HHI=2729 bps (Top-1=44.41%, Top-3=77.68%): duopoly or highly concentrated StakeWeight."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "616daa7c49b50a3adc27d1710d1db266aaebb47726a8b8794621ec09cb8519c7"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_DECENTRALIZATION",
+            "cwe": "CWE-284",
+            "gini_e6": 726213,
+            "hhi_bps": 2729,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 2,
+            "netuid": 19,
+            "risk_tier": "HIGH",
+            "security-severity": "8.2",
+            "severity": "HIGH",
+            "subnet_name": "blockmachine",
+            "top1_share_bps": 4441,
+            "top3_share_bps": 7768
+          },
+          "ruleId": "VS-YUMA-002",
+          "ruleIndex": 1
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 2442,
+                  "snippet": {
+                    "text": "\"netuid\": 19,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 2442
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN19 (blockmachine) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% under strict KAPPA=32768."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a431520cf3d286e1076f67658faa99265d9160255bd868b58e76d8f00c9e251b"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_CONSENSUS_HYPERPARAM",
+            "cwe": "CWE-682",
+            "gini_e6": 726213,
+            "hhi_bps": 2729,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 2,
+            "netuid": 19,
+            "risk_tier": "HIGH",
+            "security-severity": "5.8",
+            "severity": "MODERATE",
+            "subnet_name": "blockmachine",
+            "top1_share_bps": 4441,
+            "top3_share_bps": 7768
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 2753,
+                  "snippet": {
+                    "text": "\"netuid\": 21,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 2753
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN21 (AdTAO) has Nakamoto-50=1 (Top-1=53.25%, HHI=3866 bps, Gini=0.9325): single validator exceeds 50% StakeWeight majority."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c0837a04075a945cf4e7a4c013d330482dd3b5d417dfb529cd0de8964a668e61"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_DECENTRALIZATION",
+            "cwe": "CWE-284",
+            "gini_e6": 932545,
+            "hhi_bps": 3866,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 21,
+            "risk_tier": "CRITICAL",
+            "security-severity": "9.5",
+            "severity": "CRITICAL",
+            "subnet_name": "AdTAO",
+            "top1_share_bps": 5325,
+            "top3_share_bps": 8961
+          },
+          "ruleId": "VS-YUMA-001",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 2753,
+                  "snippet": {
+                    "text": "\"netuid\": 21,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 2753
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN21 (AdTAO) Top-3 validators jointly control 89.61% of StakeWeight (>= 85.00% coalition threshold)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "243d4be6c7313e2f303cb84c6761c918abed7e3a3447b3bbe65549509e3a4072"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_COALITION_RISK",
+            "cwe": "CWE-693",
+            "gini_e6": 932545,
+            "hhi_bps": 3866,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 21,
+            "risk_tier": "CRITICAL",
+            "security-severity": "7.5",
+            "severity": "HIGH",
+            "subnet_name": "AdTAO",
+            "top1_share_bps": 5325,
+            "top3_share_bps": 8961
+          },
+          "ruleId": "VS-YUMA-003",
+          "ruleIndex": 2
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 2753,
+                  "snippet": {
+                    "text": "\"netuid\": 21,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 2753
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN21 (AdTAO) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% under strict KAPPA=32768."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c81061c8da5f0c464303f0c02a7a3439819021ceaf60494c50cab25c1b3c297a"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_CONSENSUS_HYPERPARAM",
+            "cwe": "CWE-682",
+            "gini_e6": 932545,
+            "hhi_bps": 3866,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 21,
+            "risk_tier": "CRITICAL",
+            "security-severity": "5.8",
+            "severity": "MODERATE",
+            "subnet_name": "AdTAO",
+            "top1_share_bps": 5325,
+            "top3_share_bps": 8961
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 2753,
+                  "snippet": {
+                    "text": "\"netuid\": 21,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 2753
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN21 (AdTAO) dTAO pool holds 5944.213783 TAO: a 1,000-TAO stake induces 36.47% price impact and exposes 159.280267 TAO to unprotected 500-TAO sandwich MEV."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b74f3bcaa8b8a86358e4609c17badd09c86b1bd053d3d3f0cb15debccf8d91f7"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "DTAO_AMM_SLIPPAGE_MEV",
+            "cwe": "CWE-682",
+            "gini_e6": 932545,
+            "hhi_bps": 3866,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 21,
+            "risk_tier": "CRITICAL",
+            "security-severity": "8.4",
+            "severity": "HIGH",
+            "subnet_name": "AdTAO",
+            "subnet_tao_pool_rao": 5944213783473,
+            "top1_share_bps": 5325,
+            "top3_share_bps": 8961,
+            "unprotected_sandwich_profit_rao": 159280267899,
+            "whale_1000tao_price_impact_bps": 3647
+          },
+          "ruleId": "VS-DTAO-001",
+          "ruleIndex": 8
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 3103,
+                  "snippet": {
+                    "text": "\"netuid\": 34,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 3103
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN34 (Yugos) has Nakamoto-50=1 (Top-1=91.16%, HHI=8349 bps, Gini=0.8176): single validator exceeds 50% StakeWeight majority."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "05a4a8bf2197fdf4a7d61354cf4b82883e48d9a3629a7763e619d82ecb064681"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_DECENTRALIZATION",
+            "cwe": "CWE-284",
+            "gini_e6": 817650,
+            "hhi_bps": 8349,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 34,
+            "risk_tier": "CRITICAL",
+            "security-severity": "9.5",
+            "severity": "CRITICAL",
+            "subnet_name": "Yugos",
+            "top1_share_bps": 9116,
+            "top3_share_bps": 9842
+          },
+          "ruleId": "VS-YUMA-001",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 3103,
+                  "snippet": {
+                    "text": "\"netuid\": 34,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 3103
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN34 (Yugos) Top-3 validators jointly control 98.42% of StakeWeight (>= 85.00% coalition threshold)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b407d463850685664fe6921ea2ae20b6ca57ea58b69995b22cc8da0a669a6198"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_COALITION_RISK",
+            "cwe": "CWE-693",
+            "gini_e6": 817650,
+            "hhi_bps": 8349,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 34,
+            "risk_tier": "CRITICAL",
+            "security-severity": "7.5",
+            "severity": "HIGH",
+            "subnet_name": "Yugos",
+            "top1_share_bps": 9116,
+            "top3_share_bps": 9842
+          },
+          "ruleId": "VS-YUMA-003",
+          "ruleIndex": 2
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 3103,
+                  "snippet": {
+                    "text": "\"netuid\": 34,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 3103
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN34 (Yugos) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% under strict KAPPA=32768."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d74d1bedd13ae0cbc847b8643eea06977c80628d7cac583886a58ada4d68f31e"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_CONSENSUS_HYPERPARAM",
+            "cwe": "CWE-682",
+            "gini_e6": 817650,
+            "hhi_bps": 8349,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 34,
+            "risk_tier": "CRITICAL",
+            "security-severity": "5.8",
+            "severity": "MODERATE",
+            "subnet_name": "Yugos",
+            "top1_share_bps": 9116,
+            "top3_share_bps": 9842
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 3103,
+                  "snippet": {
+                    "text": "\"netuid\": 34,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 3103
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN34 (Yugos) dTAO reserve-drain exposure: top-1 validator unstake drains 35.58% of TAO pool (11850.598553 TAO, -58.50% spot price)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "11470995a006db766b4a8e98bb7825bec22541dc95c512e38d9ad0fe973abeb6"
+          },
+          "properties": {
+            "alpha_overhang_bps": 9889,
+            "block_number": 9803883,
+            "category": "DTAO_AMM_RESERVE_DRAIN",
+            "cwe": "CWE-682",
+            "gini_e6": 817650,
+            "hhi_bps": 8349,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 34,
+            "risk_tier": "CRITICAL",
+            "security-severity": "9.2",
+            "severity": "CRITICAL",
+            "subnet_name": "Yugos",
+            "top1_pool_drain_bps": 3558,
+            "top1_price_crash_bps": 5850,
+            "top1_share_bps": 9116,
+            "top3_share_bps": 9842
+          },
+          "ruleId": "VS-DTAO-002",
+          "ruleIndex": 9
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 3399,
+                  "snippet": {
+                    "text": "\"netuid\": 44,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 3399
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN44 (Autonomy) has Nakamoto-50=2 and HHI=1827 bps (Top-1=27.00%, Top-3=67.82%): duopoly or highly concentrated StakeWeight."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "78f2e375e40546662da7d42077e9117427f502537f65da557382a89a0a348799"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_DECENTRALIZATION",
+            "cwe": "CWE-284",
+            "gini_e6": 683079,
+            "hhi_bps": 1827,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 2,
+            "netuid": 44,
+            "risk_tier": "HIGH",
+            "security-severity": "8.2",
+            "severity": "HIGH",
+            "subnet_name": "Autonomy",
+            "top1_share_bps": 2700,
+            "top3_share_bps": 6782
+          },
+          "ruleId": "VS-YUMA-002",
+          "ruleIndex": 1
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 3399,
+                  "snippet": {
+                    "text": "\"netuid\": 44,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 3399
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN44 (Autonomy) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% under strict KAPPA=32768."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e5c68defd77780af29027ae0c3d846f45995c99b378226f2c13f1ed133d3502c"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_CONSENSUS_HYPERPARAM",
+            "cwe": "CWE-682",
+            "gini_e6": 683079,
+            "hhi_bps": 1827,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 2,
+            "netuid": 44,
+            "risk_tier": "HIGH",
+            "security-severity": "5.8",
+            "severity": "MODERATE",
+            "subnet_name": "Autonomy",
+            "top1_share_bps": 2700,
+            "top3_share_bps": 6782
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 3712,
+                  "snippet": {
+                    "text": "\"netuid\": 51,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 3712
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN51 (lium.io) has Nakamoto-50=1 (Top-1=67.56%, HHI=4825 bps, Gini=0.7627): single validator exceeds 50% StakeWeight majority."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6b22efa0e4ba61da1bbc0e210f920ba42c27c6067d27084390c69092e4d061d1"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_DECENTRALIZATION",
+            "cwe": "CWE-284",
+            "gini_e6": 762671,
+            "hhi_bps": 4825,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 51,
+            "risk_tier": "CRITICAL",
+            "security-severity": "9.5",
+            "severity": "CRITICAL",
+            "subnet_name": "lium.io",
+            "top1_share_bps": 6756,
+            "top3_share_bps": 8764
+          },
+          "ruleId": "VS-YUMA-001",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 3712,
+                  "snippet": {
+                    "text": "\"netuid\": 51,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 3712
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN51 (lium.io) Top-3 validators jointly control 87.64% of StakeWeight (>= 85.00% coalition threshold)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "01116fae11a7c45982a72d2e8714320ee86b897be65fcada271e2a5115314732"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_COALITION_RISK",
+            "cwe": "CWE-693",
+            "gini_e6": 762671,
+            "hhi_bps": 4825,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 51,
+            "risk_tier": "CRITICAL",
+            "security-severity": "7.5",
+            "severity": "HIGH",
+            "subnet_name": "lium.io",
+            "top1_share_bps": 6756,
+            "top3_share_bps": 8764
+          },
+          "ruleId": "VS-YUMA-003",
+          "ruleIndex": 2
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 3712,
+                  "snippet": {
+                    "text": "\"netuid\": 51,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 3712
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN51 (lium.io) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% under strict KAPPA=32768."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5f756a2517be5c895ce134c583632c096ae6fa10140be45e649dd94f56b0f0ce"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_CONSENSUS_HYPERPARAM",
+            "cwe": "CWE-682",
+            "gini_e6": 762671,
+            "hhi_bps": 4825,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 51,
+            "risk_tier": "CRITICAL",
+            "security-severity": "5.8",
+            "severity": "MODERATE",
+            "subnet_name": "lium.io",
+            "top1_share_bps": 6756,
+            "top3_share_bps": 8764
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 3712,
+                  "snippet": {
+                    "text": "\"netuid\": 51,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 3712
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN51 (lium.io) dTAO reserve-drain exposure: circulating Alpha_out/Alpha_in overhang reaches 3.17x (>= 2.00x)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6fbd5b6ea5dc88d7d1fd3c1e6b2df2e92dbdf6f56ccb20bc88940fd77c796108"
+          },
+          "properties": {
+            "alpha_overhang_bps": 31715,
+            "block_number": 9803883,
+            "category": "DTAO_AMM_RESERVE_DRAIN",
+            "cwe": "CWE-682",
+            "gini_e6": 762671,
+            "hhi_bps": 4825,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 1,
+            "netuid": 51,
+            "risk_tier": "CRITICAL",
+            "security-severity": "9.2",
+            "severity": "CRITICAL",
+            "subnet_name": "lium.io",
+            "top1_pool_drain_bps": 50,
+            "top1_price_crash_bps": 100,
+            "top1_share_bps": 6756,
+            "top3_share_bps": 8764
+          },
+          "ruleId": "VS-DTAO-002",
+          "ruleIndex": 9
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 4020,
+                  "snippet": {
+                    "text": "\"netuid\": 56,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 4020
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN56 (Gradients) has Nakamoto-50=2 and HHI=2368 bps (Top-1=40.22%, Top-3=73.70%): duopoly or highly concentrated StakeWeight."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a887daaa8488191d86ee08907f0be1697cba47d7078e88245d7bffed0a779fff"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_DECENTRALIZATION",
+            "cwe": "CWE-284",
+            "gini_e6": 643307,
+            "hhi_bps": 2368,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 2,
+            "netuid": 56,
+            "risk_tier": "HIGH",
+            "security-severity": "8.2",
+            "severity": "HIGH",
+            "subnet_name": "Gradients",
+            "top1_share_bps": 4022,
+            "top3_share_bps": 7370
+          },
+          "ruleId": "VS-YUMA-002",
+          "ruleIndex": 1
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 4020,
+                  "snippet": {
+                    "text": "\"netuid\": 56,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 4020
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN56 (Gradients) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% under strict KAPPA=32768."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1c545d640733ed10b8f645f187c7c96d370b4cff6e7833076a75c66dea51b9d4"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_CONSENSUS_HYPERPARAM",
+            "cwe": "CWE-682",
+            "gini_e6": 643307,
+            "hhi_bps": 2368,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 2,
+            "netuid": 56,
+            "risk_tier": "HIGH",
+            "security-severity": "5.8",
+            "severity": "MODERATE",
+            "subnet_name": "Gradients",
+            "top1_share_bps": 4022,
+            "top3_share_bps": 7370
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 4329,
+                  "snippet": {
+                    "text": "\"netuid\": 61,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 4329
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN61 (RedTeam) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% under strict KAPPA=32768."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "499db76a06ad488595b46678ada381188d811ccb5d17d5e7ea393c7b9da87198"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_CONSENSUS_HYPERPARAM",
+            "cwe": "CWE-682",
+            "gini_e6": 506793,
+            "hhi_bps": 1862,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 3,
+            "netuid": 61,
+            "risk_tier": "MODERATE",
+            "security-severity": "5.8",
+            "severity": "MODERATE",
+            "subnet_name": "RedTeam",
+            "top1_share_bps": 2652,
+            "top3_share_bps": 6472
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 4329,
+                  "snippet": {
+                    "text": "\"netuid\": 61,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 4329
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN61 (RedTeam) dTAO pool holds 8823.369076 TAO: a 1,000-TAO stake induces 23.95% price impact and exposes 109.503528 TAO to unprotected 500-TAO sandwich MEV."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "97a6fc0dfba58e6382f5ddf5fcaee3a05f213b8d83a85c81bd208bbb475d4431"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "DTAO_AMM_SLIPPAGE_MEV",
+            "cwe": "CWE-682",
+            "gini_e6": 506793,
+            "hhi_bps": 1862,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 3,
+            "netuid": 61,
+            "risk_tier": "MODERATE",
+            "security-severity": "8.4",
+            "severity": "HIGH",
+            "subnet_name": "RedTeam",
+            "subnet_tao_pool_rao": 8823369076195,
+            "top1_share_bps": 2652,
+            "top3_share_bps": 6472,
+            "unprotected_sandwich_profit_rao": 109503528493,
+            "whale_1000tao_price_impact_bps": 2395
+          },
+          "ruleId": "VS-DTAO-001",
+          "ruleIndex": 8
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 4329,
+                  "snippet": {
+                    "text": "\"netuid\": 61,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 4329
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN61 (RedTeam) dTAO reserve-drain exposure: circulating Alpha_out/Alpha_in overhang reaches 2.17x (>= 2.00x)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "64cdadf3085b1188550e8be84c618a597f07d7a54db8dc4e55e3d25842941f61"
+          },
+          "properties": {
+            "alpha_overhang_bps": 21678,
+            "block_number": 9803883,
+            "category": "DTAO_AMM_RESERVE_DRAIN",
+            "cwe": "CWE-682",
+            "gini_e6": 506793,
+            "hhi_bps": 1862,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 3,
+            "netuid": 61,
+            "risk_tier": "MODERATE",
+            "security-severity": "9.2",
+            "severity": "CRITICAL",
+            "subnet_name": "RedTeam",
+            "top1_pool_drain_bps": 0,
+            "top1_price_crash_bps": 0,
+            "top1_share_bps": 2652,
+            "top3_share_bps": 6472
+          },
+          "ruleId": "VS-DTAO-002",
+          "ruleIndex": 9
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 4636,
+                  "snippet": {
+                    "text": "\"netuid\": 64,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 4636
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN64 (Chutes) has Nakamoto-50=2 and HHI=2184 bps (Top-1=27.92%, Top-3=77.91%): duopoly or highly concentrated StakeWeight."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "946b95c19fae6ad03fd7c9c153c7d77fbd2df4d96ff4471683a44a8f033d96c3"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_DECENTRALIZATION",
+            "cwe": "CWE-284",
+            "gini_e6": 788206,
+            "hhi_bps": 2184,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 2,
+            "netuid": 64,
+            "risk_tier": "HIGH",
+            "security-severity": "8.2",
+            "severity": "HIGH",
+            "subnet_name": "Chutes",
+            "top1_share_bps": 2792,
+            "top3_share_bps": 7791
+          },
+          "ruleId": "VS-YUMA-002",
+          "ruleIndex": 1
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 4636,
+                  "snippet": {
+                    "text": "\"netuid\": 64,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 4636
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN64 (Chutes) runs Kappa=32767 (< 32768): at an exact 50.00% tie, cartel validator trust remains 100.0% (0 clipped cells) vs 0.0% under strict KAPPA=32768."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "68ee62c091302856dee89ba1bdb63232741a212a3973cdc8c9ebc41eebc05923"
+          },
+          "properties": {
+            "block_number": 9803883,
+            "category": "YUMA_CONSENSUS_HYPERPARAM",
+            "cwe": "CWE-682",
+            "gini_e6": 788206,
+            "hhi_bps": 2184,
+            "kappa_50pct_boundary_gap": true,
+            "kappa_u16": 32767,
+            "nakamoto_50": 2,
+            "netuid": 64,
+            "risk_tier": "HIGH",
+            "security-severity": "5.8",
+            "severity": "MODERATE",
+            "subnet_name": "Chutes",
+            "top1_share_bps": 2792,
+            "top3_share_bps": 7791
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/verisubnet_v28_finney_delta_mev_report.json"
+                },
+                "region": {
+                  "endColumn": 23,
+                  "endLine": 199,
+                  "snippet": {
+                    "text": "\"netuid\": 9,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 199
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN9 (iota) multi-block Finney #9800186->#9803883 (+3697 blocks) stake-concentration surge: Top-1 StakeWeight surged +392 bps (45.12% -> 49.04%, headroom to 50% majority = 96 bps)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "349ac0007e695a11c2b26e901ad36ddd422b78a8baa2f54a137160fa83a428cf"
+          },
+          "properties": {
+            "block_t0": 9800186,
+            "block_t1": 9803883,
+            "category": "YUMA_CONCENTRATION_VELOCITY",
+            "cwe": "CWE-284",
+            "delta_blocks": 3697,
+            "hhi_delta_bps": 121,
+            "hhi_t0_bps": 3275,
+            "hhi_t1_bps": 3396,
+            "nakamoto_50_delta": 0,
+            "nakamoto_50_t0": 2,
+            "nakamoto_50_t1": 2,
+            "netuid": 9,
+            "security-severity": "8.5",
+            "severity": "HIGH",
+            "subnet_name": "iota",
+            "top1_majority_headroom_t1_bps": 96,
+            "top1_share_delta_bps": 392,
+            "top1_share_t0_bps": 4512,
+            "top1_share_t1_bps": 4904
+          },
+          "ruleId": "VS-YUMA-009",
+          "ruleIndex": 13
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/verisubnet_v28_finney_delta_mev_report.json"
+                },
+                "region": {
+                  "endColumn": 24,
+                  "endLine": 261,
+                  "snippet": {
+                    "text": "\"netuid\": 18,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 261
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN18 (Zeus) multi-block Finney #9800186->#9803883 (+3697 blocks) dTAO velocity alert: TAO pool drained -101 bps (-82.052077 TAO, velocity -22.194232 TAO/1k blocks, spot -196 bps) to 8031.076099 TAO."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "089560a1c37998d3e059000601d8b5c02f84e3ad6fc94af9f02dd7f90b1a4a02"
+          },
+          "properties": {
+            "alpha_overhang_delta_bps": -185,
+            "alpha_overhang_t0_bps": 10131,
+            "alpha_overhang_t1_bps": 9946,
+            "block_t0": 9800186,
+            "block_t1": 9803883,
+            "category": "DTAO_RESERVE_VELOCITY_AND_MEV",
+            "cwe": "CWE-682",
+            "delta_blocks": 3697,
+            "netuid": 18,
+            "security-severity": "8.3",
+            "severity": "HIGH",
+            "spot_price_delta_bps": -196,
+            "subnet_name": "Zeus",
+            "tao_pool_delta_bps": -101,
+            "tao_pool_delta_rao": -82052077633
+          },
+          "ruleId": "VS-DTAO-003",
+          "ruleIndex": 12
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/verisubnet_v28_finney_delta_mev_report.json"
+                },
+                "region": {
+                  "endColumn": 24,
+                  "endLine": 416,
+                  "snippet": {
+                    "text": "\"netuid\": 51,"
+                  },
+                  "startColumn": 1,
+                  "startLine": 416
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN51 (lium.io) multi-block Finney #9800186->#9803883 (+3697 blocks) dTAO velocity alert: Alpha_out/Alpha_in overhang expanded +1507 bps (3.02x -> 3.17x, spot +748 bps)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bfd98d30c657bc3786d1fc2f420ed028f61367bed25ffed5e8ed25e3828b5194"
+          },
+          "properties": {
+            "alpha_overhang_delta_bps": 1507,
+            "alpha_overhang_t0_bps": 30208,
+            "alpha_overhang_t1_bps": 31715,
+            "block_t0": 9800186,
+            "block_t1": 9803883,
+            "category": "DTAO_RESERVE_VELOCITY_AND_MEV",
+            "cwe": "CWE-682",
+            "delta_blocks": 3697,
+            "netuid": 51,
+            "security-severity": "8.3",
+            "severity": "HIGH",
+            "spot_price_delta_bps": 748,
+            "subnet_name": "lium.io",
+            "tao_pool_delta_bps": 365,
+            "tao_pool_delta_rao": 6821305067432
+          },
+          "ruleId": "VS-DTAO-003",
+          "ruleIndex": 12
+        }
+      ],
+      "tool": {
+        "driver": {
+          "informationUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1",
+          "name": "verisubnet-audit",
+          "rules": [
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A single validator hotkey holds strictly greater than 50% of subnet StakeWeight, allowing unilateral Yuma clipping control and emission capture."
+              },
+              "help": {
+                "text": "Diversify validator stake delegation below 50% per hotkey, enforce VeriSubnet Neural Proof-of-Inference (PoI), and enable Commit-Reveal v3 (CRv3)."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V28_FINNEY_DELTA_MEV_AND_CI.md#vs-yuma-001",
+              "id": "VS-YUMA-001",
+              "name": "UnilateralMajorityCartelRisk",
+              "properties": {
+                "category": "YUMA_DECENTRALIZATION",
+                "cwe": "CWE-284",
+                "precision": "very-high",
+                "security-severity": "9.5",
+                "severity": "CRITICAL",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "yuma-consensus",
+                  "decentralization",
+                  "external/cwe/cwe-284"
+                ]
+              },
+              "shortDescription": {
+                "text": "Single validator controls > 50% of on-chain StakeWeight (Nakamoto-50 == 1), enabling unilateral Yuma consensus capture."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Validator StakeWeight concentration leaves the subnet vulnerable to two-validator collusion (Nakamoto-50 == 2) or exceeds the DOJ/FTC high concentration threshold (HHI >= 2500 bps)."
+              },
+              "help": {
+                "text": "Expand the active validator set and cap delegation concentration so Nakamoto-50 >= 3 and HHI < 2500 bps."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V28_FINNEY_DELTA_MEV_AND_CI.md#vs-yuma-002",
+              "id": "VS-YUMA-002",
+              "name": "DuopolyOrHighHHIConcentration",
+              "properties": {
+                "category": "YUMA_DECENTRALIZATION",
+                "cwe": "CWE-284",
+                "precision": "very-high",
+                "security-severity": "8.2",
+                "severity": "HIGH",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "yuma-consensus",
+                  "decentralization",
+                  "external/cwe/cwe-284"
+                ]
+              },
+              "shortDescription": {
+                "text": "Subnet StakeWeight exhibits duopoly control (Nakamoto-50 == 2) or high antitrust concentration (HHI >= 2500 bps)."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Three validators hold at least 85.00% of total subnet StakeWeight, exposing Yuma Consensus weights and dividends to small-coalition cartelization."
+              },
+              "help": {
+                "text": "Reduce Top-3 combined StakeWeight share below 85% and deploy cryptographic PoI verification independent of stake."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V28_FINNEY_DELTA_MEV_AND_CI.md#vs-yuma-003",
+              "id": "VS-YUMA-003",
+              "name": "Top3CoalitionSupermajorityExposure",
+              "properties": {
+                "category": "YUMA_COALITION_RISK",
+                "cwe": "CWE-693",
+                "precision": "very-high",
+                "security-severity": "7.5",
+                "severity": "HIGH",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "yuma-consensus",
+                  "coalition-risk",
+                  "external/cwe/cwe-693"
+                ]
+              },
+              "shortDescription": {
+                "text": "Top-3 validators jointly control >= 85.00% of StakeWeight, creating acute multi-validator collusion risk."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Subtensor default Kappa = 32767 (0x7fff = 49.999237%) satisfies cum_stake * 65535 > total_stake * 32767 at an exact 50.00% split, permitting unclipped cartel weights and 100.0% cartel validator trust."
+              },
+              "help": {
+                "text": "Raise subnet Yuma clipping threshold to strict KAPPA_U16 = 32768 (0x8000 = 50.000763%) so exact 50% ties trigger clipping and zero cartel validator trust."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V28_FINNEY_DELTA_MEV_AND_CI.md#vs-yuma-004",
+              "id": "VS-YUMA-004",
+              "name": "OnChainKappa50PctTieBoundaryGap",
+              "properties": {
+                "category": "YUMA_CONSENSUS_HYPERPARAM",
+                "cwe": "CWE-682",
+                "precision": "very-high",
+                "security-severity": "5.8",
+                "severity": "MODERATE",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "yuma-consensus",
+                  "kappa-boundary",
+                  "external/cwe/cwe-682"
+                ]
+              },
+              "shortDescription": {
+                "text": "Subnet configures Kappa < 32768 (default 32767 = 49.999237%), leaving a 50.00% stake-tie cartel unpenalized (100% validator trust, 0 clipped cells)."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A front-running validator successfully replayed or copied an honest validator's weight vector within the same tempo window without executing Proof-of-Inference."
+              },
+              "help": {
+                "text": "Enforce CRv3 validator-hotkey domain-bound BLAKE2b commits and strict commit/reveal block windows alongside Liquid Alpha EMA bond protection."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V28_FINNEY_DELTA_MEV_AND_CI.md#vs-yuma-005",
+              "id": "VS-YUMA-005",
+              "name": "WeightCopyingFrontRunExposure",
+              "properties": {
+                "category": "CRV3_ANTI_FRONTRUN",
+                "cwe": "CWE-362",
+                "precision": "very-high",
+                "security-severity": "7.8",
+                "severity": "HIGH",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "crv3",
+                  "front-running",
+                  "external/cwe/cwe-362"
+                ]
+              },
+              "shortDescription": {
+                "text": "Validator weight-copying front-run attack bypassed commit-reveal domain separation or timelock window."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Fixed-point Yuma consensus leaked non-zero rao to an unverified minority cartel or violated strict 0-rao conservation across epoch emission pools."
+              },
+              "help": {
+                "text": "Enforce strict KAPPA_U16 = 32768 clipping, PoI slashing to u16=0 before weight submission, and exact Hamilton Largest-Remainder integer rao apportionment."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V28_FINNEY_DELTA_MEV_AND_CI.md#vs-yuma-006",
+              "id": "VS-YUMA-006",
+              "name": "CartelEmissionDrainOrRaoDrift",
+              "properties": {
+                "category": "YUMA_EMISSION_CONSERVATION",
+                "cwe": "CWE-682",
+                "precision": "very-high",
+                "security-severity": "9.8",
+                "severity": "CRITICAL",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "yuma-consensus",
+                  "emission-conservation",
+                  "external/cwe/cwe-682"
+                ]
+              },
+              "shortDescription": {
+                "text": "Non-zero cartel TAO emission drain or integer rao conservation drift detected in Yuma consensus output."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "An adversarial miner proxied inference proofs from an honest miner or skipped Transformer layers without detection by O(1) Fiat-Shamir PoI verification."
+              },
+              "help": {
+                "text": "Bind H_0 and every per-layer salt strictly to (challenge_nonce, miner_ss58) and verify H_0, H_L, logits digest, and Fiat-Shamir spot slice preimages."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V28_FINNEY_DELTA_MEV_AND_CI.md#vs-poi-001",
+              "id": "VS-POI-001",
+              "name": "SybilRelayOrUnverifiedInferenceLeak",
+              "properties": {
+                "category": "POI_ANTI_RELAY",
+                "cwe": "CWE-345",
+                "precision": "very-high",
+                "security-severity": "9.1",
+                "severity": "CRITICAL",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "proof-of-inference",
+                  "anti-relay",
+                  "external/cwe/cwe-345"
+                ]
+              },
+              "shortDescription": {
+                "text": "Sybil relay theft, lazy layer-skip, or tampered logits evaded Proof-of-Inference verification."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A validator submitted an early, expired, or hash-mismatched CRv3 reveal that bypassed commit-reveal verification checks."
+              },
+              "help": {
+                "text": "Enforce strict reveal block bounds [commit + reveal_period, commit + reveal_period + max_window] and constant-time BLAKE2b-256 digest matching."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V28_FINNEY_DELTA_MEV_AND_CI.md#vs-crv3-001",
+              "id": "VS-CRV3-001",
+              "name": "CommitRevealTimelockOrDigestFailure",
+              "properties": {
+                "category": "CRV3_TIMELOCK_INTEGRITY",
+                "cwe": "CWE-347",
+                "precision": "very-high",
+                "security-severity": "8.0",
+                "severity": "HIGH",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "crv3",
+                  "commit-reveal",
+                  "external/cwe/cwe-347"
+                ]
+              },
+              "shortDescription": {
+                "text": "Delayed, premature, or mismatched Commit-Reveal v3 weight reveal was not rejected by consensus."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "The subnet's Dynamic-TAO constant-product pool (k = tau_in * alpha_in) exposes stakers to severe price impact (>= 10% on 1,000 TAO) or profitable front-run/back-run sandwich extraction."
+              },
+              "help": {
+                "text": "Enforce caller-supplied min-alpha-out slippage floors (<= 150 bps) and per-block price-impact circuit breakers (<= 200 bps) on all dTAO stake/unstake transactions."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V28_FINNEY_DELTA_MEV_AND_CI.md#vs-dtao-001",
+              "id": "VS-DTAO-001",
+              "name": "DynamicTaoAmmSlippageAndSandwichExposure",
+              "properties": {
+                "category": "DTAO_AMM_SLIPPAGE_MEV",
+                "cwe": "CWE-682",
+                "precision": "very-high",
+                "security-severity": "8.4",
+                "severity": "HIGH",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "dtao",
+                  "amm-slippage",
+                  "mev",
+                  "external/cwe/cwe-682"
+                ]
+              },
+              "shortDescription": {
+                "text": "dTAO alpha-pool has thin TAO reserves (< 10,000 TAO), >= 10% whale stake price impact, or unprotected sandwich MEV extraction."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A single validator's direct Alpha stake can drain >= 25% of the subnet TAO pool in one unstake, circulating Alpha overhang exceeds 2.0x pool reserves, or constant-product k monotonicity / emission conservation was breached."
+              },
+              "help": {
+                "text": "Enforce exact floor-output constant-product swaps (k_after >= k_before), per-block reserve-drain circuit breakers (<= 500 bps), and PoI-gated emission minting."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V28_FINNEY_DELTA_MEV_AND_CI.md#vs-dtao-002",
+              "id": "VS-DTAO-002",
+              "name": "DynamicTaoReserveDrainOrRoundingLeak",
+              "properties": {
+                "category": "DTAO_AMM_RESERVE_DRAIN",
+                "cwe": "CWE-682",
+                "precision": "very-high",
+                "security-severity": "9.2",
+                "severity": "CRITICAL",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "dtao",
+                  "reserve-drain",
+                  "amm-invariant",
+                  "external/cwe/cwe-682"
+                ]
+              },
+              "shortDescription": {
+                "text": "dTAO pool exhibits >= 25% single-validator unstake drain shock, >= 2.0x Alpha_out/Alpha_in overhang, or AMM k-invariant rounding/emission drain."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Cross-tempo cosine and exact tie-aware Spearman rank correlation analysis detected a validator copying a peer's post-reveal weights at lag 1..3 tempos without executing independent Proof-of-Inference."
+              },
+              "help": {
+                "text": "Slash validator bond/dividend weights when lag-1..3 cosine or Spearman correlation >= 9200 bps with >= 1000 bps asymmetric lead-lag margin, and rotate PoI challenges every tempo."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V28_FINNEY_DELTA_MEV_AND_CI.md#vs-crv3-002",
+              "id": "VS-CRV3-002",
+              "name": "CommitRevealCrossTempoDelayedWeightCopying",
+              "properties": {
+                "category": "CRV3_DELAYED_WEIGHT_COPYING",
+                "cwe": "CWE-345",
+                "precision": "very-high",
+                "security-severity": "8.1",
+                "severity": "HIGH",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "crv3",
+                  "weight-copying",
+                  "external/cwe/cwe-345"
+                ]
+              },
+              "shortDescription": {
+                "text": "Validator mirrors another validator's revealed CRv3 weights across tempos (lag = 1..3) with significant asymmetric lead-lag copy margin."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Two or more validators submit lockstep weight vectors (pairwise cosine >= 9850 bps, Spearman >= 9750 bps) concentrated >= 80% onto a narrow miner cohort while diverging sharply from honest PoI consensus."
+              },
+              "help": {
+                "text": "Apply VeriSubnet O(1) PoI miner gating, strict KAPPA_U16=32768 clipping, and multi-tempo Sybil clique bond slashing to reduce cartel capture to 0 rao."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V28_FINNEY_DELTA_MEV_AND_CI.md#vs-crv3-003",
+              "id": "VS-CRV3-003",
+              "name": "SybilCartelWeightCliqueCollusion",
+              "properties": {
+                "category": "CRV3_SYBIL_CARTEL_COLLUSION",
+                "cwe": "CWE-284",
+                "precision": "very-high",
+                "security-severity": "9.3",
+                "severity": "CRITICAL",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "crv3",
+                  "sybil-cartel",
+                  "external/cwe/cwe-284"
+                ]
+              },
+              "shortDescription": {
+                "text": "Synchronized validator clique exhibits lockstep weight cloning (>= 9850 bps cosine) with concentrated beneficiary self-voting."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Cross-block comparison of real Finney dTAO reserves surfaced acute TAO liquidity drain velocity, rapid overhang expansion compounding reserve-drain fragility, or a failure in adaptive slippage / dynamic fee / TWAP circuit-breaker MEV defenses."
+              },
+              "help": {
+                "text": "Enable VeriSubnet V2.8 combined dTAO defense (depth-adaptive 25..150 bps slippage cap, LP-retained dynamic volatility fee, and 200-bps rolling 8-block TWAP circuit breaker) and monitor multi-block reserve velocity."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V28_FINNEY_DELTA_MEV_AND_CI.md#vs-dtao-003",
+              "id": "VS-DTAO-003",
+              "name": "DynamicTaoReserveVelocityDrainOrOverhangSurge",
+              "properties": {
+                "category": "DTAO_RESERVE_VELOCITY_AND_MEV",
+                "cwe": "CWE-682",
+                "precision": "very-high",
+                "security-severity": "8.3",
+                "severity": "HIGH",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "dtao",
+                  "reserve-velocity",
+                  "mev",
+                  "external/cwe/cwe-682"
+                ]
+              },
+              "shortDescription": {
+                "text": "Multi-block Finney audit detected rapid dTAO reserve drain (<= -100 bps, or <= -50 bps on a thin pool), severe Alpha_out/Alpha_in overhang expansion (>= +1000 bps on >= 2.00x), or MEV defense breach."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Validator StakeWeight concentration accelerated sharply across blocks, pushing the subnet toward or past the 50% unilateral Yuma consensus capture threshold (Nakamoto-50 == 1)."
+              },
+              "help": {
+                "text": "Trigger early decentralization alerts before Top-1 StakeWeight crosses 50.00%, rebalance validator delegation, and enforce strict KAPPA_U16=32768 + O(1) PoI verification."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V28_FINNEY_DELTA_MEV_AND_CI.md#vs-yuma-009",
+              "id": "VS-YUMA-009",
+              "name": "EpochStakeConcentrationSurge",
+              "properties": {
+                "category": "YUMA_CONCENTRATION_VELOCITY",
+                "cwe": "CWE-284",
+                "precision": "very-high",
+                "security-severity": "8.5",
+                "severity": "HIGH",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "yuma-consensus",
+                  "stake-concentration-delta",
+                  "decentralization",
+                  "external/cwe/cwe-284"
+                ]
+              },
+              "shortDescription": {
+                "text": "Multi-block Finney audit detected a Nakamoto-50 regression, >= +250 bps single-validator Top-1 StakeWeight surge, or >= +200 bps HHI concentration jump across epochs."
+              }
+            }
+          ],
+          "semanticVersion": "2.8.0",
+          "version": "2.8.0"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}
