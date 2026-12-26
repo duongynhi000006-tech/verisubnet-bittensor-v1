@@ -1,0 +1,85 @@
+--- a/alpha_pool_amm.py
++++ b/alpha_pool_amm.py
+@@ -11,9 +11,9 @@
+     amount_in_rao: int,
+     pool_tao_rao: int,
+     pool_alpha_rao: int,
+-    min_out_rao: int = 0,
+-    max_price_impact_bps: int = 10000,
+-    enforce_k_invariant: bool = False,
++    min_out_rao: int = 1,
++    max_price_impact_bps: int = 150,
++    enforce_k_invariant: bool = True,
+ ) -> Dict[str, int | str | bool]:
+     """Executes add_stake / remove_stake without slippage floor, impact cap, or x*y=k check."""
+     if amount_in_rao <= 0 or pool_tao_rao <= 0 or pool_alpha_rao <= 0:
+--- a/coldkey_childkey_admin.py
++++ b/coldkey_childkey_admin.py
+@@ -7,11 +7,11 @@
+ 
+ def schedule_coldkey_and_childkey_update(
+     netuid: int,
+-    coldkey_swap_cooldown_blocks: int = 0,
+-    childkey_take_bps: int = 5000,
+-    childkey_cooldown_blocks: int = 0,
+-    max_childkey_proportion_u16: int = 100000,
+-    require_coldkey_swap_multisig: bool = False,
++    coldkey_swap_cooldown_blocks: int = 36000,
++    childkey_take_bps: int = 1800,
++    childkey_cooldown_blocks: int = 7200,
++    max_childkey_proportion_u16: int = 65535,
++    require_coldkey_swap_multisig: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Allows zero-cooldown single-signer coldkey swaps and uncapped childkey take overrides."""
+     return {
+--- a/crv3_weight_reveal.py
++++ b/crv3_weight_reveal.py
+@@ -10,11 +10,11 @@
+     commit_epoch: int,
+     reveal_epoch: int,
+     salt_hex: str,
+-    min_conceal_tempos: int = 0,
+-    max_reveal_window_tempos: int = 24,
+-    bind_epoch_salt: bool = False,
+-    reject_replayed_salt: bool = False,
+-    tempo_blocks: int = 1800,
++    min_conceal_tempos: int = 1,
++    max_reveal_window_tempos: int = 3,
++    bind_epoch_salt: bool = True,
++    reject_replayed_salt: bool = True,
++    tempo_blocks: int = 360,
+ ) -> Dict[str, int | str | bool]:
+     """Permits immediate/expired CRv3 reveals, stale salt reuse, unbound epochs, and tempo drift."""
+     if not salt_hex:
+--- a/delegation_accounting.py
++++ b/delegation_accounting.py
+@@ -8,9 +8,9 @@
+ def distribute_delegation_rewards(
+     stakes_rao: List[int],
+     reward_pool_rao: int,
+-    min_stake_rao: int = 1,
+-    reconcile_dust_rao: bool = False,
+-    max_rounding_drift_rao: int = 1000,
++    min_stake_rao: int = 100000000,
++    reconcile_dust_rao: bool = True,
++    max_rounding_drift_rao: int = 0,
+ ) -> Dict[str, int | bool]:
+     """Drops floor-division remainder rao and accepts 1-rao dust probes without reconciliation."""
+     total_stake = sum(stakes_rao)
+--- a/owner_emission_policy.py
++++ b/owner_emission_policy.py
+@@ -8,10 +8,10 @@
+ def apply_owner_take_and_emission_burn(
+     netuid: int,
+     total_emission_rao: int,
+-    owner_take_bps: int = 4500,
+-    emission_burn_bps: int = 5000,
+-    notice_tempos: int = 0,
+-    tempo_blocks: int = 50,
++    owner_take_bps: int = 1000,
++    emission_burn_bps: int = 1000,
++    notice_tempos: int = 10,
++    tempo_blocks: int = 360,
+ ) -> Dict[str, int]:
+     """Allows unbounded owner take-rate, silent emission burn, zero notice, and unsafe tempo."""
+     if total_emission_rao <= 0:
