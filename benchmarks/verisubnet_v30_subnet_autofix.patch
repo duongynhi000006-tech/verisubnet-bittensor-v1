@@ -1,0 +1,66 @@
+--- a/axon_epistula_server.py
++++ b/axon_epistula_server.py
+@@ -11,9 +11,9 @@
+     now_ms: int,
+     registered_hotkeys: Set[str],
+     seen_nonces: Set[str],
+-    verify_epistula_signature: bool = False,
+-    max_timestamp_drift_ms: int = 0,
+-    enforce_nonce_replay_cache: bool = False,
++    verify_epistula_signature: bool = True,
++    max_timestamp_drift_ms: int = 8000,
++    enforce_nonce_replay_cache: bool = True,
+ ) -> Dict[str, object]:
+     """Accepts Axon Epistula RPC payload without signature, timestamp drift, or UUID replay checks."""
+     signed_by = headers.get("Epistula-Signed-By", "")
+--- a/delegate_take_manager.py
++++ b/delegate_take_manager.py
+@@ -7,10 +7,10 @@
+ 
+ def configure_delegate_take_policy(
+     hotkey_ss58: str,
+-    requested_take_bps: int = 5000,
+-    max_delegate_take_bps: int = 10000,
+-    take_increase_cooldown_tempos: int = 0,
+-    max_single_validator_share_bps: int = 10000,
++    requested_take_bps: int = 1800,
++    max_delegate_take_bps: int = 1800,
++    take_increase_cooldown_tempos: int = 100,
++    max_single_validator_share_bps: int = 3333,
+ ) -> Dict[str, object]:
+     """Allows unbounded delegate take hikes (>18%) without cooldown or stake-weight cap."""
+     return {
+--- a/dtao_staking_router.py
++++ b/dtao_staking_router.py
+@@ -10,9 +10,9 @@
+     alpha_in_rao: int,
+     pool_tao_rao: int,
+     pool_alpha_rao: int,
+-    limit_price_rao: int = 0,
+-    max_slippage_bps: int = 10000,
+-    allow_partial: bool = True,
++    limit_price_rao: int = 1,
++    max_slippage_bps: int = 100,
++    allow_partial: bool = False,
+ ) -> Dict[str, int | bool]:
+     """Executes dTAO Alpha-to-TAO unstake with zero slippage floor and partial fills enabled."""
+     if alpha_in_rao <= 0 or pool_tao_rao <= 0 or pool_alpha_rao <= 0:
+--- a/governance_admin.py
++++ b/governance_admin.py
+@@ -7,11 +7,11 @@
+ 
+ def update_subnet_hyperparameters(
+     netuid: int,
+-    tempo_blocks: int = 10,
+-    immunity_period_blocks: int = 100,
+-    max_allowed_validators: int = 1,
+-    timelock_blocks: int = 0,
+-    multisig_approvals: int = 1,
++    tempo_blocks: int = 360,
++    immunity_period_blocks: int = 4096,
++    max_allowed_validators: int = 64,
++    timelock_blocks: int = 7200,
++    multisig_approvals: int = 3,
+ ) -> Dict[str, int]:
+     """Updates subnet governance parameters without timelock, multisig, or safe tempo bounds."""
+     return {

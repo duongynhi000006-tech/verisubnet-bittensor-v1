@@ -1,0 +1,2756 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "properties": {
+        "finney_t1_block_number": 9803883,
+        "honest_scope_disclosure": {
+          "fabricated_tx_hashes": 0,
+          "live_mainnet_tao_claimed": false,
+          "live_testnet_netuid_registered": false,
+          "onchain_extrinsics_broadcast": false,
+          "paid_gpu_usd": 0.0,
+          "read_only_finney_snapshot_anchor": true,
+          "scope": "LOCAL_SIMULATION_BENCHMARK"
+        },
+        "results_count": 82,
+        "rules_count": 22,
+        "schema": "verisubnet_v30_finney_22rule_sarif_v1",
+        "v29_preserved_findings": 65,
+        "v30_deterministic_core_sha256": "620ba84787a78bf7cfd22fd9e2b25f3d6fa31f0278ab0810c24bb8b393c00b7e",
+        "v30_new_findings": 17
+      },
+      "results": [
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN1 (Apex): Top-1 validator controls 7576 bps (> 50%) StakeWeight (Nakamoto-50 == 1)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ffa9b6b3918342f8f403814a6e6c40ec87ef7b8074ff53c25849c857b60778ee"
+          },
+          "ruleId": "VS-YUMA-001",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN1 (Apex): Top-3 validators control 9398 bps (>= 85%) StakeWeight."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5f61363dc620fd2dd1597aee83909793e4ee787189a724f43f939f9073cacbd3"
+          },
+          "ruleId": "VS-YUMA-003",
+          "ruleIndex": 2
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN1 (Apex): Kappa=32767 < 32768 leaves exact 50.00% stake-tie unclipped."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8de167d2fbccb98efc54436d7a79388bb596e53b728cc43ed4e393c2b739e846"
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN1 (Apex): Thin dTAO pool (19812 TAO, 1k-TAO impact=1034 bps)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8afb03a322fc279db2e89ba14ee1c29654a27ee466cbcf4eb9d3826bc440384b"
+          },
+          "ruleId": "VS-DTAO-001",
+          "ruleIndex": 8
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN3 (Teutonic): Top-1 validator controls 9990 bps (> 50%) StakeWeight (Nakamoto-50 == 1)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "51f57a83e7941e69eb1a1e98831055674595d780fcb616871d4819ff73941719"
+          },
+          "ruleId": "VS-YUMA-001",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN3 (Teutonic): Top-3 validators control 10000 bps (>= 85%) StakeWeight."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "000e2ca7272d6e3af6b1c45a080603a50fa47d990670bdfd68d3b8e60a3a053d"
+          },
+          "ruleId": "VS-YUMA-003",
+          "ruleIndex": 2
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN3 (Teutonic): Kappa=32767 < 32768 leaves exact 50.00% stake-tie unclipped."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e0aea23b2702ede7414a6a7b8ca56c75532e1e79edf9ae20379530944ecb241d"
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN4 (Targon): Top-1 validator controls 5054 bps (> 50%) StakeWeight (Nakamoto-50 == 1)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "479bcb8e95ad686c79f4649783a1e5c8d8ee4ec141307a173963222b23cf9300"
+          },
+          "ruleId": "VS-YUMA-001",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN4 (Targon): Top-3 validators control 8948 bps (>= 85%) StakeWeight."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d5638f4b2aa6ac14902044b776b04af27ee07489c18f5a0897c3af071d21f3f5"
+          },
+          "ruleId": "VS-YUMA-003",
+          "ruleIndex": 2
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN4 (Targon): Kappa=32767 < 32768 leaves exact 50.00% stake-tie unclipped."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "00f0663e62c83b4eb51d8e77e684af7ace963fd6662b06f28f9d7baddd6488aa"
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN4 (Targon): High dTAO overhang (14975 bps) or single-validator drain (3058 bps)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "19ca1b82df9e43b7a72cc54b1a5d8b0d78663c7907ce17434560943d440fd2c2"
+          },
+          "ruleId": "VS-DTAO-002",
+          "ruleIndex": 9
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN5 (Hone): Top-1 validator controls 7389 bps (> 50%) StakeWeight (Nakamoto-50 == 1)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "34b3109a41c2adc30d0f7a15da72aea78871153d498db68e7ae24f71c2030d9c"
+          },
+          "ruleId": "VS-YUMA-001",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN5 (Hone): Top-3 validators control 9040 bps (>= 85%) StakeWeight."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "444ff5737d27aa68e836e29f4d674e2efd69aaedc31c7592a506148d258353e5"
+          },
+          "ruleId": "VS-YUMA-003",
+          "ruleIndex": 2
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN5 (Hone): Kappa=32767 < 32768 leaves exact 50.00% stake-tie unclipped."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a7e5ad7fe913d351715e87c109dc10ae568e08908d66d9b088f766b2cd2900cf"
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN8 (Vanta): Duopoly/High HHI stake concentration (Nakamoto-50=2, HHI=3136 bps)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bcbac7722bfd6de285fc047fde700b6b32d514f2cc2a07d60b05923906dd2d8c"
+          },
+          "ruleId": "VS-YUMA-002",
+          "ruleIndex": 1
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN8 (Vanta): Top-3 validators control 8677 bps (>= 85%) StakeWeight."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9b4916382e567174bbb7834f4d73e35294deceb3b69a007a076130ee7c49cdf7"
+          },
+          "ruleId": "VS-YUMA-003",
+          "ruleIndex": 2
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN8 (Vanta): Kappa=32767 < 32768 leaves exact 50.00% stake-tie unclipped."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2f96cc23d068c229c7f104d1f1aaa6a561626433d18b655ef7edfcbc09d522b7"
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN8 (Vanta): High dTAO overhang (17132 bps) or single-validator drain (4146 bps)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "987ae9c01968473600816ee6a8082687e6d55fb76a49d50fbcd2076e4247c21c"
+          },
+          "ruleId": "VS-DTAO-002",
+          "ruleIndex": 9
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN9 (iota): Duopoly/High HHI stake concentration (Nakamoto-50=2, HHI=3396 bps)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d65b81dce47e36b16bafd2d4878c06feac516f86051f067047382150038006ec"
+          },
+          "ruleId": "VS-YUMA-002",
+          "ruleIndex": 1
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN9 (iota): Top-3 validators control 8728 bps (>= 85%) StakeWeight."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "642158bc706930cdb3101cec882773a058501d92c13ff7217736da0c1402c08a"
+          },
+          "ruleId": "VS-YUMA-003",
+          "ruleIndex": 2
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN9 (iota): Kappa=32767 < 32768 leaves exact 50.00% stake-tie unclipped."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5225f6c64c25afadc217d802be1b58d54e7875d119232bb8bc2e0cb747997460"
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN9 (iota): High dTAO overhang (20402 bps) or single-validator drain (508 bps)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "65e97e778c8c37cd36b4229fbe454f398c77ee0e2923ca6db7a5a16c20f0abee"
+          },
+          "ruleId": "VS-DTAO-002",
+          "ruleIndex": 9
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN13 (Data Universe): Top-1 validator controls 5393 bps (> 50%) StakeWeight (Nakamoto-50 == 1)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ef13fccf04ebea9c88dba3220e1da10df5b332ea186648cef3b8bd659f6ed6fd"
+          },
+          "ruleId": "VS-YUMA-001",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN13 (Data Universe): Kappa=32767 < 32768 leaves exact 50.00% stake-tie unclipped."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "15966f2c92f9ecc138a87e805c1348bc30859972d5d26088eee097c4bff98663"
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN13 (Data Universe): Thin dTAO pool (15396 TAO, 1k-TAO impact=1341 bps)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "96420db77ff364f12ef8239ba6411561d4f58c5c5772f8f4b978a004abdb4072"
+          },
+          "ruleId": "VS-DTAO-001",
+          "ruleIndex": 8
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN18 (Zeus): Top-1 validator controls 7442 bps (> 50%) StakeWeight (Nakamoto-50 == 1)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1615140eab9faadd4423347b90efd0622c31518a74549cbc888ef906ee5f4e85"
+          },
+          "ruleId": "VS-YUMA-001",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN18 (Zeus): Top-3 validators control 9345 bps (>= 85%) StakeWeight."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d54e8982a733c0edeccb9064cc8d8bc92231578441013cf1d6341232210c3c8c"
+          },
+          "ruleId": "VS-YUMA-003",
+          "ruleIndex": 2
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN18 (Zeus): Kappa=32767 < 32768 leaves exact 50.00% stake-tie unclipped."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "fef5c08a0b2af00a90acb26ad0f54298f3feda7f34201c00138ab074e5ff5f1d"
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN18 (Zeus): Thin dTAO pool (8031 TAO, 1k-TAO impact=2645 bps)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "761ed04f02c7bfafc2915350bb5bf23ae243c587177ba9872e05fb8f4d136dc4"
+          },
+          "ruleId": "VS-DTAO-001",
+          "ruleIndex": 8
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN18 (Zeus): High dTAO overhang (9946 bps) or single-validator drain (2695 bps)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a5d71147605c36bb6e6951e4c00e2b94ba3bb79a428ed2f6390dfb46f1dc5fb3"
+          },
+          "ruleId": "VS-DTAO-002",
+          "ruleIndex": 9
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 9
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN19 (blockmachine): Duopoly/High HHI stake concentration (Nakamoto-50=2, HHI=2729 bps)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6e570f539bedea5a030902a243b3a831d563302b61bc2cde4ffa80494f318e65"
+          },
+          "ruleId": "VS-YUMA-002",
+          "ruleIndex": 1
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 9
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN19 (blockmachine): Kappa=32767 < 32768 leaves exact 50.00% stake-tie unclipped."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ea12b4a3f3a4587034a4d034fb0730fcaa1877a9f9f481e33293f07106c1720e"
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 10
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN21 (AdTAO): Top-1 validator controls 5325 bps (> 50%) StakeWeight (Nakamoto-50 == 1)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c45bae6fc621b28de0e72c5351c08058b735856b57b82eea56371e18d97dcdfe"
+          },
+          "ruleId": "VS-YUMA-001",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 10
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN21 (AdTAO): Top-3 validators control 8961 bps (>= 85%) StakeWeight."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8e2b268a647cf66341329a835fb2aa8e84be3c7d6078ea75157f8230c558e243"
+          },
+          "ruleId": "VS-YUMA-003",
+          "ruleIndex": 2
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 10
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN21 (AdTAO): Kappa=32767 < 32768 leaves exact 50.00% stake-tie unclipped."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ffce0e8198bfbf10de613eadce5e0a2b6959d1fc261229a991f1d7afa9b954de"
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 10
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN21 (AdTAO): Thin dTAO pool (5944 TAO, 1k-TAO impact=3647 bps)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9e92c6e68dc2826dffe3183a4914aab40340f6666311726ead4644c5bf085336"
+          },
+          "ruleId": "VS-DTAO-001",
+          "ruleIndex": 8
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN34 (Yugos): Top-1 validator controls 9116 bps (> 50%) StakeWeight (Nakamoto-50 == 1)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d2d7e82c9491e544588ecb63f44326c76557bd2bfcc336cb84055d5edd9cc9f9"
+          },
+          "ruleId": "VS-YUMA-001",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN34 (Yugos): Top-3 validators control 9842 bps (>= 85%) StakeWeight."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "492bb5278cfa57ef1e84ab8ecae9212e615489425a55606cb271f7df5027efda"
+          },
+          "ruleId": "VS-YUMA-003",
+          "ruleIndex": 2
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN34 (Yugos): Kappa=32767 < 32768 leaves exact 50.00% stake-tie unclipped."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "716fd84576c3cbb06840fa1a230e66cd34bb677f125876be48cf47b685af610c"
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN34 (Yugos): High dTAO overhang (9889 bps) or single-validator drain (3558 bps)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "cfe623248467d4a061d1e34e5ecdb9d2e02a30161b3b1532d1fb938fd9990aac"
+          },
+          "ruleId": "VS-DTAO-002",
+          "ruleIndex": 9
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN44 (Autonomy): Duopoly/High HHI stake concentration (Nakamoto-50=2, HHI=1827 bps)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9bd709c2b17b7df7e71dc25e57b3bbd2296bd9d486f8dccfa69d278d9dd0b93f"
+          },
+          "ruleId": "VS-YUMA-002",
+          "ruleIndex": 1
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN44 (Autonomy): Kappa=32767 < 32768 leaves exact 50.00% stake-tie unclipped."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0abdc49446d2b1e78abf5d9fb6a21ab4f48d65551baf10f5564a2619757ce72a"
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN51 (lium.io): Top-1 validator controls 6756 bps (> 50%) StakeWeight (Nakamoto-50 == 1)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c0c6ae4e066a686ab4e9850f1f9859fc6c3161b081f1fa0e20bffae960798c6d"
+          },
+          "ruleId": "VS-YUMA-001",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN51 (lium.io): Top-3 validators control 8764 bps (>= 85%) StakeWeight."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c27f4bc8e0e5dd04ee3fdbbdeb263a0248a75d1d08949019275b443fce1ada06"
+          },
+          "ruleId": "VS-YUMA-003",
+          "ruleIndex": 2
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN51 (lium.io): Kappa=32767 < 32768 leaves exact 50.00% stake-tie unclipped."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6caf955b0ee208ce4f0f2299b974bbb1b66e1539ecf4ecf65a49c316ec550f55"
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN51 (lium.io): High dTAO overhang (31715 bps) or single-validator drain (50 bps)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b54692f09a64331963c2623bcfe874502a70e1104d217afe220c6d398e30fce6"
+          },
+          "ruleId": "VS-DTAO-002",
+          "ruleIndex": 9
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN56 (Gradients): Duopoly/High HHI stake concentration (Nakamoto-50=2, HHI=2368 bps)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c0485f70da2a5fa491c185515cc81fcb233180be818b3d94b918fc988016dbbf"
+          },
+          "ruleId": "VS-YUMA-002",
+          "ruleIndex": 1
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN56 (Gradients): Kappa=32767 < 32768 leaves exact 50.00% stake-tie unclipped."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5494c85ed7952a02ddfb4db0bf45e1170c0e9c2d43d2b284ce933c1501c5f4a4"
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 15
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN61 (RedTeam): Kappa=32767 < 32768 leaves exact 50.00% stake-tie unclipped."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "97d0085f0e066f0fe9760019393f97a1ab686ba56c7d03b9894870c4422ed498"
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 15
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN61 (RedTeam): Thin dTAO pool (8823 TAO, 1k-TAO impact=2395 bps)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f205bad816a68b2837b40d9855c4deafb2b638d3047b4232c6a8666bc1ed02db"
+          },
+          "ruleId": "VS-DTAO-001",
+          "ruleIndex": 8
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 15
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN61 (RedTeam): High dTAO overhang (21678 bps) or single-validator drain (0 bps)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "735e6f14960102ffc00647cea14821568a2023124314aee1b46f4e15c7c3e342"
+          },
+          "ruleId": "VS-DTAO-002",
+          "ruleIndex": 9
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 16
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN64 (Chutes): Duopoly/High HHI stake concentration (Nakamoto-50=2, HHI=2184 bps)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "cc2d0223238d9fcec395fddc8020b710d481b5c3916a6d9b4111a51a887291f2"
+          },
+          "ruleId": "VS-YUMA-002",
+          "ruleIndex": 1
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 16
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN64 (Chutes): Kappa=32767 < 32768 leaves exact 50.00% stake-tie unclipped."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5f1ddaf405acd30daf3d62e31bb2e2f663e9dd542b0274e2c8ec460309f6347d"
+          },
+          "ruleId": "VS-YUMA-004",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/verisubnet_v28_finney_delta_mev_report.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN9 (iota) multi-block Finney #9800186->#9803883 (+3697 blocks) stake-concentration surge: Top-1 StakeWeight surged +392 bps (45.12% -> 49.04%, headroom to 50% majority = 96 bps)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c4eb21acc6dce012e2f04f5c075d3cfc5e89ec331c39468b84fefa5e5a894802"
+          },
+          "ruleId": "VS-YUMA-009",
+          "ruleIndex": 13
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/verisubnet_v28_finney_delta_mev_report.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN18 (Zeus) multi-block Finney #9800186->#9803883 (+3697 blocks) dTAO velocity alert: TAO pool drained -101 bps (-82.052077 TAO, velocity -22.194232 TAO/1k blocks, spot -196 bps) to 8031.076099 TAO."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "37c072643e927a832b77ead0399a9c8c53303f835aebc4d27bbb03c9a754f75a"
+          },
+          "ruleId": "VS-DTAO-003",
+          "ruleIndex": 12
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/verisubnet_v28_finney_delta_mev_report.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN51 (lium.io) multi-block Finney #9800186->#9803883 (+3697 blocks) dTAO velocity alert: Alpha_out/Alpha_in overhang expanded +1507 bps (3.02x -> 3.17x, spot +748 bps)."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1550637f12e8ee7d7b3a582579a2c67ab8077edb9e8a0efaa12405bbe964a094"
+          },
+          "ruleId": "VS-DTAO-003",
+          "ruleIndex": 12
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/verisubnet_v29_dtao_crv2_extrinsic_report.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN1 (Apex): 500-TAO probe causes 511 bps spot price impact (>= 200 bps TWAP manipulation floor); enforce limit_price + max_slippage_bps<=100 + twap_guard_bps<=150."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "636ace19801922078bef957b5227c5442ad49d27a55a3adf4427bb46b1f957d8"
+          },
+          "ruleId": "VS-DTAO-004",
+          "ruleIndex": 14
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/verisubnet_v29_dtao_crv2_extrinsic_report.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN5 (Hone): 500-TAO probe causes 306 bps spot price impact (>= 200 bps TWAP manipulation floor); enforce limit_price + max_slippage_bps<=100 + twap_guard_bps<=150."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b88082519be8c5f28073779dc360058e093c19934b63ce89988e579c1af3ec32"
+          },
+          "ruleId": "VS-DTAO-004",
+          "ruleIndex": 14
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/verisubnet_v29_dtao_crv2_extrinsic_report.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN13 (Data Universe): 500-TAO probe causes 662 bps spot price impact (>= 200 bps TWAP manipulation floor); enforce limit_price + max_slippage_bps<=100 + twap_guard_bps<=150."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0e6ebaa4c3af87629c6ea37660d1122d51a72a847a0e8ccbabdaa91d2b2a8b56"
+          },
+          "ruleId": "VS-DTAO-004",
+          "ruleIndex": 14
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/verisubnet_v29_dtao_crv2_extrinsic_report.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN18 (Zeus): 500-TAO probe causes 1284 bps spot price impact (>= 200 bps TWAP manipulation floor); enforce limit_price + max_slippage_bps<=100 + twap_guard_bps<=150."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "36cb9abe6cd088f4f3bca55db700c30a66443df3cfb11c0af1315bfbd751d84a"
+          },
+          "ruleId": "VS-DTAO-004",
+          "ruleIndex": 14
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/verisubnet_v29_dtao_crv2_extrinsic_report.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN19 (blockmachine): 500-TAO probe causes 368 bps spot price impact (>= 200 bps TWAP manipulation floor); enforce limit_price + max_slippage_bps<=100 + twap_guard_bps<=150."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "50780c3cd13031504bdda676767cfb242d35e549b311d567ff82a6e204f8e8eb"
+          },
+          "ruleId": "VS-DTAO-004",
+          "ruleIndex": 14
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/verisubnet_v29_dtao_crv2_extrinsic_report.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN21 (AdTAO): 500-TAO probe causes 1753 bps spot price impact (>= 200 bps TWAP manipulation floor); enforce limit_price + max_slippage_bps<=100 + twap_guard_bps<=150."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6e792ec617fa6bed57612ceba75c4fb10ca1a60dc0dc225212cd00c1d19b8ceb"
+          },
+          "ruleId": "VS-DTAO-004",
+          "ruleIndex": 14
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/verisubnet_v29_dtao_crv2_extrinsic_report.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN34 (Yugos): 500-TAO probe causes 302 bps spot price impact (>= 200 bps TWAP manipulation floor); enforce limit_price + max_slippage_bps<=100 + twap_guard_bps<=150."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c6baa7df5b660d6343275138f58d0a43004e83438bccb135f60948f972dd75ae"
+          },
+          "ruleId": "VS-DTAO-004",
+          "ruleIndex": 14
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/verisubnet_v29_dtao_crv2_extrinsic_report.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN56 (Gradients): 500-TAO probe causes 214 bps spot price impact (>= 200 bps TWAP manipulation floor); enforce limit_price + max_slippage_bps<=100 + twap_guard_bps<=150."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4ee9916cf78a43d87394606f1d8b5e424b4b0cc6c7d3b5a9e13afa22e8fb1fea"
+          },
+          "ruleId": "VS-DTAO-004",
+          "ruleIndex": 14
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/verisubnet_v29_dtao_crv2_extrinsic_report.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 9
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SN61 (RedTeam): 500-TAO probe causes 1165 bps spot price impact (>= 200 bps TWAP manipulation floor); enforce limit_price + max_slippage_bps<=100 + twap_guard_bps<=150."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c88749d48251f08d2f1786a51a4123c224852f42d813478d80e79166e0865c06"
+          },
+          "ruleId": "VS-DTAO-004",
+          "ruleIndex": 14
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 1001
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Finney SN1 (Apex) exhibits governance/tempo anomaly [RAPID_TEMPO_99_BLOCKS] (tempo_blocks=99, max_allowed_validators=128, validator_permit_count=11). Enforce safe tempo [100, 720], max_allowed_validators >= 8, timelock >= 7200 blocks, and >= 3/5 multisig."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "16374c6f219f813df786b8b9fe61681f8687b0bccb9146bab61dccc31b2d2bc2"
+          },
+          "properties": {
+            "cwe": "CWE-284",
+            "netuid": 1,
+            "verisubnet_severity": "CRITICAL"
+          },
+          "ruleId": "VS-GOV-001",
+          "ruleIndex": 18
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 1003
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Finney SN3 (Teutonic) exhibits governance/tempo anomaly [VALIDATOR_MONOPOLY_CAP_1] (tempo_blocks=360, max_allowed_validators=1, validator_permit_count=1). Enforce safe tempo [100, 720], max_allowed_validators >= 8, timelock >= 7200 blocks, and >= 3/5 multisig."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "82ea150a999fdcc704983facb6830648447d7cafda088aec4a28e4ee6affbf38"
+          },
+          "properties": {
+            "cwe": "CWE-284",
+            "netuid": 3,
+            "verisubnet_severity": "CRITICAL"
+          },
+          "ruleId": "VS-GOV-001",
+          "ruleIndex": 18
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 1018
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Finney SN18 (Zeus) exhibits governance/tempo anomaly [EXTREME_TEMPO_1800_BLOCKS] (tempo_blocks=1800, max_allowed_validators=64, validator_permit_count=6). Enforce safe tempo [100, 720], max_allowed_validators >= 8, timelock >= 7200 blocks, and >= 3/5 multisig."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7d0c10f4ef9c0964d582b9a8a799b7a22f224b4771c732b3071406213383d3f7"
+          },
+          "properties": {
+            "cwe": "CWE-284",
+            "netuid": 18,
+            "verisubnet_severity": "CRITICAL"
+          },
+          "ruleId": "VS-GOV-001",
+          "ruleIndex": 18
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 1019
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Finney SN19 (blockmachine) exhibits governance/tempo anomaly [EXTREME_TEMPO_7200_BLOCKS] (tempo_blocks=7200, max_allowed_validators=64, validator_permit_count=14). Enforce safe tempo [100, 720], max_allowed_validators >= 8, timelock >= 7200 blocks, and >= 3/5 multisig."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "be9f6dd14961820d5efe61fa1a9b594466fcb4744eae29bafe85f0b7499d0787"
+          },
+          "properties": {
+            "cwe": "CWE-284",
+            "netuid": 19,
+            "verisubnet_severity": "CRITICAL"
+          },
+          "ruleId": "VS-GOV-001",
+          "ruleIndex": 18
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 2013
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Finney SN13 (Data Universe) dTAO pool (tao_pool_rao=15396106832710) suffers 314 bps slippage (>= 300 bps) on a 500-TAO-equivalent Alpha-to-TAO unstake. Require positive limit_price_rao, max_slippage_bps <= 100, and allow_partial=False."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3f8cf2517948eb64fcb43c8762f6a34aa7b4c12bfbab8f48ca6d2f976c719258"
+          },
+          "properties": {
+            "cwe": "CWE-682",
+            "netuid": 13,
+            "verisubnet_severity": "CRITICAL"
+          },
+          "ruleId": "VS-SLIP-002",
+          "ruleIndex": 19
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 2018
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Finney SN18 (Zeus) dTAO pool (tao_pool_rao=8031076099517) suffers 586 bps slippage (>= 300 bps) on a 500-TAO-equivalent Alpha-to-TAO unstake. Require positive limit_price_rao, max_slippage_bps <= 100, and allow_partial=False."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ea6839aabb70f2e73e31cc1b2e3836eb5528c60cb0f4fde68ff017fb9f6942e2"
+          },
+          "properties": {
+            "cwe": "CWE-682",
+            "netuid": 18,
+            "verisubnet_severity": "CRITICAL"
+          },
+          "ruleId": "VS-SLIP-002",
+          "ruleIndex": 19
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 2021
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Finney SN21 (AdTAO) dTAO pool (tao_pool_rao=5944213783473) suffers 775 bps slippage (>= 300 bps) on a 500-TAO-equivalent Alpha-to-TAO unstake. Require positive limit_price_rao, max_slippage_bps <= 100, and allow_partial=False."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a0b49af15c56cd9a094633ade6c04bf276355591012f6b65138ad3482d22f427"
+          },
+          "properties": {
+            "cwe": "CWE-682",
+            "netuid": 21,
+            "verisubnet_severity": "CRITICAL"
+          },
+          "ruleId": "VS-SLIP-002",
+          "ruleIndex": 19
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 2061
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Finney SN61 (RedTeam) dTAO pool (tao_pool_rao=8823369076195) suffers 536 bps slippage (>= 300 bps) on a 500-TAO-equivalent Alpha-to-TAO unstake. Require positive limit_price_rao, max_slippage_bps <= 100, and allow_partial=False."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4a2d3d475e22bfa516e464bb93d86bb27b88f4d7041fcf97fdaa821ef7c83956"
+          },
+          "properties": {
+            "cwe": "CWE-682",
+            "netuid": 61,
+            "verisubnet_severity": "CRITICAL"
+          },
+          "ruleId": "VS-SLIP-002",
+          "ruleIndex": 19
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 3003
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Finney SN3 (Teutonic) has only 1 active validator permits (< 8), concentrating Axon Epistula v2 RPC authentication and replay-defense surface onto a thin hotkey set. Enforce mandatory Epistula-Request-Signature, <= 8000 ms timestamp window, and UUID nonce cache."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "422af100108201f8d7a1a9cdcc58b711ff86275c091c0c2d9f89033185c6ebe9"
+          },
+          "properties": {
+            "cwe": "CWE-294",
+            "netuid": 3,
+            "verisubnet_severity": "CRITICAL"
+          },
+          "ruleId": "VS-EPI-003",
+          "ruleIndex": 20
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 3018
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Finney SN18 (Zeus) has only 6 active validator permits (< 8), concentrating Axon Epistula v2 RPC authentication and replay-defense surface onto a thin hotkey set. Enforce mandatory Epistula-Request-Signature, <= 8000 ms timestamp window, and UUID nonce cache."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "38c210ea3a8e0b995084a9247f94f682bb25440f72ec66965308b23424e4b67b"
+          },
+          "properties": {
+            "cwe": "CWE-294",
+            "netuid": 18,
+            "verisubnet_severity": "CRITICAL"
+          },
+          "ruleId": "VS-EPI-003",
+          "ruleIndex": 20
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 3034
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Finney SN34 (Yugos) has only 7 active validator permits (< 8), concentrating Axon Epistula v2 RPC authentication and replay-defense surface onto a thin hotkey set. Enforce mandatory Epistula-Request-Signature, <= 8000 ms timestamp window, and UUID nonce cache."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0166c7195e4cbb45d47a6d51bb3c205094d3dcf99003cbd25602ba96dc7a3d31"
+          },
+          "properties": {
+            "cwe": "CWE-294",
+            "netuid": 34,
+            "verisubnet_severity": "CRITICAL"
+          },
+          "ruleId": "VS-EPI-003",
+          "ruleIndex": 20
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 4000
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Finney 128-subnet ecosystem census (Block #9803883): 83/128 (6484 bps) active subnets have Nakamoto-50 == 1 and 13/16 flagship subnets have Nakamoto-33 == 1, exposing delegators to unilateral stake-weight dominance and take manipulation."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4354b1b4dfa4bc1fc749715c807d2f0df4c2a4f0412c8c77b6e21b0a4edcf20e"
+          },
+          "properties": {
+            "cwe": "CWE-269",
+            "netuid": 0,
+            "verisubnet_severity": "HIGH"
+          },
+          "ruleId": "VS-DEL-004",
+          "ruleIndex": 21
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 4001
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Finney SN1 (Apex) single delegate 5HbNZ77cXQXbUjXG3YLVBGk6N4WbtKtGQYAWLXd2aWa8fqGe controls 7576 bps (>= 7000 bps) of subnet stake weight (nakamoto_50=1). Enforce <= 1800 bps delegate take cap, >= 100-tempo cooldown, and stake diversification."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "247ca7141783d40d4d73edd863d2832e87d6ad90d1e5f6592ff5662a2e23a924"
+          },
+          "properties": {
+            "cwe": "CWE-269",
+            "netuid": 1,
+            "verisubnet_severity": "HIGH"
+          },
+          "ruleId": "VS-DEL-004",
+          "ruleIndex": 21
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 4003
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Finney SN3 (Teutonic) single delegate 5E6yHkmZmSpBT5aa2rNZcmeYa1y3N9jw1h7g53oNPzMUpnqG controls 9990 bps (>= 7000 bps) of subnet stake weight (nakamoto_50=1). Enforce <= 1800 bps delegate take cap, >= 100-tempo cooldown, and stake diversification."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2e2e299d87414d1c306044e87c2edaf39d656f9eabbc0707d1f91629169a87e3"
+          },
+          "properties": {
+            "cwe": "CWE-269",
+            "netuid": 3,
+            "verisubnet_severity": "HIGH"
+          },
+          "ruleId": "VS-DEL-004",
+          "ruleIndex": 21
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 4005
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Finney SN5 (Hone) single delegate 5FWFRpkjPCGRmY9H7YiEf6gJ6Ch4dsK5X6cCC4Ry4RZ3dWWn controls 7389 bps (>= 7000 bps) of subnet stake weight (nakamoto_50=1). Enforce <= 1800 bps delegate take cap, >= 100-tempo cooldown, and stake diversification."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d74b05952d3e2e716b11ba48935b255aa641d40f41ef8936049941cc03be524a"
+          },
+          "properties": {
+            "cwe": "CWE-269",
+            "netuid": 5,
+            "verisubnet_severity": "HIGH"
+          },
+          "ruleId": "VS-DEL-004",
+          "ruleIndex": 21
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 4018
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Finney SN18 (Zeus) single delegate 5DCSySUE9aubXTpnnwu5hxBUaMJM7G1L2c5yjuSNaTNwoWyG controls 7442 bps (>= 7000 bps) of subnet stake weight (nakamoto_50=1). Enforce <= 1800 bps delegate take cap, >= 100-tempo cooldown, and stake diversification."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f707a40811ec8c35d0fa7936e427a30b22752c0c42264be757d8d8a377ca2981"
+          },
+          "properties": {
+            "cwe": "CWE-269",
+            "netuid": 18,
+            "verisubnet_severity": "HIGH"
+          },
+          "ruleId": "VS-DEL-004",
+          "ruleIndex": 21
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "benchmarks/finney_block_9803883_live_snapshot.json"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 4034
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Finney SN34 (Yugos) single delegate 5HjBSeeoz52CLfvDWDkzupqrYLHz1oToDPHjdmJjc4TF68LQ controls 9116 bps (>= 7000 bps) of subnet stake weight (nakamoto_50=1). Enforce <= 1800 bps delegate take cap, >= 100-tempo cooldown, and stake diversification."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b68fae6bf54d51fb2a2335cae0a03fe9d9a1e184e9fca3512c05da443f9b7ad7"
+          },
+          "properties": {
+            "cwe": "CWE-269",
+            "netuid": 34,
+            "verisubnet_severity": "HIGH"
+          },
+          "ruleId": "VS-DEL-004",
+          "ruleIndex": 21
+        }
+      ],
+      "tool": {
+        "driver": {
+          "informationUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1",
+          "name": "VeriSubnet",
+          "rules": [
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A single validator hotkey holds strictly greater than 50% of subnet StakeWeight, allowing unilateral Yuma clipping control and emission capture."
+              },
+              "help": {
+                "text": "Diversify validator stake delegation below 50% per hotkey, enforce VeriSubnet Neural Proof-of-Inference (PoI), and enable Commit-Reveal."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V30_SUBNET_GOV_DTAO_SLIPPAGE_EPISTULA_AND_PATCH_CI.md#vs-yuma-001",
+              "id": "VS-YUMA-001",
+              "name": "UnilateralMajorityCartelRisk",
+              "properties": {
+                "category": "YUMA_DECENTRALIZATION",
+                "cwe": "CWE-284",
+                "precision": "very-high",
+                "security-severity": "9.5",
+                "severity": "CRITICAL",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "yuma-consensus",
+                  "decentralization",
+                  "external/cwe/cwe-284"
+                ]
+              },
+              "shortDescription": {
+                "text": "Single validator controls > 50% of on-chain StakeWeight (Nakamoto-50 == 1), enabling unilateral Yuma consensus capture."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Validator StakeWeight concentration leaves the subnet vulnerable to two-validator collusion (Nakamoto-50 == 2) or exceeds HHI >= 2500 bps."
+              },
+              "help": {
+                "text": "Expand the active validator set and cap delegation concentration so Nakamoto-50 >= 3 and HHI < 2500 bps."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V30_SUBNET_GOV_DTAO_SLIPPAGE_EPISTULA_AND_PATCH_CI.md#vs-yuma-002",
+              "id": "VS-YUMA-002",
+              "name": "DuopolyOrHighHHIConcentration",
+              "properties": {
+                "category": "YUMA_DECENTRALIZATION",
+                "cwe": "CWE-284",
+                "precision": "very-high",
+                "security-severity": "8.2",
+                "severity": "HIGH",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "yuma-consensus",
+                  "decentralization",
+                  "external/cwe/cwe-284"
+                ]
+              },
+              "shortDescription": {
+                "text": "Subnet StakeWeight exhibits duopoly control (Nakamoto-50 == 2) or high antitrust concentration (HHI >= 2500 bps)."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Three validators hold at least 85.00% of total subnet StakeWeight, exposing Yuma Consensus weights and dividends to small-coalition cartelization."
+              },
+              "help": {
+                "text": "Reduce Top-3 combined StakeWeight share below 85% and deploy cryptographic PoI verification independent of stake."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V30_SUBNET_GOV_DTAO_SLIPPAGE_EPISTULA_AND_PATCH_CI.md#vs-yuma-003",
+              "id": "VS-YUMA-003",
+              "name": "Top3CoalitionSupermajorityExposure",
+              "properties": {
+                "category": "YUMA_COALITION_RISK",
+                "cwe": "CWE-693",
+                "precision": "very-high",
+                "security-severity": "7.5",
+                "severity": "HIGH",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "yuma-consensus",
+                  "coalition-risk",
+                  "external/cwe/cwe-693"
+                ]
+              },
+              "shortDescription": {
+                "text": "Top-3 validators jointly control >= 85.00% of StakeWeight, creating acute multi-validator collusion risk."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Subtensor default Kappa = 32767 (0x7fff = 49.999237%) permits unclipped cartel weights at an exact 50.00% stake split."
+              },
+              "help": {
+                "text": "Raise subnet Yuma clipping threshold to strict KAPPA_U16 = 32768 (0x8000 = 50.000763%)."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V30_SUBNET_GOV_DTAO_SLIPPAGE_EPISTULA_AND_PATCH_CI.md#vs-yuma-004",
+              "id": "VS-YUMA-004",
+              "name": "OnChainKappa50PctTieBoundaryGap",
+              "properties": {
+                "category": "YUMA_CLIPPING_BOUNDARY",
+                "cwe": "CWE-682",
+                "precision": "very-high",
+                "security-severity": "5.8",
+                "severity": "MODERATE",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "yuma-consensus",
+                  "kappa-boundary",
+                  "external/cwe/cwe-682"
+                ]
+              },
+              "shortDescription": {
+                "text": "Subnet configures Kappa < 32768 (default 32767 = 49.999237%), leaving a 50.00% stake-tie cartel unpenalized."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "An adversarial validator copied weight vectors prior to tempo reveal because commit domain separation or timelock enforcement failed."
+              },
+              "help": {
+                "text": "Enable strict Commit-Reveal with blake2b-256 domain separation (netuid, hotkey, version_key, epoch) and >= 1 tempo reveal lock."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V30_SUBNET_GOV_DTAO_SLIPPAGE_EPISTULA_AND_PATCH_CI.md#vs-yuma-005",
+              "id": "VS-YUMA-005",
+              "name": "WeightCopyingFrontRunExposure",
+              "properties": {
+                "category": "WEIGHT_COPYING",
+                "cwe": "CWE-362",
+                "precision": "very-high",
+                "security-severity": "7.8",
+                "severity": "HIGH",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "weight-copying",
+                  "external/cwe/cwe-362"
+                ]
+              },
+              "shortDescription": {
+                "text": "Weight-copying front-run bypassed Commit-Reveal domain separation or timelock window."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Simulation or consensus audit detected non-zero emission leakage to dishonest cartel miners or rao accounting mismatch."
+              },
+              "help": {
+                "text": "Enforce integer rao conservation invariants and VeriSubnet PoI clipping."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V30_SUBNET_GOV_DTAO_SLIPPAGE_EPISTULA_AND_PATCH_CI.md#vs-yuma-006",
+              "id": "VS-YUMA-006",
+              "name": "CartelEmissionDrainOrRaoDrift",
+              "properties": {
+                "category": "EMISSION_INTEGRITY",
+                "cwe": "CWE-682",
+                "precision": "very-high",
+                "security-severity": "9.8",
+                "severity": "CRITICAL",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "emission-conservation",
+                  "external/cwe/cwe-682"
+                ]
+              },
+              "shortDescription": {
+                "text": "Non-zero minority cartel emission drain or integer rao conservation drift detected."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "An adversarial miner passed scoring without authentic inference execution."
+              },
+              "help": {
+                "text": "Bind O(1) Merkle-layer challenge commitments to miner hotkey, nonce, and deterministic quantized logit digests."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V30_SUBNET_GOV_DTAO_SLIPPAGE_EPISTULA_AND_PATCH_CI.md#vs-poi-001",
+              "id": "VS-POI-001",
+              "name": "SybilRelayOrUnverifiedInferenceLeak",
+              "properties": {
+                "category": "PROOF_OF_INFERENCE",
+                "cwe": "CWE-345",
+                "precision": "very-high",
+                "security-severity": "9.1",
+                "severity": "CRITICAL",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "proof-of-inference",
+                  "external/cwe/cwe-345"
+                ]
+              },
+              "shortDescription": {
+                "text": "Sybil relay theft, lazy layer skip, or tampered logits evaded O(1) Proof-of-Inference verification."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Commit-Reveal v3 accepted a reveal outside the valid epoch window or with mismatched commitment digest."
+              },
+              "help": {
+                "text": "Enforce strict reveal-epoch bounds and constant-time digest equality verification."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V30_SUBNET_GOV_DTAO_SLIPPAGE_EPISTULA_AND_PATCH_CI.md#vs-crv3-001",
+              "id": "VS-CRV3-001",
+              "name": "CommitRevealTimelockOrDigestFailure",
+              "properties": {
+                "category": "COMMIT_REVEAL_V3",
+                "cwe": "CWE-347",
+                "precision": "very-high",
+                "security-severity": "8.0",
+                "severity": "HIGH",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "commit-reveal",
+                  "external/cwe/cwe-347"
+                ]
+              },
+              "shortDescription": {
+                "text": "Early, expired, or digest-mismatched CRv3 reveal bypassed verification."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Shallow constant-product dTAO liquidity enables high-impact slippage and sandwich MEV extraction against unguarded stakers."
+              },
+              "help": {
+                "text": "Set explicit caller slippage caps (limit_price / min_alpha_out) and enable dynamic volatility fees."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V30_SUBNET_GOV_DTAO_SLIPPAGE_EPISTULA_AND_PATCH_CI.md#vs-dtao-001",
+              "id": "VS-DTAO-001",
+              "name": "DynamicTaoAmmSlippageAndSandwichExposure",
+              "properties": {
+                "category": "DTAO_AMM_LIQUIDITY",
+                "cwe": "CWE-682",
+                "precision": "very-high",
+                "security-severity": "8.4",
+                "severity": "HIGH",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "dtao-amm",
+                  "mev",
+                  "external/cwe/cwe-682"
+                ]
+              },
+              "shortDescription": {
+                "text": "dTAO alpha-pool holds < 10,000 TAO, suffers >= 10.00% price impact on a 1,000-TAO stake, or exposes unprotected sandwich MEV."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Excess circulating alpha overhang or single-holder concentration threatens severe TAO reserve drain on unstake."
+              },
+              "help": {
+                "text": "Monitor Alpha_out/Alpha_in overhang, enforce integer ceiling reserve rounding (k_after >= k_before), and cap single-block exits."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V30_SUBNET_GOV_DTAO_SLIPPAGE_EPISTULA_AND_PATCH_CI.md#vs-dtao-002",
+              "id": "VS-DTAO-002",
+              "name": "DynamicTaoReserveDrainOrRoundingLeak",
+              "properties": {
+                "category": "DTAO_AMM_SOLVENCY",
+                "cwe": "CWE-682",
+                "precision": "very-high",
+                "security-severity": "9.2",
+                "severity": "CRITICAL",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "dtao-amm",
+                  "reserve-drain",
+                  "external/cwe/cwe-682"
+                ]
+              },
+              "shortDescription": {
+                "text": "Single-validator Alpha unstake drains >= 25.00% of TAO reserves, Alpha_out/Alpha_in overhang >= 2.00x, or k-invariant fails."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Delayed cross-tempo weight copying undermines independent PoI evaluation despite single-tempo commit locks."
+              },
+              "help": {
+                "text": "Apply asymmetric lead-lag similarity penalties and randomize challenge seeds per validator hotkey."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V30_SUBNET_GOV_DTAO_SLIPPAGE_EPISTULA_AND_PATCH_CI.md#vs-crv3-002",
+              "id": "VS-CRV3-002",
+              "name": "CommitRevealCrossTempoDelayedWeightCopying",
+              "properties": {
+                "category": "COMMIT_REVEAL_COLLUSION",
+                "cwe": "CWE-345",
+                "precision": "very-high",
+                "security-severity": "8.1",
+                "severity": "HIGH",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "commit-reveal",
+                  "weight-copying",
+                  "external/cwe/cwe-345"
+                ]
+              },
+              "shortDescription": {
+                "text": "Validator mirrors peer CRv3 weights across tempos (lag=1..3) with >= 9200 bps cosine and >= 1000 bps asymmetric copy margin."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Multiple colluding validators emit near-identical weight vectors to capture dividends without independent miner evaluation."
+              },
+              "help": {
+                "text": "Detect synchronized weight cliques and slash correlated non-PoI weight submissions."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V30_SUBNET_GOV_DTAO_SLIPPAGE_EPISTULA_AND_PATCH_CI.md#vs-crv3-003",
+              "id": "VS-CRV3-003",
+              "name": "SybilCartelWeightCliqueCollusion",
+              "properties": {
+                "category": "SYBIL_CLIQUE_COLLUSION",
+                "cwe": "CWE-284",
+                "precision": "very-high",
+                "security-severity": "9.3",
+                "severity": "CRITICAL",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "sybil-clique",
+                  "external/cwe/cwe-284"
+                ]
+              },
+              "shortDescription": {
+                "text": "Synchronized validator clique exhibits lockstep weights (>= 9850 bps cosine, >= 9750 bps Spearman) diverging from PoI consensus."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Cross-block reserve velocity indicates accelerating capital outflow or overhang buildup in the subnet AMM pool."
+              },
+              "help": {
+                "text": "Trigger multi-block reserve velocity circuit breakers and alert subnet LPs."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V30_SUBNET_GOV_DTAO_SLIPPAGE_EPISTULA_AND_PATCH_CI.md#vs-dtao-003",
+              "id": "VS-DTAO-003",
+              "name": "DynamicTaoReserveVelocityDrainOrOverhangSurge",
+              "properties": {
+                "category": "DTAO_RESERVE_VELOCITY",
+                "cwe": "CWE-682",
+                "precision": "very-high",
+                "security-severity": "8.3",
+                "severity": "HIGH",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "dtao-amm",
+                  "reserve-velocity",
+                  "external/cwe/cwe-682"
+                ]
+              },
+              "shortDescription": {
+                "text": "Multi-block Finney audit detected rapid dTAO reserve drain (<= -100 bps) or severe Alpha_out/Alpha_in overhang expansion (>= +1000 bps)."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Rapid stake consolidation pushes the subnet toward unilateral > 50% Yuma capture."
+              },
+              "help": {
+                "text": "Alert before Top-1 crosses 50.00%, rebalance validator delegation, and enforce KAPPA_U16=32768."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V30_SUBNET_GOV_DTAO_SLIPPAGE_EPISTULA_AND_PATCH_CI.md#vs-yuma-009",
+              "id": "VS-YUMA-009",
+              "name": "EpochStakeConcentrationSurge",
+              "properties": {
+                "category": "YUMA_CONCENTRATION_VELOCITY",
+                "cwe": "CWE-284",
+                "precision": "very-high",
+                "security-severity": "8.5",
+                "severity": "HIGH",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "yuma-consensus",
+                  "stake-concentration-delta",
+                  "external/cwe/cwe-284"
+                ]
+              },
+              "shortDescription": {
+                "text": "Multi-block Finney audit detected Nakamoto-50 regression, >= +250 bps Top-1 StakeWeight surge, or >= +200 bps HHI jump."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Unbounded dTAO add_stake/remove_stake calls without caller slippage bounds or rolling TWAP deviation guards allow attackers to sandwich victim stakes and skew subnet alpha pricing."
+              },
+              "help": {
+                "text": "Enforce explicit min_alpha_out, limit_price, max_slippage_bps <= 100, twap_guard_bps <= 150, and allow_partial = False on all dTAO AMM swaps."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V30_SUBNET_GOV_DTAO_SLIPPAGE_EPISTULA_AND_PATCH_CI.md#vs-dtao-004",
+              "id": "VS-DTAO-004",
+              "name": "DynamicTaoAmmPoolSlippageAndTwapManipulation",
+              "properties": {
+                "category": "DTAO_AMM_MANIPULATION",
+                "cwe": "CWE-682",
+                "precision": "very-high",
+                "security-severity": "9.4",
+                "severity": "CRITICAL",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "dtao-amm",
+                  "twap-manipulation",
+                  "slippage",
+                  "external/cwe/cwe-682"
+                ]
+              },
+              "shortDescription": {
+                "text": "dTAO AMM swap omits limit_price/min_alpha_out slippage cap (allow_partial=True) or exposes >= 200 bps TWAP manipulation without twap_guard_bps."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Predictable salts or unseparated CRv2 weight digests allow rival validators to brute-force committed weights offline before reveal or copy revealed weights across adjacent tempos."
+              },
+              "help": {
+                "text": "Generate >= 32 bytes of OS CSPRNG salt (`os.urandom(32)`), bind `(netuid, hotkey, version_key, commit_block)` into blake2b-256 commit preimages, and enforce reveal_block >= commit_block + reveal_period."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V30_SUBNET_GOV_DTAO_SLIPPAGE_EPISTULA_AND_PATCH_CI.md#vs-crv2-001",
+              "id": "VS-CRV2-001",
+              "name": "CommitRevealV2ValidatorWeightCopyingAndTimingLeak",
+              "properties": {
+                "category": "COMMIT_REVEAL_V2",
+                "cwe": "CWE-362",
+                "precision": "very-high",
+                "security-severity": "9.2",
+                "severity": "CRITICAL",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "commit-reveal-v2",
+                  "weight-copying",
+                  "timing-attack",
+                  "external/cwe/cwe-362"
+                ]
+              },
+              "shortDescription": {
+                "text": "Commit-Reveal v2 validator uses weak/predictable salt (< 32 bytes), lacks netuid/hotkey/version_key domain separation, or permits early/copycat reveal timing."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Disabling Commit-Reveal v2 or setting a zero tempo reveal lock exposes plaintext validator weights immediately on-chain and enables cross-subnet commit digest replay."
+              },
+              "help": {
+                "text": "Set `commit_reveal_weights_enabled = True` and `commit_reveal_period >= 1` (recommended `2` tempos) with netuid-bound commit digests."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V30_SUBNET_GOV_DTAO_SLIPPAGE_EPISTULA_AND_PATCH_CI.md#vs-crv2-002",
+              "id": "VS-CRV2-002",
+              "name": "CommitRevealV2ZeroSaltOrCrossSubnetCommitReplay",
+              "properties": {
+                "category": "COMMIT_REVEAL_V2_CONFIG",
+                "cwe": "CWE-347",
+                "precision": "very-high",
+                "security-severity": "8.3",
+                "severity": "HIGH",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "commit-reveal-v2",
+                  "commit-replay",
+                  "external/cwe/cwe-347"
+                ]
+              },
+              "shortDescription": {
+                "text": "Subnet disables Commit-Reveal v2 (`commit_reveal_weights_enabled=False`) or sets `commit_reveal_period=0`, exposing cross-subnet and same-tempo commit replay."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Immortal Substrate/Subtensor extrinsics or transactions missing genesis_hash/spec_version/nonce binding can be replayed across chain forks, re-orgs, or Finney/Testnet environments."
+              },
+              "help": {
+                "text": "Use a bounded mortal era (`era='mortal'`, `mortal_era_blocks=64`) and bind `genesis_hash`, `spec_version`, `tx_version`, and monotonic account `nonce` in every Subtensor signed payload."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V30_SUBNET_GOV_DTAO_SLIPPAGE_EPISTULA_AND_PATCH_CI.md#vs-ext-001",
+              "id": "VS-EXT-001",
+              "name": "SubtensorExtrinsicReplayAndMissingMortalityGuard",
+              "properties": {
+                "category": "SUBTENSOR_EXTRINSIC_REPLAY",
+                "cwe": "CWE-294",
+                "precision": "very-high",
+                "security-severity": "9.1",
+                "severity": "CRITICAL",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "subtensor",
+                  "extrinsic-replay",
+                  "substrate",
+                  "external/cwe/cwe-294"
+                ]
+              },
+              "shortDescription": {
+                "text": "Subtensor signed extrinsic uses immortal era (`era='immortal'` / `0x00`) or omits genesis_hash, spec_version, tx_version, and monotonic nonce replay protection."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor subnet governance updates modifying tempo_blocks (< 100 or > 720), immunity_period_blocks (< 720), or max_allowed_validators (< 8) without a >= 7200-block timelock and >= 3/5 multisig quorum, plus real Finney governance/tempo anomalies."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V30_SUBNET_GOV_DTAO_SLIPPAGE_EPISTULA_AND_PATCH_CI.md#vs-gov-001",
+              "id": "VS-GOV-001",
+              "name": "SubnetOwnerHyperparameterTempoRugpull",
+              "properties": {
+                "cwe": "CWE-284",
+                "precision": "high",
+                "security-severity": "9.2",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-284",
+                  "bittensor",
+                  "governance",
+                  "tempo"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Subnet owner hyperparameter or tempo rugpull without timelock, multisig, or safe bounds."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor dTAO Alpha-to-TAO unstake/stake routines omitting a positive limit_price_rao, exceeding 100 bps max_slippage_bps, or enabling allow_partial=True, plus thin-liquidity Finney pools suffering >= 300 bps slippage on 500-TAO-equivalent unstakes."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V30_SUBNET_GOV_DTAO_SLIPPAGE_EPISTULA_AND_PATCH_CI.md#vs-slip-002",
+              "id": "VS-SLIP-002",
+              "name": "DtaoStakingSlippageUnboundedAlphaSandwich",
+              "properties": {
+                "cwe": "CWE-682",
+                "precision": "high",
+                "security-severity": "9.4",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-682",
+                  "bittensor",
+                  "dtao",
+                  "slippage",
+                  "mev"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "dTAO Alpha-to-TAO staking/unstaking slippage floor missing or allow_partial enabled."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor Axon Epistula v2 handlers accepting requests without verifying Epistula-Request-Signature against registered hotkeys, enforcing abs(now - Epistula-Timestamp) <= 8000 ms, and deduplicating Epistula-Uuid nonces, plus Finney thin-validator-set Axon surfaces (< 8 validator permits)."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V30_SUBNET_GOV_DTAO_SLIPPAGE_EPISTULA_AND_PATCH_CI.md#vs-epi-003",
+              "id": "VS-EPI-003",
+              "name": "UnauthenticatedAxonEpistulaSignatureNonceReplay",
+              "properties": {
+                "cwe": "CWE-294",
+                "precision": "high",
+                "security-severity": "9.3",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-294",
+                  "bittensor",
+                  "epistula",
+                  "axon",
+                  "replay"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Axon Epistula v2 RPC omits signature verification, timestamp drift window, or UUID nonce replay cache."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Detects delegate take policies permitting take > 1800 bps (18% Bittensor cap), zero increase cooldown (< 100 tempos), or unbounded single-delegate stake share (> 3333 bps), plus real Finney 128-subnet Nakamoto-50=1 census and >= 70% single-delegate stake monopolies."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V30_SUBNET_GOV_DTAO_SLIPPAGE_EPISTULA_AND_PATCH_CI.md#vs-del-004",
+              "id": "VS-DEL-004",
+              "name": "UnboundedStakeWeightConcentrationAndDelegateTakeManipulation",
+              "properties": {
+                "cwe": "CWE-269",
+                "precision": "high",
+                "security-severity": "8.1",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-269",
+                  "bittensor",
+                  "delegate",
+                  "stake-concentration"
+                ],
+                "verisubnet_severity": "HIGH"
+              },
+              "shortDescription": {
+                "text": "Unbounded validator delegate take hike (> 1800 bps / no cooldown) or extreme Finney stake concentration."
+              }
+            }
+          ],
+          "semanticVersion": "3.0.0"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

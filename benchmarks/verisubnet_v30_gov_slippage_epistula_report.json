@@ -1,0 +1,423 @@
+{
+  "deterministic_core_sha256": "620ba84787a78bf7cfd22fd9e2b25f3d6fa31f0278ab0810c24bb8b393c00b7e",
+  "finney_t1_block_hash": "0x7c7850c31a8166972be3b11394e623e8fcc82bedaa0d0eb9bb0ab38a65bec6d0",
+  "finney_t1_block_number": 9803883,
+  "finney_t1_snapshot_sha256": "ab9ed4fa18d22626504d05f3403b381ff0c33d39e1f8282aa6aa3320c79fa972",
+  "honest_scope_disclosure": {
+    "fabricated_tx_hashes": 0,
+    "live_mainnet_tao_claimed": false,
+    "live_testnet_netuid_registered": false,
+    "onchain_extrinsics_broadcast": false,
+    "paid_gpu_usd": 0.0,
+    "read_only_finney_snapshot_anchor": true,
+    "scope": "LOCAL_SIMULATION_BENCHMARK"
+  },
+  "invariants": {
+    "finney_128_census_verified": true,
+    "suite_a_all_64_rugpulls_blocked": true,
+    "suite_b_all_256_sandwiches_blocked_zero_rao": true,
+    "suite_c_all_48_epistula_attacks_blocked": true,
+    "suite_d_all_32_delegate_attacks_blocked": true
+  },
+  "schema": "verisubnet_v30_gov_slippage_epistula_report_v1",
+  "suite_a_governance_rugpull": {
+    "attack_block_rate_bps": 10000,
+    "attack_scenarios": 64,
+    "attacks_blocked": 64,
+    "block_reason_counts": {
+      "IMMUNITY_BELOW_MIN_720": 11,
+      "MAX_VALIDATORS_BELOW_MIN_8": 11,
+      "MULTISIG_BELOW_MIN_3": 10,
+      "TEMPO_ABOVE_MAX_720": 11,
+      "TEMPO_BELOW_MIN_100": 11,
+      "TIMELOCK_BELOW_MIN_7200": 10
+    },
+    "compliant_accepted": 16,
+    "compliant_false_rejects": 0,
+    "compliant_scenarios": 16,
+    "finney_governance_anomalies": [
+      {
+        "anomaly_flags": [
+          "RAPID_TEMPO_99_BLOCKS"
+        ],
+        "max_allowed_validators": 128,
+        "name": "Apex",
+        "netuid": 1,
+        "tempo_blocks": 99,
+        "validator_permit_count": 11
+      },
+      {
+        "anomaly_flags": [
+          "VALIDATOR_MONOPOLY_CAP_1"
+        ],
+        "max_allowed_validators": 1,
+        "name": "Teutonic",
+        "netuid": 3,
+        "tempo_blocks": 360,
+        "validator_permit_count": 1
+      },
+      {
+        "anomaly_flags": [
+          "EXTREME_TEMPO_1800_BLOCKS"
+        ],
+        "max_allowed_validators": 64,
+        "name": "Zeus",
+        "netuid": 18,
+        "tempo_blocks": 1800,
+        "validator_permit_count": 6
+      },
+      {
+        "anomaly_flags": [
+          "EXTREME_TEMPO_7200_BLOCKS"
+        ],
+        "max_allowed_validators": 64,
+        "name": "blockmachine",
+        "netuid": 19,
+        "tempo_blocks": 7200,
+        "validator_permit_count": 14
+      }
+    ],
+    "finney_governance_anomaly_count": 4,
+    "finney_governance_anomaly_netuids": [
+      1,
+      3,
+      18,
+      19
+    ],
+    "rule_id": "VS-GOV-001"
+  },
+  "suite_b_dtao_slippage_sandwich": {
+    "guarded_sandwiches_blocked": 256,
+    "guarded_total_extracted_rao": 0,
+    "honest_liveness_passed": 256,
+    "honest_liveness_rate_bps": 10000,
+    "k_monotonic_all_passed": true,
+    "k_monotonic_swaps": 1024,
+    "per_subnet": [
+      {
+        "alpha_in_rao": 4022332887869137,
+        "guarded_sandwiches_blocked": 16,
+        "honest_unstakes_passed": 16,
+        "name": "Apex",
+        "netuid": 1,
+        "probe_500tao_equiv_impact_bps": 246,
+        "tao_pool_rao": 19812801680589,
+        "unguarded_sandwich_loss_rao": 139320360948
+      },
+      {
+        "alpha_in_rao": 3150027949872692,
+        "guarded_sandwiches_blocked": 16,
+        "honest_unstakes_passed": 16,
+        "name": "Teutonic",
+        "netuid": 3,
+        "probe_500tao_equiv_impact_bps": 78,
+        "tao_pool_rao": 63032774713831,
+        "unguarded_sandwich_loss_rao": 415376236167
+      },
+      {
+        "alpha_in_rao": 2814740944818404,
+        "guarded_sandwiches_blocked": 16,
+        "honest_unstakes_passed": 16,
+        "name": "Targon",
+        "netuid": 4,
+        "probe_500tao_equiv_impact_bps": 38,
+        "tao_pool_rao": 128377116049204,
+        "unguarded_sandwich_loss_rao": 882552884480
+      },
+      {
+        "alpha_in_rao": 2829282620786569,
+        "guarded_sandwiches_blocked": 16,
+        "honest_unstakes_passed": 16,
+        "name": "Hone",
+        "netuid": 5,
+        "probe_500tao_equiv_impact_bps": 149,
+        "tao_pool_rao": 32904457442758,
+        "unguarded_sandwich_loss_rao": 226259984923
+      },
+      {
+        "alpha_in_rao": 2529015583907266,
+        "guarded_sandwiches_blocked": 16,
+        "honest_unstakes_passed": 16,
+        "name": "Vanta",
+        "netuid": 8,
+        "probe_500tao_equiv_impact_bps": 52,
+        "tao_pool_rao": 95083646052454,
+        "unguarded_sandwich_loss_rao": 677122371793
+      },
+      {
+        "alpha_in_rao": 2267160635886613,
+        "guarded_sandwiches_blocked": 16,
+        "honest_unstakes_passed": 16,
+        "name": "iota",
+        "netuid": 9,
+        "probe_500tao_equiv_impact_bps": 91,
+        "tao_pool_rao": 54425965863584,
+        "unguarded_sandwich_loss_rao": 366459784346
+      },
+      {
+        "alpha_in_rao": 3832776833124613,
+        "guarded_sandwiches_blocked": 16,
+        "honest_unstakes_passed": 16,
+        "name": "Data Universe",
+        "netuid": 13,
+        "probe_500tao_equiv_impact_bps": 314,
+        "tao_pool_rao": 15396106832710,
+        "unguarded_sandwich_loss_rao": 113531307767
+      },
+      {
+        "alpha_in_rao": 3254588559471323,
+        "guarded_sandwiches_blocked": 16,
+        "honest_unstakes_passed": 16,
+        "name": "Zeus",
+        "netuid": 18,
+        "probe_500tao_equiv_impact_bps": 586,
+        "tao_pool_rao": 8031076099517,
+        "unguarded_sandwich_loss_rao": 55847511870
+      },
+      {
+        "alpha_in_rao": 3938933919529855,
+        "guarded_sandwiches_blocked": 16,
+        "honest_unstakes_passed": 16,
+        "name": "blockmachine",
+        "netuid": 19,
+        "probe_500tao_equiv_impact_bps": 179,
+        "tao_pool_rao": 27396604518052,
+        "unguarded_sandwich_loss_rao": 198511590949
+      },
+      {
+        "alpha_in_rao": 2878329819160270,
+        "guarded_sandwiches_blocked": 16,
+        "honest_unstakes_passed": 16,
+        "name": "AdTAO",
+        "netuid": 21,
+        "probe_500tao_equiv_impact_bps": 775,
+        "tao_pool_rao": 5944213783473,
+        "unguarded_sandwich_loss_rao": 44825139399
+      },
+      {
+        "alpha_in_rao": 3245823319035504,
+        "guarded_sandwiches_blocked": 16,
+        "honest_unstakes_passed": 16,
+        "name": "Yugos",
+        "netuid": 34,
+        "probe_500tao_equiv_impact_bps": 147,
+        "tao_pool_rao": 33305544118825,
+        "unguarded_sandwich_loss_rao": 243353446173
+      },
+      {
+        "alpha_in_rao": 2279978682352910,
+        "guarded_sandwiches_blocked": 16,
+        "honest_unstakes_passed": 16,
+        "name": "Autonomy",
+        "netuid": 44,
+        "probe_500tao_equiv_impact_bps": 88,
+        "tao_pool_rao": 55809080273917,
+        "unguarded_sandwich_loss_rao": 403571549373
+      },
+      {
+        "alpha_in_rao": 1610671906323432,
+        "guarded_sandwiches_blocked": 16,
+        "honest_unstakes_passed": 16,
+        "name": "lium.io",
+        "netuid": 51,
+        "probe_500tao_equiv_impact_bps": 25,
+        "tao_pool_rao": 193496509609536,
+        "unguarded_sandwich_loss_rao": 1400958213894
+      },
+      {
+        "alpha_in_rao": 3244799401491340,
+        "guarded_sandwiches_blocked": 16,
+        "honest_unstakes_passed": 16,
+        "name": "Gradients",
+        "netuid": 56,
+        "probe_500tao_equiv_impact_bps": 105,
+        "tao_pool_rao": 46942013062998,
+        "unguarded_sandwich_loss_rao": 342265625174
+      },
+      {
+        "alpha_in_rao": 2156142641334231,
+        "guarded_sandwiches_blocked": 16,
+        "honest_unstakes_passed": 16,
+        "name": "RedTeam",
+        "netuid": 61,
+        "probe_500tao_equiv_impact_bps": 536,
+        "tao_pool_rao": 8823369076195,
+        "unguarded_sandwich_loss_rao": 63630524838
+      },
+      {
+        "alpha_in_rao": 3198359398126487,
+        "guarded_sandwiches_blocked": 16,
+        "honest_unstakes_passed": 16,
+        "name": "Chutes",
+        "netuid": 64,
+        "probe_500tao_equiv_impact_bps": 27,
+        "tao_pool_rao": 181681488636415,
+        "unguarded_sandwich_loss_rao": 1353594141329
+      }
+    ],
+    "pools_audited": 16,
+    "rule_id": "VS-SLIP-002",
+    "sandwich_block_rate_bps": 10000,
+    "slippage_exposed_netuids": [
+      13,
+      18,
+      21,
+      61
+    ],
+    "slippage_exposed_pool_count": 4,
+    "slippage_exposed_pools": [
+      {
+        "alpha_in_rao": 3832776833124613,
+        "name": "Data Universe",
+        "netuid": 13,
+        "probe_500tao_equiv_impact_bps": 314,
+        "tao_pool_rao": 15396106832710
+      },
+      {
+        "alpha_in_rao": 3254588559471323,
+        "name": "Zeus",
+        "netuid": 18,
+        "probe_500tao_equiv_impact_bps": 586,
+        "tao_pool_rao": 8031076099517
+      },
+      {
+        "alpha_in_rao": 2878329819160270,
+        "name": "AdTAO",
+        "netuid": 21,
+        "probe_500tao_equiv_impact_bps": 775,
+        "tao_pool_rao": 5944213783473
+      },
+      {
+        "alpha_in_rao": 2156142641334231,
+        "name": "RedTeam",
+        "netuid": 61,
+        "probe_500tao_equiv_impact_bps": 536,
+        "tao_pool_rao": 8823369076195
+      }
+    ],
+    "total_honest_unstakes": 256,
+    "total_sandwich_attacks": 256,
+    "total_swaps_checked": 1024,
+    "unguarded_total_extracted_rao": 6927180673423,
+    "unguarded_total_extracted_tao_str": "6927.180673423"
+  },
+  "suite_c_axon_epistula_replay": {
+    "attack_block_rate_bps": 10000,
+    "attack_requests": 48,
+    "attacks_blocked": 48,
+    "block_reason_counts": {
+      "INVALID_SIGNATURE": 12,
+      "NONCE_REPLAY": 16,
+      "STALE_OR_FUTURE_TIMESTAMP": 16,
+      "UNREGISTERED_HOTKEY": 4
+    },
+    "finney_thin_axon_validator_netuids": [
+      3,
+      18,
+      34
+    ],
+    "finney_thin_axon_validator_subnet_count": 3,
+    "finney_thin_axon_validator_subnets": [
+      {
+        "max_allowed_validators": 1,
+        "name": "Teutonic",
+        "netuid": 3,
+        "validator_permit_count": 1
+      },
+      {
+        "max_allowed_validators": 64,
+        "name": "Zeus",
+        "netuid": 18,
+        "validator_permit_count": 6
+      },
+      {
+        "max_allowed_validators": 64,
+        "name": "Yugos",
+        "netuid": 34,
+        "validator_permit_count": 7
+      }
+    ],
+    "rule_id": "VS-EPI-003",
+    "valid_accepted": 16,
+    "valid_false_rejects": 0,
+    "valid_requests": 16
+  },
+  "suite_d_delegate_take_and_census": {
+    "attack_block_rate_bps": 10000,
+    "attack_take_updates": 32,
+    "attacks_blocked": 32,
+    "block_reason_counts": {
+      "TAKE_EXCEEDS_1800_BPS_CAP": 16,
+      "TAKE_INCREASE_COOLDOWN_VIOLATION": 16
+    },
+    "compliant_accepted": 16,
+    "compliant_false_rejects": 0,
+    "compliant_take_updates": 16,
+    "finney_128_census": {
+      "active_subnets_with_stake_weight": 128,
+      "flagship_16_nakamoto_33_eq_1_count": 13,
+      "nakamoto_50_eq_1_count": 83,
+      "nakamoto_50_eq_1_share_bps": 6484,
+      "nakamoto_50_eq_2_count": 44,
+      "nakamoto_50_eq_3_count": 1
+    },
+    "finney_extreme_monopolies": [
+      {
+        "nakamoto_33": 1,
+        "nakamoto_50": 1,
+        "name": "Apex",
+        "netuid": 1,
+        "top1_share_bps": 7576,
+        "top_validator_alpha_stake_rao": 416263682321024,
+        "top_validator_hotkey": "5HbNZ77cXQXbUjXG3YLVBGk6N4WbtKtGQYAWLXd2aWa8fqGe"
+      },
+      {
+        "nakamoto_33": 1,
+        "nakamoto_50": 1,
+        "name": "Teutonic",
+        "netuid": 3,
+        "top1_share_bps": 9990,
+        "top_validator_alpha_stake_rao": 11971457566559,
+        "top_validator_hotkey": "5E6yHkmZmSpBT5aa2rNZcmeYa1y3N9jw1h7g53oNPzMUpnqG"
+      },
+      {
+        "nakamoto_33": 1,
+        "nakamoto_50": 1,
+        "name": "Hone",
+        "netuid": 5,
+        "top1_share_bps": 7389,
+        "top_validator_alpha_stake_rao": 85951818777518,
+        "top_validator_hotkey": "5FWFRpkjPCGRmY9H7YiEf6gJ6Ch4dsK5X6cCC4Ry4RZ3dWWn"
+      },
+      {
+        "nakamoto_33": 1,
+        "nakamoto_50": 1,
+        "name": "Zeus",
+        "netuid": 18,
+        "top1_share_bps": 7442,
+        "top_validator_alpha_stake_rao": 1201255418761770,
+        "top_validator_hotkey": "5DCSySUE9aubXTpnnwu5hxBUaMJM7G1L2c5yjuSNaTNwoWyG"
+      },
+      {
+        "nakamoto_33": 1,
+        "nakamoto_50": 1,
+        "name": "Yugos",
+        "netuid": 34,
+        "top1_share_bps": 9116,
+        "top_validator_alpha_stake_rao": 1792824363496684,
+        "top_validator_hotkey": "5HjBSeeoz52CLfvDWDkzupqrYLHz1oToDPHjdmJjc4TF68LQ"
+      }
+    ],
+    "finney_extreme_monopoly_count": 5,
+    "finney_extreme_monopoly_netuids": [
+      1,
+      3,
+      5,
+      18,
+      34
+    ],
+    "rule_id": "VS-DEL-004"
+  },
+  "tool": "verisubnet-v30-gov-slippage-epistula-auditor",
+  "version": "3.0.0"
+}
