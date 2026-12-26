@@ -1,0 +1,333 @@
+{
+  "deterministic_core_sha256": "896c57462e8f6635b8a4fb9b741d57dc7e858c491a1d2bb4654ef84e3f6fb1b2",
+  "finney_t1_block_hash": "0x7c7850c31a8166972be3b11394e623e8fcc82bedaa0d0eb9bb0ab38a65bec6d0",
+  "finney_t1_block_number": 9803883,
+  "finney_t1_snapshot_sha256": "ab9ed4fa18d22626504d05f3403b381ff0c33d39e1f8282aa6aa3320c79fa972",
+  "honest_scope_disclosure": {
+    "fabricated_tx_hashes": 0,
+    "live_mainnet_tao_claimed": false,
+    "live_testnet_netuid_registered": false,
+    "onchain_extrinsics_broadcast": false,
+    "paid_gpu_usd": 0.0,
+    "read_only_finney_snapshot_anchor": true,
+    "scope": "LOCAL_SIMULATION_BENCHMARK"
+  },
+  "invariants": {
+    "suite_1_all_64_crv3_drand_attacks_blocked_zero_rao_drift": true,
+    "suite_2_all_64_senate_veto_attacks_blocked_zero_invalid_exec": true,
+    "suite_3_all_64_coldkey_proxy_escalations_blocked_zero_rao": true,
+    "suite_4_all_64_liquid_alpha_wcopy_blocked_zero_rao_drift": true,
+    "suite_5_all_64_emission_dust_drift_blocked_zero_rao_conservation": true
+  },
+  "schema": "verisubnet_v33_crv3_senate_proxy_wcopy_report_v1",
+  "suite_1_crv3_drand_timelock": {
+    "attack_block_rate_bps": 10000,
+    "attack_reveals": 64,
+    "attacks_blocked": 64,
+    "block_reason_counts": {
+      "DRAND_PULSE_ROUND_REPLAYED": 16,
+      "DRAND_PULSE_SIGNATURE_UNVERIFIED": 16,
+      "PREMATURE_REVEAL_DELAY_TOO_SHORT": 16,
+      "REVEAL_WINDOW_GRIEFING_UNBOUNDED": 16
+    },
+    "compliant_accepted": 16,
+    "compliant_false_rejects": 0,
+    "compliant_reveals": 16,
+    "drand_rounds_verified": 64,
+    "emission_conservation_drift_rao": 0,
+    "finney_crv3_drand_exposed_count": 4,
+    "finney_crv3_drand_exposed_netuids": [
+      1,
+      3,
+      18,
+      19
+    ],
+    "finney_crv3_drand_exposed_subnets": [
+      {
+        "exposure_reason": "COMPRESSED_TEMPO_BELOW_180_BLOCKS",
+        "name": "Apex",
+        "netuid": 1,
+        "tempo_blocks": 99,
+        "top1_stake_share_bps": 7576,
+        "validator_permit_count": 11
+      },
+      {
+        "exposure_reason": "SINGLE_VALIDATOR_PERMIT_REVEAL_MONOPOLY",
+        "name": "Teutonic",
+        "netuid": 3,
+        "tempo_blocks": 360,
+        "top1_stake_share_bps": 9990,
+        "validator_permit_count": 1
+      },
+      {
+        "exposure_reason": "OVERSIZED_TEMPO_ABOVE_720_BLOCKS",
+        "name": "Zeus",
+        "netuid": 18,
+        "tempo_blocks": 1800,
+        "top1_stake_share_bps": 7442,
+        "validator_permit_count": 6
+      },
+      {
+        "exposure_reason": "OVERSIZED_TEMPO_ABOVE_720_BLOCKS",
+        "name": "blockmachine",
+        "netuid": 19,
+        "tempo_blocks": 7200,
+        "top1_stake_share_bps": 4441,
+        "validator_permit_count": 14
+      }
+    ],
+    "guarded_weight_capture_rao": 0,
+    "rule_id": "VS-V33-001",
+    "unguarded_weight_capture_rao": 7324037500000,
+    "unguarded_weight_capture_tao_str": "7324.037500000"
+  },
+  "suite_2_senate_triumvirate_veto": {
+    "attack_block_rate_bps": 10000,
+    "attack_proposals": 64,
+    "attacks_blocked": 64,
+    "block_reason_counts": {
+      "EMERGENCY_VETO_TRIUMVIRATE_BYPASS": 16,
+      "EXPIRED_OR_REUSED_SENATE_VOTE": 16,
+      "SENATE_QUORUM_THRESHOLD_SPOOFED": 16,
+      "SINGLE_SENATOR_WEIGHT_CAP_BREACHED": 16
+    },
+    "compliant_accepted": 16,
+    "compliant_false_rejects": 0,
+    "compliant_proposals": 16,
+    "finney_senate_capture_exposed_count": 5,
+    "finney_senate_capture_exposed_netuids": [
+      1,
+      3,
+      5,
+      18,
+      34
+    ],
+    "finney_senate_capture_exposed_subnets": [
+      {
+        "nakamoto_50": 1,
+        "name": "Apex",
+        "netuid": 1,
+        "subnet_tao_pool_rao": 19812801680589,
+        "top1_stake_share_bps": 7576
+      },
+      {
+        "nakamoto_50": 1,
+        "name": "Teutonic",
+        "netuid": 3,
+        "subnet_tao_pool_rao": 63032774713831,
+        "top1_stake_share_bps": 9990
+      },
+      {
+        "nakamoto_50": 1,
+        "name": "Hone",
+        "netuid": 5,
+        "subnet_tao_pool_rao": 32904457442758,
+        "top1_stake_share_bps": 7389
+      },
+      {
+        "nakamoto_50": 1,
+        "name": "Zeus",
+        "netuid": 18,
+        "subnet_tao_pool_rao": 8031076099517,
+        "top1_stake_share_bps": 7442
+      },
+      {
+        "nakamoto_50": 1,
+        "name": "Yugos",
+        "netuid": 34,
+        "subnet_tao_pool_rao": 33305544118825,
+        "top1_stake_share_bps": 9116
+      }
+    ],
+    "guarded_treasury_diversion_rao": 0,
+    "invalid_proposals_executed": 0,
+    "proposals_verified": 64,
+    "rule_id": "VS-V33-002",
+    "unguarded_treasury_diversion_rao": 29031745202236,
+    "unguarded_treasury_diversion_tao_str": "29031.745202236"
+  },
+  "suite_3_coldkey_proxy_multisig": {
+    "attack_block_rate_bps": 10000,
+    "attack_proxy_calls": 64,
+    "attacks_blocked": 64,
+    "block_reason_counts": {
+      "ANY_PROXY_DELEGATE_ESCALATION": 16,
+      "MULTISIG_THRESHOLD_BELOW_2_OF_N": 16,
+      "PROXY_ANNOUNCEMENT_DELAY_BYPASSED": 16,
+      "UNREVOKED_EPHEMERAL_PROXY_TTL_UNBOUNDED": 16
+    },
+    "compliant_accepted": 16,
+    "compliant_false_rejects": 0,
+    "compliant_proxy_calls": 16,
+    "finney_proxy_blast_exposed_count": 5,
+    "finney_proxy_blast_exposed_netuids": [
+      8,
+      34,
+      51,
+      61,
+      64
+    ],
+    "finney_proxy_blast_exposed_subnets": [
+      {
+        "name": "Vanta",
+        "netuid": 8,
+        "top1_direct_alpha_stake_rao": 1791390701920094,
+        "top_validators_direct_alpha_rao": 2099371983300192
+      },
+      {
+        "name": "Yugos",
+        "netuid": 34,
+        "top1_direct_alpha_stake_rao": 1792824363496684,
+        "top_validators_direct_alpha_rao": 1886417217482467
+      },
+      {
+        "name": "lium.io",
+        "netuid": 51,
+        "top1_direct_alpha_stake_rao": 8149984333819,
+        "top_validators_direct_alpha_rao": 1477408577356982
+      },
+      {
+        "name": "RedTeam",
+        "netuid": 61,
+        "top1_direct_alpha_stake_rao": 59887061845,
+        "top_validators_direct_alpha_rao": 1540288224052942
+      },
+      {
+        "name": "Chutes",
+        "netuid": 64,
+        "top1_direct_alpha_stake_rao": 397674677135077,
+        "top_validators_direct_alpha_rao": 1527771333166290
+      }
+    ],
+    "guarded_proxy_drain_rao": 0,
+    "rule_id": "VS-V33-003",
+    "unguarded_proxy_drain_rao": 143721655139037,
+    "unguarded_proxy_drain_tao_str": "143721.655139037",
+    "unrevoked_proxies_guarded": 0
+  },
+  "suite_4_liquid_alpha_weight_copy": {
+    "attack_block_rate_bps": 10000,
+    "attack_mimicry_epochs": 64,
+    "attacks_blocked": 64,
+    "block_reason_counts": {
+      "EWMA_CORRELATION_CAP_WEAKENED": 16,
+      "EWMA_WEIGHT_COPY_MIMICRY_DETECTED": 16,
+      "LIQUID_ALPHA_BOUNDS_DISABLED": 16,
+      "LIQUID_ALPHA_HIGH_CEILING_EXCEEDED": 16
+    },
+    "compliant_accepted": 16,
+    "compliant_epochs": 16,
+    "compliant_false_rejects": 0,
+    "dividend_conservation_drift_rao": 0,
+    "epochs_verified": 64,
+    "finney_wcopy_exposed_count": 4,
+    "finney_wcopy_exposed_netuids": [
+      1,
+      4,
+      21,
+      64
+    ],
+    "finney_wcopy_exposed_subnets": [
+      {
+        "gini_e6": 812098,
+        "name": "Apex",
+        "netuid": 1,
+        "top1_stake_share_bps": 7576,
+        "validator_permit_count": 11
+      },
+      {
+        "gini_e6": 800089,
+        "name": "Targon",
+        "netuid": 4,
+        "top1_stake_share_bps": 5054,
+        "validator_permit_count": 15
+      },
+      {
+        "gini_e6": 932545,
+        "name": "AdTAO",
+        "netuid": 21,
+        "top1_stake_share_bps": 5325,
+        "validator_permit_count": 53
+      },
+      {
+        "gini_e6": 788206,
+        "name": "Chutes",
+        "netuid": 64,
+        "top1_stake_share_bps": 2792,
+        "validator_permit_count": 21
+      }
+    ],
+    "guarded_sybil_dividend_siphon_rao": 0,
+    "max_attack_cosine_bps": 9999,
+    "max_compliant_cosine_bps": 7247,
+    "rule_id": "VS-V33-004",
+    "unguarded_sybil_dividend_siphon_rao": 4535778000000,
+    "unguarded_sybil_dividend_siphon_tao_str": "4535.778000000"
+  },
+  "suite_5_emission_pool_dust_drift": {
+    "attack_accounting_cases": 64,
+    "attack_block_rate_bps": 10000,
+    "attacks_blocked": 64,
+    "block_reason_counts": {
+      "EMISSION_DISTRIBUTION_FLOOR_BELOW_1000_RAO": 16,
+      "EXACT_RAO_CONSERVATION_DISABLED": 16,
+      "NONZERO_DUST_DRIFT_TOLERANCE": 16,
+      "RECYCLE_BURN_RESERVE_UNRECONCILED": 16
+    },
+    "compliant_accepted": 16,
+    "compliant_accounting_cases": 16,
+    "compliant_false_rejects": 0,
+    "emission_epochs_verified": 128,
+    "exact_rao_conservation_drift": 0,
+    "finney_overhang_drift_exposed_count": 4,
+    "finney_overhang_drift_exposed_netuids": [
+      9,
+      44,
+      51,
+      61
+    ],
+    "finney_overhang_drift_exposed_subnets": [
+      {
+        "alpha_overhang_ratio_bps": 20402,
+        "name": "iota",
+        "netuid": 9,
+        "subnet_alpha_in_rao": 2267160635886613,
+        "subnet_alpha_out_rao": 4625521600010727,
+        "subnet_tao_pool_rao": 54425965863584
+      },
+      {
+        "alpha_overhang_ratio_bps": 19719,
+        "name": "Autonomy",
+        "netuid": 44,
+        "subnet_alpha_in_rao": 2279978682352910,
+        "subnet_alpha_out_rao": 4495902214782497,
+        "subnet_tao_pool_rao": 55809080273917
+      },
+      {
+        "alpha_overhang_ratio_bps": 31715,
+        "name": "lium.io",
+        "netuid": 51,
+        "subnet_alpha_in_rao": 1610671906323432,
+        "subnet_alpha_out_rao": 5108380119327243,
+        "subnet_tao_pool_rao": 193496509609536
+      },
+      {
+        "alpha_overhang_ratio_bps": 21678,
+        "name": "RedTeam",
+        "netuid": 61,
+        "subnet_alpha_in_rao": 2156142641334231,
+        "subnet_alpha_out_rao": 4674287383642721,
+        "subnet_tao_pool_rao": 8823369076195
+      }
+    ],
+    "guarded_dust_and_phantom_drift_rao": 0,
+    "pools_audited": 16,
+    "recycle_reserve_reconciled_all_passed": true,
+    "recycle_reserve_reconciled_passed": 128,
+    "rule_id": "VS-V33-005",
+    "unguarded_dust_and_phantom_drift_rao": 2911884943425,
+    "unguarded_dust_and_phantom_drift_tao_str": "2911.884943425"
+  },
+  "tool": "verisubnet-v33-crv3-senate-proxy-wcopy-auditor",
+  "version": "3.3.0"
+}

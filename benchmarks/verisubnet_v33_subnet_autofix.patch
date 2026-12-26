@@ -1,0 +1,95 @@
+--- a/coldkey_proxy_multisig_guard.py
++++ b/coldkey_proxy_multisig_guard.py
+@@ -8,11 +8,11 @@
+ def authorize_coldkey_staking_proxy(
+     netuid: int,
+     delegated_balance_rao: int,
+-    disallow_any_proxy_for_staking: bool = False,
+-    require_multisig_threshold_min: int = 1,
+-    enforce_proxy_expiry_blocks: bool = False,
+-    max_proxy_ttl_blocks: int = 500000,
+-    require_proxy_announcement_delay_blocks: int = 0,
++    disallow_any_proxy_for_staking: bool = True,
++    require_multisig_threshold_min: int = 2,
++    enforce_proxy_expiry_blocks: bool = True,
++    max_proxy_ttl_blocks: int = 7200,
++    require_proxy_announcement_delay_blocks: int = 360,
+ ) -> Dict[str, int | bool]:
+     """Permits ProxyType::Any escalation, 1-of-N multisig bypass, and unrevoked proxy drain."""
+     exposed_rao = (
+--- a/crv3_drand_timelock_guard.py
++++ b/crv3_drand_timelock_guard.py
+@@ -8,11 +8,11 @@
+ def verify_crv3_drand_weight_reveal(
+     netuid: int,
+     epoch_emission_rao: int,
+-    verify_drand_pulse_signature: bool = False,
+-    reject_replayed_drand_round: bool = False,
+-    min_reveal_delay_blocks: int = 0,
+-    max_reveal_window_blocks: int = 5000,
+-    slash_unrevealed_commit_bps: int = 0,
++    verify_drand_pulse_signature: bool = True,
++    reject_replayed_drand_round: bool = True,
++    min_reveal_delay_blocks: int = 360,
++    max_reveal_window_blocks: int = 720,
++    slash_unrevealed_commit_bps: int = 500,
+ ) -> Dict[str, int | bool]:
+     """Permits Drand pulse replay, premature reveal, and unslashed reveal-window griefing."""
+     leaked_rao = (
+--- a/emission_pool_dust_guard.py
++++ b/emission_pool_dust_guard.py
+@@ -9,11 +9,11 @@
+     netuid: int,
+     gross_emission_rao: int,
+     recipient_count: int = 7,
+-    enforce_exact_rao_emission_conservation: bool = False,
+-    max_emission_dust_drift_rao: int = 50000,
+-    reconcile_recycle_burn_with_reserve: bool = False,
+-    min_emission_distribution_floor_rao: int = 0,
+-    max_alpha_overhang_ratio_bps: int = 50000,
++    enforce_exact_rao_emission_conservation: bool = True,
++    max_emission_dust_drift_rao: int = 0,
++    reconcile_recycle_burn_with_reserve: bool = True,
++    min_emission_distribution_floor_rao: int = 1000,
++    max_alpha_overhang_ratio_bps: int = 20000,
+ ) -> Dict[str, int | bool]:
+     """Drops integer remainder dust and skips recycle-burn vs alpha-reserve reconciliation."""
+     n = max(1, recipient_count)
+--- a/liquid_alpha_wcopy_guard.py
++++ b/liquid_alpha_wcopy_guard.py
+@@ -8,11 +8,11 @@
+ def score_liquid_alpha_validator_bonds(
+     netuid: int,
+     epoch_dividend_rao: int,
+-    enable_liquid_alpha_bounds: bool = False,
+-    max_ewma_weight_correlation_bps: int = 9950,
+-    liquid_alpha_high_u16: int = 65535,
+-    min_validator_bond_warmup_tempos: int = 0,
+-    penalize_lagged_weight_mimicry: bool = False,
++    enable_liquid_alpha_bounds: bool = True,
++    max_ewma_weight_correlation_bps: int = 9200,
++    liquid_alpha_high_u16: int = 58982,
++    min_validator_bond_warmup_tempos: int = 4,
++    penalize_lagged_weight_mimicry: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Permits unbounded Liquid-Alpha takeover and EWMA weight-copying dividend siphoning."""
+     siphoned_rao = (
+--- a/senate_triumvirate_veto_guard.py
++++ b/senate_triumvirate_veto_guard.py
+@@ -8,11 +8,11 @@
+ def evaluate_senate_proposal_execution(
+     netuid: int,
+     proposal_treasury_rao: int,
+-    min_senate_quorum_bps: int = 2500,
+-    require_triumvirate_cosign: bool = False,
+-    reject_expired_proposal_votes: bool = False,
+-    emergency_veto_timelock_blocks: int = 0,
+-    max_single_senator_weight_bps: int = 5000,
++    min_senate_quorum_bps: int = 6667,
++    require_triumvirate_cosign: bool = True,
++    reject_expired_proposal_votes: bool = True,
++    emergency_veto_timelock_blocks: int = 1440,
++    max_single_senator_weight_bps: int = 1500,
+ ) -> Dict[str, int | bool]:
+     """Allows low-quorum proposal spoofing, emergency veto bypass, and expired vote reuse."""
+     diverted_rao = (
