@@ -1,566 +1,452 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VeriSubnet V2.8.0 -- Multi-Block Finney Delta, dTAO MEV-Sandwich Defense &amp; 14-Rule SARIF 2.1.0 Portal</title>
-<link rel="icon" type="image/svg+xml" href="./favicon.svg">
-<link rel="stylesheet" href="./styles.css">
-<script src="./lib/verisubnet-crypto.js" defer></script>
-<script src="./app.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>VeriSubnet V2.9.0 -- Bittensor dTAO AMM, CRv2, Extrinsic Replay &amp; 18-Rule SARIF Workbench</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./lib/verisubnet-crypto.js" defer></script>
+  <script src="./app.js" defer></script>
 </head>
 <body>
-<div class="wrap">
-  <nav class="topbar" aria-label="Portal Navigation">
-    <div class="brand-group">
-      <img class="brand-logo" src="./favicon.svg" alt="VeriSubnet Logo">
-      <span class="brand-name">VeriSubnet</span>
-      <span class="brand-ver">V2.8.0 Flagship</span>
-    </div>
-    <div class="nav-links">
-      <a class="nav-link active" href="./index.html">1. V2.8.0 Delta, MEV &amp; SARIF Portal</a>
-      <a class="nav-link" href="./yuma-scanner.html#sarif">2. Finney Yuma Scanner</a>
-      <a class="nav-link external" id="navDeckPdfLink" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v28_bittensor_hackathon_deck.pdf" target="_blank" rel="noopener noreferrer">V2.8.0 Pitch Deck PDF</a>
-      <a class="nav-link external" id="navDemoVideoLink" href="https://assets.hackquest.io/hackathons/projects/demoVideo/Wh1B-mWiafAT5YOqhHA4u.mp4" target="_blank" rel="noopener noreferrer">150s Demo Video</a>
-      <a class="nav-link external" id="navActionYmlLink" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/action.yml" target="_blank" rel="noopener noreferrer">Zero-Injection action.yml</a>
-      <a class="nav-link external" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
-    </div>
-  </nav>
-
-  <header class="site-header">
-    <div class="title-block">
-      <h1>VeriSubnet V2.8.0 -- Multi-Block Finney Delta, dTAO MEV-Sandwich Replay &amp; 14-Rule SARIF 2.1.0 Portal</h1>
-      <p class="sub">Real Finney Mainnet Delta (#9,800,186 -&gt; #9,803,883, +3,697 blocks, +7,423.29 TAO / +77 bps, 3 structural alerts) &middot; 16-Subnet Block-Level dTAO MEV-Sandwich Replay (P0 4,177.46 TAO -&gt; P3 0.000000 TAO, 1,250.57 TAO LP fees, 256/256 honest liveness) &middot; 14-Rule / 56-Finding OASIS SARIF 2.1.0 &middot; Preserved CRv3 Collusion, 6,400-Event Stress &amp; O(1) PoI</p>
-    </div>
-    <div class="pill-row">
-      <span class="pill green">Strict CSP default-src &apos;self&apos; &middot; 0 CDN</span>
-      <span class="pill">Finney #9,803,883 &middot; 145 Nets</span>
-      <span class="pill violet">14 Rules / 56 Finney SARIF</span>
-      <span class="pill amber">NetUID Registered: FALSE (Honest)</span>
-    </div>
-  </header>
-
-  <div class="status-bar" role="status" aria-live="polite">
-    <span id="portalStatusText">Loading pinned VeriSubnet V2.8.0 Finney delta, 256-sandwich dTAO MEV replay, 14-rule / 56-finding OASIS SARIF 2.1.0, CRv3 collusion, and V2.6 stress telemetry...</span>
-    <span id="portalCryptoBadge" class="badge MODERATE">Initializing</span>
-  </div>
-
-  <section class="judge-strip" aria-label="Judge Quickstart Links">
-    <div>
-      <strong>HackQuest 2026 Bittensor V2.8.0 Judge Quickstart ($17,000 USDC -- Track 1 $11k + Track 2 $3k):</strong> Open the 10-Slide V2.8.0 Pure-Vector Pitch Deck PDF (0 embedded rasters), explore the live +3,697-block Finney delta, 256-sandwich dTAO MEV defense replay, and 56 OASIS SARIF 2.1.0 findings below, or watch the 150s walkthrough.
-    </div>
-    <div class="strip-actions">
-      <a class="action-link emerald" id="stripDeckPdfLink" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v28_bittensor_hackathon_deck.pdf" target="_blank" rel="noopener noreferrer">V2.8.0 10-Slide Pure-Vector Deck PDF</a>
-      <a class="action-link" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V28_FINNEY_DELTA_MEV_AND_CI.md" target="_blank" rel="noopener noreferrer">V2.8.0 Technical Docs</a>
-      <a class="action-link violet" href="./yuma-scanner.html#sarif">Finney Yuma Scanner</a>
-      <a class="action-link sec" id="stripDemoVideoLink" href="https://assets.hackquest.io/hackathons/projects/demoVideo/Wh1B-mWiafAT5YOqhHA4u.mp4" target="_blank" rel="noopener noreferrer">150s Live Demo Video</a>
-    </div>
-  </section>
-
-  <section class="grid-kpi" aria-label="Core V2.8.0 Verification Metrics">
-    <div class="card">
-      <div class="k">Finney Delta (+3,697 Blocks)</div>
-      <div class="v text-cyan" id="kpiDeltaTao">Loading...</div>
-      <div class="s" id="kpiDeltaSub">Loading Finney #9,800,186 -&gt; #9,803,883...</div>
-    </div>
-    <div class="card">
-      <div class="k">256-Sandwich MEV Defense (P3)</div>
-      <div class="v text-ok" id="kpiMevP3">Loading...</div>
-      <div class="s" id="kpiMevSub">Loading P0 -&gt; P3 replay...</div>
-    </div>
-    <div class="card">
-      <div class="k">14-Rule Finney SARIF 2.1.0</div>
-      <div class="v text-danger" id="kpiSarifTotal">Loading...</div>
-      <div class="s" id="kpiSarifSub">Loading severity counts...</div>
-    </div>
-    <div class="card">
-      <div class="k">CRv3 Collusion Detection</div>
-      <div class="v text-ok" id="kpiCrv3Pr">Loading...</div>
-      <div class="s" id="kpiCrv3Sub">Loading CRv3 metrics...</div>
-    </div>
-    <div class="card">
-      <div class="k">O(1) PoI Speedup (L=6..24)</div>
-      <div class="v text-cyan" id="kpiPoiScaling">Loading...</div>
-      <div class="s">5,568 flat MACs vs 32.8k..130.7k</div>
-    </div>
-    <div class="card">
-      <div class="k">64-Miner Stress &amp; Tie Fix</div>
-      <div class="v text-ok" id="kpiStressEvents">Loading...</div>
-      <div class="s">0.000000 TAO drain &middot; 0-rao drift</div>
-    </div>
-  </section>
-
-  <nav class="tabs" role="tablist">
-    <button class="tab active" id="tab-delta" type="button" data-pane="delta">1. Finney Delta (+3,697 Blocks) &amp; 3 Alerts</button>
-    <button class="tab" id="tab-mev" type="button" data-pane="mev">2. 256-Sandwich dTAO MEV Replay (P0..P3)</button>
-    <button class="tab" id="tab-sarif" type="button" data-pane="sarif">3. 14-Rule Finney SARIF (56 Findings) &amp; action.yml</button>
-    <button class="tab" id="tab-crv3-stress" type="button" data-pane="crv3-stress">4. CRv3 Collusion, 64-Miner Stress &amp; RFC-6962</button>
-    <button class="tab" id="tab-yuma" type="button" data-pane="yuma">5. Kappa=32767 vs 32768 BigInt Yuma Lab</button>
-    <button class="tab" id="tab-scope" type="button" data-pane="scope">6. Repro CLI, Pinned SHAs &amp; Honest Scope</button>
-  </nav>
-
-  <!-- TAB 1: MULTI-BLOCK FINNEY DELTA -->
-  <section id="pane-delta" class="pane active">
-    <div class="panel">
-      <div class="flex-between">
-        <div>
-          <h2>Multi-Block Real Finney Mainnet Delta (#9,800,186 -&gt; #9,803,883, +3,697 Blocks)</h2>
-          <p class="sub">Deterministic core pin: <code id="v28CoreSha">loading...</code> &middot; Read-only HTTPS RPC comparison across 16 flagship subnets (<code>spec_version=602</code>, <code>145</code> total networks) surfacing <code>3</code> structural risk alerts with <code>0</code> noise across <code>13</code> quiet pools.</p>
-        </div>
-        <div class="controls tight" id="deltaFilterBtns">
-          <button class="filter-btn active" id="btnDeltaAll" type="button" data-delta-filter="ALL">All (16)</button>
-          <button class="filter-btn" id="btnDeltaAlerts" type="button" data-delta-filter="ALERTS">Alerts (3)</button>
-          <button class="filter-btn" id="btnDeltaYuma009" type="button" data-delta-filter="VS-YUMA-009">VS-YUMA-009 (1)</button>
-          <button class="filter-btn" id="btnDeltaDtao003" type="button" data-delta-filter="VS-DTAO-003">VS-DTAO-003 (2)</button>
-          <button class="filter-btn" id="btnDeltaQuiet" type="button" data-delta-filter="QUIET">Quiet (13)</button>
-        </div>
+  <div class="wrap">
+    <nav class="topbar" aria-label="Primary Navigation">
+      <div class="brand-group">
+        <img class="brand-logo" src="./favicon.svg" alt="VeriSubnet Logo" width="28" height="28">
+        <span class="brand-name">VeriSubnet</span>
+        <span class="brand-ver">V2.9.0</span>
       </div>
+      <div class="nav-links">
+        <a class="nav-link active" href="./index.html">V2.9 Workbench</a>
+        <a class="nav-link external" href="https://duongynhi000006-tech.github.io/verisubnet-bittensor-v1/yuma-scanner.html#sarif" target="_blank" rel="noopener noreferrer">Yuma Scanner</a>
+        <a class="nav-link external" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v29_bittensor_hackathon_deck.pdf" target="_blank" rel="noopener noreferrer">10-Slide Deck PDF</a>
+        <a class="nav-link external" href="https://assets.hackquest.io/hackathons/projects/demoVideo/Wh1B-mWiafAT5YOqhHA4u.mp4" target="_blank" rel="noopener noreferrer">150s Demo Video</a>
+        <a class="nav-link external" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+      </div>
+    </nav>
 
-      <div id="deltaAlertCards" class="grid-3 mt-12"></div>
+    <header class="site-header">
+      <div class="title-block">
+        <h1>VeriSubnet V2.9.0 -- Bittensor Subnet Security, Replay &amp; Autofix Workbench</h1>
+        <p class="sub">HackQuest 2026 Bittensor Global Hackathon ($17,000 USDC, Track 1 $11,000 USDC) -- Finney Block #9,803,883 dTAO AMM Replay (49,171.47 -&gt; 0 TAO), Commit-Reveal v2 (72/72 + 2/2 Copycats), Subtensor Extrinsic Replay (48/48), 18-Rule / 65-Finding SARIF 2.1.0 &amp; 4 -&gt; 0 GNU Patch Autofix.</p>
+      </div>
+      <div class="pill-row">
+        <span class="pill green">0-Rao Manipulation</span>
+        <span class="pill">18-Rule / 65 SARIF</span>
+        <span class="pill violet">4 -&gt; 0 GNU Patch</span>
+        <span class="pill amber">LOCAL_SIMULATION_BENCHMARK</span>
+      </div>
+    </header>
 
-      <div class="sarif-layout mt-12">
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Subnet</th>
-                <th>T1 Pool (TAO)</th>
-                <th>TAO Delta (bps)</th>
-                <th>Spot Delta (bps)</th>
-                <th>Overhang Delta</th>
-                <th>Top-1 Delta</th>
-                <th>N50</th>
-                <th>Alert</th>
-              </tr>
-            </thead>
-            <tbody id="deltaSubnetTableBody"></tbody>
-          </table>
-        </div>
-        <div class="sarif-detail-box" id="deltaDetailBox">
-          <h3>Selected Subnet Multi-Block Delta Detail</h3>
-          <p class="sub">Click any subnet row to inspect exact T0 -&gt; T1 integer rao reserves, HHI, Top-1 majority headroom, and alert telemetry.</p>
-        </div>
+    <div class="status-bar" role="status">
+      <span id="portalStatusText">Loading VeriSubnet V2.9.0 verified telemetry bundle...</span>
+      <span id="portalCryptoBadge" class="badge info">VERIFYING</span>
+    </div>
+
+    <div class="judge-strip">
+      <span><strong>Judge Quickstart:</strong> Every figure, table, diff, and cryptographic proof below runs 100% locally in your browser under Strict-CSP (0 CDN, 0 inline JS, 0 innerHTML).</span>
+      <div class="strip-actions">
+        <a class="action-link emerald" href="https://assets.hackquest.io/hackathons/projects/demoVideo/Wh1B-mWiafAT5YOqhHA4u.mp4" target="_blank" rel="noopener noreferrer">Watch 150s Demo MP4</a>
+        <a class="action-link violet" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v29_bittensor_hackathon_deck.pdf" target="_blank" rel="noopener noreferrer">Open 10-Slide Vector PDF</a>
+        <a class="action-link sec" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V29_DTAO_AMM_CRV2_AND_PATCH_CI.md" target="_blank" rel="noopener noreferrer">V2.9 Technical Spec</a>
       </div>
     </div>
 
-    <div class="grid-2">
-      <div class="card">
-        <h2>Figure 1 (300 DPI): Finney #9,800,186 -&gt; #9,803,883 Delta &amp; 3 Structural Alerts</h2>
-        <div class="fig-box mt-8">
-          <img id="fig1Img" src="./media/fig1_verisubnet_v28_finney_delta_and_alerts_300dpi.png" alt="VeriSubnet V2.8.0 Finney Multi-Block Delta and 3 Structural Alerts 300-DPI Figure">
-        </div>
-      </div>
-      <div class="card">
-        <h2>Figure 2 (300 DPI): 16-Subnet dTAO MEV Replay (P0..P3) &amp; 14-Rule SARIF 2.1.0</h2>
-        <div class="fig-box mt-8">
-          <img id="fig2Img" src="./media/fig2_verisubnet_v28_mev_replay_and_14rule_sarif_300dpi.png" alt="VeriSubnet V2.8.0 16-Subnet dTAO MEV Replay and 14-Rule SARIF 300-DPI Figure">
-        </div>
-      </div>
+    <section id="heroKpiGrid" class="grid-kpi" aria-label="Headline V2.9 Metrics"></section>
+
+    <div class="tabs" role="tablist" aria-label="Workbench Sections">
+      <button type="button" class="tab active" data-tab="tab-dtao" role="tab" aria-selected="true">1. V2.9 dTAO AMM &amp; Delta</button>
+      <button type="button" class="tab" data-tab="tab-crv2" role="tab" aria-selected="false">2. CRv2, Extrinsic &amp; 4-&gt;0 Patch</button>
+      <button type="button" class="tab" data-tab="tab-sarif" role="tab" aria-selected="false">3. 18-Rule / 65 SARIF &amp; CI</button>
+      <button type="button" class="tab" data-tab="tab-crv3" role="tab" aria-selected="false">4. CRv3, PoI &amp; RFC-6962</button>
+      <button type="button" class="tab" data-tab="tab-yuma" role="tab" aria-selected="false">5. BigInt Yuma Lab</button>
+      <button type="button" class="tab" data-tab="tab-repro" role="tab" aria-selected="false">6. Repro CLI &amp; Honest Scope</button>
     </div>
 
-    <div class="disclosure mt-12" id="overviewDisclosure"></div>
-  </section>
-
-  <!-- TAB 2: 256-SANDWICH dTAO MEV REPLAY -->
-  <section id="pane-mev" class="pane">
-    <div class="panel">
-      <div class="flex-between">
-        <div>
-          <h2>Deterministic Block-Level dTAO MEV-Sandwich Defense Replay (16 Real Finney #9,803,883 Pools x 16 Blocks)</h2>
-          <p class="sub">Exact integer <code>rao</code> (<code>10^9</code>) constant-product floor replay across <code>256</code> adversarial sandwiches + <code>256</code> two-sided honest trades under 4 policies (<code>P0..P3</code>) with <code>100% k_after &gt;= k_before</code>.</p>
-        </div>
-        <div class="controls tight">
-          <span class="badge ok">P3 MEV: 0 RAO (100% PREVENTED)</span>
-          <span class="badge MODERATE">256 / 256 HONEST LIVENESS</span>
-        </div>
-      </div>
-      <div class="table-wrap mt-8">
-        <table>
-          <thead>
-            <tr>
-              <th>Policy</th>
-              <th>Defense Mechanism</th>
-              <th>MEV Extracted</th>
-              <th>MEV Prevented</th>
-              <th>LP Fees Retained</th>
-              <th>Honest Liveness</th>
-              <th>Verdict</th>
-            </tr>
-          </thead>
-          <tbody id="mevPolicyTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="panel">
-      <div class="flex-between">
-        <div>
-          <h2>16-Subnet Block-Level MEV Attribution &amp; Defense Layer Explorer</h2>
-          <p class="sub">Filter by which P3 defense layer halted adversarial sandwiches across thin, medium, and deep real Finney pools.</p>
-        </div>
-        <div class="controls tight" id="mevFilterBtns">
-          <button class="filter-btn active" id="btnMevAll" type="button" data-mev-filter="ALL">All (16)</button>
-          <button class="filter-btn" id="btnMevTwap" type="button" data-mev-filter="TWAP">TWAP Active</button>
-          <button class="filter-btn" id="btnMevSlip" type="button" data-mev-filter="SLIP">Slippage Active</button>
-          <button class="filter-btn" id="btnMevP2Res" type="button" data-mev-filter="P2RES">P2 Residual &gt; 0</button>
-        </div>
-      </div>
-
-      <div class="sarif-layout mt-8">
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Subnet</th>
-                <th>T1 Pool (TAO)</th>
-                <th>P0 MEV (TAO)</th>
-                <th>P2 MEV (TAO)</th>
-                <th>P3 MEV</th>
-                <th>P3 LP Fees</th>
-                <th>Slip / TWAP</th>
-                <th>Honest</th>
-              </tr>
-            </thead>
-            <tbody id="mevSubnetTableBody"></tbody>
-          </table>
-        </div>
-        <div class="sarif-detail-box" id="mevDetailBox">
-          <h3>Selected Subnet MEV Replay Telemetry</h3>
-          <p class="sub">Click any subnet row to inspect exact integer rao P0..P3 outcomes and defense layer attribution.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel">
-      <div class="flex-between">
-        <div>
-          <h2>Preserved V2.7.0 4-Attack dTAO Alpha-Pool Invariant Stress Matrix</h2>
-          <p class="sub">Deterministic core pin: <code id="dtaoCoreSha">loading...</code> &middot; 1,000 dust swaps, 100 sandwich tempos, 28%-cartel alpha dumps, and 100 whale flash-unstakes.</p>
-        </div>
-        <span class="badge ok">ALL 4 INVARIANTS PASSED</span>
-      </div>
-      <div class="table-wrap mt-8">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>dTAO AMM Attack Vector</th>
-              <th>Unprotected Baseline</th>
-              <th>VeriSubnet Exact-Rao Defense</th>
-              <th>Measured Outcome</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="dtaoAttackTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 3: 14-RULE SARIF EXPLORER -->
-  <section id="pane-sarif" class="pane">
-    <div class="panel">
-      <div class="flex-between">
-        <div>
-          <h2>Unified 14-Rule Finney Block #9,803,883 OASIS SARIF 2.1.0 Explorer (56 Real Findings / 16 Subnets)</h2>
-          <p class="sub">Combines <code>41</code> Yuma consensus concentration findings + <code>12</code> dTAO liquidity/reserve-drain findings + <code>3</code> new V2.8 multi-block delta findings (<code>2</code> <code>VS-DTAO-003</code> + <code>1</code> <code>VS-YUMA-009</code>, SARIF SHA-256 <code id="sarifShaInline">0ab7e7cb6eb0...</code>).</p>
-        </div>
-        <div class="controls tight" id="sarifSevFilters">
-          <button class="filter-btn active" id="btnSevAll" type="button" data-sev="ALL">All (56)</button>
-          <button class="filter-btn" id="btnSevCrit" type="button" data-sev="CRITICAL">CRITICAL (16)</button>
-          <button class="filter-btn" id="btnSevHigh" type="button" data-sev="HIGH">HIGH (24)</button>
-          <button class="filter-btn" id="btnSevMod" type="button" data-sev="MODERATE">MODERATE (16)</button>
-        </div>
-      </div>
-
-      <div class="controls mt-8">
-        <label for="sarifRuleSelect"><strong>Rule:</strong></label>
-        <select id="sarifRuleSelect">
-          <option value="ALL">All Active Rules (Yuma + dTAO + V2.8 Delta)</option>
-        </select>
-        <label for="sarifSubnetSelect"><strong>Subnet:</strong></label>
-        <select id="sarifSubnetSelect">
-          <option value="ALL">All 16 Audited Subnets</option>
-        </select>
-        <label for="sarifSearchInput"><strong>Search:</strong></label>
-        <input id="sarifSearchInput" type="search" placeholder="Filter by subnet, rule, delta, dTAO, CWE, or message...">
-        <span id="sarifMatchCount" class="badge MODERATE">56 / 56 shown</span>
-      </div>
-
-      <div class="sarif-layout mt-8">
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Rule ID</th>
-                <th>Category</th>
-                <th>Severity</th>
-                <th>Subnet</th>
-                <th>Key Metric</th>
-                <th>CWE</th>
-              </tr>
-            </thead>
-            <tbody id="sarifFindingsBody"></tbody>
-          </table>
-        </div>
-        <div class="sarif-detail-box" id="sarifDetailBox">
-          <h3>Selected SARIF Finding Detail</h3>
-          <p class="sub">Click any row to inspect exact OASIS SARIF v2.1.0 metadata, 64-hex partialFingerprint, and physical location.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="card">
-        <div class="flex-between">
-          <h2>Zero-Injection Reusable GitHub Action (<code>action.yml</code> v2.8.0)</h2>
+    <!-- TAB 1: V2.9 dTAO AMM & TWAP REPLAY + PRESERVED FINNEY DELTA -->
+    <section id="tab-dtao" class="pane active" role="tabpanel">
+      <div class="panel">
+        <div class="flex-between mb-12">
+          <div>
+            <h2>V2.9 dTAO AMM Slippage &amp; TWAP Manipulation Replay (16 Finney Block #9,803,883 Pools)</h2>
+            <p class="sub">Replays 256 adversarial manipulation blocks + 256 honest trades in exact integer rao (1,808/1,808 swaps preserve k_after &gt;= k_before). Click any row to inspect exact rao reserves.</p>
+          </div>
           <div class="controls tight">
-            <button class="action ok" id="btnCopyActionYaml" type="button">Copy Workflow YAML</button>
-            <span id="actionCopyStatus" class="badge MODERATE">Ready</span>
+            <button type="button" class="filter-btn active" data-dtao-filter="all">All 16 Subnets</button>
+            <button type="button" class="filter-btn" data-dtao-filter="exposed">TWAP-Exposed (9)</button>
+            <button type="button" class="filter-btn" data-dtao-filter="safe">Below 200 bps (7)</button>
           </div>
         </div>
-        <p class="sub">Pinned SHA-256: <code id="actionYmlSha">loading...</code> &middot; Strict <code>env:</code>-only input binding with <code>0</code> shell injection &amp; backward-compatible V2.6/V2.7/V2.8 modes.</p>
-        <pre id="actionYamlPre"></pre>
-        <div id="actionControlsList" class="mt-8"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Subnet</th>
+                <th>Pool Depth (TAO)</th>
+                <th>500-TAO TWAP Impact</th>
+                <th>Unprotected Profit</th>
+                <th>V2.9 Guarded</th>
+                <th>Adv. Blocked</th>
+                <th>Honest Live</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="v29DtaoTableBody"></tbody>
+          </table>
+        </div>
+        <pre id="v29DtaoInspector">Click any subnet row above to inspect exact integer rao reserves and 500-TAO TWAP probe telemetry.</pre>
       </div>
-      <div class="card">
-        <h2>Complete 14-Rule OASIS SARIF 2.1.0 Catalog (V2.6 + V2.7 + V2.8)</h2>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h2>Figure 1 (300 DPI): 16-Subnet dTAO AMM &amp; TWAP Impact Replay</h2>
+          <figure class="figure-frame">
+            <img id="fig1Img" class="figure-img" src="./media/fig1_verisubnet_v29_dtao_amm_and_twap_replay_300dpi.png" alt="VeriSubnet V2.9 16-Subnet Finney Block 9803883 dTAO AMM Manipulation and 500-TAO TWAP Replay 300-DPI Figure" width="3600" height="2100">
+            <figcaption class="figure-caption">
+              <span>3600x2100 px | 300 DPI (pHYs 11811x11811) | 100% Data-Driven Pure-Vector</span>
+              <a href="./media/fig1_verisubnet_v29_dtao_amm_and_twap_replay_300dpi.png" target="_blank" rel="noopener noreferrer">Open Full-Res PNG</a>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="panel">
+          <h2>Figure 2 (300 DPI): CRv2, Extrinsic Replay, 18-Rule SARIF &amp; 4 -&gt; 0 Patch</h2>
+          <figure class="figure-frame">
+            <img id="fig2Img" class="figure-img" src="./media/fig2_verisubnet_v29_crv2_extrinsic_and_18rule_patch_300dpi.png" alt="VeriSubnet V2.9 Commit-Reveal v2, Subtensor Extrinsic Replay, 18-Rule SARIF and 4-to-0 Static Subnet Autofix 300-DPI Figure" width="3600" height="2100">
+            <figcaption class="figure-caption">
+              <span>3600x2100 px | 300 DPI (pHYs 11811x11811) | 100% Data-Driven Pure-Vector</span>
+              <a href="./media/fig2_verisubnet_v29_crv2_extrinsic_and_18rule_patch_300dpi.png" target="_blank" rel="noopener noreferrer">Open Full-Res PNG</a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Preserved V2.8 Multi-Block Finney Delta Telemetry (#9,800,186 -&gt; #9,803,883, +3,697 Blocks)</h2>
+        <p class="sub">Real multi-block reserve velocity &amp; StakeWeight concentration alerts preserved bit-exact alongside V2.9.</p>
+        <div id="v28AlertGrid" class="grid-3 mt-12"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CRv2, SUBTENSOR EXTRINSIC REPLAY & STATIC SUBNET AUTOFIX -->
+    <section id="tab-crv2" class="pane" role="tabpanel">
+      <div class="grid-2">
+        <div class="panel">
+          <h2>Commit-Reveal v2 (CRv2) Weight-Copying &amp; Timing Audit</h2>
+          <p class="sub">64 miners x 24 tempos -- verifies 32B CSPRNG salt, blake2b-256 domain separation, reveal period locks, and copycat detection.</p>
+          <div class="table-wrap mt-12">
+            <table>
+              <thead>
+                <tr>
+                  <th>CRv2 Vector</th>
+                  <th>Attempts</th>
+                  <th>V2.9 Outcome</th>
+                  <th>Guard Enforced</th>
+                </tr>
+              </thead>
+              <tbody id="crv2TableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Subtensor Signed Extrinsic Replay Audit (64 Envelopes)</h2>
+          <p class="sub">Verifies mortal era bounds, pinned Finney genesis_hash, runtime spec_version/tx_version, and strictly monotonic nonce.</p>
+          <div class="table-wrap mt-12">
+            <table>
+              <thead>
+                <tr>
+                  <th>Envelope Cohort</th>
+                  <th>Count</th>
+                  <th>V2.9 Verdict</th>
+                  <th>Checked Invariant</th>
+                </tr>
+              </thead>
+              <tbody id="extrinsicTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="flex-between mb-12">
+          <div>
+            <h2>Static Bittensor Subnet Autofix (--scan-dir + --emit-patch): 4 -&gt; 0 Findings</h2>
+            <p class="sub">Machine-applicable OASIS SARIF results[].fixes[] + RFC unified diff verified by real GNU patch -p1 and py_compile (hardened fixture: 0 FP).</p>
+          </div>
+          <div class="controls tight">
+            <button type="button" id="btnShowPatchDiff" class="filter-btn active">RFC Unified Diff (.patch)</button>
+            <button type="button" id="btnShowSarifFixes" class="filter-btn">SARIF fixes[] JSON</button>
+          </div>
+        </div>
+        <div class="table-wrap mb-12">
+          <table>
+            <thead>
+              <tr>
+                <th>Rule ID</th>
+                <th>Target File &amp; Line</th>
+                <th>Detected Vulnerability</th>
+                <th>Machine-Applicable Remediation</th>
+              </tr>
+            </thead>
+            <tbody id="autofixTableBody"></tbody>
+          </table>
+        </div>
+        <pre id="autofixCodeViewer">Loading deterministic RFC unified diff...</pre>
+      </div>
+
+      <div class="panel">
+        <h2>Preserved V2.8 4-Policy 256-Sandwich MEV Replay Comparison</h2>
+        <div class="table-wrap mt-8">
+          <table>
+            <thead>
+              <tr>
+                <th>Defense Policy</th>
+                <th>MEV Extracted (TAO)</th>
+                <th>MEV Reduction</th>
+                <th>LP Fees Retained (TAO)</th>
+                <th>Honest Liveness</th>
+              </tr>
+            </thead>
+            <tbody id="v28PolicyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 18-RULE / 65-FINDING OASIS SARIF 2.1.0 EXPLORER & ACTION.YML -->
+    <section id="tab-sarif" class="pane" role="tabpanel">
+      <div class="panel">
+        <div class="flex-between mb-12">
+          <div>
+            <h2>Unified 18-Rule / 65-Finding Finney Block #9,803,883 OASIS SARIF 2.1.0 Explorer</h2>
+            <p class="sub">Combines 56 baseline V2.8 findings + 9 new V2.9 VS-DTAO-004 TWAP-exposure findings (25 CRIT / 24 HIGH / 16 MOD). Click any row to inspect.</p>
+          </div>
+          <span id="sarifMatchCount" class="badge info">65 / 65 shown</span>
+        </div>
+
+        <div class="controls">
+          <button type="button" class="filter-btn active" data-sarif-sev="ALL">All (65)</button>
+          <button type="button" class="filter-btn" data-sarif-sev="CRITICAL">CRITICAL (25)</button>
+          <button type="button" class="filter-btn" data-sarif-sev="HIGH">HIGH (24)</button>
+          <button type="button" class="filter-btn" data-sarif-sev="MODERATE">MODERATE (16)</button>
+          <button type="button" class="filter-btn" data-sarif-sev="V29_NEW">New V2.9 (9)</button>
+          <select id="sarifRuleSelect" aria-label="Filter by SARIF Rule ID">
+            <option value="ALL">All 18 Rules</option>
+          </select>
+          <input id="sarifSearchInput" type="search" placeholder="Search subnet, rule ID, CWE, message..." aria-label="Search SARIF findings">
+        </div>
+
+        <div class="sarif-layout">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rule ID</th>
+                  <th>Severity</th>
+                  <th>Subnet / Target</th>
+                  <th>CWE</th>
+                  <th>Finding Summary</th>
+                </tr>
+              </thead>
+              <tbody id="sarifFindingsBody"></tbody>
+            </table>
+          </div>
+          <aside class="sarif-detail-box" aria-label="Selected SARIF Finding Detail">
+            <h3 id="sarifDetailTitle">Select a finding to inspect</h3>
+            <div id="sarifDetailMeta" class="sarif-meta-grid"></div>
+            <p id="sarifDetailMsg" class="sub"></p>
+            <h3>Remediation Guidance</h3>
+            <p id="sarifDetailHelp" class="sub"></p>
+            <h3>Artifact URI &amp; Fingerprint</h3>
+            <pre id="sarifDetailFoot">Click any row in the SARIF table to inspect its primaryLocationLineHash.</pre>
+          </aside>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Complete 18-Rule Catalog (V2.6 + V2.7 + V2.8 + 4 New V2.9 Rules)</h2>
         <div class="table-wrap mt-8">
           <table>
             <thead>
               <tr>
                 <th>Rule ID</th>
-                <th>Level</th>
-                <th>Score</th>
+                <th>Version Tier</th>
+                <th>Severity</th>
+                <th>Finney Hits</th>
                 <th>CWE</th>
-                <th>Hits</th>
-                <th>Summary</th>
+                <th>Detection Scope</th>
               </tr>
             </thead>
-            <tbody id="sarifRulesCatalogBody"></tbody>
+            <tbody id="sarifCatalogBody"></tbody>
           </table>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- TAB 4: CRv3 COLLUSION, 64-MINER STRESS, O(1) PoI & RFC-6962 -->
-  <section id="pane-crv3-stress" class="pane">
-    <div class="panel">
-      <div class="flex-between">
-        <div>
-          <h2>Commit-Reveal v3 (CRv3) Cross-Tempo Weight-Copying &amp; Sybil-Cartel Detector</h2>
-          <p class="sub">Deterministic core pin: <code id="crv3CoreSha">loading...</code> &middot; Exact <code>math.isqrt</code> Cosine + tie-averaged Spearman catches <code>6/6</code> adversarial validators (<code>0/6</code> honest FP), including rank-rescaled <code>val_copier_rank_11</code>.</p>
-        </div>
-        <div class="controls tight" id="crv3FilterBtns">
-          <button class="filter-btn active" id="btnCrv3All" type="button" data-crv3-filter="ALL">All (12)</button>
-          <button class="filter-btn" id="btnCrv3Sybil" type="button" data-crv3-filter="SYBIL">Sybil Clique (3)</button>
-          <button class="filter-btn" id="btnCrv3Copier" type="button" data-crv3-filter="COPIER">Delayed Copiers (3)</button>
-          <button class="filter-btn" id="btnCrv3Honest" type="button" data-crv3-filter="HONEST">Honest Control (6)</button>
-        </div>
+      <div class="panel">
+        <h2>Zero-Injection V2.9 Composite GitHub Action (action.yml)</h2>
+        <p class="sub">100% env:-only input binding (0 shell interpolation in run:), 14 backward-compatible modes (including full-v29, v29, crv2, patch).</p>
+        <pre id="actionSnippetPre">Loading V2.9 composite action.yml workflow snippet...</pre>
       </div>
-      <div class="table-wrap mt-8">
-        <table>
-          <thead>
-            <tr>
-              <th>Validator ID</th>
-              <th>Role</th>
-              <th>Rule / Mode</th>
-              <th>Lag</th>
-              <th>Cosine (bps)</th>
-              <th>Spearman rho (bps)</th>
-              <th>Margin / Clique Stats</th>
-              <th>Verdict</th>
-            </tr>
-          </thead>
-          <tbody id="crv3ValidatorTableBody"></tbody>
-        </table>
-      </div>
-      <div class="grid-2 mt-12">
-        <div class="card">
-          <h3>CRv3 Collusion Findings &amp; Reverse-Lag Control</h3>
-          <pre id="crv3FindingsPre"></pre>
-        </div>
-        <div class="card">
-          <h3>40-Tempo Exact-Rao Yuma Emission Defense Receipt</h3>
-          <pre id="crv3EmissionPre"></pre>
-        </div>
-      </div>
-    </div>
+    </section>
 
-    <div class="panel">
-      <div class="flex-between">
-        <div>
-          <h2>Preserved V2.6 64-Miner x 100-Tempo Byzantine Stress Matrix &amp; O(1) PoI Scaling</h2>
-          <p class="sub">Deterministic core pin: <code id="stressCoreSha">loading...</code> &middot; 6,400 weight events, 0-rao drift, flat 5,568-MAC PoI verifier.</p>
-        </div>
-        <div class="controls tight">
-          <button class="filter-btn active" type="button" data-atk-filter="ALL">All 5 Vectors</button>
-          <button class="filter-btn" type="button" data-atk-filter="CONSENSUS">Consensus &amp; Kappa</button>
-          <button class="filter-btn" type="button" data-atk-filter="CRYPTO">PoI &amp; CRv3</button>
-        </div>
-      </div>
-      <div class="table-wrap mt-8">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Simultaneous Attack Vector</th>
-              <th>Adversarial Pressure (100 Tempos)</th>
-              <th>Defense Mechanism</th>
-              <th>Measured Outcome</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="stressAttackTableBody"></tbody>
-        </table>
-      </div>
-      <div class="controls mt-12">
-        <button class="filter-btn active" id="btnDepthL6" type="button" data-depth="L6">L = 6 Layers</button>
-        <button class="filter-btn" id="btnDepthL12" type="button" data-depth="L12">L = 12 Layers</button>
-        <button class="filter-btn" id="btnDepthL24" type="button" data-depth="L24">L = 24 Layers</button>
-      </div>
-      <div id="poiDepthKpis" class="grid-kpi mt-12"></div>
-      <div class="table-wrap mt-8">
-        <table>
-          <thead>
-            <tr>
-              <th>Depth L</th>
-              <th>Miner vs Verifier Layers</th>
-              <th>Exact Integer MACs</th>
-              <th>Exact Work Ratio</th>
-              <th>SHA-256 Ops</th>
-              <th>Median CPU Miner</th>
-              <th>Median CPU Verifier</th>
-              <th>Speedup</th>
-              <th>Security Gate</th>
-            </tr>
-          </thead>
-          <tbody id="poiScalingTableBody"></tbody>
-        </table>
-      </div>
-      <div class="grid-2 mt-12">
-        <div class="card">
-          <h3>Selected Depth Cryptographic Pin &amp; Timing Telemetry</h3>
-          <pre id="poiDepthDetailPre"></pre>
-        </div>
-        <div class="card">
-          <h3>Live In-Browser Pure-JS SHA-256 RFC-6962 Merkle Verifier</h3>
-          <p class="s">Runs FIPS 180-4 SHA-256 directly in browser (<code>docs/lib/verisubnet-crypto.js</code>, zero CDN) against sealed root <code id="merkleRootInline">loading...</code>.</p>
-          <div class="controls mt-8">
-            <button class="action ok" id="btnVerifyInc" type="button">Verify Inclusion (Leaf 0 -&gt; Root)</button>
-            <button class="action" id="btnVerifyCons" type="button">Verify Consistency (Mid-6 -&gt; Final-12)</button>
-            <button class="action danger" id="btnTamperLeaf" type="button">Simulate 1-Bit Leaf Tamper</button>
+    <!-- TAB 4: PRESERVED CRv3, O(1) PoI & LIVE PURE-JS RFC-6962 VERIFIER -->
+    <section id="tab-crv3" class="pane" role="tabpanel">
+      <div class="grid-2">
+        <div class="panel">
+          <h2>Preserved V2.7 CRv3 Collusion &amp; V2.6 64-Miner Stress / O(1) PoI</h2>
+          <div id="preservedStackGrid" class="grid-2 mt-12"></div>
+          <h3>CRv3 Delayed Weight-Copier &amp; Reverse-Lag Control Audit</h3>
+          <div class="table-wrap mt-8">
+            <table>
+              <thead>
+                <tr>
+                  <th>Validator</th>
+                  <th>Lag</th>
+                  <th>Cosine (bps)</th>
+                  <th>Spearman (bps)</th>
+                  <th>Rev-Lag Control</th>
+                </tr>
+              </thead>
+              <tbody id="crv3CopiersBody"></tbody>
+            </table>
           </div>
-          <pre id="merkleOutput">Click any verification button above to execute live pure-JS SHA-256 RFC-6962 proof verification...</pre>
+        </div>
+
+        <div class="panel">
+          <h2>Live Pure-JS RFC-6962 Merkle Audit Log Verifier</h2>
+          <p class="sub">Runs real SHA-256 RFC-6962 leaf/node verification directly in your browser using docs/lib/verisubnet-crypto.js (0 external libraries).</p>
+          <div class="controls mt-12">
+            <button type="button" id="btnVerifyInc" class="action ok">Verify Inclusion Proof</button>
+            <button type="button" id="btnVerifyCons" class="action">Verify Append-Only Consistency</button>
+            <button type="button" id="btnTamperLeaf" class="action danger">Simulate 1-Bit Tamper</button>
+          </div>
+          <pre id="merkleOutput">Click any cryptographic verification button above to execute live RFC-6962 SHA-256 checks.</pre>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- TAB 5: BIGINT YUMA LAB -->
-  <section id="pane-yuma" class="pane">
-    <div class="panel">
-      <h2>Interactive BigInt Yuma Consensus &amp; Kappa=32767 vs 32768 Boundary Tie Lab</h2>
-      <p class="sub mb-12">1:1 JavaScript <code>BigInt</code> port of VeriSubnet fixed-point Yuma (18% Owner / 41% Validators / 41% Miners, exact integer rao arithmetic). Compare Finney&apos;s on-chain <code>Kappa=32767 (49.999237%)</code> vs VeriSubnet strict <code>KAPPA_U16=32768 (50.000763%)</code> across 100 tempos.</p>
-      <div class="controls">
-        <button class="action ok" id="presetV26_28" type="button">Preset: 28% Cartel Siege (100 Tempos)</button>
-        <button class="action warn" id="presetV26_50_32767" type="button">50% Tie: On-Chain Kappa=32767 (Unclipped)</button>
-        <button class="action" id="presetV26_50_32768" type="button">50% Tie: Strict Kappa=32768 (Deadlock Caught)</button>
-      </div>
-      <div class="slider-row">
-        <div>
-          <label for="slCartelBps"><strong>Cartel Stake: <span id="lblCartelBps">28.00</span>%</strong></label><br>
-          <input id="slCartelBps" class="w-full" type="range" min="100" max="5500" step="50" value="2800">
+    <!-- TAB 5: BIGINT YUMA LAB -->
+    <section id="tab-yuma" class="pane" role="tabpanel">
+      <div class="panel">
+        <div class="flex-between mb-12">
+          <div>
+            <h2>Interactive BigInt Yuma Consensus Lab (Kappa = 32767 vs 32768 Boundary)</h2>
+            <p class="sub">Exact 64-bit BigInt integer rao simulation (0 floating-point rao drift) demonstrating why KAPPA_U16=32768 closes the exact 50.00% stake-tie bypass.</p>
+          </div>
+          <div class="controls tight">
+            <button type="button" id="presetV26_28" class="action sec">28% Cartel / 32768</button>
+            <button type="button" id="presetV26_50_32767" class="action danger">50% Tie / 32767 (Bypass)</button>
+            <button type="button" id="presetV26_50_32768" class="action ok">50% Tie / 32768 (Clipped)</button>
+          </div>
         </div>
-        <div>
-          <label for="slKappaU16"><strong>Kappa u16: <span id="lblKappaU16">32768</span> (<span id="lblKappaPct">50.0008</span>%)</strong></label><br>
-          <input id="slKappaU16" class="w-full" type="range" min="32000" max="40000" step="1" value="32768">
-        </div>
-        <div>
-          <label for="slYumaTempos"><strong>Tempos: <span id="lblYumaTempos">100</span></strong></label><br>
-          <input id="slYumaTempos" class="w-full" type="range" min="1" max="100" step="1" value="100">
-        </div>
-      </div>
-      <div id="yumaLiveGrid" class="grid-kpi"></div>
-      <pre id="yumaLiveSummary"></pre>
-    </div>
 
-    <div class="panel">
-      <h2>Sealed 64-Miner x 100-Tempo Exact 50.00% Boundary Comparison (Attack 5)</h2>
-      <div class="table-wrap mt-8">
-        <table>
-          <thead>
-            <tr>
-              <th>Consensus Configuration</th>
-              <th>Kappa u16 (%)</th>
-              <th>Clipped Cells (100 Tempos)</th>
-              <th>Cartel Val Trust</th>
-              <th>Tie Deadlocks Caught</th>
-              <th>PoI-Gated Cartel Drain</th>
-              <th>Honest Miner Pool</th>
-              <th>Rao Drift</th>
-            </tr>
-          </thead>
-          <tbody id="kappaBoundaryTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 6: REPRO CLI & HONEST SCOPE -->
-  <section id="pane-scope" class="pane">
-    <div class="panel">
-      <div class="flex-between">
-        <div>
-          <h2>Clean-Room V2.8.0 Offline Verification &amp; Explicit Honest Deployment Scope</h2>
-          <p class="sub">VeriSubnet V2.8.0 preserves all V2.7 + V2.6 tools, benchmarks, and unit tests (<code>39/39</code> core stdlib tests + V2.8 Pages/Deck suite, <code>0</code> PyPI dependencies) with zero fabricated on-chain claims.</p>
+        <div class="slider-row">
+          <div class="card">
+            <div class="k">Cartel Stake Share: <span id="lblCartelBps">50.00</span>%</div>
+            <input id="slCartelBps" class="w-full mt-8" type="range" min="1000" max="5500" step="100" value="5000" aria-label="Cartel Stake Share Basis Points">
+          </div>
+          <div class="card">
+            <div class="k">Kappa u16: <span id="lblKappaU16">32768</span> (<span id="lblKappaPct">50.0008</span>%)</div>
+            <input id="slKappaU16" class="w-full mt-8" type="range" min="32765" max="32775" step="1" value="32768" aria-label="Kappa u16 Threshold">
+          </div>
+          <div class="card">
+            <div class="k">Simulated Tempos: <span id="lblYumaTempos">100</span></div>
+            <input id="slYumaTempos" class="w-full mt-8" type="range" min="10" max="200" step="10" value="100" aria-label="Number of Tempos">
+          </div>
         </div>
-        <div class="controls tight">
-          <a class="action-link emerald" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V28_FINNEY_DELTA_MEV_AND_CI.md" target="_blank" rel="noopener noreferrer">README_V28_FINNEY_DELTA_MEV_AND_CI.md</a>
-          <a class="action-link sec" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V27_DTAO_CRV3_AND_CI.md" target="_blank" rel="noopener noreferrer">README_V27_DTAO_CRV3_AND_CI.md</a>
+
+        <div id="yumaLiveGrid" class="grid-kpi"></div>
+        <pre id="yumaLiveSummary">Initializing BigInt Yuma simulator...</pre>
+
+        <h3 class="mt-12">Sealed V2.6 Attack-5 Exact 50.00% Tie Comparison</h3>
+        <div class="table-wrap mt-8">
+          <table>
+            <thead>
+              <tr>
+                <th>Configuration</th>
+                <th>Kappa u16 (%)</th>
+                <th>Clipped Cells</th>
+                <th>Cartel Trust</th>
+                <th>Tie Deadlocks</th>
+                <th>Cartel Drain</th>
+                <th>Honest Miner Emission</th>
+                <th>Rao Drift</th>
+              </tr>
+            </thead>
+            <tbody id="kappaBoundaryTableBody"></tbody>
+          </table>
         </div>
       </div>
-      <div class="grid-3 mt-12">
-        <div class="card">
-          <div class="k">V2.8.0 Core Suite Tests</div>
-          <div class="v text-ok">39 / 39 PASS</div>
-          <div class="s">12 V2.6 + 14 V2.7 + 13 V2.8 stdlib tests</div>
-        </div>
-        <div class="card">
-          <div class="k">Pure-Vector Pitch Deck PDF</div>
-          <div class="v text-cyan">10 Slides / 0 Rasters</div>
-          <div class="s">1440 x 810 pt &middot; 100% data-driven SVG</div>
-        </div>
-        <div class="card">
-          <div class="k">On-Chain Deployment Status</div>
-          <div class="v text-warn">NetUID: FALSE</div>
-          <div class="s">onchain_extrinsics_broadcast=false &middot; 0 fake TX</div>
+    </section>
+
+    <!-- TAB 6: CLEAN-ROOM REPRO CLI, PINNED SHAS & HONEST SCOPE DISCLOSURE -->
+    <section id="tab-repro" class="pane" role="tabpanel">
+      <div class="panel">
+        <h2>Explicit Honest Deployment &amp; Telemetry Disclosure</h2>
+        <div id="honestDisclosureBox" class="disclosure"></div>
+
+        <h3 class="mt-12">1-Command Offline Clean-Room Judge Verification (53/53 Core + 8/8 Pages/Deck Tests)</h3>
+        <pre id="reproCliPre"># 1. Verify overlay SHA-256 manifest
+sha256sum -c SHA256SUMS.txt
+
+# 2. Audit V2.9 portal data, 0-core-collision boundary, 300-DPI PNGs, Strict-CSP HTML/JS &amp; 0-raster PDF
+python3 -O -B -W error scripts/verify_v29_pages_and_deck.py
+
+# 3. Run V2.9 pages/deck unit tests + canary mutation + adversarial CLI firewall tests
+python3 -O -B -W error -m unittest discover -s tests -p "test_v29_*.py" -v
+
+# 4. Run full cumulative V2.6..V2.9 core suite (53/53 tests in VeriSubnet V2.9 repo root)
+python3 -O -B -W error -m unittest discover -s tests -p "test_verisubnet_v2*.py" -v</pre>
+      </div>
+
+      <div class="panel">
+        <h2>Pinned V2.9 Cryptographic Artifact Ledger (Upstream SHA-256 Anchors)</h2>
+        <div class="table-wrap mt-8">
+          <table>
+            <thead>
+              <tr>
+                <th>Pinned Artifact Key</th>
+                <th>Exact SHA-256 Digest</th>
+              </tr>
+            </thead>
+            <tbody id="pinsLedgerBody"></tbody>
+          </table>
         </div>
       </div>
-      <pre id="reproCommandsPre"># 1. Verify V2.8.0 Multi-Block Finney Delta (#9,800,186 -&gt; #9,803,883) &amp; 256-Sandwich MEV Replay
-python3 -O -B -W error tools/verisubnet_v28_finney_delta_and_mev_replay.py \
-  --verify-report benchmarks/verisubnet_v28_finney_delta_mev_report.json
 
-# 2. Validate Unified 14-Rule / 56-Finding Finney Block #9,803,883 OASIS SARIF 2.1.0
-python3 -O -B -W error tools/verisubnet_v28_sarif_exporter.py \
-  --validate-sarif benchmarks/verisubnet_v28_finney_14rule_code_scanning.sarif.json
+      <div class="panel">
+        <h2>Direct Deliverable Links</h2>
+        <div class="resource-grid">
+          <div class="resource-card">
+            <h3>10-Slide Pure-Vector Pitch Deck (PDF)</h3>
+            <p>1440x810pt widescreen, 0 embedded rasters, clickable live /URI links, exact V2.9 SHA-256 ledger.</p>
+            <a class="action-link violet" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v29_bittensor_hackathon_deck.pdf" target="_blank" rel="noopener noreferrer">Open V2.9 Deck PDF</a>
+          </div>
+          <div class="resource-card">
+            <h3>150s HackQuest Demo Walkthrough (MP4)</h3>
+            <p>Hosted walkthrough covering Finney audit, dTAO AMM defense, CRv2/CRv3, SARIF 2.1.0, and workbench.</p>
+            <a class="action-link emerald" href="https://assets.hackquest.io/hackathons/projects/demoVideo/Wh1B-mWiafAT5YOqhHA4u.mp4" target="_blank" rel="noopener noreferrer">Watch 150s Demo MP4</a>
+          </div>
+          <div class="resource-card">
+            <h3>V2.9 Technical Documentation</h3>
+            <p>Full math specification for dTAO AMM manipulation, CRv2, Subtensor extrinsic replay, and autofix patch CI.</p>
+            <a class="action-link" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V29_DTAO_AMM_CRV2_AND_PATCH_CI.md" target="_blank" rel="noopener noreferrer">Read V2.9 Core Docs</a>
+          </div>
+          <div class="resource-card">
+            <h3>Zero-Injection Composite Action</h3>
+            <p>Drop-in GitHub Action supporting full-v29 and patch modes with 0 shell interpolation in run: blocks.</p>
+            <a class="action-link sec" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/action.yml" target="_blank" rel="noopener noreferrer">Inspect action.yml</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-# 3. Verify V2.8.0 Strict-CSP Pages Portal, 300-DPI Figures &amp; 10-Slide Pure-Vector Deck PDF
-python3 -O -B -W error scripts/verify_v28_pages_and_deck.py
-
-# 4. Run all core V2.6 + V2.7 + V2.8 stdlib unit tests and V2.8 Pages/Deck tests
-python3 -O -B -W error -m unittest discover -s tests -p "test_*.py" -v</pre>
-      <div class="disclosure mt-12" id="scopeDisclosureDetail"></div>
-    </div>
-  </section>
-
-  <footer class="site-footer">
-    <span>VeriSubnet V2.8.0 &middot; MIT License &middot; Strict-CSP Zero-Inline Static Portal (0 external CDNs, 0 runtime external fetches)</span>
-    <span id="footerHashes">Pinned hashes loading...</span>
-  </footer>
-</div>
+    <footer class="site-footer">
+      <span>VeriSubnet V2.9.0 &middot; MIT License &middot; Author: Nguyen Quang Huy &middot; Zero PyPI Dependencies &middot; Strict-CSP 0-CDN</span>
+      <span id="footerHashes">Pinned hashes loading...</span>
+    </footer>
+  </div>
 </body>
 </html>
