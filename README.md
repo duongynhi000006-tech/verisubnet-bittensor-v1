@@ -1,53 +1,58 @@
-# VeriSubnet V2.7.0 -- Zero-Dependency Bittensor Subnet Security Infrastructure
+# VeriSubnet V2.8.0 -- Zero-Dependency Bittensor Subnet Security Infrastructure
 
 **HackQuest 2026 Bittensor Global Hackathon (`$17,000 USDC` -- Track 1: Build a Subnet `$11,000` + Track 2: Developer Tools & Infrastructure `$3,000`)**
 
 - **Live Strict-CSP Interactive Portal (`0` CDN)**: [`https://duongynhi000006-tech.github.io/verisubnet-bittensor-v1/`](https://duongynhi000006-tech.github.io/verisubnet-bittensor-v1/)
-- **10-Slide Pure-Vector Pitch Deck PDF (`v2.7.0`)**: [`deck/verisubnet_v27_bittensor_hackathon_deck.pdf`](https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v27_bittensor_hackathon_deck.pdf)
+- **10-Slide Pure-Vector Pitch Deck PDF (`v2.8.0`, `0` Embedded Rasters)**: [`deck/verisubnet_v28_bittensor_hackathon_deck.pdf`](https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v28_bittensor_hackathon_deck.pdf)
 - **150-Second Live Walkthrough Demo Video**: [`https://assets.hackquest.io/hackathons/projects/demoVideo/Wh1B-mWiafAT5YOqhHA4u.mp4`](https://assets.hackquest.io/hackathons/projects/demoVideo/Wh1B-mWiafAT5YOqhHA4u.mp4)
-- **V2.7.0 Technical Reference (dTAO AMM, CRv3 & 12-Rule SARIF)**: [`README_V27_DTAO_CRV3_AND_CI.md`](https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V27_DTAO_CRV3_AND_CI.md)
+- **V2.8.0 Technical Reference (Finney Delta, MEV Replay & 14-Rule SARIF)**: [`README_V28_FINNEY_DELTA_MEV_AND_CI.md`](https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V28_FINNEY_DELTA_MEV_AND_CI.md)
 - **Zero-Injection Composite GitHub Action**: [`action.yml`](https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/action.yml)
 - **License**: [MIT](LICENSE) | **Author**: Nguyen Quang Huy
 
 ---
 
-## 1. What VeriSubnet V2.7.0 Ships (`0` PyPI Dependencies, Exact-Rao Integer Math)
+## 1. What VeriSubnet V2.8.0 Ships (`0` PyPI Dependencies, Exact-Rao Integer Math)
 
-1. **Dynamic-TAO (`dTAO`) Alpha-Pool AMM Invariant & Finney Block `#9,800,186` 16-Subnet Auditor (`tools/verisubnet_v27_dtao_amm_auditor.py`)**:
-   - Defeats all `4` simultaneous AMM attacks in exact `rao` (`10^9`) integer floor arithmetic (`0` floating-point drift): **`1,000/1,000`** dust swaps monotonic in `k` and `isqrt(k)` (`0` rao leaked vs `500/500` naive-ceil breaches), **`100/100`** sandwich MEV blocked (**`0.000000 TAO`** vs `5,993.617102 TAO` / `10.80%` extra victim slippage), **`100/100`** `28%`-cartel alpha dumps defeated (**`0.000000 TAO`** vs `279.626617 TAO`, `0`-rao drift), and **`100/100`** whale flash-unstakes (`33.33%` drain / `-55.55%` price crash) halted by a `500 bps` circuit breaker.
-   - Audits **`963,039.500856 TAO`** across **`16` real Opentensor Finney subnets** (`Block #9,800,186`, `0xc4dedf0f...`), surfacing **`12` real structural liquidity/reserve-drain diagnostics** (`5` `VS-DTAO-001` HIGH + `7` `VS-DTAO-002` CRITICAL, including `SN8 Vanta 41.51%` top-1 drain, `SN21 AdTAO 36.59%` 1k-TAO impact, `SN51 lium.io 3.02x` alpha overhang).
-2. **Commit-Reveal v3 (`CRv3`) Cross-Tempo Weight-Copying & Sybil-Cartel Detector (`tools/verisubnet_v27_crv3_collusion_detector.py`)**:
-   - Exact `math.isqrt` Cosine + exact `2x`-integer tie-averaged Spearman Rank Correlation across `64` miners x `40` tempos x `12` validators catches **`6/6` adversarial validators (`100.00%` Precision, `100.00%` Recall, `0/6` Honest FP)**: `3/3` lag-0 Sybil clique (`VS-CRV3-003`, `24%` stake, `cos/rho=9999`), lag-1 & lag-2 copiers (`VS-CRV3-002`), AND nonlinear rank-rescaled **`val_copier_rank_11`** (evades cosine at `cos=8433 < 9200`, caught by exact Spearman `rho=9998`, `+3856` bps margin).
-   - Cuts 40-tempo attacker dividend capture from **`3.056288 TAO` -> `0.000000 TAO`** (`16.400000 TAO` honest validator dividends + `16.400000 TAO` honest miner emissions, `0`-rao conservation drift).
-3. **Unified `12`-Rule OASIS SARIF 2.1.0 (`53` Finney Results) & Zero-Injection Composite `action.yml`**:
-   - Combines `41` Finney Yuma consensus findings + `12` Finney dTAO AMM findings (`16` CRITICAL / `21` HIGH / `16` MODERATE; `27 error / 26 warning`) under `12` rules (`VS-YUMA-001..006`, `VS-POI-001`, `VS-CRV3-001..003`, `VS-DTAO-001..002`), driven by `env:`-only `action.yml` (`mode: all|v27|dtao|crv3|both|sarif|stress`, `0` shell injection, `26/26` adversarial negatives `rc=2`).
-4. **Preserved V2.6 / V2.5 Foundations**:
-   - `64`-miner x `100`-tempo Byzantine stress (`6,400` events, `0.000000 TAO` cartel drain, `272B` SCALE `100/100`, `100`-leaf RFC-6962 Merkle proofs), constant `O(1)` `5,568`-MAC PoI (`5.19x -> 10.42x -> 19.40x`), strict `KAPPA_U16=32768` 50%-tie fix, and live multi-node loopback HTTP E2E protocol.
+1. **Multi-Block Real Finney Mainnet Delta & Reserve-Velocity Auditor (`tools/verisubnet_v28_finney_delta_and_mev_replay.py`)**:
+   - Compares two verbatim read-only Opentensor Finney Mainnet RPC snapshots across **`+3,697` real blocks** (Block `#9,800,186` -> Block `#9,803,883`, `spec_version=602`, `145` total networks).
+   - Tracks **`+7423.294667 TAO` (`+77 bps`)** across `16` flagship pools (`963,039.47 -> 970,462.77 TAO`), surfacing **`3` real structural risk alerts** (`0` noise across `13` quiet subnets):
+     - **`VS-YUMA-009` (`SN9 iota`)**: Top-1 StakeWeight surged **`+392 bps`** (`45.12% -> 49.04%`, `HHI +121 bps`, only **`96 bps`** headroom to `50%` majority, `Nakamoto-50: 2 -> 2`).
+     - **`VS-DTAO-003` (`SN18 Zeus`)**: Thin-pool TAO reserve drain **`-101 bps`** (`-82.052077 TAO`, spot `-196 bps`) on an `8,031.08 TAO` pool.
+     - **`VS-DTAO-003` (`SN51 lium.io`)**: Circulating `Alpha_out/Alpha_in` overhang surged **`+1,507 bps`** (`3.02x -> 3.17x`, spot `+748 bps`).
+   - Enforces a strict `urlsplit` SSRF allowlist (`entrypoint-finney.opentensor.ai:443` / `test.finney.opentensor.ai:443`, `0` redirects).
+2. **Deterministic Block-Level dTAO MEV-Sandwich & Slippage-Cap Replay Engine**:
+   - Replays **`256` adversarial sandwiches + `256` two-sided honest trades** across all `16` real Finney Block `#9,803,883` pools x `16` blocks x `4` policies in exact integer `rao` (`100%` `k_after >= k_before`):
+     - **`P0` Unprotected**: **`4177.461524 TAO`** extracted.
+     - **`P1` Depth-Adaptive Slippage Cap (`25..150 bps`)**: **`0.000000 TAO`** (`100.00%` prevented), `256/256` honest liveness.
+     - **`P2` Dynamic Anti-MEV Volatility Fee**: **`98.95%`** prevented + **`7389.020449 TAO`** LP-retained fees (protects even naive `min_out=0` wallets).
+     - **`P3` Combined VeriSubnet Defense (`P1 + P2 + 200-bps 8-Block TWAP`)**: **`0.000000 TAO`** MEV extracted (**`100.00%`** prevented: `75` slippage + `181` TWAP), **`1250.566885 TAO`** LP-retained fees, **`256/256` (`100.00%`)** two-sided honest liveness.
+3. **Unified `14`-Rule OASIS SARIF 2.1.0 (`56` Finney Findings) & Zero-Injection Composite `action.yml`**:
+   - Combines `41` Yuma + `12` dTAO + `3` new V2.8 delta findings (`16` CRITICAL / `24` HIGH / `16` MODERATE; `30 error / 26 warning`) across `14` rules (`VS-YUMA-001..006`, `VS-POI-001`, `VS-CRV3-001..003`, `VS-DTAO-001..003`, `VS-YUMA-009`), backed by `env:`-only `action.yml` (`mode: full|v28|delta|all|v27|dtao|crv3|both|sarif|stress`, `sarif-version: auto|v28|v27|v26`).
+4. **Preserved V2.7 & V2.6 Foundations**:
+   - `CRv3` cross-tempo weight-copying & Sybil-clique detector (`6/6` `100% P/R`, `0/6` honest FP, `val_copier_rank_11` `8433` cos vs `9998` Spearman, `3.056288 -> 0.000000 TAO`), `4`-attack dTAO AMM stress (`0`-rao leak), `64`-miner x `100`-tempo Byzantine stress (`6,400` events, `0`-rao drift), constant `O(1)` `5,568`-MAC PoI (`5.19x -> 19.40x`), and strict `KAPPA_U16=32768`.
 
 ---
 
 ## 2. Publication Figures (`300 DPI`, `3600x2100`)
 
-![VeriSubnet V2.7.0 dTAO AMM Stress and Finney 16-Subnet Audit](media/fig1_verisubnet_v27_dtao_amm_and_finney16_300dpi.png)
+![VeriSubnet V2.8.0 Finney Multi-Block Delta and 3 Structural Alerts](media/fig1_verisubnet_v28_finney_delta_and_alerts_300dpi.png)
 
-![VeriSubnet V2.7.0 CRv3 Collusion Detector and 12-Rule Finney SARIF](media/fig2_verisubnet_v27_crv3_collusion_and_12rule_sarif_300dpi.png)
+![VeriSubnet V2.8.0 16-Subnet dTAO MEV Replay and 14-Rule SARIF](media/fig2_verisubnet_v28_mev_replay_and_14rule_sarif_300dpi.png)
 
 ---
 
 ## 3. Clean-Room Verification (`0` PyPI Dependencies)
 
 ```bash
-# 1. Verify V2.7.0 dTAO AMM, CRv3 Collusion, and 12-Rule / 53-Result Finney SARIF
-python3 -O -B -W error tools/verisubnet_v27_dtao_amm_auditor.py \
-  --verify-report benchmarks/verisubnet_v27_dtao_amm_audit_report.json
-python3 -O -B -W error tools/verisubnet_v27_crv3_collusion_detector.py \
-  --verify-report benchmarks/verisubnet_v27_crv3_collusion_report.json
-python3 -O -B -W error tools/verisubnet_v27_sarif_exporter.py \
-  --validate-sarif benchmarks/verisubnet_v27_finney_12rule_code_scanning.sarif.json
+# 1. Verify V2.8.0 Multi-Block Finney Delta, 256-Sandwich MEV Replay & 14-Rule / 56-Finding SARIF
+python3 -O -B -W error tools/verisubnet_v28_finney_delta_and_mev_replay.py \
+  --verify-report benchmarks/verisubnet_v28_finney_delta_mev_report.json
+python3 -O -B -W error tools/verisubnet_v28_sarif_exporter.py \
+  --validate-sarif benchmarks/verisubnet_v28_finney_14rule_code_scanning.sarif.json
 
-# 2. Run all 26 core V2.6 + V2.7 unit tests and V2.7 Pages/Deck verifier
-python3 -O -B -W error -m unittest discover -s tests -p "test_verisubnet_v2*.py" -v
-python3 -O -B -W error scripts/verify_v27_pages_and_deck.py
+# 2. Verify V2.8.0 Strict-CSP Portal, 300-DPI Figures & 10-Slide Pure-Vector Deck PDF
+python3 -O -B -W error scripts/verify_v28_pages_and_deck.py
+python3 -O -B -W error -m unittest discover -s tests -p "test_v28_*.py" -v
 ```
 
 ---
@@ -59,4 +64,4 @@ python3 -O -B -W error scripts/verify_v27_pages_and_deck.py
 - `onchain_extrinsics_broadcast = false`
 - `fabricated_tx_hashes = 0`
 - `paid_gpu_usd = $0.00`
-- All `53` Finney Block `#9,800,186` SARIF findings (`41` Yuma + `12` dTAO liquidity/reserve-drain diagnostics across `963,039.500856 TAO`) are read-only RPC static structural risk assessments -- not claimed live mainnet exploits. All simulations, proofs, and unit tests execute deterministically offline with zero PyPI dependencies.
+- All `56` Finney Block `#9,803,883` SARIF findings (`41` Yuma + `12` dTAO + `3` multi-block delta telemetry diagnostics) come from read-only Opentensor Finney Mainnet HTTPS JSON-RPC (`spec_version=602`) and are static structural risk assessments -- not claimed live mainnet exploits. All replays, simulations, proofs, and unit tests execute deterministically offline with zero PyPI dependencies.
