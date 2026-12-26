@@ -1,0 +1,63 @@
+1
+00:00:00,080 --> 00:00:07,733
+VeriSubnet V2.6 (MIT) -- 6,400 Stress Events | 19.40x O(1) PoI | 41 Finney SARIF Findings | 0 PyPI Deps
+
+2
+00:00:07,913 --> 00:00:15,367
+Live Finney Block #9,800,186 Census: 83/128 (64.8%) Nakamoto-50 = 1 | 963,039.5 TAO Audited | Kappa=32767 Gap
+
+3
+00:00:15,547 --> 00:00:25,767
+Six-Stage Defense: SS58-42 Nonce -> Int32 PoI -> O(1) Fiat-Shamir -> CRv3 -> Kappa=32768 & 272B SCALE -> SARIF
+
+4
+00:00:25,947 --> 00:00:34,833
+Live CLI (--verify-report): 6,400 Events | Core fcd8049c... | 0.000000 TAO Drain | 100/100 272B SCALE | 0-Rao Drift
+
+5
+00:00:35,013 --> 00:00:45,100
+5-Attack Matrix: 28% Cartel 0.00 TAO (11.48 Saved) | 600/600 Sybil | 100/100 CRv3 | 100/100 Copy | 50% Tie Mitigated
+
+6
+00:00:45,280 --> 00:00:54,233
+300-DPI Plate 1: 5,568 Flat Verifier MACs vs 32,768 / 65,408 / 130,688 Miner MACs (5.194x -> 10.424x -> 19.399x CPU)
+
+7
+00:00:54,413 --> 00:01:03,033
+Live Strict-CSP Portal Tab 1 (0 CDN): Filterable 64-Miner x 100-Tempo Stress Matrix & 100-Leaf RFC-6962 Root
+
+8
+00:01:03,213 --> 00:01:14,633
+Live Portal Tab 2: L=24 (19.399x) + Pure-JS SHA-256 RFC-6962 Inclusion PASS -> Consistency PASS -> 1-Bit Tamper REJECTED
+
+9
+00:01:14,813 --> 00:01:25,967
+Attack 5 Proof (50/50 Split): On-Chain 32767 Leaks 20.501242 TAO vs Strict 32768+PoI: 31,200 Clips, 0.000000 TAO Drain
+
+10
+00:01:26,147 --> 00:01:35,933
+Live Portal Tab 4 (BigInt Yuma): 50% Tie Kappa=32767 (100% Trust, 0 Clips) -> Kappa=32768 (0.0% Trust, 0-Rao Drift)
+
+11
+00:01:36,113 --> 00:01:44,567
+300-DPI Plate 2: 16 Finney Subnets -> 41 OASIS SARIF 2.1.0 Hits (9 CRIT / 16 HIGH / 16 MOD) + 8-Rule CI Gate
+
+12
+00:01:44,747 --> 00:01:53,767
+Live Portal Tab 3: Interactive 41-Finding Finney SARIF 2.1.0 Browser (All 41 -> 9 CRITICAL) + Copyable action.yml
+
+13
+00:01:53,947 --> 00:02:01,967
+Live CLI (--validate-sarif & action.yml): 41 Findings (b7161680...) | 11/11 Bash Injection Negatives Blocked rc=2
+
+14
+00:02:02,147 --> 00:02:12,733
+Track 2 Tools: Zero-Injection action.yml | Strict-CSP Portal | verisubnet-audit CLI | Testnet Block #8,740,118 Verifier
+
+15
+00:02:12,913 --> 00:02:21,600
+Competitive Edge: 19.40x O(1) Speedup | 0.00 TAO Tie Defense | 0 PyPI & $0.00 GPU | 3-Phase Production Roadmap
+
+16
+00:02:21,780 --> 00:02:29,900
+VeriSubnet V2.6 (MIT) | live_testnet_netuid_registered=FALSE | duongynhi000006-tech.github.io/verisubnet-bittensor-v1/
