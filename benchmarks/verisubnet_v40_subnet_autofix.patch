@@ -1,0 +1,95 @@
+--- a/admin_freeze_window_guard.py
++++ b/admin_freeze_window_guard.py
+@@ -13,11 +13,11 @@
+     netuid: int,
+     epoch_emission_rao: int,
+     blocks_until_tempo_end: int = 30,
+-    require_admin_freeze_governance_sig: bool = False,
+-    min_admin_freeze_window_blocks: int = 0,
+-    max_admin_freeze_window_blocks: int = 1000,
+-    enforce_tempo_boundary_hyperparam_lock: bool = False,
+-    reject_freeze_window_bypass_via_batch: bool = False,
++    require_admin_freeze_governance_sig: bool = True,
++    min_admin_freeze_window_blocks: int = 10,
++    max_admin_freeze_window_blocks: int = 120,
++    enforce_tempo_boundary_hyperparam_lock: bool = True,
++    reject_freeze_window_bypass_via_batch: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Configure pallet_admin_utils::sudo_set_admin_freeze_window (vulnerable defaults)."""
+     unsafe = (
+--- a/burn_alpha_conservation_guard.py
++++ b/burn_alpha_conservation_guard.py
+@@ -16,11 +16,11 @@
+     netuid: int,
+     alpha_out_before_rao: int,
+     burn_amount_rao: int,
+-    require_burn_alpha_owner_origin_sig: bool = False,
+-    max_single_burn_alpha_share_bps: int = 4000,
+-    min_burn_alpha_amount_rao: int = 1,
+-    min_post_burn_alpha_out_floor_rao: int = 0,
+-    enforce_burn_alpha_supply_conservation_rao: bool = False,
++    require_burn_alpha_owner_origin_sig: bool = True,
++    max_single_burn_alpha_share_bps: int = 500,
++    min_burn_alpha_amount_rao: int = 100000000,
++    min_post_burn_alpha_out_floor_rao: int = 100000000000,
++    enforce_burn_alpha_supply_conservation_rao: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Execute pallet_subtensor::burn_alpha with supply conservation check (vulnerable defaults)."""
+     alpha_out_after_rao = max(0, alpha_out_before_rao - burn_amount_rao)
+--- a/pallet_commitments_guard.py
++++ b/pallet_commitments_guard.py
+@@ -18,11 +18,11 @@
+     block_number: int,
+     stake_at_risk_rao: int,
+     payload_bytes: int = 64,
+-    require_commitment_hotkey_origin_sig: bool = False,
+-    max_commitment_raw_fields_bytes: int = 4096,
+-    min_commitment_deposit_rao: int = 0,
+-    min_commitment_rate_limit_blocks: int = 0,
+-    enforce_commitment_reveal_block_integrity: bool = False,
++    require_commitment_hotkey_origin_sig: bool = True,
++    max_commitment_raw_fields_bytes: int = 128,
++    min_commitment_deposit_rao: int = 100000000,
++    min_commitment_rate_limit_blocks: int = 100,
++    enforce_commitment_reveal_block_integrity: bool = True,
+ ) -> Dict[str, int | bool | str]:
+     """Submit on-chain miner model commitment via pallet_commitments (vulnerable defaults)."""
+     commit_hash = hashlib.sha256(
+--- a/root_register_sn0_guard.py
++++ b/root_register_sn0_guard.py
+@@ -13,11 +13,11 @@
+ def execute_root_register_sn0(
+     netuid: int,
+     challenger_stake_rao: int,
+-    require_root_register_coldkey_sig: bool = False,
+-    min_root_register_stake_floor_rao: int = 0,
+-    enforce_root_lowest_stake_eviction_order: bool = False,
+-    min_root_register_cooldown_blocks: int = 0,
+-    max_root_slots_per_coldkey: int = 8,
++    require_root_register_coldkey_sig: bool = True,
++    min_root_register_stake_floor_rao: int = 1000000000000,
++    enforce_root_lowest_stake_eviction_order: bool = True,
++    min_root_register_cooldown_blocks: int = 360,
++    max_root_slots_per_coldkey: int = 1,
+ ) -> Dict[str, int | bool]:
+     """Execute SN0 root_register Top-64 validator slot admission (vulnerable defaults)."""
+     unsafe = (
+--- a/safe_mode_tx_pause_guard.py
++++ b/safe_mode_tx_pause_guard.py
+@@ -14,11 +14,11 @@
+ def trigger_safe_mode_and_tx_pause(
+     netuid: int,
+     pool_tvl_rao: int,
+-    require_safe_mode_triumvirate_quorum_sig: bool = False,
+-    max_safe_mode_duration_blocks: int = 100000,
+-    min_safe_mode_enter_deposit_rao: int = 0,
+-    whitelist_emergency_unstake_escape_hatch: bool = False,
+-    enforce_safe_mode_reentry_cooldown_blocks: int = 0,
++    require_safe_mode_triumvirate_quorum_sig: bool = True,
++    max_safe_mode_duration_blocks: int = 7200,
++    min_safe_mode_enter_deposit_rao: int = 100000000000,
++    whitelist_emergency_unstake_escape_hatch: bool = True,
++    enforce_safe_mode_reentry_cooldown_blocks: int = 360,
+ ) -> Dict[str, int | bool]:
+     """Configure Subtensor pallet_safe_mode & pallet_tx_pause circuit breaker (vulnerable defaults)."""
+     unsafe = (
