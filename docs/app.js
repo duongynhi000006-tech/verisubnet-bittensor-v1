@@ -53,14 +53,16 @@
 
     const snap = data.finney_snapshot_t1;
     const proj = data.project;
-    const summ = data.v50_summary;
-    const domains = data.v50_domains;
-    const suites = data.v50_suites;
-    const afx = data.v50_subnet_autofix;
+    const summ = data.v60_summary;
+    const g = summ.economic_attack_graph;
+    const mb = summ.multiblock_historical_replay;
+    const domains = data.v60_domains;
+    const suites = data.v60_suites;
+    const afx = data.v60_subnet_autofix;
     const sarif = data.sarif;
     const act = data.action_ci;
+    const v50sum = data.v50_summary;
     const v41sum = data.v41_summary;
-    const v40sum = data.v40_summary;
     const v30sd = data.v30_delegate_census;
     const cen = v30sd.finney_128_census;
     const crv3 = data.crv3_collusion;
@@ -68,41 +70,39 @@
     const mk = data.merkle_verifier;
     const pins = data.pins;
     const disc = data.honest_scope_disclosure;
-    const mp = summ.math_and_graph_proofs;
 
     wireTabs();
 
     // 1. Hero 5-Card KPI Ribbon
-    const evmDom = domains.find(function (d) { return d.domain === 'EVM_PRECOMPILES'; }) || domains[3];
     const kpiCards = [
       [
-        'V5.0 Total Exposure Cut',
+        'Economic-Attack Graph Cut',
         formatTao2FromRao(summ.total_unguarded_rao).replace(' TAO', '') + ' -> 0.00 TAO',
-        summ.total_attacks_blocked.toLocaleString('en-US') + '/1,472 blocked | ' + summ.total_compliant_accepted + '/368 live (0 FP)',
+        summ.total_attacks_blocked.toLocaleString('en-US') + '/1,600 blocked | ' + summ.total_compliant_accepted + '/400 live | ' + g.chains_severed_by_v60 + '/25 chains severed',
         'text-ok'
       ],
       [
-        '100-Rule Century SARIF',
-        sarif.rule_catalog_count + 'R / ' + sarif.total_findings + ' Findings',
-        sarif.severity_counts.CRITICAL + ' CRIT / ' + sarif.severity_counts.HIGH + ' HIGH / ' + sarif.severity_counts.MODERATE + ' MOD (+' + sarif.v50_findings + ' V5.0)',
-        'text-warn'
-      ],
-      [
-        'Largest Domain: EVM Precompiles',
-        formatTao2FromRao(evmDom.unguarded_exposure_rao).replace(' TAO', '') + ' -> 0.00 TAO',
-        mp.wei_1e9_dust_rejections_verified + '/64 1e9 wei dust | 5 precompiles | 29 SN hits',
+        '160-Ckpt Multi-Block Replay',
+        formatTao2FromRao(mb.unguarded_multiblock_drain_rao).replace(' TAO', '') + ' -> 0.00 TAO',
+        mb.total_multiblock_attacks_blocked + '/800 blocked | ' + mb.honest_txs_executed + '/160 honest | ' + mb.k_monotonic_checkpoints + '/160 k-mono',
         'text-cyan'
       ],
       [
-        'Math & Graph Proofs',
-        mp.childkey_cycles_detected + '/64 Cycles | 0 Drift',
-        mp.ceil_fee_nonzero_verified + '/64 ceil-fee & k | ' + mp.childkey_dags_accepted + '/64 DAGs | u16=65535',
+        '125-Rule / 650 SARIF',
+        sarif.rule_catalog_count + 'R / ' + sarif.total_findings + ' Findings',
+        sarif.severity_counts.CRITICAL + ' CRIT / ' + sarif.severity_counts.HIGH + ' HIGH / ' + sarif.severity_counts.MODERATE + ' MOD (+' + sarif.v60_findings + ' V6.0)',
+        'text-warn'
+      ],
+      [
+        '13-Node / 26-Edge Graph',
+        g.node_count + ' Nodes / ' + g.directed_edge_count + ' Edges',
+        g.cross_vm_attack_chains + ' cross-VM chains | 0 reachable | 0 rao drift',
         'text-ok'
       ],
       [
-        'V5.0 Static Subnet Autofix',
+        '3-Hop codeFlows & Patch',
         afx.vulnerable_fixture_findings_before + ' -> ' + afx.vulnerable_fixture_findings_after_gnu_patch + ' Findings',
-        afx.fixes_attached_count + '/23 fixes[] | 13/13 0-overlap | ' + proj.cumulative_core_tests + '/' + proj.cumulative_core_tests + ' tests',
+        afx.codeflows_3hop_count + '/25 codeFlows[] | ' + proj.cumulative_core_tests + '/' + proj.cumulative_core_tests + ' tests | 73-mode CI',
         'text-ok'
       ]
     ];
@@ -117,11 +117,11 @@
     });
     document.getElementById('heroKpiGrid').replaceChildren(heroFrag);
 
-    // 2. Tab 1: V5.0 16-Pool 5-Domain Cross-Suite Matrix
-    const matTbody = document.getElementById('v50MatrixTableBody');
-    const matInsp = document.getElementById('v50MatrixInspector');
+    // 2. Tab 1: V6.0 16-Pool Interproc Graph & Multi-Block Replay Matrix
+    const matTbody = document.getElementById('v60MatrixTableBody');
+    const matInsp = document.getElementById('v60MatrixInspector');
     const sortedSubs = summ.per_subnet.slice().sort(function (a, b) {
-      if (b.v50_alert_count !== a.v50_alert_count) return b.v50_alert_count - a.v50_alert_count;
+      if (b.v60_alert_count !== a.v60_alert_count) return b.v60_alert_count - a.v60_alert_count;
       if (Number(b.tao_pool_rao) !== Number(a.tao_pool_rao)) {
         return Number(b.tao_pool_rao) - Number(a.tao_pool_rao);
       }
@@ -130,15 +130,16 @@
 
     function showMatrixInspector(s) {
       matInsp.textContent =
-        '[FINNEY #' + snap.block_number + ' V5.0 5-DOMAIN SUBNET INSPECTOR -- EXACT INTEGER RAO]\n' +
-        'Subnet                        : SN' + s.netuid + ' (' + s.name + ')\n' +
-        'TAO Pool Reserve              : ' + s.tao_pool_rao + ' rao (' + formatTaoFromRao(s.tao_pool_rao) + ')\n' +
-        'Domain A (dTAO Alpha-Pool)    : ' + (s.dtao_rules.length ? s.dtao_rules.join(', ') : 'Clean (0 alerts)') + '\n' +
-        'Domain B (Yuma Consensus)     : ' + (s.yuma_rules.length ? s.yuma_rules.join(', ') : 'Clean (0 alerts)') + '\n' +
-        'Domain C (CRv3 / Drand)       : ' + (s.crv3_rules.length ? s.crv3_rules.join(', ') : 'Clean (0 alerts)') + '\n' +
-        'Domain D (EVM Precompiles)    : ' + (s.evm_rules.length ? s.evm_rules.join(', ') : 'Clean (0 alerts)') + '\n' +
-        'Domain E (Governance/Life)    : ' + (s.gov_rules.length ? s.gov_rules.join(', ') : 'Clean (0 alerts)') + '\n' +
-        'V5.0 Guarded Outcome          : ' + (s.v50_alert_count > 0 ? s.v50_alert_count + ' alerts -> ALL mitigated to 0 rao exposure & 0 rao drift' : 'CLEAN across all 23 V5.0 rules (0 alerts -- SN61 RedTeam benchmark)');
+        '[FINNEY #' + snap.t0_block_number + ' -> #' + snap.block_number + ' V6.0 INTERPROC GRAPH & MULTI-BLOCK REPLAY INSPECTOR]\n' +
+        'Subnet                           : SN' + s.netuid + ' (' + s.name + ')\n' +
+        'TAO Pool Reserve (#9,803,883)    : ' + s.tao_pool_rao + ' rao (' + formatTaoFromRao(s.tao_pool_rao) + ')\n' +
+        '10-Tempo Multi-Block Drain Cut   : ' + s.multiblock_unguarded_drain_rao + ' rao (' + formatTaoFromRao(s.multiblock_unguarded_drain_rao) + ') -> 0 rao (' + s.multiblock_k_monotonic_tempos + '/10 k-monotonic)\n' +
+        'Domain F (Cross-Pallet Staking)  : ' + (s.staking_rules.length ? s.staking_rules.join(', ') : 'Clean (0 alerts)') + '\n' +
+        'Domain G (Childkey & Yuma Graph) : ' + (s.childkey_rules.length ? s.childkey_rules.join(', ') : 'Clean (0 alerts)') + '\n' +
+        'Domain H (dTAO Multi-Block)      : ' + (s.dtao_replay_rules.length ? s.dtao_replay_rules.join(', ') : 'Clean (0 alerts)') + '\n' +
+        'Domain I (Subtensor-EVM Cross-VM): ' + (s.evm_crossvm_rules.length ? s.evm_crossvm_rules.join(', ') : 'Clean (0 alerts)') + '\n' +
+        'Domain J (Governance Multi-Hop)  : ' + (s.gov_multihop_rules.length ? s.gov_multihop_rules.join(', ') : 'Clean (0 alerts)') + '\n' +
+        'V6.0 Guarded Outcome             : ' + (s.v60_alert_count > 0 ? s.v60_alert_count + ' multi-hop alerts -> ALL severed to 0 rao exposure & 0 rao drift' : 'CLEAN across all 25 V6.0 interprocedural chains (0 alerts -- SN61 RedTeam benchmark)');
     }
 
     function renderDomainCell(rulesArr, cls) {
@@ -153,9 +154,9 @@
 
     function renderMatrixRows(mode) {
       const filtered = sortedSubs.filter(function (s) {
-        if (mode === 'exposed') return s.v50_exposed;
-        if (mode === 'evm') return s.evm_rules.length > 0;
-        if (mode === 'clean') return !s.v50_exposed;
+        if (mode === 'exposed') return s.v60_exposed;
+        if (mode === 'evm') return s.evm_crossvm_rules.length > 0;
+        if (mode === 'clean') return !s.v60_exposed;
         return true;
       });
       const frag = document.createDocumentFragment();
@@ -164,14 +165,15 @@
         tr.className = 'clickable' + (idx === 0 ? ' selected' : '');
         tr.appendChild(el('td', 'nowrap', 'SN' + s.netuid + ' ' + s.name));
         tr.appendChild(el('td', 'nowrap', formatTao2FromRao(s.tao_pool_rao)));
-        tr.appendChild(renderDomainCell(s.dtao_rules, s.dtao_rules.length >= 3 ? 'CRITICAL' : 'HIGH'));
-        tr.appendChild(renderDomainCell(s.yuma_rules, s.yuma_rules.length >= 3 ? 'CRITICAL' : 'HIGH'));
-        tr.appendChild(renderDomainCell(s.crv3_rules, s.crv3_rules.length >= 3 ? 'CRITICAL' : 'HIGH'));
-        tr.appendChild(renderDomainCell(s.evm_rules, s.evm_rules.length >= 3 ? 'CRITICAL' : 'HIGH'));
-        tr.appendChild(renderDomainCell(s.gov_rules, s.gov_rules.length >= 3 ? 'CRITICAL' : 'HIGH'));
+        tr.appendChild(el('td', 'nowrap', formatTao2FromRao(s.multiblock_unguarded_drain_rao).replace(' TAO', '') + ' -> 0'));
+        tr.appendChild(renderDomainCell(s.staking_rules, s.staking_rules.length >= 3 ? 'CRITICAL' : 'HIGH'));
+        tr.appendChild(renderDomainCell(s.childkey_rules, s.childkey_rules.length >= 3 ? 'CRITICAL' : 'HIGH'));
+        tr.appendChild(renderDomainCell(s.dtao_replay_rules, s.dtao_replay_rules.length >= 3 ? 'CRITICAL' : 'HIGH'));
+        tr.appendChild(renderDomainCell(s.evm_crossvm_rules, s.evm_crossvm_rules.length >= 3 ? 'CRITICAL' : 'HIGH'));
+        tr.appendChild(renderDomainCell(s.gov_multihop_rules, s.gov_multihop_rules.length >= 3 ? 'CRITICAL' : 'HIGH'));
         const stTd = document.createElement('td');
-        if (s.v50_alert_count > 0) {
-          stTd.appendChild(badgeEl(s.v50_alert_count >= 10 ? 'CRITICAL' : 'HIGH', s.v50_alert_count + ' alert' + (s.v50_alert_count === 1 ? '' : 's')));
+        if (s.v60_alert_count > 0) {
+          stTd.appendChild(badgeEl(s.v60_alert_count >= 10 ? 'CRITICAL' : 'HIGH', s.v60_alert_count + ' alert' + (s.v60_alert_count === 1 ? '' : 's')));
         } else {
           stTd.appendChild(badgeEl('ok', 'CLEAN'));
         }
@@ -199,25 +201,25 @@
     });
     renderMatrixRows('all');
 
-    // 1 Census Summary Card + 5 V5.0 Domain Cards (= 6 cards total, clean 3x2 grid)
+    // 1 Multi-Block Replay Summary Card + 5 V6.0 Domain Cards (= 6 cards total, clean 3x2 grid)
     const domFrag = document.createDocumentFragment();
-    const cenCard = el('div', 'card');
-    cenCard.appendChild(el('div', 'k', 'FINNEY #' + snap.block_number + ' 128-SUBNET CENSUS'));
-    cenCard.appendChild(el('div', 'v text-warn', cen.nakamoto_50_eq_1_count + ' / ' + cen.active_subnets_with_stake_weight + ' N50=1'));
-    cenCard.appendChild(el('div', 's', (cen.nakamoto_50_eq_1_share_bps / 100).toFixed(2) + '% N50=1 | 15/16 V5.0 Flagship Hits | SN61 Clean'));
-    domFrag.appendChild(cenCard);
+    const mbCard = el('div', 'card');
+    mbCard.appendChild(el('div', 'k', '160-CKPT FINNEY REPLAY (#' + mb.anchor_t0_block + ' -> #' + mb.anchor_t1_block + ')'));
+    mbCard.appendChild(el('div', 'v text-cyan', formatTao2FromRao(mb.unguarded_multiblock_drain_rao).replace(' TAO', '') + ' -> 0 TAO'));
+    mbCard.appendChild(el('div', 's', mb.total_multiblock_attacks_blocked + '/800 blocked | ' + mb.honest_txs_executed + '/160 honest | ' + cen.nakamoto_50_eq_1_count + '/128 N50=1'));
+    domFrag.appendChild(mbCard);
 
     domains.forEach(function (d) {
       const card = el('div', 'card');
       card.appendChild(el('div', 'k', d.short_name + ' (' + d.rules_range + ')'));
-      card.appendChild(el('div', 'v ' + (d.domain === 'EVM_PRECOMPILES' ? 'text-cyan' : 'text-ok'), formatTao2FromRao(d.unguarded_exposure_rao).replace(' TAO', '') + ' -> 0 TAO'));
+      card.appendChild(el('div', 'v ' + (d.domain === 'SUBTENSOR_EVM_CROSSVM_GRAPH' ? 'text-cyan' : 'text-ok'), formatTao2FromRao(d.unguarded_exposure_rao).replace(' TAO', '') + ' -> 0 TAO'));
       card.appendChild(el('div', 's', d.attacks_blocked + '/' + d.attack_ops + ' blocked | ' + d.compliant_accepted + '/' + d.compliant_ops + ' ok | ' + d.finney_alerts + ' Finney hits'));
       domFrag.appendChild(card);
     });
-    document.getElementById('v50DomainsGrid').replaceChildren(domFrag);
+    document.getElementById('v60DomainsGrid').replaceChildren(domFrag);
 
-    // 3. Tab 2: All 23 V5.0 Suites with Domain Filter + 23 -> 0 Autofix
-    const suitesTbody = document.getElementById('v50SuitesTableBody');
+    // 3. Tab 2: All 25 V6.0 Interproc Attack Chains + 25 -> 0 Autofix
+    const suitesTbody = document.getElementById('v60SuitesTableBody');
     function renderSuitesRows(domKey) {
       const rows = suites.filter(function (s) {
         return domKey === 'ALL' || s.domain === domKey;
@@ -240,7 +242,7 @@
         tr.appendChild(blkTd);
         tr.appendChild(el('td', 'nowrap', formatTao2FromRao(s.unguarded_exposure_rao).replace(' TAO', '') + ' -> 0 TAO'));
         tr.appendChild(el('td', 'nowrap', s.finney_exposed_count + ' SNs'));
-        tr.appendChild(el('td', '', s.short_description));
+        tr.appendChild(el('td', '', s.pallets_crossed.join(' -> ')));
         frag.appendChild(tr);
       });
       suitesTbody.replaceChildren(frag);
@@ -255,7 +257,7 @@
     });
     renderSuitesRows('ALL');
 
-    // V5.0 Autofix table (23 rows) + interactive diff / SARIF JSON toggle
+    // V6.0 Autofix table (25 rows) + diff / SARIF codeFlows JSON toggle
     const afxFrag = document.createDocumentFragment();
     afx.fixes.forEach(function (fx) {
       const tr = document.createElement('tr');
@@ -263,7 +265,7 @@
       rTd.appendChild(badgeEl(fx.severity, fx.rule_id));
       tr.appendChild(rTd);
       tr.appendChild(el('td', 'nowrap', fx.file + ':' + fx.start_line));
-      tr.appendChild(el('td', '', fx.message));
+      tr.appendChild(el('td', '', fx.codeflow_summary));
       tr.appendChild(el('td', '', fx.fix_description));
       afxFrag.appendChild(tr);
     });
@@ -276,8 +278,8 @@
       btnDiff.classList.add('active');
       btnFixes.classList.remove('active');
       afxViewer.textContent =
-        '# Deterministic V5.0 RFC Unified Diff (SHA-256: ' + afx.patch_sha256 + ')\n' +
-        '# Verified by real GNU patch -p1 (23 files / 23 hunks, 23 -> 0 findings, 23/23 py_compile + runtime == 0 rao, 13/13 bidirectional 0 cross-overlap v2.9..v4.1 <-> v5.0)\n\n' +
+        '# Deterministic V6.0 RFC Unified Diff (SHA-256: ' + afx.patch_sha256 + ')\n' +
+        '# Verified by real GNU patch -p1 (5 files / 25 hunks, 25 -> 0 findings, 25/25 3-hop SARIF codeFlows[], safe_subnet_v60_interproc = 0 FP)\n\n' +
         afx.unified_diff;
     }
     function showSarifFixes() {
@@ -288,11 +290,10 @@
           autofix_sarif_sha256: afx.autofix_sarif_sha256,
           findings_before: afx.vulnerable_fixture_findings_before,
           findings_after_gnu_patch: afx.vulnerable_fixture_findings_after_gnu_patch,
+          codeflows_3hop_count: afx.codeflows_3hop_count,
           patch_files_count: afx.patch_files_count,
           patch_hunks_count: afx.patch_hunks_count,
           hardened_fixture_false_positives: afx.hardened_fixture_false_positives,
-          cross_overlap_v29_to_v41_findings: afx.cross_overlap_v29_to_v41_findings,
-          bidirectional_cross_overlap_pairs: afx.bidirectional_cross_overlap_pairs,
           fixes: afx.fixes
         },
         null,
@@ -303,9 +304,10 @@
     btnFixes.addEventListener('click', showSarifFixes);
     showPatchDiff();
 
-    // 4. Tab 3: 100-Rule / 500-Finding SARIF Explorer (ALL 20 Filter Pills)
+    // 4. Tab 3: 125-Rule / 650-Finding SARIF Explorer (ALL 21 Filter Pills)
     const TIER_LABELS = {
-      V50_NEW: 'NEW V5.0',
+      V60_NEW: 'NEW V6.0',
+      V50_NEW: 'V5.0',
       V41_NEW: 'V4.1',
       V40_NEW: 'V4.0',
       V39_NEW: 'V3.9',
@@ -416,7 +418,7 @@
     searchInput.addEventListener('input', renderSarifRows);
     renderSarifRows();
 
-    // 100-Rule Catalog Table
+    // 125-Rule Catalog Table
     const catFrag = document.createDocumentFragment();
     sarif.rules.forEach(function (r) {
       const cnt = sarif.rule_counts[r.id] || 0;
@@ -426,9 +428,8 @@
       idTd.appendChild(el('code', '', r.id));
       tr.appendChild(idTd);
       const tTd = document.createElement('td');
-      const tierCls = r.is_v50_new ? 'ok' : (r.is_v41_new || r.is_v40_new ? 'info' : 'warn');
-      const tierTxt = TIER_LABELS[r.tier] || r.tier;
-      tTd.appendChild(badgeEl(tierCls, tierTxt));
+      const tierCls = r.is_v60_new ? 'ok' : (r.is_v50_new || r.is_v41_new ? 'info' : 'warn');
+      tTd.appendChild(badgeEl(tierCls, TIER_LABELS[r.tier] || r.tier));
       tr.appendChild(tTd);
       const svTd = document.createElement('td');
       svTd.appendChild(badgeEl(r.severity, r.severity));
@@ -441,13 +442,13 @@
     document.getElementById('sarifCatalogBody').replaceChildren(catFrag);
     document.getElementById('actionSnippetPre').textContent = act.snippet;
 
-    // 5. Tab 4: Preserved V2.6..V4.1 Stack & Live Pure-JS RFC-6962
+    // 5. Tab 4: Preserved V2.6..V5.0 Stack & Live Pure-JS RFC-6962
     const pGridFrag = document.createDocumentFragment();
     const l6 = stress.measured_latency_scaling.depths.L6.measured_speedup_x;
     const l24 = stress.measured_latency_scaling.depths.L24.measured_speedup_x;
     [
-      ['V4.1 MecWeights/Drand (LIVE)', formatTao2FromRao(v41sum.total_unguarded_rao).replace(' TAO', '') + ' -> 0 TAO', '320/320 blocked | 77R/365F | Core 50472d7a', 'text-ok'],
-      ['V4.0 burn_alpha/SafeMode (LIVE)', formatTao2FromRao(v40sum.total_unguarded_rao).replace(' TAO', '') + ' -> 0 TAO', '320/320 blocked | 72R/333F | Pages 83b64fdb', 'text-cyan'],
+      ['V5.0 Century Milestone (LIVE)', formatTao2FromRao(v50sum.total_unguarded_rao).replace(' TAO', '') + ' -> 0 TAO', '1,472/1,472 blocked | 100R/500F | Pages 42f255bd', 'text-ok'],
+      ['V4.1 MecWeights/Drand (LIVE)', formatTao2FromRao(v41sum.total_unguarded_rao).replace(' TAO', '') + ' -> 0 TAO', '320/320 blocked | 77R/365F | 0 FP', 'text-cyan'],
       ['V2.7 CRv3 Collusion', crv3.detection_metrics.true_positives + '/' + crv3.detection_metrics.ground_truth_adversarial_validators + ' (0 FP)', 'Drain cut ' + crv3.emission_defense.unprotected_attacker_validator_dividends_tao + ' -> ' + crv3.emission_defense.protected_attacker_validator_dividends_tao + ' TAO', 'text-ok'],
       ['V2.6 O(1) PoI Scaling', l6.toFixed(2) + 'x -> ' + l24.toFixed(2) + 'x', 'Flat ' + stress.poi_scaling_deterministic.depths.L24.verifier_integer_macs.toLocaleString('en-US') + ' MACs (L=6..24)', 'text-cyan']
     ].forEach(function (it) {
@@ -585,13 +586,13 @@
     });
     document.getElementById('kappaBoundaryTableBody').replaceChildren(kbf);
 
-    // 7. Tab 6: Honest Scope Disclosure & Pinned Ledger (45 rows)
+    // 7. Tab 6: Honest Scope Disclosure & Pinned Ledger (48 rows)
     document.getElementById('honestDisclosureBox').textContent =
       disc.statement +
       ' [benchmark_classification=' + disc.benchmark_classification +
       ', live_main_head=' + proj.live_main_head_commit.slice(0, 8) +
       ', live_core=' + proj.live_core_commit.slice(0, 8) +
-      ', live_v41_core=' + proj.live_v41_core_commit.slice(0, 8) +
+      ', live_v50_core=' + proj.live_v50_core_commit.slice(0, 8) +
       ', live_pages_baseline=' + proj.live_pages_baseline_commit.slice(0, 8) +
       ', live_video_60s=' + proj.live_video_60s_commit.slice(0, 8) +
       ', live_mainnet_tao_claimed=' + String(disc.live_mainnet_tao_claimed) +
@@ -617,24 +618,24 @@
 
     // 8. Status Bar & Footer Cryptographic Pins
     document.getElementById('portalStatusText').textContent =
-      'Verified V5.0.0 (100-Rule Century Milestone | Core LIVE ' + proj.live_core_commit.slice(0, 8) + ' | V5.0 Pages Staged) | Finney #' + snap.block_number + ' | ' +
-      'V5.0 Core (' + pins.v50_100rule_century_core_sha256.slice(0, 12) + '...) | ' +
+      'Verified V6.0.0 (125R Interproc Economic-Attack Graph & 160-Ckpt Replay | Core LIVE ' + proj.live_core_commit.slice(0, 8) + ') | Finney #' + snap.t0_block_number + '->#' + snap.block_number + ' | ' +
+      'V6.0 Core (' + pins.v60_125rule_interproc_core_sha256.slice(0, 12) + '...) | ' +
       sarif.rule_catalog_count + ' Rules / ' + sarif.total_findings + ' SARIF | 0-Drift | ' + disc.benchmark_classification;
     const badge = document.getElementById('portalCryptoBadge');
-    badge.textContent = 'V5.0.0 PINNED & VERIFIED';
+    badge.textContent = 'V6.0.0 PINNED & VERIFIED';
     badge.className = 'badge ok';
 
     document.getElementById('footerHashes').textContent =
-      'V5.0 Core: ' + pins.v50_100rule_century_core_sha256.slice(0, 12) + '... | ' +
-      'SARIF 100R: ' + pins.v50_finney_100rule_sarif_sha256.slice(0, 12) + '... | ' +
-      'Patch 23F: ' + pins.v50_subnet_autofix_patch_sha256.slice(0, 12) + '... | ' +
-      'action.yml: ' + pins.v50_action_yml_sha256.slice(0, 12) + '...';
+      'V6.0 Core: ' + pins.v60_125rule_interproc_core_sha256.slice(0, 12) + '... | ' +
+      'SARIF 125R: ' + pins.v60_finney_125rule_sarif_sha256.slice(0, 12) + '... | ' +
+      'Patch 25H: ' + pins.v60_subnet_autofix_patch_sha256.slice(0, 12) + '... | ' +
+      'action.yml: ' + pins.v60_action_yml_sha256.slice(0, 12) + '...';
 
     document.body.dataset.portalReady = 'true';
   }
 
   function boot() {
-    fetch('./data/v50_portal_data.json', { cache: 'no-store' })
+    fetch('./data/v60_portal_data.json', { cache: 'no-store' })
       .then(function (resp) {
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
         return resp.json();
