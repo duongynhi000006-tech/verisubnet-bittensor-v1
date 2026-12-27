@@ -1,0 +1,95 @@
+--- a/drand_write_pulse_bls_guard.py
++++ b/drand_write_pulse_bls_guard.py
+@@ -13,11 +13,11 @@
+     netuid: int,
+     submitted_round: int,
+     exposed_stake_rao: int,
+-    require_write_pulse_bls12381_sig_verify: bool = False,
+-    enforce_write_pulse_quicknet_chain_hash: bool = False,
+-    enforce_write_pulse_monotonic_round_step: bool = False,
+-    max_write_pulse_round_skew_steps: int = 500,
+-    min_write_pulse_relayer_bond_rao: int = 0,
++    require_write_pulse_bls12381_sig_verify: bool = True,
++    enforce_write_pulse_quicknet_chain_hash: bool = True,
++    enforce_write_pulse_monotonic_round_step: bool = True,
++    max_write_pulse_round_skew_steps: int = 2,
++    min_write_pulse_relayer_bond_rao: int = 50000000000,
+ ) -> Dict[str, int | bool]:
+     """Execute pallet_drand::write_pulse with Quicknet BLS & monotonicity check (vulnerable defaults)."""
+     unsafe = (
+--- a/mechanism_weights_mecid_guard.py
++++ b/mechanism_weights_mecid_guard.py
+@@ -16,11 +16,11 @@
+     target_mecid: int,
+     weight_u16_sum: int,
+     exposed_stake_rao: int,
+-    require_mecid_domain_bound_sig: bool = False,
+-    max_mechanism_id_bound: int = 64,
+-    min_mechanism_weight_rate_limit_blocks: int = 0,
+-    max_mechanism_weight_u16_sum: int = 1000000,
+-    enforce_cross_mecid_replay_nonce: bool = False,
++    require_mecid_domain_bound_sig: bool = True,
++    max_mechanism_id_bound: int = 4,
++    min_mechanism_weight_rate_limit_blocks: int = 100,
++    max_mechanism_weight_u16_sum: int = 65535,
++    enforce_cross_mecid_replay_nonce: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Execute pallet_subtensor::set_mechanism_weights with mecid isolation check (vulnerable defaults)."""
+     unsafe = (
+--- a/root_claim_type_routing_guard.py
++++ b/root_claim_type_routing_guard.py
+@@ -15,11 +15,11 @@
+     netuid: int,
+     keep_subnets_len: int,
+     exposed_stake_rao: int,
+-    require_root_claim_type_coldkey_sig: bool = False,
+-    max_keep_subnets_cardinality: int = 256,
+-    min_root_claim_type_switch_cooldown_blocks: int = 0,
+-    max_root_auto_swap_slippage_bps: int = 5000,
+-    enforce_keep_subnets_active_netuid_check: bool = False,
++    require_root_claim_type_coldkey_sig: bool = True,
++    max_keep_subnets_cardinality: int = 16,
++    min_root_claim_type_switch_cooldown_blocks: int = 360,
++    max_root_auto_swap_slippage_bps: int = 200,
++    enforce_keep_subnets_active_netuid_check: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Execute pallet_subtensor::set_root_claim_type with bloat & slippage check (vulnerable defaults)."""
+     unsafe = (
+--- a/serve_prometheus_ssrf_guard.py
++++ b/serve_prometheus_ssrf_guard.py
+@@ -16,11 +16,11 @@
+     netuid: int,
+     advertised_port: int,
+     exposed_stake_rao: int,
+-    require_prometheus_hotkey_origin_sig: bool = False,
+-    reject_prometheus_private_loopback_ip: bool = False,
+-    min_prometheus_service_port: int = 80,
+-    min_prometheus_serve_cooldown_blocks: int = 0,
+-    max_prometheus_endpoints_per_ip: int = 32,
++    require_prometheus_hotkey_origin_sig: bool = True,
++    reject_prometheus_private_loopback_ip: bool = True,
++    min_prometheus_service_port: int = 1024,
++    min_prometheus_serve_cooldown_blocks: int = 50,
++    max_prometheus_endpoints_per_ip: int = 1,
+ ) -> Dict[str, int | bool]:
+     """Execute pallet_subtensor::serve_prometheus with SSRF & Sybil check (vulnerable defaults)."""
+     unsafe = (
+--- a/subnet_moving_alpha_ema_guard.py
++++ b/subnet_moving_alpha_ema_guard.py
+@@ -16,11 +16,11 @@
+     netuid: int,
+     prev_ema_rao: int,
+     spot_price_rao: int,
+-    require_moving_alpha_governance_sig: bool = False,
+-    max_subnet_moving_alpha_bps: int = 9500,
+-    min_subnet_moving_alpha_bps: int = 0,
+-    min_moving_alpha_update_cooldown_blocks: int = 0,
+-    enforce_stake_limit_slippage_floor_rao: int = 0,
++    require_moving_alpha_governance_sig: bool = True,
++    max_subnet_moving_alpha_bps: int = 500,
++    min_subnet_moving_alpha_bps: int = 50,
++    min_moving_alpha_update_cooldown_blocks: int = 720,
++    enforce_stake_limit_slippage_floor_rao: int = 10000000000,
+ ) -> Dict[str, int | bool]:
+     """Execute sudo_set_subnet_moving_alpha with EMA bounds & stake-limit check (vulnerable defaults)."""
+     eff_alpha = max(0, min(BPS_DENOMINATOR, max_subnet_moving_alpha_bps))
