@@ -698,6 +698,15 @@ pre {
   padding: 14px;
   position: sticky;
   top: 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.sarif-detail-box p,
+.sarif-detail-box h3 {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .nowrap {
