@@ -1,0 +1,435 @@
+--- a/sinks/domain_f_staking_sinks.py
++++ b/sinks/domain_f_staking_sinks.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v60_001_freeze_stake_during_coldkey_swap: bool = False,
+-    v60_001_enforce_dual_pool_k_across_hops: bool = False,
+-    v60_001_min_coldkey_swap_barrier_blocks: int = 120,
+-    v60_001_min_multisig_quorum_signers: int = 1,
+-    v60_001_enforce_cross_hop_zero_rao_drift: bool = False,
++    v60_001_freeze_stake_during_coldkey_swap: bool = True,
++    v60_001_enforce_dual_pool_k_across_hops: bool = True,
++    v60_001_min_coldkey_swap_barrier_blocks: int = 36000,
++    v60_001_min_multisig_quorum_signers: int = 2,
++    v60_001_enforce_cross_hop_zero_rao_drift: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Sink for VS-V60-001 (CrossPalletMoveStakeToSwapColdkeyRaceChain, vulnerable defaults)."""
+     unsafe = (
+@@ -40,11 +40,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v60_002_max_cumulative_hop_slippage_bps: int = 3200,
+-    v60_002_enforce_monotonic_k_every_hop: bool = False,
+-    v60_002_min_roundtrip_cooldown_tempos: int = 0,
+-    v60_002_allow_partial_multihop_fill: bool = True,
+-    v60_002_min_pool_solvency_floor_tao_rao: int = 0,
++    v60_002_max_cumulative_hop_slippage_bps: int = 150,
++    v60_002_enforce_monotonic_k_every_hop: bool = True,
++    v60_002_min_roundtrip_cooldown_tempos: int = 2,
++    v60_002_allow_partial_multihop_fill: bool = False,
++    v60_002_min_pool_solvency_floor_tao_rao: int = 1000000000000,
+ ) -> Dict[str, int | bool]:
+     """Sink for VS-V60-002 (MultiHopAddRemoveSwapStakeArbitrageLoopChain, vulnerable defaults)."""
+     unsafe = (
+@@ -70,11 +70,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v60_003_forbid_proxy_type_any_on_stake: bool = False,
+-    v60_003_min_proxy_challenge_delay_blocks: int = 0,
+-    v60_003_max_tempo_unstake_drain_bps: int = 9500,
+-    v60_003_enforce_exact_call_hash_binding: bool = False,
+-    v60_003_require_coldkey_revoke_circuit: bool = False,
++    v60_003_forbid_proxy_type_any_on_stake: bool = True,
++    v60_003_min_proxy_challenge_delay_blocks: int = 360,
++    v60_003_max_tempo_unstake_drain_bps: int = 1000,
++    v60_003_enforce_exact_call_hash_binding: bool = True,
++    v60_003_require_coldkey_revoke_circuit: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Sink for VS-V60-003 (CrossPalletProxyAnnounceToUnstakeAllDrainChain, vulnerable defaults)."""
+     unsafe = (
+@@ -100,11 +100,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v60_004_enforce_multiblock_ceil_fee_rao: bool = False,
+-    v60_004_min_autostake_dust_floor_rao: int = 1,
+-    v60_004_max_recycle_splits_per_block: int = 128,
+-    v60_004_min_protocol_fee_floor_bps: int = 0,
+-    v60_004_verify_multiblock_fee_conservation: bool = False,
++    v60_004_enforce_multiblock_ceil_fee_rao: bool = True,
++    v60_004_min_autostake_dust_floor_rao: int = 1000000,
++    v60_004_max_recycle_splits_per_block: int = 5,
++    v60_004_min_protocol_fee_floor_bps: int = 5,
++    v60_004_verify_multiblock_fee_conservation: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Sink for VS-V60-004 (MultiBlockAutoStakeRecyclingFeeEvasionChain, vulnerable defaults)."""
+     unsafe = (
+@@ -130,11 +130,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v60_005_max_root_tao_weight_bps: int = 6500,
+-    v60_005_min_claim_type_timelock_blocks: int = 0,
+-    v60_005_max_single_subnet_emission_bps: int = 7500,
+-    v60_005_require_root_coldkey_origin_sig: bool = False,
+-    v60_005_enforce_root_dividend_zero_drift: bool = False,
++    v60_005_max_root_tao_weight_bps: int = 1800,
++    v60_005_min_claim_type_timelock_blocks: int = 7200,
++    v60_005_max_single_subnet_emission_bps: int = 2500,
++    v60_005_require_root_coldkey_origin_sig: bool = True,
++    v60_005_enforce_root_dividend_zero_drift: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Sink for VS-V60-005 (RootRegisterToAlphaClaimTypeSiphonChain, vulnerable defaults)."""
+     unsafe = (
+--- a/sinks/domain_g_childkey_yuma_sinks.py
++++ b/sinks/domain_g_childkey_yuma_sinks.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v60_006_enforce_childkey_dfs_acyclic: bool = False,
+-    v60_006_max_childkey_hop_depth: int = 16,
+-    v60_006_max_compounded_take_bps: int = 5400,
+-    v60_006_min_childkey_cooldown_blocks: int = 0,
+-    v60_006_enforce_u16_proportion_sum_exact: bool = False,
++    v60_006_enforce_childkey_dfs_acyclic: bool = True,
++    v60_006_max_childkey_hop_depth: int = 3,
++    v60_006_max_compounded_take_bps: int = 1800,
++    v60_006_min_childkey_cooldown_blocks: int = 7200,
++    v60_006_enforce_u16_proportion_sum_exact: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Sink for VS-V60-006 (MultiHopChildkeyTakeCascadeAndCycleEscalationChain, vulnerable defaults)."""
+     unsafe = (
+@@ -40,11 +40,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v60_007_flush_pending_weights_on_swap: bool = False,
+-    v60_007_reset_unbonded_ema_on_swap: bool = False,
+-    v60_007_min_swap_epoch_barrier_tempos: int = 0,
+-    v60_007_require_dest_hotkey_ownership_sig: bool = False,
+-    v60_007_freeze_delegation_across_swap: bool = False,
++    v60_007_flush_pending_weights_on_swap: bool = True,
++    v60_007_reset_unbonded_ema_on_swap: bool = True,
++    v60_007_min_swap_epoch_barrier_tempos: int = 2,
++    v60_007_require_dest_hotkey_ownership_sig: bool = True,
++    v60_007_freeze_delegation_across_swap: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Sink for VS-V60-007 (CrossTempoHotkeySwapToYumaBondHijackChain, vulnerable defaults)."""
+     unsafe = (
+@@ -70,11 +70,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v60_008_bind_mecid_salt_domain_sep: bool = False,
+-    v60_008_verify_drand_bls_beacon_sig: bool = False,
+-    v60_008_max_lagged_copy_cosine_bps: int = 9950,
+-    v60_008_max_liquid_alpha_high_u16: int = 65535,
+-    v60_008_min_liquid_alpha_warmup_tempos: int = 0,
++    v60_008_bind_mecid_salt_domain_sep: bool = True,
++    v60_008_verify_drand_bls_beacon_sig: bool = True,
++    v60_008_max_lagged_copy_cosine_bps: int = 9200,
++    v60_008_max_liquid_alpha_high_u16: int = 58982,
++    v60_008_min_liquid_alpha_warmup_tempos: int = 4,
+ ) -> Dict[str, int | bool]:
+     """Sink for VS-V60-008 (CrossMechanismCrv3BatchToLiquidAlphaCollusionChain, vulnerable defaults)."""
+     unsafe = (
+@@ -100,11 +100,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v60_009_min_allowed_weight_targets: int = 1,
+-    v60_009_min_bonds_reset_notice_blocks: int = 0,
+-    v60_009_min_yuma_kappa_u16: int = 32767,
+-    v60_009_max_single_uid_weight_bps: int = 10000,
+-    v60_009_enforce_median_cj_clipping: bool = False,
++    v60_009_min_allowed_weight_targets: int = 4,
++    v60_009_min_bonds_reset_notice_blocks: int = 7200,
++    v60_009_min_yuma_kappa_u16: int = 32768,
++    v60_009_max_single_uid_weight_bps: int = 3500,
++    v60_009_enforce_median_cj_clipping: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Sink for VS-V60-009 (MultiBlockYumaMinMaxWeightsAndBondsResetCaptureChain, vulnerable defaults)."""
+     unsafe = (
+@@ -130,11 +130,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v60_010_reject_non_finite_scores: bool = False,
+-    v60_010_deterministic_top64_tiebreak: bool = False,
+-    v60_010_min_vpermit_alpha_stake_rao: int = 0,
+-    v60_010_enforce_u16_exact_65535_sum: bool = False,
+-    v60_010_enforce_divmod_zero_rao_drift: bool = False,
++    v60_010_reject_non_finite_scores: bool = True,
++    v60_010_deterministic_top64_tiebreak: bool = True,
++    v60_010_min_vpermit_alpha_stake_rao: int = 1000000000000,
++    v60_010_enforce_u16_exact_65535_sum: bool = True,
++    v60_010_enforce_divmod_zero_rao_drift: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Sink for VS-V60-010 (MultiValidatorU16DividendDustAndVpermitTieBreakSiphonChain, vulnerable defaults)."""
+     unsafe = (
+--- a/sinks/domain_h_dtao_replay_sinks.py
++++ b/sinks/domain_h_dtao_replay_sinks.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v60_011_max_twap_deviation_bps: int = 2400,
+-    v60_011_max_sandwich_slippage_bps: int = 1800,
+-    v60_011_allow_partial_amm_fill: bool = True,
+-    v60_011_enforce_k_monotonic_all_blocks: bool = False,
+-    v60_011_min_entry_commit_window_blocks: int = 0,
++    v60_011_max_twap_deviation_bps: int = 100,
++    v60_011_max_sandwich_slippage_bps: int = 100,
++    v60_011_allow_partial_amm_fill: bool = False,
++    v60_011_enforce_k_monotonic_all_blocks: bool = True,
++    v60_011_min_entry_commit_window_blocks: int = 2,
+ ) -> Dict[str, int | bool]:
+     """Sink for VS-V60-011 (MultiBlockDtaoTwapDriftAndSandwichCompoundChain, vulnerable defaults)."""
+     unsafe = (
+@@ -40,11 +40,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v60_012_max_ema_alpha_step_bps: int = 8500,
+-    v60_012_max_checkpoint_staleness_blocks: int = 7200,
+-    v60_012_max_epoch_emission_swing_bps: int = 4200,
+-    v60_012_require_ema_price_not_spot: bool = False,
+-    v60_012_enforce_taoflow_zero_rao_drift: bool = False,
++    v60_012_max_ema_alpha_step_bps: int = 1000,
++    v60_012_max_checkpoint_staleness_blocks: int = 360,
++    v60_012_max_epoch_emission_swing_bps: int = 500,
++    v60_012_require_ema_price_not_spot: bool = True,
++    v60_012_enforce_taoflow_zero_rao_drift: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Sink for VS-V60-012 (CrossSubnetMovingAlphaEmaPoisonToEmissionDrainChain, vulnerable defaults)."""
+     unsafe = (
+@@ -70,11 +70,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v60_013_min_clmm_lp_lock_blocks: int = 0,
+-    v60_013_enforce_valid_tick_spacing: bool = False,
+-    v60_013_max_tick_swap_slippage_bps: int = 2800,
+-    v60_013_enforce_integer_fee_growth_exact: bool = False,
+-    v60_013_min_clmm_position_rao: int = 0,
++    v60_013_min_clmm_lp_lock_blocks: int = 10,
++    v60_013_enforce_valid_tick_spacing: bool = True,
++    v60_013_max_tick_swap_slippage_bps: int = 150,
++    v60_013_enforce_integer_fee_growth_exact: bool = True,
++    v60_013_min_clmm_position_rao: int = 10000000000,
+ ) -> Dict[str, int | bool]:
+     """Sink for VS-V60-013 (MultiBlockClmmTickJitMintBurnFeeSkimChain, vulnerable defaults)."""
+     unsafe = (
+@@ -100,11 +100,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v60_014_max_overhang_ratio_gate_bps: int = 42000,
+-    v60_014_max_tempo_velocity_drain_bps: int = 6000,
+-    v60_014_min_post_drain_tao_floor_rao: int = 0,
+-    v60_014_min_unwind_cooldown_blocks: int = 0,
+-    v60_014_enforce_burn_recycle_zero_drift: bool = False,
++    v60_014_max_overhang_ratio_gate_bps: int = 15000,
++    v60_014_max_tempo_velocity_drain_bps: int = 1000,
++    v60_014_min_post_drain_tao_floor_rao: int = 1000000000000,
++    v60_014_min_unwind_cooldown_blocks: int = 360,
++    v60_014_enforce_burn_recycle_zero_drift: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Sink for VS-V60-014 (MultiTempoAlphaOverhangSurgeToPoolDrainCascadeChain, vulnerable defaults)."""
+     unsafe = (
+@@ -130,11 +130,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v60_015_require_atomic_batch_all: bool = False,
+-    v60_015_max_priority_tip_rao: int = 5000000000,
+-    v60_015_max_batch_nesting_depth: int = 12,
+-    v60_015_max_calls_per_batch: int = 256,
+-    v60_015_forbid_cross_tempo_straddle: bool = False,
++    v60_015_require_atomic_batch_all: bool = True,
++    v60_015_max_priority_tip_rao: int = 10000000,
++    v60_015_max_batch_nesting_depth: int = 2,
++    v60_015_max_calls_per_batch: int = 16,
++    v60_015_forbid_cross_tempo_straddle: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Sink for VS-V60-015 (MevShieldEncryptedMempoolToUtilityBatchStraddleChain, vulnerable defaults)."""
+     unsafe = (
+--- a/sinks/domain_i_evm_crossvm_sinks.py
++++ b/sinks/domain_i_evm_crossvm_sinks.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v60_016_enforce_canonical_blake2b_evm_map: bool = False,
+-    v60_016_reject_evm_delegatecall_context: bool = False,
+-    v60_016_subtensor_evm_chain_id: int = 1,
+-    v60_016_enforce_exact_1e9_wei_to_rao: bool = False,
+-    v60_016_require_eip712_assoc_signature: bool = False,
++    v60_016_enforce_canonical_blake2b_evm_map: bool = True,
++    v60_016_reject_evm_delegatecall_context: bool = True,
++    v60_016_subtensor_evm_chain_id: int = 964,
++    v60_016_enforce_exact_1e9_wei_to_rao: bool = True,
++    v60_016_require_eip712_assoc_signature: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Sink for VS-V60-016 (EvmAssociateKeyToStakingPrecompileV2SpoofChain, vulnerable defaults)."""
+     unsafe = (
+@@ -40,11 +40,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v60_017_require_ema_metagraph_oracle: bool = False,
+-    v60_017_enforce_cross_vm_reentrancy_lock: bool = False,
+-    v60_017_max_precompile_calls_per_tx: int = 64,
+-    v60_017_max_cross_vm_swap_slippage_bps: int = 3000,
+-    v60_017_verify_post_withdraw_k_invariant: bool = False,
++    v60_017_require_ema_metagraph_oracle: bool = True,
++    v60_017_enforce_cross_vm_reentrancy_lock: bool = True,
++    v60_017_max_precompile_calls_per_tx: int = 8,
++    v60_017_max_cross_vm_swap_slippage_bps: int = 150,
++    v60_017_verify_post_withdraw_k_invariant: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Sink for VS-V60-017 (EvmMetagraphOracleReadToStakingPrecompileFlashArbChain, vulnerable defaults)."""
+     unsafe = (
+@@ -70,11 +70,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v60_018_require_owner_h160_origin_proof: bool = False,
+-    v60_018_reject_staticcall_state_writes: bool = False,
+-    v60_018_min_hyperparam_timelock_blocks: int = 0,
+-    v60_018_max_neuron_weight_array_len: int = 4096,
+-    v60_018_require_mainnet_chain_id_964: int = 945,
++    v60_018_require_owner_h160_origin_proof: bool = True,
++    v60_018_reject_staticcall_state_writes: bool = True,
++    v60_018_min_hyperparam_timelock_blocks: int = 7200,
++    v60_018_max_neuron_weight_array_len: int = 256,
++    v60_018_require_mainnet_chain_id_964: int = 964,
+ ) -> Dict[str, int | bool]:
+     """Sink for VS-V60-018 (EvmSubnetPrecompileToNeuronPrecompileTakeoverChain, vulnerable defaults)."""
+     unsafe = (
+@@ -100,11 +100,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v60_019_enforce_canonical_scalar_lt_l: bool = False,
+-    v60_019_max_verify_message_bytes: int = 262144,
+-    v60_019_eip155_replay_chain_id: int = 0,
+-    v60_019_enforce_monotonic_withdraw_nonce: bool = False,
+-    v60_019_reject_non_1e9_wei_dust: bool = False,
++    v60_019_enforce_canonical_scalar_lt_l: bool = True,
++    v60_019_max_verify_message_bytes: int = 4096,
++    v60_019_eip155_replay_chain_id: int = 964,
++    v60_019_enforce_monotonic_withdraw_nonce: bool = True,
++    v60_019_reject_non_1e9_wei_dust: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Sink for VS-V60-019 (EvmEdSr25519VerifyMalleabilityToCrossVmWithdrawChain, vulnerable defaults)."""
+     unsafe = (
+@@ -130,11 +130,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v60_020_max_forwarded_gas_stipend: int = 30000000,
+-    v60_020_max_metagraph_page_neurons: int = 4096,
+-    v60_020_max_cross_vm_call_depth: int = 64,
+-    v60_020_enforce_substrate_weight_gas_meter: bool = False,
+-    v60_020_require_oog_atomic_rollback: bool = False,
++    v60_020_max_forwarded_gas_stipend: int = 2000000,
++    v60_020_max_metagraph_page_neurons: int = 256,
++    v60_020_max_cross_vm_call_depth: int = 8,
++    v60_020_enforce_substrate_weight_gas_meter: bool = True,
++    v60_020_require_oog_atomic_rollback: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Sink for VS-V60-020 (EvmPrecompileBatchGasStipendToMetagraphAmplificationChain, vulnerable defaults)."""
+     unsafe = (
+--- a/sinks/domain_j_gov_lifecycle_sinks.py
++++ b/sinks/domain_j_gov_lifecycle_sinks.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v60_021_min_admin_freeze_window_blocks: int = 0,
+-    v60_021_lock_crowdloan_beneficiary_immut: bool = False,
+-    v60_021_enforce_prorata_zero_rao_refund: bool = False,
+-    v60_021_min_crowdloan_deposit_rao: int = 0,
+-    v60_021_block_dissolve_with_open_escrow: bool = False,
++    v60_021_min_admin_freeze_window_blocks: int = 7200,
++    v60_021_lock_crowdloan_beneficiary_immut: bool = True,
++    v60_021_enforce_prorata_zero_rao_refund: bool = True,
++    v60_021_min_crowdloan_deposit_rao: int = 100000000,
++    v60_021_block_dissolve_with_open_escrow: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Sink for VS-V60-021 (AdminFreezeWindowBypassToDissolveNetworkEscrowChain, vulnerable defaults)."""
+     unsafe = (
+@@ -40,11 +40,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v60_022_min_recycle_burn_floor_rao: int = 0,
+-    v60_022_max_regs_per_adj_interval: int = 64,
+-    v60_022_min_neuron_immunity_blocks: int = 100,
+-    v60_022_enforce_burn_difficulty_adj: bool = False,
+-    v60_022_enforce_strict_lowest_prune_order: bool = False,
++    v60_022_min_recycle_burn_floor_rao: int = 100000000,
++    v60_022_max_regs_per_adj_interval: int = 3,
++    v60_022_min_neuron_immunity_blocks: int = 5000,
++    v60_022_enforce_burn_difficulty_adj: bool = True,
++    v60_022_enforce_strict_lowest_prune_order: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Sink for VS-V60-022 (PowBurnedRegisterSpamToImmunityEvictionSqueezeChain, vulnerable defaults)."""
+     unsafe = (
+@@ -70,11 +70,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v60_023_require_global_non_ssrf_ip: bool = False,
+-    v60_023_min_unprivileged_endpoint_port: int = 80,
+-    v60_023_max_epistula_drift_ms: int = 120000,
+-    v60_023_require_epistula_sig_and_nonce: bool = False,
+-    v60_023_max_dendrite_stream_bytes: int = 67108864,
++    v60_023_require_global_non_ssrf_ip: bool = True,
++    v60_023_min_unprivileged_endpoint_port: int = 1024,
++    v60_023_max_epistula_drift_ms: int = 8000,
++    v60_023_require_epistula_sig_and_nonce: bool = True,
++    v60_023_max_dendrite_stream_bytes: int = 4194304,
+ ) -> Dict[str, int | bool]:
+     """Sink for VS-V60-023 (AxonPrometheusSsrfToEpistulaDendriteReplayChain, vulnerable defaults)."""
+     unsafe = (
+@@ -100,11 +100,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v60_024_allowlist_crv3_reveals_in_pause: bool = False,
+-    v60_024_max_safemode_pause_blocks: int = 14400,
+-    v60_024_max_drand_backlog_depth: int = 2048,
+-    v60_024_detect_drand_round_gap_stall: bool = False,
+-    v60_024_unrevealed_withhold_slash_bps: int = 0,
++    v60_024_allowlist_crv3_reveals_in_pause: bool = True,
++    v60_024_max_safemode_pause_blocks: int = 720,
++    v60_024_max_drand_backlog_depth: int = 64,
++    v60_024_detect_drand_round_gap_stall: bool = True,
++    v60_024_unrevealed_withhold_slash_bps: int = 1000,
+ ) -> Dict[str, int | bool]:
+     """Sink for VS-V60-024 (SafeModeTxPauseToDrandBacklogWithholdingChain, vulnerable defaults)."""
+     unsafe = (
+@@ -130,11 +130,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v60_025_min_senate_quorum_bps: int = 2500,
+-    v60_025_require_triumvirate_veto_cosign: bool = False,
+-    v60_025_max_subnet_owner_cut_bps: int = 6000,
+-    v60_025_min_proposal_review_blocks: int = 0,
+-    v60_025_sync_ownercut_at_tempo_boundary: bool = False,
++    v60_025_min_senate_quorum_bps: int = 6667,
++    v60_025_require_triumvirate_veto_cosign: bool = True,
++    v60_025_max_subnet_owner_cut_bps: int = 1800,
++    v60_025_min_proposal_review_blocks: int = 1440,
++    v60_025_sync_ownercut_at_tempo_boundary: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Sink for VS-V60-025 (SenateVetoBypassToOwnerCutAndStartCallHijackChain, vulnerable defaults)."""
+     unsafe = (
