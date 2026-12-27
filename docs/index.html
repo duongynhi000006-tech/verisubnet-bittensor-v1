@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <title>VeriSubnet V3.8.0 (60+ Rules Milestone) -- Bittensor xStake, PoW-Register, Dissolve, Hyperparams, EVM Withdraw &amp; 62-Rule SARIF Workbench</title>
+  <title>VeriSubnet V3.9.0 (300+ Finney Findings Milestone) -- Bittensor MevShield, dTAO CLMM, associate_evm_key, Auto-Stake/Unstake-All, start_call/Rate-Limits &amp; 67-Rule SARIF Workbench</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./styles.css">
   <script src="./lib/verisubnet-crypto.js" defer></script>
@@ -16,12 +16,12 @@
       <div class="brand-group">
         <img class="brand-logo" src="./favicon.svg" alt="VeriSubnet Logo" width="28" height="28">
         <span class="brand-name">VeriSubnet</span>
-        <span class="brand-ver">V3.8.0 STAGED (60+ RULES)</span>
+        <span class="brand-ver">V3.9.0 (300+ FINDINGS)</span>
       </div>
       <div class="nav-links">
-        <a class="nav-link active" href="./index.html">V3.8 Workbench</a>
+        <a class="nav-link active" href="./index.html">V3.9 Workbench</a>
         <a class="nav-link external" href="https://duongynhi000006-tech.github.io/verisubnet-bittensor-v1/yuma-scanner.html#sarif" target="_blank" rel="noopener noreferrer">Yuma Scanner</a>
-        <a class="nav-link external" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v38_bittensor_hackathon_deck.pdf" target="_blank" rel="noopener noreferrer">10-Slide Deck PDF</a>
+        <a class="nav-link external" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v39_bittensor_hackathon_deck.pdf" target="_blank" rel="noopener noreferrer">10-Slide Deck PDF</a>
         <a class="nav-link external" href="https://assets.hackquest.io/hackathons/projects/demoVideo/Wh1B-mWiafAT5YOqhHA4u.mp4" target="_blank" rel="noopener noreferrer">150s Demo Video</a>
         <a class="nav-link external" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
       </div>
@@ -29,19 +29,19 @@
 
     <header class="site-header">
       <div class="title-block">
-        <h1>VeriSubnet V3.8.0 (60+ Rules Milestone) -- Bittensor xStake, PoW-Register, Dissolve, Hyperparams, EVM Withdraw &amp; 62-Rule SARIF Workbench</h1>
-        <p class="sub">HackQuest 2026 Bittensor Global Hackathon ($17,000 USDC, Track 1 $11,000 USDC) -- Release State: GitHub main HEAD is LIVE at f1b34e70 (V3.7.0 Core f64fac62 + Pages f1b34e70); V3.8.0 (60+ Rules Milestone) is staged offline pending dual-gate promotion. Finney Block #9,803,883 112.8k TAO protected milestone: Cross-Coldkey transfer_stake/swap_stake (24,025.52 -&gt; 0 rao), pow_register 256-Bit Work &amp; Replay (19,649.79 -&gt; 0 rao), dissolve_network/set_subnet_locked Timelock &amp; Refund (26,160.97 -&gt; 0 rao), Subnet Hyperparameter Poisoning (17,927.98 -&gt; 0 rao), Subtensor EVM evm_withdraw/eth_chain_id EIP-155 + Low-S + Exact wei-&gt;rao (25,076.14 -&gt; 0 rao, 0 DNS), 62-Rule / 277-Finding SARIF 2.1.0 &amp; 5 -&gt; 0 GNU Patch Autofix.</p>
+        <h1>VeriSubnet V3.9.0 (300+ Finney Findings Milestone) -- Bittensor MevShield, dTAO CLMM, associate_evm_key, Auto-Stake/Unstake-All, start_call/Rate-Limits &amp; 67-Rule SARIF Workbench</h1>
+        <p class="sub">HackQuest 2026 Bittensor Global Hackathon ($17,000 USDC, Track 1 $11,000 USDC) -- Release State: GitHub main HEAD is LIVE at 4251f742 (V3.9.0 Core 4251f742 LIVE atop V3.8.0 Pages 89de6095); this V3.9.0 Pages/Deck overlay (300+ Finney Findings Milestone) is staged offline pending dual-gate promotion. Finney Block #9,803,883 125.2k TAO protected milestone: MevShield submit_encrypted NextKey/AEAD (23,385.52 -&gt; 0 rao), dTAO CLMM Concentrated Liquidity (27,763.58 -&gt; 0 rao), associate_evm_key EIP-712 chain_id=964 + Low-S (27,796.04 -&gt; 0 rao, 0 DNS), set_coldkey_auto_stake_hotkey/unstake_all_alpha (24,886.52 -&gt; 0 rao), start_call/serving &amp; weights Rate-Limits (21,364.05 -&gt; 0 rao), 67-Rule / 305-Finding SARIF 2.1.0 &amp; 5 -&gt; 0 GNU Patch Autofix.</p>
       </div>
       <div class="pill-row">
-        <span class="pill green">60+ Rules: 62R / 277F SARIF</span>
-        <span class="pill">320/320 Blocked (112.8k -&gt; 0)</span>
-        <span class="pill violet">EVM EIP-155 + Low-S 0-DNS</span>
-        <span class="pill amber">LIVE main f1b34e70 | V3.8 Staged</span>
+        <span class="pill green">300+ Findings: 67R / 305F SARIF</span>
+        <span class="pill">320/320 Blocked (125.2k -&gt; 0)</span>
+        <span class="pill violet">EIP-712 964 + Low-S 0-DNS</span>
+        <span class="pill amber">Core LIVE 4251f742 | Pages Staged</span>
       </div>
     </header>
 
     <div class="status-bar" role="status">
-      <span id="portalStatusText">Loading VeriSubnet V3.8.0 verified telemetry bundle...</span>
+      <span id="portalStatusText">Loading VeriSubnet V3.9.0 verified telemetry bundle...</span>
       <span id="portalCryptoBadge" class="badge info">VERIFYING</span>
     </div>
 
@@ -49,35 +49,35 @@
       <span><strong>Judge Quickstart:</strong> Every figure, table, unified diff, and cryptographic proof below runs 100% locally in your browser under Strict-CSP (0 CDN, 0 inline JS, 0 innerHTML).</span>
       <div class="strip-actions">
         <a class="action-link emerald" href="https://assets.hackquest.io/hackathons/projects/demoVideo/Wh1B-mWiafAT5YOqhHA4u.mp4" target="_blank" rel="noopener noreferrer">Watch 150s Demo MP4</a>
-        <a class="action-link violet" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v38_bittensor_hackathon_deck.pdf" target="_blank" rel="noopener noreferrer">Open 10-Slide Vector PDF</a>
-        <a class="action-link sec" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V38_XSTAKE_POW_DISSOLVE_HYPER_EVM.md" target="_blank" rel="noopener noreferrer">V3.8 Technical Spec</a>
+        <a class="action-link violet" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v39_bittensor_hackathon_deck.pdf" target="_blank" rel="noopener noreferrer">Open 10-Slide Vector PDF</a>
+        <a class="action-link sec" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md" target="_blank" rel="noopener noreferrer">V3.9 Technical Spec</a>
       </div>
     </div>
 
-    <section id="heroKpiGrid" class="grid-kpi" aria-label="Headline V3.8 Metrics"></section>
+    <section id="heroKpiGrid" class="grid-kpi" aria-label="Headline V3.9 Metrics"></section>
 
     <div class="tabs" role="tablist" aria-label="Workbench Sections">
-      <button type="button" class="tab active" data-tab="tab-matrix" role="tab" aria-selected="true">1. V3.8 Threat Matrix &amp; xStake Targets</button>
+      <button type="button" class="tab active" data-tab="tab-matrix" role="tab" aria-selected="true">1. V3.9 Threat Matrix &amp; CLMM Targets</button>
       <button type="button" class="tab" data-tab="tab-invariants" role="tab" aria-selected="false">2. Suites 1..5 &amp; 5-&gt;0 Patch</button>
-      <button type="button" class="tab" data-tab="tab-sarif" role="tab" aria-selected="false">3. 62-Rule / 277 SARIF &amp; CI</button>
-      <button type="button" class="tab" data-tab="tab-stack" role="tab" aria-selected="false">4. V2.6..V3.7 Stack &amp; RFC-6962</button>
+      <button type="button" class="tab" data-tab="tab-sarif" role="tab" aria-selected="false">3. 67-Rule / 305 SARIF &amp; CI</button>
+      <button type="button" class="tab" data-tab="tab-stack" role="tab" aria-selected="false">4. V2.6..V3.8 Stack &amp; RFC-6962</button>
       <button type="button" class="tab" data-tab="tab-yuma" role="tab" aria-selected="false">5. BigInt Yuma Lab</button>
       <button type="button" class="tab" data-tab="tab-repro" role="tab" aria-selected="false">6. Repro CLI &amp; Honest Scope</button>
     </div>
 
-    <!-- TAB 1: V3.8 16-POOL FINNEY CROSS-SUITE XSTAKE, POW, DISSOLVE, HYPERPARAM & EVM WITHDRAW MATRIX -->
+    <!-- TAB 1: V3.9 16-POOL FINNEY CROSS-SUITE MEVSHIELD, CLMM, EVM-ASSOC, AUTOSTAKE & RATE-LIMIT MATRIX -->
     <section id="tab-matrix" class="pane active" role="tabpanel">
       <div class="panel">
         <div class="flex-between mb-12">
           <div>
-            <h2>V3.8 Finney Block #9,803,883 16-Pool xStake, PoW, Dissolve, Hyperparam &amp; EVM Withdraw Matrix (28 New Alerts, 112,840.39 TAO -&gt; 0 rao)</h2>
-            <p class="sub">Audits all 16 live Finney pools across VS-V38-001..005: 12 pools trigger 28 zero-overlap V3.8 alerts (SN4 Targon, SN3 Teutonic &amp; SN51 lium.io each hit 4 rules; 4 pools including SN61 RedTeam stay cleanly unflagged across all 5 V3.8 rules). Click any row to inspect exact integer rao telemetry.</p>
+            <h2>V3.9 Finney Block #9,803,883 16-Pool MevShield, dTAO CLMM, EVM-Assoc, Auto-Stake &amp; Rate-Limit Matrix (28 New Alerts, 125,195.70 TAO -&gt; 0 rao)</h2>
+            <p class="sub">Audits all 16 live Finney pools across VS-V39-001..005: 13 pools trigger 28 zero-overlap V3.9 alerts (SN3 Teutonic hits all 5 rules, SN51 lium.io hits 4, SN4 Targon &amp; SN8 Vanta hit 3 each; 3 pools including SN61 RedTeam stay cleanly unflagged across all 5 V3.9 rules). Click any row to inspect exact integer rao telemetry.</p>
           </div>
           <div class="controls tight">
             <button type="button" class="filter-btn active" data-matrix-filter="all">All 16 Pools</button>
-            <button type="button" class="filter-btn" data-matrix-filter="exposed">V3.8 Exposed (12)</button>
-            <button type="button" class="filter-btn" data-matrix-filter="evm">EVM Withdraw (6)</button>
-            <button type="button" class="filter-btn" data-matrix-filter="clean">Clean incl. SN61 (4)</button>
+            <button type="button" class="filter-btn" data-matrix-filter="exposed">V3.9 Exposed (13)</button>
+            <button type="button" class="filter-btn" data-matrix-filter="clmm">dTAO CLMM (6)</button>
+            <button type="button" class="filter-btn" data-matrix-filter="clean">Clean incl. SN61 (3)</button>
           </div>
         </div>
         <div class="table-wrap">
@@ -86,63 +86,63 @@
               <tr>
                 <th>Subnet</th>
                 <th>TAO Pool Reserve</th>
-                <th>xStake (S1)</th>
-                <th>PoW Reg (S2)</th>
-                <th>Dissolve (S3)</th>
-                <th>Hyperparam (S4)</th>
-                <th>EVM Withdraw (S5)</th>
-                <th>V3.8 Rules Hit</th>
+                <th>MevShield (S1)</th>
+                <th>dTAO CLMM (S2)</th>
+                <th>EVM Assoc (S3)</th>
+                <th>Auto-Stake (S4)</th>
+                <th>Rate-Limit (S5)</th>
+                <th>V3.9 Rules Hit</th>
               </tr>
             </thead>
-            <tbody id="v38MatrixTableBody"></tbody>
+            <tbody id="v39MatrixTableBody"></tbody>
           </table>
         </div>
-        <pre id="v38MatrixInspector">Click any subnet row above to inspect exact integer rao reserves, cross-coldkey transfer_stake/swap_stake liquidity, pow_register Sybil exposure, concentrated dissolve_network/set_subnet_locked target risk, non-standard tempo/Top-3 hyperparameter poisoning exposure, and Subtensor EVM evm_withdraw bridge risk.</pre>
+        <pre id="v39MatrixInspector">Click any subnet row above to inspect exact integer rao reserves, MevShield submit_encrypted NextKey/AEAD orderflow targets, deep dTAO CLMM concentrated liquidity ranges, high-stake associate_evm_key EIP-712 chain_id=964 targets, concentrated coldkey auto-stake/unstake_all_alpha pools, and non-standard tempo/low-active start_call rate-limit targets.</pre>
       </div>
 
       <div class="grid-2">
         <div class="panel">
-          <h2>Figure 1 (300 DPI): xStake, PoW-Register, Dissolve &amp; Hyperparams</h2>
+          <h2>Figure 1 (300 DPI): MevShield, dTAO CLMM, associate_evm_key &amp; Auto-Stake</h2>
           <figure class="figure-frame">
-            <img id="fig1Img" class="figure-img" src="./media/fig1_verisubnet_v38_xstake_pow_dissolve_hyper_300dpi.png" alt="VeriSubnet V3.8 Cross-Coldkey transfer_stake and swap_stake, pow_register Difficulty and 256-Bit Work Target, dissolve_network and set_subnet_locked Timelock Refund, and Subnet Hyperparameter Poisoning 300-DPI Figure" width="3600" height="2100">
+            <img id="fig1Img" class="figure-img" src="./media/fig1_verisubnet_v39_mevshield_clmm_evmassoc_autostake_300dpi.png" alt="VeriSubnet V3.9 MevShield Encrypted Extrinsics, dTAO CLMM Concentrated Liquidity, associate_evm_key EIP-712 chain_id 964 Low-S, and Coldkey Auto-Stake Unstake-All 300-DPI Figure" width="3600" height="2100">
             <figcaption class="figure-caption">
               <span>3600x2100 px | 300 DPI (pHYs 11811x11811) | 100% Data-Driven Pure-Vector</span>
-              <a href="./media/fig1_verisubnet_v38_xstake_pow_dissolve_hyper_300dpi.png" target="_blank" rel="noopener noreferrer">Open Full-Res PNG</a>
+              <a href="./media/fig1_verisubnet_v39_mevshield_clmm_evmassoc_autostake_300dpi.png" target="_blank" rel="noopener noreferrer">Open Full-Res PNG</a>
             </figcaption>
           </figure>
         </div>
         <div class="panel">
-          <h2>Figure 2 (300 DPI): EVM Withdraw EIP-155, 62-Rule SARIF &amp; 5 -&gt; 0 Patch</h2>
+          <h2>Figure 2 (300 DPI): start_call/Rate-Limits, 67R/305F SARIF &amp; 5 -&gt; 0 Patch</h2>
           <figure class="figure-frame">
-            <img id="fig2Img" class="figure-img" src="./media/fig2_verisubnet_v38_evm_62rule_sarif_and_patch_300dpi.png" alt="VeriSubnet V3.8 Subtensor EVM evm_withdraw and eth_chain_id EIP-155 Low-S wei-to-rao Guard, 5-Suite Block Matrix, 62-Rule 277-Finding 60+ Rules Milestone SARIF Progression and 5-to-0 Static Subnet Autofix 300-DPI Figure" width="3600" height="2100">
+            <img id="fig2Img" class="figure-img" src="./media/fig2_verisubnet_v39_ratelimit_67rule_sarif_and_patch_300dpi.png" alt="VeriSubnet V3.9 start_call Serving and Weights Rate-Limits, 5-Suite Block Matrix, 67-Rule 305-Finding 300+ Finney Findings Milestone SARIF Progression and 5-to-0 Static Subnet Autofix 300-DPI Figure" width="3600" height="2100">
             <figcaption class="figure-caption">
               <span>3600x2100 px | 300 DPI (pHYs 11811x11811) | 100% Data-Driven Pure-Vector</span>
-              <a href="./media/fig2_verisubnet_v38_evm_62rule_sarif_and_patch_300dpi.png" target="_blank" rel="noopener noreferrer">Open Full-Res PNG</a>
+              <a href="./media/fig2_verisubnet_v39_ratelimit_67rule_sarif_and_patch_300dpi.png" target="_blank" rel="noopener noreferrer">Open Full-Res PNG</a>
             </figcaption>
           </figure>
         </div>
       </div>
 
       <div class="panel">
-        <h2>Finney Block #9,803,883 High-Liquidity Cross-Coldkey xStake Targets (VS-V38-001) &amp; 128-Subnet Census</h2>
-        <p class="sub">Five flagship Finney subnets hold &gt;=4.2M Alpha-Out and &gt;=50,000 TAO pool reserves exposed to unauthorized cross-coldkey transfer_stake, 5000 bps swap_stake sandwich slippage, zero min-output floor collapses, and cross-subnet migration drift (24,025.52 TAO -&gt; 0 rao) alongside 83/128 N50=1 network concentration.</p>
-        <div id="v38TargetsGrid" class="grid-3 mt-12"></div>
+        <h2>Finney Block #9,803,883 High-Stake associate_evm_key Targets (VS-V39-003) &amp; 128-Subnet Census</h2>
+        <p class="sub">Five flagship Finney subnets hold &gt;=60,000 TAO pool reserves exposed to cross-chain EIP-712 replays (Ethereum chain_id=1), malleable secp256k1 high-S proofs, expired signatures, and silent hotkey &lt;-&gt; H160 overwrites (27,796.04 TAO -&gt; 0 rao, 0 DNS) alongside 83/128 N50=1 network concentration.</p>
+        <div id="v39TargetsGrid" class="grid-3 mt-12"></div>
       </div>
     </section>
 
-    <!-- TAB 2: SUITES 1..5 ZERO-OVERLAP INVARIANTS & V3.8 5 -> 0 STATIC AUTOFIX -->
+    <!-- TAB 2: SUITES 1..5 ZERO-OVERLAP INVARIANTS & V3.9 5 -> 0 STATIC AUTOFIX -->
     <section id="tab-invariants" class="pane" role="tabpanel">
       <div class="grid-2">
         <div class="panel">
-          <h2>Suites 1, 2 &amp; 3: xStake, PoW-Register &amp; Dissolve/Lock (192/192 Blocked)</h2>
-          <p class="sub">69,836.28 TAO unguarded cross-coldkey stake slippage, pow_register Sybil/forged seals, and dissolve_network rug-pull exposure cut to literal 0 rao (48/48 compliant accepted, 0 FP, 64/64 exact 0-rao conservation &amp; refund epochs, 64/64 valid &amp; forged 256-bit seals).</p>
+          <h2>Suites 1, 2 &amp; 3: MevShield, dTAO CLMM &amp; associate_evm_key (192/192 Blocked)</h2>
+          <p class="sub">78,945.13 TAO unguarded MevShield orderflow, dTAO CLMM inverted-tick/zero-liq fee drain, and associate_evm_key EIP-712 hijack cut to literal 0 rao (48/48 compliant accepted, 0 FP, 64/64 AEAD tags, 64/64 inverted ticks, 64/64 EIP-712 964 + low-S, 0 DNS).</p>
           <div class="table-wrap mt-12">
             <table>
               <thead>
                 <tr>
                   <th>Suite &amp; Attack Bucket</th>
                   <th>Volume / Metric</th>
-                  <th>V3.8 Outcome</th>
+                  <th>V3.9 Outcome</th>
                   <th>Enforced Invariant</th>
                 </tr>
               </thead>
@@ -152,15 +152,15 @@
         </div>
 
         <div class="panel">
-          <h2>Suites 4 &amp; 5: Hyperparams &amp; EVM Withdraw EIP-155 (128/128 Blocked)</h2>
-          <p class="sub">43,004.12 TAO hyperparameter poisoning and Subtensor EVM evm_withdraw/eth_chain_id bridge drain cut to 0 rao (64/64 bounded u16 EMA epochs, 64/64 secp256k1 high-S blocked, 64/64 exact 10^9 wei-&gt;rao 0-wei drift, 64/64 dust blocked, 0 DNS/socket).</p>
+          <h2>Suites 4 &amp; 5: Auto-Stake / Unstake-All &amp; start_call Rate-Limits (128/128 Blocked)</h2>
+          <p class="sub">46,250.57 TAO coldkey auto-stake hijack / unstake_all_alpha sandwich and start_call / serving &amp; weights rate-limit DoS cut to 0 rao (64/64 exact 0-rao conservation epochs, 64/64 serving/weight/once-only locks, 6 non-standard tempo/low-active Finney targets).</p>
           <div class="table-wrap mt-12">
             <table>
               <thead>
                 <tr>
                   <th>Suite &amp; Vector / Finney Alert</th>
-                  <th>Volume / TVL</th>
-                  <th>V3.8 Verdict</th>
+                  <th>Volume / Tempo</th>
+                  <th>V3.9 Verdict</th>
                   <th>Checked Policy</th>
                 </tr>
               </thead>
@@ -173,8 +173,8 @@
       <div class="panel">
         <div class="flex-between mb-12">
           <div>
-            <h2>V3.8 Pure-AST Static Subnet Autofix (--scan-dir + --emit-patch): 5 -&gt; 0 Findings (0 Cross-Overlap)</h2>
-            <p class="sub">Machine-applicable OASIS SARIF results[].fixes[] + 5-file / 5-hunk RFC unified diff verified by real GNU patch -p1, py_compile + runtime call (safe_subnet_v38: 0 FP; v29..v37 bidirectional cross-overlap: 0/0/0/0/0/0/0/0/0).</p>
+            <h2>V3.9 Pure-AST Static Subnet Autofix (--scan-dir + --emit-patch): 5 -&gt; 0 Findings (0 Cross-Overlap)</h2>
+            <p class="sub">Machine-applicable OASIS SARIF results[].fixes[] + 5-file / 5-hunk RFC unified diff verified by real GNU patch -p1, py_compile + runtime call (safe_subnet_v39: 0 FP; v29..v38 bidirectional cross-overlap: 0 x 10).</p>
           </div>
           <div class="controls tight">
             <button type="button" id="btnShowPatchDiff" class="filter-btn active">RFC Unified Diff (.patch)</button>
@@ -194,27 +194,28 @@
             <tbody id="autofixTableBody"></tbody>
           </table>
         </div>
-        <pre id="autofixCodeViewer">Loading deterministic V3.8 RFC unified diff...</pre>
+        <pre id="autofixCodeViewer">Loading deterministic V3.9 RFC unified diff...</pre>
       </div>
     </section>
 
-    <!-- TAB 3: 62-RULE / 277-FINDING OASIS SARIF 2.1.0 EXPLORER & ACTION.YML -->
+    <!-- TAB 3: 67-RULE / 305-FINDING OASIS SARIF 2.1.0 EXPLORER & ACTION.YML -->
     <section id="tab-sarif" class="pane" role="tabpanel">
       <div class="panel">
         <div class="flex-between mb-12">
           <div>
-            <h2>Unified 62-Rule / 277-Finding Finney Block #9,803,883 OASIS SARIF 2.1.0 Explorer (60+ Rules Milestone)</h2>
-            <p class="sub">249 preserved V3.7 findings + 28 new V3.8 findings (5 VS-V38-001, 6 VS-V38-002, 5 VS-V38-003, 6 VS-V38-004, 6 VS-V38-005; SN61 RedTeam cleanly unflagged on V3.8) = 277 total (169 CRIT / 92 HIGH / 16 MOD). Filter any V2.6..V3.8 tier below.</p>
+            <h2>Unified 67-Rule / 305-Finding Finney Block #9,803,883 OASIS SARIF 2.1.0 Explorer (300+ Finney Findings Milestone)</h2>
+            <p class="sub">277 preserved V3.8 findings + 28 new V3.9 findings (6 VS-V39-001, 6 VS-V39-002, 5 VS-V39-003, 5 VS-V39-004, 6 VS-V39-005; SN61 RedTeam cleanly unflagged on V3.9) = 305 total (191 CRIT / 98 HIGH / 16 MOD). Filter any V2.6..V3.9 tier below.</p>
           </div>
-          <span id="sarifMatchCount" class="badge info">277 / 277 shown</span>
+          <span id="sarifMatchCount" class="badge info">305 / 305 shown</span>
         </div>
 
         <div id="sarifFilterBar" class="controls">
-          <button type="button" class="filter-btn active" data-sarif-sev="ALL">All (277)</button>
-          <button type="button" class="filter-btn" data-sarif-sev="CRITICAL">CRITICAL (169)</button>
-          <button type="button" class="filter-btn" data-sarif-sev="HIGH">HIGH (92)</button>
+          <button type="button" class="filter-btn active" data-sarif-sev="ALL">All (305)</button>
+          <button type="button" class="filter-btn" data-sarif-sev="CRITICAL">CRITICAL (191)</button>
+          <button type="button" class="filter-btn" data-sarif-sev="HIGH">HIGH (98)</button>
           <button type="button" class="filter-btn" data-sarif-sev="MODERATE">MODERATE (16)</button>
-          <button type="button" class="filter-btn" data-sarif-sev="V38_NEW">New V3.8 (28)</button>
+          <button type="button" class="filter-btn" data-sarif-sev="V39_NEW">New V3.9 (28)</button>
+          <button type="button" class="filter-btn" data-sarif-sev="V38_NEW">V3.8 (28)</button>
           <button type="button" class="filter-btn" data-sarif-sev="V37_NEW">V3.7 (28)</button>
           <button type="button" class="filter-btn" data-sarif-sev="V36_NEW">V3.6 (27)</button>
           <button type="button" class="filter-btn" data-sarif-sev="V35_NEW">V3.5 (27)</button>
@@ -227,7 +228,7 @@
           <button type="button" class="filter-btn" data-sarif-sev="V28_NEW">V2.8 (3)</button>
           <button type="button" class="filter-btn" data-sarif-sev="V26_V27">V2.6-V2.7 (53)</button>
           <select id="sarifRuleSelect" aria-label="Filter by SARIF Rule ID">
-            <option value="ALL">All 62 Rules</option>
+            <option value="ALL">All 67 Rules</option>
           </select>
           <input id="sarifSearchInput" type="search" placeholder="Search subnet, rule ID, CWE, message..." aria-label="Search SARIF findings">
         </div>
@@ -260,7 +261,7 @@
       </div>
 
       <div class="panel">
-        <h2>Complete 62-Rule Catalog (V2.6..V3.7 Preserved + 5 New Zero-Overlap V3.8 Rules)</h2>
+        <h2>Complete 67-Rule Catalog (V2.6..V3.8 Preserved + 5 New Zero-Overlap V3.9 Rules)</h2>
         <div class="table-wrap mt-8">
           <table>
             <thead>
@@ -279,17 +280,17 @@
       </div>
 
       <div class="panel">
-        <h2>Zero-Injection V3.8 Composite GitHub Action (action.yml)</h2>
-        <p class="sub">100% env:-only input binding (0 shell interpolation in run:), 50 backward-compatible modes (full-v38, v38, inv-v38, patch-v38, full-v37..stress), Day-1 TMPDIR/TEMP/TMP env hardening, 27/27 bash security negatives blocked.</p>
-        <pre id="actionSnippetPre">Loading V3.8 composite action.yml workflow snippet...</pre>
+        <h2>Zero-Injection V3.9 Composite GitHub Action (action.yml)</h2>
+        <p class="sub">100% env:-only input binding (0 shell interpolation in run:), 54 backward-compatible modes (full-v39, v39, inv-v39, patch-v39, full-v38..stress), Day-1 TMPDIR/TEMP/TMP env hardening, 27/27 bash security negatives blocked.</p>
+        <pre id="actionSnippetPre">Loading V3.9 composite action.yml workflow snippet...</pre>
       </div>
     </section>
 
-    <!-- TAB 4: PRESERVED V2.6..V3.7 STACK & LIVE PURE-JS RFC-6962 VERIFIER -->
+    <!-- TAB 4: PRESERVED V2.6..V3.8 STACK & LIVE PURE-JS RFC-6962 VERIFIER -->
     <section id="tab-stack" class="pane" role="tabpanel">
       <div class="grid-2">
         <div class="panel">
-          <h2>Preserved V2.6..V3.7 Cumulative Security Stack (178/178 Bit-Exact Core Files)</h2>
+          <h2>Preserved V2.6..V3.8 Cumulative Security Stack (196/196 Bit-Exact Core Files)</h2>
           <div id="preservedStackGrid" class="grid-2 mt-12"></div>
           <h3>CRv3 Delayed Weight-Copier &amp; Reverse-Lag Control Audit</h3>
           <div class="table-wrap mt-8">
@@ -327,7 +328,7 @@
         <div class="flex-between mb-12">
           <div>
             <h2>Interactive BigInt Yuma Consensus Lab (Kappa = 32767 vs 32768 Boundary)</h2>
-            <p class="sub">Exact 64-bit BigInt integer rao simulation (0 floating-point rao drift) demonstrating why KAPPA_U16=32768 closes the exact 50.00% stake-tie bypass alongside V3.8 cross-subnet xStake conservation, dissolve refund &amp; exact 10^9 wei-&gt;rao guards.</p>
+            <p class="sub">Exact 64-bit BigInt integer rao simulation (0 floating-point rao drift) demonstrating why KAPPA_U16=32768 closes the exact 50.00% stake-tie bypass alongside V3.9 dTAO CLMM reserve conservation, auto-stake unstake_all_alpha 0-rao settlement &amp; EIP-712 chain_id=964 guards.</p>
           </div>
           <div class="controls tight">
             <button type="button" id="presetV26_28" class="action sec">28% Cartel / 32768</button>
@@ -381,22 +382,22 @@
         <h2>Explicit Honest Deployment, Release State &amp; Telemetry Disclosure</h2>
         <div id="honestDisclosureBox" class="disclosure"></div>
 
-        <h3 class="mt-12">1-Command Offline Clean-Room Judge Verification (194/194 Core + 8/8 Pages/Deck Tests)</h3>
-        <pre id="reproCliPre"># 1. Verify V3.8 overlay SHA-256 manifest
+        <h3 class="mt-12">1-Command Offline Clean-Room Judge Verification (210/210 Core + 8/8 Pages/Deck Tests)</h3>
+        <pre id="reproCliPre"># 1. Verify V3.9 overlay SHA-256 manifest
 sha256sum -c SHA256SUMS.txt
 
-# 2. Audit V3.8 portal data, 0-collision boundary, 300-DPI PNGs, Strict-CSP HTML/JS &amp; 0-raster PDF
-python3 -O -B -W error scripts/verify_v38_pages_and_deck.py
+# 2. Audit V3.9 portal data, 0-collision boundary, 300-DPI PNGs, Strict-CSP HTML/JS &amp; 0-raster PDF
+python3 -O -B -W error scripts/verify_v39_pages_and_deck.py
 
-# 3. Run V3.8 pages/deck unit tests + canary mutation + adversarial CLI firewall tests
-python3 -O -B -W error -m unittest discover -s tests -p "test_v38_*.py" -v
+# 3. Run V3.9 pages/deck unit tests + canary mutation + adversarial CLI &amp; TMPDIR firewall tests
+python3 -O -B -W error -m unittest discover -s tests -p "test_v39_*.py" -v
 
-# 4. Run full cumulative V2.6..V3.8 core suite (194/194 tests in VeriSubnet V3.8 repo root)
+# 4. Run full cumulative V2.6..V3.9 core suite (210/210 tests in VeriSubnet V3.9 repo root)
 python3 -O -B -W error -m unittest discover -s tests -p "test_verisubnet_v*.py" -v</pre>
       </div>
 
       <div class="panel">
-        <h2>Pinned V3.8 Cryptographic Artifact Ledger (36 Upstream SHA-256 Anchors)</h2>
+        <h2>Pinned V3.9 Cryptographic Artifact Ledger (38 Upstream SHA-256 Anchors)</h2>
         <div class="table-wrap mt-8">
           <table>
             <thead>
@@ -415,8 +416,8 @@ python3 -O -B -W error -m unittest discover -s tests -p "test_verisubnet_v*.py" 
         <div class="resource-grid">
           <div class="resource-card">
             <h3>10-Slide Pure-Vector Pitch Deck (PDF)</h3>
-            <p>1440x810pt widescreen, 0 embedded rasters, 5 clickable live /URI links, exact V3.8 SHA-256 ledger.</p>
-            <a class="action-link violet" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v38_bittensor_hackathon_deck.pdf" target="_blank" rel="noopener noreferrer">Open V3.8 Deck PDF</a>
+            <p>1440x810pt widescreen, 0 embedded rasters, 5 clickable live /URI links, exact V3.9 SHA-256 ledger.</p>
+            <a class="action-link violet" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v39_bittensor_hackathon_deck.pdf" target="_blank" rel="noopener noreferrer">Open V3.9 Deck PDF</a>
           </div>
           <div class="resource-card">
             <h3>150s HackQuest Demo Walkthrough (MP4)</h3>
@@ -424,13 +425,13 @@ python3 -O -B -W error -m unittest discover -s tests -p "test_verisubnet_v*.py" 
             <a class="action-link emerald" href="https://assets.hackquest.io/hackathons/projects/demoVideo/Wh1B-mWiafAT5YOqhHA4u.mp4" target="_blank" rel="noopener noreferrer">Watch 150s Demo MP4</a>
           </div>
           <div class="resource-card">
-            <h3>V3.8 Technical Documentation</h3>
-            <p>Full specification for xStake, pow_register, dissolve_network, Hyperparams &amp; EVM Withdraw (62 Rules).</p>
-            <a class="action-link" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V38_XSTAKE_POW_DISSOLVE_HYPER_EVM.md" target="_blank" rel="noopener noreferrer">Read V3.8 Core Docs</a>
+            <h3>V3.9 Technical Documentation</h3>
+            <p>Full specification for MevShield, dTAO CLMM, associate_evm_key, Auto-Stake &amp; Rate-Limits (67 Rules).</p>
+            <a class="action-link" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md" target="_blank" rel="noopener noreferrer">Read V3.9 Core Docs</a>
           </div>
           <div class="resource-card">
             <h3>Zero-Injection Composite Action</h3>
-            <p>Drop-in GitHub Action supporting 50 modes (full-v38, patch-v38..stress) with 0 shell interpolation.</p>
+            <p>Drop-in GitHub Action supporting 54 modes (full-v39, patch-v39..stress) with 0 shell interpolation.</p>
             <a class="action-link sec" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/action.yml" target="_blank" rel="noopener noreferrer">Inspect action.yml</a>
           </div>
         </div>
@@ -438,7 +439,7 @@ python3 -O -B -W error -m unittest discover -s tests -p "test_verisubnet_v*.py" 
     </section>
 
     <footer class="site-footer">
-      <span>VeriSubnet V3.8.0 (Staged &middot; 60+ Rules Milestone) &middot; LIVE main: V3.7.0 f1b34e70 (Core f64fac62) &middot; MIT License &middot; Author: Nguyen Quang Huy &middot; Zero PyPI / 0 DNS &middot; Strict-CSP</span>
+      <span>VeriSubnet V3.9.0 (Core LIVE 4251f742 &middot; Pages/Deck Staged &middot; 300+ Findings Milestone) &middot; MIT License &middot; Author: Nguyen Quang Huy &middot; Zero PyPI / 0 DNS &middot; Strict-CSP</span>
       <span id="footerHashes">Pinned hashes loading...</span>
     </footer>
   </div>

@@ -716,6 +716,7 @@ pre {
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 7px 9px;
+  min-width: 0;
 }
 
 .sarif-kv .k {
@@ -730,6 +731,8 @@ pre {
   font-weight: 700;
   color: var(--text-strong);
   margin-top: 2px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* Disclosures & Utilities */
