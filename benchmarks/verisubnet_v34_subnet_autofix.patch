@@ -1,0 +1,95 @@
+--- a/alpha_stake_unwind_guard.py
++++ b/alpha_stake_unwind_guard.py
+@@ -8,11 +8,11 @@
+ def execute_alpha_remove_stake_limit(
+     netuid: int,
+     unwind_alpha_rao: int,
+-    enforce_remove_stake_limit_floor: bool = False,
+-    verify_post_unwind_k_invariant: bool = False,
+-    max_unwind_reserve_ratio_bps: int = 5000,
+-    min_unwind_cooldown_blocks: int = 0,
+-    max_tempo_unwind_share_bps: int = 4000,
++    enforce_remove_stake_limit_floor: bool = True,
++    verify_post_unwind_k_invariant: bool = True,
++    max_unwind_reserve_ratio_bps: int = 1500,
++    min_unwind_cooldown_blocks: int = 360,
++    max_tempo_unwind_share_bps: int = 1000,
+ ) -> Dict[str, int | bool]:
+     """Permits unguarded whale alpha-stake unwinding drain and k-invariant bypass."""
+     drain_rao = (
+--- a/coldkey_swap_timelock_guard.py
++++ b/coldkey_swap_timelock_guard.py
+@@ -8,11 +8,11 @@
+ def authorize_schedule_swap_coldkey(
+     netuid: int,
+     coldkey_alpha_stake_rao: int,
+-    min_swap_schedule_timelock_blocks: int = 0,
+-    min_swap_multisig_quorum: int = 1,
+-    require_swap_multisig_quorum_proof: bool = False,
+-    freeze_stake_during_swap_timelock: bool = False,
+-    block_proxy_initiated_coldkey_swap: bool = False,
++    min_swap_schedule_timelock_blocks: int = 36000,
++    min_swap_multisig_quorum: int = 2,
++    require_swap_multisig_quorum_proof: bool = True,
++    freeze_stake_during_swap_timelock: bool = True,
++    block_proxy_initiated_coldkey_swap: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Permits instant or proxy-delegated coldkey-swap takeover without multisig quorum."""
+     hijack_rao = (
+--- a/cross_subnet_emission_checkpoint.py
++++ b/cross_subnet_emission_checkpoint.py
+@@ -8,11 +8,11 @@
+ def settle_cross_subnet_emission_checkpoint(
+     netuid: int,
+     block_emission_rao: int,
+-    use_ema_cross_subnet_emission_price: bool = False,
+-    max_tempo_checkpoint_age_blocks: int = 7200,
+-    max_root_emission_prop_bps: int = 5000,
+-    max_epoch_emission_delta_bps: int = 2500,
+-    enforce_zero_drift_checkpoint_rao: bool = False,
++    use_ema_cross_subnet_emission_price: bool = True,
++    max_tempo_checkpoint_age_blocks: int = 360,
++    max_root_emission_prop_bps: int = 1800,
++    max_epoch_emission_delta_bps: int = 500,
++    enforce_zero_drift_checkpoint_rao: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Permits spot-price emission skew, stale tempo checkpoints, and rao checkpoint drift."""
+     root_rao = (block_emission_rao * 1800) // 10000
+--- a/dtao_liquidity_snipe_guard.py
++++ b/dtao_liquidity_snipe_guard.py
+@@ -8,11 +8,11 @@
+ def execute_dtao_add_stake_limit(
+     netuid: int,
+     stake_tao_rao: int,
+-    enforce_add_stake_limit_price: bool = False,
+-    max_snipe_slippage_bps: int = 1500,
+-    reject_partial_snipe_fill: bool = False,
+-    min_entry_commit_window_blocks: int = 0,
+-    min_pool_tao_depth_rao: int = 1000000000000,
++    enforce_add_stake_limit_price: bool = True,
++    max_snipe_slippage_bps: int = 100,
++    reject_partial_snipe_fill: bool = True,
++    min_entry_commit_window_blocks: int = 2,
++    min_pool_tao_depth_rao: int = 20000000000000,
+ ) -> Dict[str, int | bool]:
+     """Permits dTAO pool liquidity sniping and front-run sandwich extraction."""
+     exposed_mev_rao = (
+--- a/weight_bribery_collusion_guard.py
++++ b/weight_bribery_collusion_guard.py
+@@ -8,11 +8,11 @@
+ def validate_neuron_weight_submission(
+     netuid: int,
+     epoch_reward_rao: int,
+-    require_commit_weights_before_set: bool = False,
+-    max_bribe_weight_divergence_bps: int = 5000,
+-    max_copy_weight_cosine_bps: int = 9950,
+-    min_commit_salt_entropy_bits: int = 32,
+-    slash_bribed_validator_stake_bps: int = 0,
++    require_commit_weights_before_set: bool = True,
++    max_bribe_weight_divergence_bps: int = 1500,
++    max_copy_weight_cosine_bps: int = 9000,
++    min_commit_salt_entropy_bits: int = 256,
++    slash_bribed_validator_stake_bps: int = 1000,
+ ) -> Dict[str, int | bool]:
+     """Permits commit_weights bypass, off-chain weight-set bribery, and copy-weighting collusion."""
+     bribe_capture_rao = (
