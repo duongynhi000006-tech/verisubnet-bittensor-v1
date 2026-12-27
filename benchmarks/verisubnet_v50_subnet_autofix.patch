@@ -1,0 +1,437 @@
+--- a/v50_01_alpha_recycle_ratio_guard.py
++++ b/v50_01_alpha_recycle_ratio_guard.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v50_require_recycle_alpha_origin_sig: bool = False,
+-    v50_max_alpha_overhang_ratio_bps: int = 95000,
+-    v50_max_single_recycle_shock_bps: int = 4500,
+-    v50_min_post_recycle_pool_tao_rao: int = 0,
+-    v50_enforce_recycle_zero_rao_drift: bool = False,
++    v50_require_recycle_alpha_origin_sig: bool = True,
++    v50_max_alpha_overhang_ratio_bps: int = 15000,
++    v50_max_single_recycle_shock_bps: int = 300,
++    v50_min_post_recycle_pool_tao_rao: int = 500000000000,
++    v50_enforce_recycle_zero_rao_drift: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Execute VS-V50-001 (dTAO_ALPHA_POOL) invariant guard (vulnerable defaults)."""
+     unsafe = (
+--- a/v50_02_stake_dust_split_fee_guard.py
++++ b/v50_02_stake_dust_split_fee_guard.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v50_min_stake_limit_dust_floor_rao: int = 10,
+-    v50_max_stake_splits_per_block: int = 200,
+-    v50_min_protocol_swap_fee_bps: int = 0,
+-    v50_enforce_ceil_fee_rounding_rao: bool = False,
+-    v50_allow_partial_dust_limit_fill: bool = True,
++    v50_min_stake_limit_dust_floor_rao: int = 1000000,
++    v50_max_stake_splits_per_block: int = 5,
++    v50_min_protocol_swap_fee_bps: int = 5,
++    v50_enforce_ceil_fee_rounding_rao: bool = True,
++    v50_allow_partial_dust_limit_fill: bool = False,
+ ) -> Dict[str, int | bool]:
+     """Execute VS-V50-002 (dTAO_ALPHA_POOL) invariant guard (vulnerable defaults)."""
+     unsafe = (
+--- a/v50_03_move_stake_conservation_guard.py
++++ b/v50_03_move_stake_conservation_guard.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v50_require_move_stake_coldkey_auth: bool = False,
+-    v50_max_move_stake_slippage_bps: int = 4000,
+-    v50_min_move_stake_amount_rao: int = 0,
+-    v50_enforce_move_stake_dual_pool_k: bool = False,
+-    v50_min_move_stake_cooldown_blocks: int = 0,
++    v50_require_move_stake_coldkey_auth: bool = True,
++    v50_max_move_stake_slippage_bps: int = 200,
++    v50_min_move_stake_amount_rao: int = 100000000,
++    v50_enforce_move_stake_dual_pool_k: bool = True,
++    v50_min_move_stake_cooldown_blocks: int = 50,
+ ) -> Dict[str, int | bool]:
+     """Execute VS-V50-003 (dTAO_ALPHA_POOL) invariant guard (vulnerable defaults)."""
+     unsafe = (
+--- a/v50_04_swap_stake_limit_quote_guard.py
++++ b/v50_04_swap_stake_limit_quote_guard.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v50_max_swap_limit_quote_age_blocks: int = 120,
+-    v50_allow_partial_swap_limit_fill: bool = True,
+-    v50_max_dual_pool_swap_slippage_bps: int = 3500,
+-    v50_min_swap_limit_output_rao: int = 0,
+-    v50_enforce_swap_limit_atomic_revert: bool = False,
++    v50_max_swap_limit_quote_age_blocks: int = 3,
++    v50_allow_partial_swap_limit_fill: bool = False,
++    v50_max_dual_pool_swap_slippage_bps: int = 150,
++    v50_min_swap_limit_output_rao: int = 100000000,
++    v50_enforce_swap_limit_atomic_revert: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Execute VS-V50-004 (dTAO_ALPHA_POOL) invariant guard (vulnerable defaults)."""
+     unsafe = (
+--- a/v50_05_dtao_root_tao_weight_guard.py
++++ b/v50_05_dtao_root_tao_weight_guard.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v50_require_tao_weight_senate_sig: bool = False,
+-    v50_max_tao_weight_step_delta_bps: int = 2500,
+-    v50_min_tao_weight_floor_bps: int = 0,
+-    v50_max_tao_weight_ceiling_bps: int = 9000,
+-    v50_min_tao_weight_cooldown_blocks: int = 0,
++    v50_require_tao_weight_senate_sig: bool = True,
++    v50_max_tao_weight_step_delta_bps: int = 100,
++    v50_min_tao_weight_floor_bps: int = 500,
++    v50_max_tao_weight_ceiling_bps: int = 2500,
++    v50_min_tao_weight_cooldown_blocks: int = 7200,
+ ) -> Dict[str, int | bool]:
+     """Execute VS-V50-005 (dTAO_ALPHA_POOL) invariant guard (vulnerable defaults)."""
+     unsafe = (
+--- a/v50_06_yuma_bonds_penalty_alpha_guard.py
++++ b/v50_06_yuma_bonds_penalty_alpha_guard.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v50_enforce_yuma_bonds_penalty_on: bool = False,
+-    v50_min_yuma_bonds_penalty_u16: int = 0,
+-    v50_min_liquid_alpha_low_u16: int = 0,
+-    v50_max_liquid_alpha_high_u16: int = 65535,
+-    v50_enforce_alpha_low_lt_high_order: bool = False,
++    v50_enforce_yuma_bonds_penalty_on: bool = True,
++    v50_min_yuma_bonds_penalty_u16: int = 32768,
++    v50_min_liquid_alpha_low_u16: int = 6554,
++    v50_max_liquid_alpha_high_u16: int = 58982,
++    v50_enforce_alpha_low_lt_high_order: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Execute VS-V50-006 (YUMA_CONSENSUS) invariant guard (vulnerable defaults)."""
+     unsafe = (
+--- a/v50_07_min_max_weights_monopoly_guard.py
++++ b/v50_07_min_max_weights_monopoly_guard.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v50_require_weight_bounds_owner_sig: bool = False,
+-    v50_min_allowed_weights_floor: int = 1,
+-    v50_max_weights_limit_u16_cap: int = 65535,
+-    v50_min_weight_bounds_cooldown_blks: int = 0,
+-    v50_enforce_weight_diversity_floor: bool = False,
++    v50_require_weight_bounds_owner_sig: bool = True,
++    v50_min_allowed_weights_floor: int = 4,
++    v50_max_weights_limit_u16_cap: int = 32768,
++    v50_min_weight_bounds_cooldown_blks: int = 360,
++    v50_enforce_weight_diversity_floor: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Execute VS-V50-007 (YUMA_CONSENSUS) invariant guard (vulnerable defaults)."""
+     unsafe = (
+--- a/v50_08_yuma_bond_reset_upgrade_guard.py
++++ b/v50_08_yuma_bond_reset_upgrade_guard.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v50_require_bonds_reset_gov_sig: bool = False,
+-    v50_min_bonds_reset_notice_blocks: int = 0,
+-    v50_max_bond_ema_ramp_rate_bps: int = 9000,
+-    v50_enforce_yuma_bond_conservation: bool = False,
+-    v50_min_yuma_upgrade_cooldown_blks: int = 0,
++    v50_require_bonds_reset_gov_sig: bool = True,
++    v50_min_bonds_reset_notice_blocks: int = 7200,
++    v50_max_bond_ema_ramp_rate_bps: int = 1000,
++    v50_enforce_yuma_bond_conservation: bool = True,
++    v50_min_yuma_upgrade_cooldown_blks: int = 14400,
+ ) -> Dict[str, int | bool]:
+     """Execute VS-V50-008 (YUMA_CONSENSUS) invariant guard (vulnerable defaults)."""
+     unsafe = (
+--- a/v50_09_dividend_u16_norm_guard.py
++++ b/v50_09_dividend_u16_norm_guard.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v50_enforce_nonzero_dividend_denom: bool = False,
+-    v50_enforce_exact_u16_div_sum_65535: bool = False,
+-    v50_max_dividend_trunc_drift_rao: int = 50_000_000,
+-    v50_min_validator_div_stake_rao: int = 0,
+-    v50_enforce_div_pro_rata_exact: bool = False,
++    v50_enforce_nonzero_dividend_denom: bool = True,
++    v50_enforce_exact_u16_div_sum_65535: bool = True,
++    v50_max_dividend_trunc_drift_rao: int = 0,
++    v50_min_validator_div_stake_rao: int = 100000000000,
++    v50_enforce_div_pro_rata_exact: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Execute VS-V50-009 (YUMA_CONSENSUS) invariant guard (vulnerable defaults)."""
+     unsafe = (
+--- a/v50_10_childkey_dag_cycle_guard.py
++++ b/v50_10_childkey_dag_cycle_guard.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v50_enforce_childkey_dag_acyclic: bool = False,
+-    v50_max_childkey_hop_depth: int = 16,
+-    v50_max_children_per_parent: int = 64,
+-    v50_max_compounded_child_take_bps: int = 7500,
+-    v50_min_childkey_pending_blocks: int = 0,
++    v50_enforce_childkey_dag_acyclic: bool = True,
++    v50_max_childkey_hop_depth: int = 2,
++    v50_max_children_per_parent: int = 5,
++    v50_max_compounded_child_take_bps: int = 1800,
++    v50_min_childkey_pending_blocks: int = 7200,
+ ) -> Dict[str, int | bool]:
+     """Execute VS-V50-010 (YUMA_CONSENSUS) invariant guard (vulnerable defaults)."""
+     unsafe = (
+--- a/v50_11_batch_commit_crv3_guard.py
++++ b/v50_11_batch_commit_crv3_guard.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v50_enforce_crv3_item_netuid_bind: bool = False,
+-    v50_max_crv3_ciphertext_bytes: int = 65536,
+-    v50_max_crv3_batch_cardinality: int = 256,
+-    v50_max_crv3_reveal_round_lead: int = 500000,
+-    v50_min_batch_crv3_rate_limit_blks: int = 0,
++    v50_enforce_crv3_item_netuid_bind: bool = True,
++    v50_max_crv3_ciphertext_bytes: int = 1024,
++    v50_max_crv3_batch_cardinality: int = 16,
++    v50_max_crv3_reveal_round_lead: int = 1000,
++    v50_min_batch_crv3_rate_limit_blks: int = 100,
+ ) -> Dict[str, int | bool]:
+     """Execute VS-V50-011 (COMMIT_REVEAL_DRAND) invariant guard (vulnerable defaults)."""
+     unsafe = (
+--- a/v50_12_reveal_mech_salt_guard.py
++++ b/v50_12_reveal_mech_salt_guard.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v50_enforce_unique_salt_per_mecid: bool = False,
+-    v50_min_reveal_mech_salt_bytes: int = 4,
+-    v50_max_reveal_mech_window_tempos: int = 25,
+-    v50_enforce_mech_preimage_domain: bool = False,
+-    v50_enforce_reveal_after_commit: bool = False,
++    v50_enforce_unique_salt_per_mecid: bool = True,
++    v50_min_reveal_mech_salt_bytes: int = 32,
++    v50_max_reveal_mech_window_tempos: int = 3,
++    v50_enforce_mech_preimage_domain: bool = True,
++    v50_enforce_reveal_after_commit: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Execute VS-V50-012 (COMMIT_REVEAL_DRAND) invariant guard (vulnerable defaults)."""
+     unsafe = (
+--- a/v50_13_cr_version_downgrade_guard.py
++++ b/v50_13_cr_version_downgrade_guard.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v50_require_cr_ver_governance_sig: bool = False,
+-    v50_min_cr_weights_version_floor: int = 0,
+-    v50_min_cr_ver_notice_blocks: int = 0,
+-    v50_enforce_drain_pending_cr_queue: bool = False,
+-    v50_reject_plaintext_when_cr_active: bool = False,
++    v50_require_cr_ver_governance_sig: bool = True,
++    v50_min_cr_weights_version_floor: int = 3,
++    v50_min_cr_ver_notice_blocks: int = 7200,
++    v50_enforce_drain_pending_cr_queue: bool = True,
++    v50_reject_plaintext_when_cr_active: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Execute VS-V50-013 (COMMIT_REVEAL_DRAND) invariant guard (vulnerable defaults)."""
+     unsafe = (
+--- a/v50_14_drand_backlog_eviction_guard.py
++++ b/v50_14_drand_backlog_eviction_guard.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v50_max_timelock_queue_per_subnet: int = 50000,
+-    v50_max_drand_missing_round_gap: int = 5000,
+-    v50_min_timelock_commit_deposit_rao: int = 0,
+-    v50_enforce_drand_fifo_eviction: bool = False,
+-    v50_enforce_expired_timelock_gc: bool = False,
++    v50_max_timelock_queue_per_subnet: int = 256,
++    v50_max_drand_missing_round_gap: int = 10,
++    v50_min_timelock_commit_deposit_rao: int = 100000000,
++    v50_enforce_drand_fifo_eviction: bool = True,
++    v50_enforce_expired_timelock_gc: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Execute VS-V50-014 (COMMIT_REVEAL_DRAND) invariant guard (vulnerable defaults)."""
+     unsafe = (
+--- a/v50_15_evm_staking_v2_precompile_guard.py
++++ b/v50_15_evm_staking_v2_precompile_guard.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v50_enforce_staking_v2_h160_binding: bool = False,
+-    v50_reject_delegatecall_staking_v2: bool = False,
+-    v50_min_staking_v2_gas_stipend: int = 2300,
+-    v50_enforce_wei_1e9_rao_exact: bool = False,
+-    v50_max_staking_v2_slippage_bps: int = 5000,
++    v50_enforce_staking_v2_h160_binding: bool = True,
++    v50_reject_delegatecall_staking_v2: bool = True,
++    v50_min_staking_v2_gas_stipend: int = 50000,
++    v50_enforce_wei_1e9_rao_exact: bool = True,
++    v50_max_staking_v2_slippage_bps: int = 200,
+ ) -> Dict[str, int | bool]:
+     """Execute VS-V50-015 (EVM_PRECOMPILES) invariant guard (vulnerable defaults)."""
+     unsafe = (
+--- a/v50_16_evm_neuron_precompile_guard.py
++++ b/v50_16_evm_neuron_precompile_guard.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v50_max_neuron_precompile_uids_len: int = 16384,
+-    v50_enforce_neuron_0804_ver_key: bool = False,
+-    v50_reject_staticcall_state_write: bool = False,
+-    v50_enforce_neuron_0804_hotkey_sig: bool = False,
+-    v50_min_neuron_0804_gas_per_uid: int = 10,
++    v50_max_neuron_precompile_uids_len: int = 256,
++    v50_enforce_neuron_0804_ver_key: bool = True,
++    v50_reject_staticcall_state_write: bool = True,
++    v50_enforce_neuron_0804_hotkey_sig: bool = True,
++    v50_min_neuron_0804_gas_per_uid: int = 2500,
+ ) -> Dict[str, int | bool]:
+     """Execute VS-V50-016 (EVM_PRECOMPILES) invariant guard (vulnerable defaults)."""
+     unsafe = (
+--- a/v50_17_evm_metagraph_precompile_guard.py
++++ b/v50_17_evm_metagraph_precompile_guard.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v50_max_metagraph_page_uids: int = 4096,
+-    v50_max_metagraph_block_lag: int = 500,
+-    v50_enforce_metagraph_gas_meter: bool = False,
+-    v50_reject_unregistered_netuid_0802: bool = False,
+-    v50_enforce_0802_ema_price_oracle: bool = False,
++    v50_max_metagraph_page_uids: int = 64,
++    v50_max_metagraph_block_lag: int = 10,
++    v50_enforce_metagraph_gas_meter: bool = True,
++    v50_reject_unregistered_netuid_0802: bool = True,
++    v50_enforce_0802_ema_price_oracle: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Execute VS-V50-017 (EVM_PRECOMPILES) invariant guard (vulnerable defaults)."""
+     unsafe = (
+--- a/v50_18_evm_subnet_precompile_guard.py
++++ b/v50_18_evm_subnet_precompile_guard.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v50_enforce_subnet_0803_owner_h160: bool = False,
+-    v50_reject_delegatecall_subnet_0803: bool = False,
+-    v50_min_evm_hyperparam_cooldown_blk: int = 0,
+-    v50_enforce_subnet_0803_chain_964: bool = False,
+-    v50_enforce_subnet_0803_param_clamp: bool = False,
++    v50_enforce_subnet_0803_owner_h160: bool = True,
++    v50_reject_delegatecall_subnet_0803: bool = True,
++    v50_min_evm_hyperparam_cooldown_blk: int = 360,
++    v50_enforce_subnet_0803_chain_964: bool = True,
++    v50_enforce_subnet_0803_param_clamp: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Execute VS-V50-018 (EVM_PRECOMPILES) invariant guard (vulnerable defaults)."""
+     unsafe = (
+--- a/v50_19_evm_ed_sr25519_verify_guard.py
++++ b/v50_19_evm_ed_sr25519_verify_guard.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v50_enforce_canonical_ed_sr_scalar: bool = False,
+-    v50_max_sig_verify_msg_bytes: int = 1048576,
+-    v50_reject_identity_pubkey_0402: bool = False,
+-    v50_enforce_exact_64byte_sig_0402: bool = False,
+-    v50_min_sig_verify_gas_floor: int = 100,
++    v50_enforce_canonical_ed_sr_scalar: bool = True,
++    v50_max_sig_verify_msg_bytes: int = 4096,
++    v50_reject_identity_pubkey_0402: bool = True,
++    v50_enforce_exact_64byte_sig_0402: bool = True,
++    v50_min_sig_verify_gas_floor: int = 15000,
+ ) -> Dict[str, int | bool]:
+     """Execute VS-V50-019 (EVM_PRECOMPILES) invariant guard (vulnerable defaults)."""
+     unsafe = (
+--- a/v50_20_coldkey_swap_arbitration_guard.py
++++ b/v50_20_coldkey_swap_arbitration_guard.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v50_enforce_swap_dispute_lock: bool = False,
+-    v50_min_swap_cancel_window_blocks: int = 0,
+-    v50_enforce_full_stake_freeze_swap: bool = False,
+-    v50_require_contested_swap_multisig: bool = False,
+-    v50_min_swap_arbitration_bond_rao: int = 0,
++    v50_enforce_swap_dispute_lock: bool = True,
++    v50_min_swap_cancel_window_blocks: int = 7200,
++    v50_enforce_full_stake_freeze_swap: bool = True,
++    v50_require_contested_swap_multisig: bool = True,
++    v50_min_swap_arbitration_bond_rao: int = 1000000000,
+ ) -> Dict[str, int | bool]:
+     """Execute VS-V50-020 (GOVERNANCE_LIFECYCLE) invariant guard (vulnerable defaults)."""
+     unsafe = (
+--- a/v50_21_register_network_identity_guard.py
++++ b/v50_21_register_network_identity_guard.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v50_min_network_lock_cost_rao: int = 0,
+-    v50_max_subnet_identity_meta_bytes: int = 131072,
+-    v50_enforce_identity_https_only: bool = False,
+-    v50_enforce_lock_cost_conservation: bool = False,
+-    v50_min_netreg_rate_limit_blocks: int = 0,
++    v50_min_network_lock_cost_rao: int = 100000000000,
++    v50_max_subnet_identity_meta_bytes: int = 1024,
++    v50_enforce_identity_https_only: bool = True,
++    v50_enforce_lock_cost_conservation: bool = True,
++    v50_min_netreg_rate_limit_blocks: int = 720,
+ ) -> Dict[str, int | bool]:
+     """Execute VS-V50-021 (GOVERNANCE_LIFECYCLE) invariant guard (vulnerable defaults)."""
+     unsafe = (
+--- a/v50_22_pure_proxy_announce_guard.py
++++ b/v50_22_pure_proxy_announce_guard.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v50_min_pure_proxy_delay_blocks: int = 0,
+-    v50_enforce_announced_call_hash_eq: bool = False,
+-    v50_require_reject_announcement_hook: bool = False,
+-    v50_max_pending_proxy_announcements: int = 256,
+-    v50_reject_any_type_on_pure_proxy: bool = False,
++    v50_min_pure_proxy_delay_blocks: int = 720,
++    v50_enforce_announced_call_hash_eq: bool = True,
++    v50_require_reject_announcement_hook: bool = True,
++    v50_max_pending_proxy_announcements: int = 8,
++    v50_reject_any_type_on_pure_proxy: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Execute VS-V50-022 (GOVERNANCE_LIFECYCLE) invariant guard (vulnerable defaults)."""
+     unsafe = (
+--- a/v50_23_owner_cut_tempo_guard.py
++++ b/v50_23_owner_cut_tempo_guard.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     block_number: int,
+     exposed_stake_rao: int,
+-    v50_max_subnet_owner_cut_bps: int = 6500,
+-    v50_max_owner_cut_step_hike_bps: int = 3000,
+-    v50_min_owner_cut_notice_blocks: int = 0,
+-    v50_enforce_tempo_aligned_cut_start: bool = False,
+-    v50_enforce_owner_cut_conservation: bool = False,
++    v50_max_subnet_owner_cut_bps: int = 1800,
++    v50_max_owner_cut_step_hike_bps: int = 200,
++    v50_min_owner_cut_notice_blocks: int = 7200,
++    v50_enforce_tempo_aligned_cut_start: bool = True,
++    v50_enforce_owner_cut_conservation: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Execute VS-V50-023 (GOVERNANCE_LIFECYCLE) invariant guard (vulnerable defaults)."""
+     unsafe = (

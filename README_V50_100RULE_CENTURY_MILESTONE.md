@@ -1,0 +1,488 @@
+# VeriSubnet V5.0 -- 100-Rule Century Milestone & 500 Finney Block #9,803,883 OASIS SARIF 2.1.0 + `--emit-patch` CI Gate
+
+VeriSubnet **v5.0.0** crosses the landmark **100-Rule Century Milestone** atop the live sealed v2.6..v4.1 Bittensor subnet security suite (`249/249` verbatim upstream files preserved bit-for-bit from LIVE `v4.1.0` Core commit `50472d7a`, plus `2` justified forward-compat edits: `action.yml` and `tests/test_verisubnet_v41_mecweights_prom_claimtype_drand_movalpha_and_patch.py`), expanding coverage from **77 to 100 strict OASIS SARIF v2.1.0 Code Scanning rules (+23 strictly orthogonal Bittensor Subtensor detectors)** and from **365 to 500 Finney Mainnet Block `#9,803,883` findings (`+135` new V5.0 Finney findings; `SN61 RedTeam = 0` new V5.0 findings)**. Every rule enforces exact integer-rao, integer-bps, and integer-wei accounting (`0` float rao accounting, `0 rao` guarded exposure, `0 rao` dividend/pool drift, `0` socket/DNS imports, explicit Day-1 `TMPDIR`/`TEMP`/`TMP` & `$0.00` paid-GPU environment locks, strict no-dup/no-NaN JSON parsing) across five Bittensor Subtensor security domains:
+
+1. **Domain A -- Dynamic TAO (dTAO) & Alpha-Pool Accounting Invariants (`VS-V50-001` .. `VS-V50-005`)**: Audits `recycle_alpha` overhang reserve-ratio desync, `add_stake_limit`/`remove_stake_limit` dust-splitting fee bypass (`ceil` integer fee rounding), `move_stake` cross-hotkey dual-pool `k`-invariant conservation, `swap_stake_limit` stale-quote and partial-fill sandwiching, and `TaoWeight` (`tao_weight`) root-vs-alpha emission cliff shocks.
+2. **Domain B -- Yuma Consensus v2/v3, Bond Mechanics & Validator Economics (`VS-V50-006` .. `VS-V50-010`)**: Audits `BondsPenalty` & Liquid-Alpha (`alpha_low`/`alpha_high`) bond-retention sniping, `set_min_allowed_weights`/`set_max_weights_limit` single-miner monopoly bypass, `BondsResetOn`/`Yuma3On` unannounced bond wipes, validator dividend `u16 == 65535` zero-denominator/truncation siphon (`0 rao` drift), and `set_children` multi-hop childkey delegation graph cycle detection (DFS acyclicity + `<= 1800 bps` compounded take).
+3. **Domain C -- Commit-Reveal (CRv2/CRv3/Timelocked) & Drand Queue Hardening (`VS-V50-011` .. `VS-V50-014`)**: Audits `batch_commit_crv3_weights` per-item netuid binding and ciphertext/cardinality DoS, `reveal_mechanism_weights` cross-`mecid` salt reuse and window drift, `sudo_set_commit_reveal_weights_version` silent CRv3 -> CRv2/plaintext downgrades, and `pallet_drand` timelocked commit queue starvation and missing round-gap stalls.
+4. **Domain D -- Subtensor Frontier EVM Precompiles & Cross-VM Bridges (`VS-V50-015` .. `VS-V50-019`)**: Audits `StakingPrecompileV2` (`0x0805`) H160 caller spoofing, `DELEGATECALL`, gas-stipend griefing, and exact `10^9` wei-to-rao divisibility; `NeuronPrecompile` (`0x0804`) weight-array DoS and `STATICCALL` writes; `MetagraphPrecompile` (`0x0802`) unbounded read amplification and stale/spot oracles; `SubnetPrecompile` (`0x0803`) unauthorized hyperparam origin and chain-id `964` lock; and `Ed25519Verify`/`Sr25519Verify` (`0x0402`/`0x0403`) scalar malleability and message-length DoS.
+5. **Domain E -- Subtensor Extrinsics, Coldkey/Proxy Lifecycle & Subnet Governance (`VS-V50-020` .. `VS-V50-023`)**: Audits `schedule_swap_coldkey` arbitration lock, cancellation window, and stake/unstake freeze; `register_network_with_identity` `>= 100 TAO` lock-cost floor and metadata bloat; Substrate `pallet_proxy::announce` pure-proxy zero-delay takeover and call-hash substitution; and `SubnetOwnerCut` `<= 1800 bps` ceiling, step hikes, and tempo-boundary emission synchronization.
+6. **Pure-AST V5.0 Static Scanner, 100-Rule SARIF `results[].fixes[]`, `68`-Mode `action.yml` & Real GNU `patch -p1` Auto-Remediation**: Scans Bittensor subnet Python repositories (`--scan-dir`), emits strict 100-rule OASIS SARIF v2.1.0 with structured `results[].fixes[].artifactChanges[]`, and generates deterministic RFC unified-diff patches verified by GNU `patch --dry-run -p1` & `patch -p1` (`23 -> 0` findings across `23` files / `23` hunks, `23/23` `py_compile` + runtime call verified, `0` false positives on `safe_subnet_v50`, and `0` bidirectional cross-firing overlap against all `13/13` prior fixture directories `v2.9..v4.1`).
+
+## Companion Live Hackathon Assets
+
+- **Canonical Repository**: <https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1> (LIVE `main` HEAD `50472d7a` = `v4.1.0` Core `77R/365F` atop `83b64fdb` `v4.0.0` Pages/Deck atop `79a595fb` `v3.9.0` Pages/Deck atop `2d2ba9bc` `v3.8.0` 60s Video; `v5.0.0` Core `100R/500F` staged offline pending promotion)
+- **Interactive Security Portal (GitHub Pages)**: <https://duongynhi000006-tech.github.io/verisubnet-bittensor-v1/>
+- **Pitch Deck PDF**: `deck/verisubnet_v40_bittensor_hackathon_deck.pdf` (live `v4.0.0` Pages/Deck companion spec; `v5.0.0` Core staged offline)
+- **Live Technical Demo Video (150s, HackQuest)**: <https://assets.hackquest.io/hackathons/projects/demoVideo/Wh1B-mWiafAT5YOqhHA4u.mp4>
+- **Overlay Safety**: Zero file path collisions against live GitHub Pages/Deck or Demo Video companion assets (no `.github/`, `README.md`, `docs/`, `deck/`, `media/`, or `scripts/`).
+
+## Honest Scope Disclosure (`LOCAL_SIMULATION_BENCHMARK`)
+
+- **Benchmark Classification**: `LOCAL_SIMULATION_BENCHMARK`
+- **Finney Mainnet Inputs**: Read-only RPC snapshot at Block `#9,803,883` (`benchmarks/finney_block_9803883_live_snapshot.json`, SHA-256 `ab9ed4fa18d22626504d05f3403b381ff0c33d39e1f8282aa6aa3320c79fa972`), plus committed V2.8 and V2.9 benchmark reports.
+- **On-Chain Claims**: `live_mainnet_tao_claimed = false`, `live_testnet_netuid_registered = false`, `onchain_extrinsics_broadcast = false`, `claimed_zero_days = 0`, `fabricated_tx_hashes = 0`, `paid_gpu_usd = 0.0`.
+- **Runtime**: 100% pure Python 3 standard library (`0` third-party PyPI packages, `0` socket/DNS lookups, `0` GPU usage, `$0.00` cloud spend).
+
+## Measured V5.0 Benchmark & Autofix Summary
+
+| Verification Surface | Metric | Measured Value |
+| --- | --- | --- |
+| V5.0 Core Report SHA-256 | `deterministic_core_sha256` | `c3ef6f05e0505f90fe188fb98a44bc475ec7b4fb311ef7e094f6fb7f005ef3da` |
+| Cumulative V5.0 Exposure Eliminated | Total Attacks / Compliant / Rao -> Guarded | `1472 / 1472` blocked (`368 / 368` compliant, `0` FP) / `610738.528787659 TAO` (`610738528787659 rao`) -> `0 rao` |
+| Exact Integer Math & Graph Proofs | Probes / Drift / Cycles | `64/64` ceil-fee, `64/64` dual-pool `k`, `64/64` EVM `10^9` wei dust, `0 rao` `u16` dividend drift, `64/64` childkey DFS cycles blocked & `64/64` DAGs accepted |
+| 100-Rule Finney OASIS SARIF 2.1.0 | Rules / Total Findings | `100` rules / `500` findings (`365` V4.1 preserved + `135` V5.0: `339` CRITICAL, `145` HIGH, `16` MODERATE, `0` LOW; `SN61 RedTeam` `0` new V5.0 findings) |
+| Static V5.0 Subnet Autofix (`--scan-dir`) | Vulnerable Fixture Findings & Fixes | `23` findings (`VS-V50-001..023`, `17` CRITICAL, `6` HIGH), `23/23` SARIF `fixes[]` |
+| GNU `patch` Remediation Verification | `patch --dry-run -p1` & `patch -p1` | `rc=0` / `rc=0`, `23` files, `23` hunks, post-patch `23 -> 0` findings, `23/23` `py_compile` + runtime call PASS |
+| Cross-Fixture Zero-Overlap & Hardened Fixture | `safe_subnet_v50` / `v29..v41` / `v29..v41-on-v50` | `0` / `0` / `0` (strictly zero-overlap across all 100 rules and 13 prior suites) |
+
+### Per-Suite V5.0 Breakdown (`23` Suites: `VS-V50-001` .. `VS-V50-023`)
+
+| Suite & Rule ID (`Domain`) | Severity (`CWE`) | Deterministic Audit Result (`64` Attacks + `16` Compliant) | Finney Block `#9,803,883` Exposed Subnets |
+| --- | --- | --- | --- |
+| 1. `VS-V50-001` (`dTAO_ALPHA_POOL`) | `CRITICAL` (`CWE-682`) | `64 / 64` blocked, `0` FP, `27009.912546231 TAO` -> `0 rao` | `5` (SN4, SN8, SN9, SN44, SN51) |
+| 2. `VS-V50-002` (`dTAO_ALPHA_POOL`) | `CRITICAL` (`CWE-682`) | `64 / 64` blocked, `0` FP, `26526.646679062 TAO` -> `0 rao` | `7` (SN3, SN4, SN8, SN9, SN44, SN51, SN64) |
+| 3. `VS-V50-003` (`dTAO_ALPHA_POOL`) | `CRITICAL` (`CWE-682`) | `64 / 64` blocked, `0` FP, `27009.912546231 TAO` -> `0 rao` | `5` (SN3, SN4, SN8, SN9, SN51) |
+| 4. `VS-V50-004` (`dTAO_ALPHA_POOL`) | `CRITICAL` (`CWE-362`) | `64 / 64` blocked, `0` FP, `26008.633151959 TAO` -> `0 rao` | `6` (SN3, SN4, SN5, SN9, SN34, SN51) |
+| 5. `VS-V50-005` (`dTAO_ALPHA_POOL`) | `HIGH` (`CWE-682`) | `64 / 64` blocked, `0` FP, `25480.057105476 TAO` -> `0 rao` | `6` (SN4, SN8, SN9, SN44, SN51, SN64) |
+| 6. `VS-V50-006` (`YUMA_CONSENSUS`) | `CRITICAL` (`CWE-682`) | `64 / 64` blocked, `0` FP, `27009.912546231 TAO` -> `0 rao` | `7` (SN1, SN3, SN5, SN18, SN21, SN34, SN51) |
+| 7. `VS-V50-007` (`YUMA_CONSENSUS`) | `HIGH` (`CWE-284`) | `64 / 64` blocked, `0` FP, `25480.057105476 TAO` -> `0 rao` | `6` (SN1, SN3, SN5, SN18, SN34, SN51) |
+| 8. `VS-V50-008` (`YUMA_CONSENSUS`) | `HIGH` (`CWE-682`) | `64 / 64` blocked, `0` FP, `26008.633151959 TAO` -> `0 rao` | `6` (SN3, SN4, SN8, SN9, SN34, SN51) |
+| 9. `VS-V50-009` (`YUMA_CONSENSUS`) | `CRITICAL` (`CWE-682`) | `64 / 64` blocked, `0` FP, `26526.646679062 TAO` -> `0 rao` | `7` (SN1, SN3, SN4, SN5, SN18, SN21, SN34) |
+| 10. `VS-V50-010` (`YUMA_CONSENSUS`) | `CRITICAL` (`CWE-269`) | `64 / 64` blocked, `0` FP, `27009.912546231 TAO` -> `0 rao` | `6` (SN3, SN4, SN5, SN9, SN34, SN51) |
+| 11. `VS-V50-011` (`COMMIT_REVEAL_DRAND`) | `CRITICAL` (`CWE-400`) | `64 / 64` blocked, `0` FP, `27009.912546231 TAO` -> `0 rao` | `7` (SN3, SN4, SN8, SN9, SN34, SN44, SN51) |
+| 12. `VS-V50-012` (`COMMIT_REVEAL_DRAND`) | `CRITICAL` (`CWE-330`) | `64 / 64` blocked, `0` FP, `26526.646679062 TAO` -> `0 rao` | `5` (SN3, SN4, SN5, SN34, SN51) |
+| 13. `VS-V50-013` (`COMMIT_REVEAL_DRAND`) | `CRITICAL` (`CWE-757`) | `64 / 64` blocked, `0` FP, `27533.450568990 TAO` -> `0 rao` | `5` (SN3, SN4, SN8, SN9, SN51) |
+| 14. `VS-V50-014` (`COMMIT_REVEAL_DRAND`) | `HIGH` (`CWE-400`) | `64 / 64` blocked, `0` FP, `25480.057105476 TAO` -> `0 rao` | `6` (SN3, SN4, SN18, SN21, SN34, SN51) |
+| 15. `VS-V50-015` (`EVM_PRECOMPILES`) | `CRITICAL` (`CWE-682`) | `64 / 64` blocked, `0` FP, `27533.450568990 TAO` -> `0 rao` | `7` (SN3, SN4, SN8, SN9, SN44, SN51, SN64) |
+| 16. `VS-V50-016` (`EVM_PRECOMPILES`) | `CRITICAL` (`CWE-400`) | `64 / 64` blocked, `0` FP, `26526.646679062 TAO` -> `0 rao` | `5` (SN3, SN4, SN19, SN34, SN51) |
+| 17. `VS-V50-017` (`EVM_PRECOMPILES`) | `HIGH` (`CWE-400`) | `64 / 64` blocked, `0` FP, `25004.882722540 TAO` -> `0 rao` | `5` (SN1, SN13, SN18, SN19, SN34) |
+| 18. `VS-V50-018` (`EVM_PRECOMPILES`) | `CRITICAL` (`CWE-284`) | `64 / 64` blocked, `0` FP, `27009.912546231 TAO` -> `0 rao` | `5` (SN1, SN3, SN5, SN18, SN34) |
+| 19. `VS-V50-019` (`EVM_PRECOMPILES`) | `CRITICAL` (`CWE-347`) | `64 / 64` blocked, `0` FP, `27009.912546231 TAO` -> `0 rao` | `7` (SN3, SN4, SN8, SN9, SN44, SN51, SN64) |
+| 20. `VS-V50-020` (`GOVERNANCE_LIFECYCLE`) | `CRITICAL` (`CWE-362`) | `64 / 64` blocked, `0` FP, `27533.450568990 TAO` -> `0 rao` | `6` (SN3, SN4, SN8, SN9, SN51, SN64) |
+| 21. `VS-V50-021` (`GOVERNANCE_LIFECYCLE`) | `HIGH` (`CWE-400`) | `64 / 64` blocked, `0` FP, `25480.057105476 TAO` -> `0 rao` | `7` (SN1, SN3, SN13, SN19, SN34, SN56, SN64) |
+| 22. `VS-V50-022` (`GOVERNANCE_LIFECYCLE`) | `CRITICAL` (`CWE-284`) | `64 / 64` blocked, `0` FP, `27009.912546231 TAO` -> `0 rao` | `4` (SN3, SN4, SN34, SN51) |
+| 23. `VS-V50-023` (`GOVERNANCE_LIFECYCLE`) | `CRITICAL` (`CWE-682`) | `64 / 64` blocked, `0` FP, `27009.912546231 TAO` -> `0 rao` | `5` (SN1, SN3, SN18, SN19, SN34) |
+
+## Clean-Room Reproduction Commands
+
+```bash
+# 1. Verify committed V5.0 100-rule 23-suite report bit-for-bit
+python3 -O -B -W error tools/verisubnet_v50_100rule_auditor.py \
+  --verify-report benchmarks/verisubnet_v50_100rule_century_report.json
+
+# 2. Validate committed 100-rule Finney Mainnet OASIS SARIF 2.1.0 report (500 findings)
+python3 -O -B -W error tools/verisubnet_v50_sarif_and_patch_exporter.py \
+  --validate-sarif benchmarks/verisubnet_v50_finney_100rule_code_scanning.sarif.json
+
+# 3. Run static Bittensor V5.0 subnet scan, emit 100-rule SARIF fixes[] + 23-hunk unified diff patch
+python3 -O -B -W error tools/verisubnet_v50_sarif_and_patch_exporter.py \
+  --scan-dir fixtures/v50_100rule_century_milestone/vulnerable_subnet_v50 \
+  --out-sarif /tmp/v50_subnet_autofix.sarif.json \
+  --emit-patch /tmp/v50_subnet_autofix.patch
+
+# 4. Run all seventeen cumulative test suites (v2.6..v5.0)
+python3 -O -B -W error -m unittest discover -s tests -p "test_verisubnet_v*.py" -v
+```
+
+## Complete 100-Rule OASIS SARIF v2.1.0 Catalog
+
+#### VS-YUMA-001
+- **Name**: `UnilateralMajorityCartelRisk` | **Severity**: `CRITICAL` (`9.5`) | **CWE**: `CWE-284`
+- Single validator controls `> 50%` of on-chain StakeWeight (`Nakamoto-50 == 1`), enabling unilateral Yuma consensus capture.
+
+#### VS-YUMA-002
+- **Name**: `DuopolyOrHighHHIConcentration` | **Severity**: `HIGH` (`8.2`) | **CWE**: `CWE-284`
+- Subnet StakeWeight exhibits duopoly control (`Nakamoto-50 == 2`) or high antitrust concentration (`HHI >= 2500 bps`).
+
+#### VS-YUMA-003
+- **Name**: `Top3CoalitionSupermajorityExposure` | **Severity**: `HIGH` (`7.5`) | **CWE**: `CWE-693`
+- Top-3 validators jointly control `>= 85.00%` of StakeWeight, creating acute multi-validator collusion risk.
+
+#### VS-YUMA-004
+- **Name**: `OnChainKappa50PctTieBoundaryGap` | **Severity**: `MODERATE` (`5.8`) | **CWE**: `CWE-682`
+- Subnet configures `Kappa < 32768` (default `32767 = 49.999237%`), leaving a `50.00%` stake-tie cartel unpenalized.
+
+#### VS-YUMA-005
+- **Name**: `WeightCopyingFrontRunExposure` | **Severity**: `HIGH` (`7.8`) | **CWE**: `CWE-362`
+- Weight-copying front-run bypassed Commit-Reveal domain separation or timelock window.
+
+#### VS-YUMA-006
+- **Name**: `CartelEmissionDrainOrRaoDrift` | **Severity**: `CRITICAL` (`9.8`) | **CWE**: `CWE-682`
+- Non-zero minority cartel emission drain or integer rao conservation drift detected.
+
+#### VS-POI-001
+- **Name**: `SybilRelayOrUnverifiedInferenceLeak` | **Severity**: `CRITICAL` (`9.1`) | **CWE**: `CWE-345`
+- Sybil relay theft, lazy layer skip, or tampered logits evaded `O(1)` Proof-of-Inference verification.
+
+#### VS-CRV3-001
+- **Name**: `CommitRevealTimelockOrDigestFailure` | **Severity**: `HIGH` (`8.0`) | **CWE**: `CWE-347`
+- Early, expired, or digest-mismatched CRv3 reveal bypassed verification.
+
+#### VS-DTAO-001
+- **Name**: `DynamicTaoAmmSlippageAndSandwichExposure` | **Severity**: `HIGH` (`8.4`) | **CWE**: `CWE-682`
+- dTAO alpha-pool holds `< 10,000 TAO`, suffers `>= 10.00%` price impact on a `1,000-TAO` stake, or exposes unprotected sandwich MEV.
+
+#### VS-DTAO-002
+- **Name**: `DynamicTaoReserveDrainOrRoundingLeak` | **Severity**: `CRITICAL` (`9.2`) | **CWE**: `CWE-682`
+- Single-validator Alpha unstake drains `>= 25.00%` of TAO reserves, `Alpha_out/Alpha_in` overhang `>= 2.00x`, or `k`-invariant fails.
+
+#### VS-CRV3-002
+- **Name**: `CommitRevealCrossTempoDelayedWeightCopying` | **Severity**: `HIGH` (`8.1`) | **CWE**: `CWE-345`
+- Validator mirrors peer CRv3 weights across tempos (`lag=1..3`) with `>= 9200 bps` cosine and `>= 1000 bps` asymmetric copy margin.
+
+#### VS-CRV3-003
+- **Name**: `SybilCartelWeightCliqueCollusion` | **Severity**: `CRITICAL` (`9.3`) | **CWE**: `CWE-284`
+- Synchronized validator clique exhibits lockstep weights (`>= 9850 bps` cosine, `>= 9750 bps` Spearman) diverging from PoI consensus.
+
+#### VS-DTAO-003
+- **Name**: `DynamicTaoReserveVelocityDrainOrOverhangSurge` | **Severity**: `HIGH` (`8.3`) | **CWE**: `CWE-682`
+- Multi-block Finney audit detected rapid dTAO reserve drain (`<= -100 bps`) or severe `Alpha_out/Alpha_in` overhang expansion (`>= +1000 bps`).
+
+#### VS-YUMA-009
+- **Name**: `EpochStakeConcentrationSurge` | **Severity**: `HIGH` (`8.5`) | **CWE**: `CWE-284`
+- Multi-block Finney audit detected Nakamoto-50 regression, `>= +250 bps` Top-1 StakeWeight surge, or `>= +200 bps` HHI jump.
+
+#### VS-DTAO-004
+- **Name**: `DynamicTaoAmmPoolSlippageAndTwapManipulation` | **Severity**: `CRITICAL` (`9.4`) | **CWE**: `CWE-682`
+- dTAO AMM swap omits `limit_price` / `min_alpha_out` slippage cap (`allow_partial=True`) or exposes `>= 200 bps` TWAP manipulation without `twap_guard_bps`. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-CRV2-001
+- **Name**: `CommitRevealV2ValidatorWeightCopyingAndTimingLeak` | **Severity**: `CRITICAL` (`9.2`) | **CWE**: `CWE-362`
+- Commit-Reveal v2 validator uses weak/predictable salt (`< 32` bytes), lacks `(netuid, hotkey, version_key)` domain separation, or permits early/copycat reveal timing. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-CRV2-002
+- **Name**: `CommitRevealV2ZeroSaltOrCrossSubnetCommitReplay` | **Severity**: `HIGH` (`8.3`) | **CWE**: `CWE-347`
+- Subnet disables Commit-Reveal v2 (`commit_reveal_weights_enabled=False`) or sets `commit_reveal_period=0`, exposing cross-subnet and same-tempo commit replay. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-EXT-001
+- **Name**: `SubtensorExtrinsicReplayAndMissingMortalityGuard` | **Severity**: `CRITICAL` (`9.1`) | **CWE**: `CWE-294`
+- Subtensor signed extrinsic uses immortal era (`era='immortal'` / `0x00`) or omits `genesis_hash`, `spec_version`, `tx_version`, and monotonic `nonce` replay protection. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-GOV-001
+- **Name**: `SubnetOwnerHyperparameterTempoRugpull` | **Severity**: `CRITICAL` (`9.2`) | **CWE**: `CWE-284`
+- Subnet owner governance update modifies `tempo_blocks` (`< 100` or `> 720`), `immunity_period_blocks` (`< 720`), or `max_allowed_validators` (`< 8`) without a `>= 7200`-block timelock and `>= 3/5` multisig quorum. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-SLIP-002
+- **Name**: `DtaoStakingSlippageUnboundedAlphaSandwich` | **Severity**: `CRITICAL` (`9.4`) | **CWE**: `CWE-682`
+- dTAO Alpha-to-TAO unstaking routine omits positive `limit_price_rao`, exceeds `100 bps` `max_slippage_bps`, or enables `allow_partial=True`. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-EPI-003
+- **Name**: `UnauthenticatedAxonEpistulaSignatureNonceReplay` | **Severity**: `CRITICAL` (`9.3`) | **CWE**: `CWE-294`
+- Bittensor Axon Epistula v2 RPC handler accepts requests without verifying `Epistula-Request-Signature`, enforcing `<= 8000 ms` drift, and deduplicating `Epistula-Uuid` nonces. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-DEL-004
+- **Name**: `UnboundedStakeWeightConcentrationAndDelegateTakeManipulation` | **Severity**: `HIGH` (`8.1`) | **CWE**: `CWE-269`
+- Validator delegate take policy permits `take_bps > 1800`, missing `100`-tempo cooldown, or `> 3333 bps` single-validator share. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V31-001
+- **Name**: `DtaoAlphaPoolBidirectionalSlippageSandwichInvariant` | **Severity**: `CRITICAL` (`9.5`) | **CWE**: `CWE-682`
+- Bidirectional dTAO alpha-pool `add_stake`/`remove_stake` handler omits positive `min_out_rao`, `<= 150 bps` `max_price_impact_bps`, or `x*y=k` constant-product invariant verification. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V31-002
+- **Name**: `SubnetOwnerTakeRateAndEmissionBurnManipulation` | **Severity**: `CRITICAL` (`9.2`) | **CWE**: `CWE-284`
+- Subnet owner fee/emission policy permits `owner_take_bps > 1800`, silent `emission_burn_bps > 2000`, combined `> 3000 bps`, `< 10` notice tempos, or `tempo_blocks` outside `[100, 720]`. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V31-003
+- **Name**: `CommitRevealV3WeightRevealEpochDriftReplay` | **Severity**: `HIGH` (`8.6`) | **CWE**: `CWE-294`
+- Commit-Reveal v3 weight-reveal handler allows stale/replayed salts, premature (`< 1` tempo) or expired (`> 3` tempos) reveal windows, unbound cross-epoch commitments, or `tempo_blocks` outside `[100, 720]`. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V31-004
+- **Name**: `ValidatorDelegationRoundingDustDrainAccountingDrift` | **Severity**: `HIGH` (`8.4`) | **CWE**: `CWE-682`
+- Multi-nominator validator delegation accounting omits a `>= 100,000,000 rao` (`0.1 TAO`) dust floor or exact integer `divmod` zero-drift remainder reconciliation (`max_rounding_drift_rao != 0`). Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V31-005
+- **Name**: `ColdkeySwapAndChildkeyTakePrivilegeEscalation` | **Severity**: `CRITICAL` (`9.4`) | **CWE**: `CWE-269`
+- Coldkey-swap or childkey-take administrative handler omits `>= 36,000`-block swap cooldown, multisig approval, `<= 1800 bps` childkey take ceiling, `>= 7,200`-block childkey cooldown, or valid `[1, 65535]` u16 childkey proportion sum. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V32-001
+- **Name**: `HotkeyColdkeySwapPendingWeightAndStakeHijack` | **Severity**: `CRITICAL` (`9.5`) | **CWE**: `CWE-362`
+- Hotkey-swap or coldkey-swap transition handler carries over pending weights/commits or redirects active delegation without flushing pending weights, invalidating unrevealed commits, freezing delegation on swap, verifying destination ownership proof, and enforcing a `>= 2`-tempo swap epoch barrier. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V32-002
+- **Name**: `ChildHotkeyTakeRateOscillationAndYieldDrain` | **Severity**: `CRITICAL` (`9.3`) | **CWE**: `CWE-682`
+- Multi-epoch child-hotkey take-rate scheduler allows payout-boundary take sandwiching, `> 100 bps` step jumps, `< 20`-tempo lock windows, `< 10`-tempo upward take notice delays, or `> 1800 bps` multi-hop parent+child take cascades. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V32-003
+- **Name**: `ValidatorMinerSelfDealingAndCliqueWeightClipping` | **Severity**: `CRITICAL` (`9.4`) | **CWE**: `CWE-284`
+- Yuma consensus scoring handler permits same-coldkey self-voting, skips stake-weighted median `C_j` weight clipping, sets `yuma_kappa_u16 < 32768`, permits reciprocal clique share `> 2500 bps`, or disables bond EMA penalization. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V32-004
+- **Name**: `SubnetImmunityPeriodAndUidDeregistrationGriefing` | **Severity**: `HIGH` (`8.7`) | **CWE**: `CWE-400`
+- UID registration and pruning guard permits premature eviction of immune UIDs, violates strictly-lowest non-immune prune ordering, lowers recycle burn below `100,000,000 rao` (`0.1 TAO`), allows `> 1` registration/block, or disables burn-difficulty adjustment. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V32-005
+- **Name**: `RootProportionVsAlphaPoolCrossSubnetEmissionArbitrage` | **Severity**: `CRITICAL` (`9.5`) | **CWE**: `CWE-682`
+- Cross-subnet emission router prices allocation on manipulable spot Alpha price instead of EMA price, exceeds `150 bps` cross-subnet hop slippage, weakens the `>= 1,000 TAO` pool reserve solvency floor, exceeds `1800 bps` root weight, or exceeds `2500 bps` single-subnet emission share. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V33-001
+- **Name**: `CommitRevealV3DrandTimelockReplayAndWindowGriefing` | **Severity**: `CRITICAL` (`9.5`) | **CWE**: `CWE-347`
+- Commit-Reveal v3 Drand timelock reveal handler skips Drand beacon signature verification, allows replayed rounds, opens reveals before `360` blocks, permits `> 720`-block reveal-window withholding, or omits `[500..2500] bps` unrevealed commit slashing. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V33-002
+- **Name**: `SenateTriumvirateQuorumSpoofAndEmergencyVetoBypass` | **Severity**: `CRITICAL` (`9.4`) | **CWE**: `CWE-284`
+- Senate/Triumvirate governance handler permits `< 6667 bps` proposal quorum spoofing, omits Triumvirate emergency veto cosign, reuses expired proposal votes, reduces review timelock below `1440` blocks, or fails to cap single-senator weight at `<= 1500 bps`. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V33-003
+- **Name**: `ColdkeyProxyMultisigAnyDelegatePrivilegeEscalation` | **Severity**: `CRITICAL` (`9.5`) | **CWE**: `CWE-269`
+- Coldkey proxy and multisig delegate handler permits `ProxyType::Any` for staking, weakens multisig below `2-of-N`, leaves ephemeral proxies unrevoked past `7200` blocks, or bypasses the `>= 360`-block `proxy.announce` challenge window. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V33-004
+- **Name**: `LiquidAlphaWeightCopyingEwmaSybilDividendSiphon` | **Severity**: `HIGH` (`8.6`) | **CWE**: `CWE-345`
+- Liquid-Alpha and EWMA validator bond scorer disables Liquid-Alpha bounds, permits `> 9200 bps` lagged weight-copying correlation, sets `liquid_alpha_high_u16 > 58982`, skips `>= 4`-tempo bond warmup, or omits lagged mimicry slashing. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V33-005
+- **Name**: `DynamicEmissionPoolDustTruncationAndReserveDrift` | **Severity**: `HIGH` (`8.5`) | **CWE**: `CWE-682`
+- Dynamic emission-pool reconciler drops integer remainder dust, permits nonzero rao drift, omits recycle-burn vs alpha-reserve reconciliation, lowers distribution floor below `1000 rao`, or fails to cap `alpha_out/alpha_in` overhang at `<= 20000 bps`. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V34-001
+- **Name**: `DtaoPoolLiquiditySnipingFrontRunAndCommitWindowLock` | **Severity**: `CRITICAL` (`9.5`) | **CWE**: `CWE-362`
+- dTAO `add_stake_limit` handler disables `limit_price` enforcement, exceeds `100 bps` snipe slippage, permits partial fills, omits a `>= 2`-block entry commit window, or accepts `< 20,000 TAO` shallow pools. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V34-002
+- **Name**: `AlphaStakeUnwindingSlippageDrainAndReserveKInvariant` | **Severity**: `CRITICAL` (`9.4`) | **CWE**: `CWE-682`
+- Alpha `remove_stake_limit` handler disables price floor enforcement, skips post-unwind `k_after >= k_before` invariant checks, allows `> 1500 bps` pool reserve shock, reduces cooldown below `360` blocks, or exceeds `1000 bps` per-tempo unwind share. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V34-003
+- **Name**: `ColdkeySwapScheduleTimelockAndMultisigQuorumHijack` | **Severity**: `CRITICAL` (`9.5`) | **CWE**: `CWE-269`
+- `schedule_swap_coldkey` handler weakens the 5-day (`>= 36,000`-block) timelock, lowers multisig quorum below `2-of-N` or drops quorum proof verification, leaves stake unfrozen during the swap arbitration window, or permits proxy-initiated coldkey swaps. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V34-004
+- **Name**: `NeuronWeightSetBriberyCommitRevealBypassAndCopyCollusion` | **Severity**: `HIGH` (`8.8`) | **CWE**: `CWE-345`
+- Validator weight-submission handler permits direct `set_weights` bypassing `commit_weights`, allows `> 1500 bps` PoI bribe divergence, permits `> 9000 bps` copy-weighting cosine collusion, weakens commit salt entropy below `256` bits, or omits `[500..2500] bps` bribe slashing. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V34-005
+- **Name**: `CrossSubnetRootAlphaEmissionsManipulationAndStaleTempoCheckpoint` | **Severity**: `HIGH` (`8.7`) | **CWE**: `CWE-682`
+- Cross-subnet emission checkpoint router prices allocations on spot price instead of EMA, accepts `> 360`-block stale tempo checkpoints, exceeds `1800 bps` root emission proportion, permits `> 500 bps` single-epoch emission swings, or drops exact `0 rao` checkpoint conservation. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V35-001
+- **Name**: `NeuronRegistrationImmunityRecycleGriefingAndBurnedRegisterSpam` | **Severity**: `CRITICAL` (`9.5`) | **CWE**: `CWE-400`
+- Subnet `burned_register` handler disables registration rate limiting, exceeds `3` regs per adjustment interval, weakens neuron immunity below `5,000` blocks, lowers minimum recycle burn below `100,000,000 rao` (`0.1 TAO`), or drops `< 2` pruning-score grace epochs. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V35-002
+- **Name**: `AxonEndpointSsrfIpSpoofingAndDuplicateIpSybilRing` | **Severity**: `CRITICAL` (`9.6`) | **CWE**: `CWE-918`
+- Bittensor `serve_axon` endpoint validator accepts non-global/loopback/metadata/RFC1918/ULA/CGNAT (`100.64.0.0/10`) or IPv4-mapped IPv6 (`::ffff:169.254.169.254`, `::ffff:127.0.0.1`) SSRF addresses, privileged ports `< 1024`, `> 1` UID per IP, or `> 4` UIDs per cluster prefix (zero-DNS pure-stdlib `ipaddress`). Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V35-003
+- **Name**: `YumaWeightVectorSaturationZeroSumAndOutlierDividendStarvation` | **Severity**: `HIGH` (`8.8`) | **CWE**: `CWE-682`
+- Yuma consensus weight-vector sanitizer permits zero-sum DoS vectors, `< 4` nonzero weight targets, `> 3500 bps` single-UID weight saturation, `> 500 bps` self-weight outliers, or `> 7500 bps` weight-vector Gini concentration starving honest dividends. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V35-004
+- **Name**: `ValidatorDelegateTakeInstantaneousRugPullAndMissingNoticeWindow` | **Severity**: `CRITICAL` (`9.4`) | **CWE**: `CWE-285`
+- Validator `delegate_take` scheduler permits `> 1800 bps` take caps, instantaneous `> 200 bps` single-step increases, `< 7,200`-block timelocks, `< 3,600`-block delegator notice windows, or mid-epoch take activation skimming pending delegator dividends. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V35-005
+- **Name**: `TempoSkewDynamicBurnFeeAndStaleMovingPriceEmaManipulation` | **Severity**: `HIGH` (`8.7`) | **CWE**: `CWE-682`
+- Dynamic burn-fee and `moving_price` EMA controller disables EMA alpha clamping, permits `> 360`-block stale `moving_price` windows, allows burn-adjustment tempos outside `[180..720]` blocks, or allows `> 1500 bps` single-step burn-fee swings. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V36-001
+- **Name**: `SubtensorEvmPrecompileAddressMappingAndDelegatecallBypass` | **Severity**: `CRITICAL` (`9.7`) | **CWE**: `CWE-345`
+- Subtensor Frontier EVM precompile (`0x0800..0x0805`) handler omits canonical `blake2b_256(b"evm:" || H160)` address mapping, fails to reject `DELEGATECALL` context spoofing, disables cross-VM reentrancy locks, skips Mainnet chain-id `964` domain validation, or exceeds `8` precompile batch calls per transaction. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V36-002
+- **Name**: `DendriteSynapseHeaderNonceReplayAndStreamingPayloadDos` | **Severity**: `CRITICAL` (`9.4`) | **CWE**: `CWE-400`
+- Bittensor Dendrite/Synapse RPC handler disables monotonic `bt_header_nonce` replay protection, omits `bt_header_axon_hotkey` response binding, exceeds `4 MiB` (`4,194,304 B`) streaming byte limits, permits `> 30s` slowloris timeouts, or skips SHA-256 `computed_body_hash` validation. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V36-003
+- **Name**: `SubtensorUtilityBatchNonAtomicRevertAndPriorityTipMev` | **Severity**: `HIGH` (`8.9`) | **CWE**: `CWE-362`
+- Subtensor batch dispatcher permits non-atomic `Utility::batch` partial commits instead of `Utility::batch_all`, allows recursive nesting depth `> 2`, permits `> 16` calls per batch, allows `> 0.01 TAO` (`10,000,000 rao`) priority-tip MEV front-runs, or permits cross-epoch tempo-boundary straddling. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V36-004
+- **Name**: `SubnetLeaseAndCrowdloanBeneficiaryRefundHijack` | **Severity**: `CRITICAL` (`9.5`) | **CWE**: `CWE-284`
+- Bittensor subnet-lease and `pallet_crowdloan` controller allows mutable beneficiary hijacking, permits non-pro-rata admin refund sweeps, lowers contributor deposit floor below `0.1 TAO` (`100,000,000 rao`), exceeds `2,628,000`-block lease duration, or dissolves leases with unrefunded escrow. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V36-005
+- **Name**: `ValidatorPermitTop64TieBreakAndStaleMetagraphNanBypass` | **Severity**: `HIGH` (`9.0`) | **CWE**: `CWE-682`
+- Bittensor validator-permit and weight-normalization pipeline accepts non-finite `NaN`/`Inf` scores, uses non-deterministic Top-64 `vpermit` tie-breaking, permits `> 100`-block stale metagraphs, weakens the `>= 1,000 TAO` `vpermit` Alpha stake floor, or omits exact `u16 == 65535` renormalization. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V37-001
+- **Name**: `TaoFlowMultiMechanismSubSubnetEmissionSplitHijack` | **Severity**: `CRITICAL` (`9.6`) | **CWE**: `CWE-682`
+- Bittensor `TAO-Flow` / multi-mechanism (`mechanism_id`) sub-subnet emission split handler omits exact `u16 == 65535` sum conservation, exceeds `4` sub-subnet mechanisms, weakens the `>= 7200`-block split notice window, drops `mechanism_id` weight domain separation, or permits `> 8000 bps` unilateral single-mechanism emission capture. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V37-002
+- **Name**: `RootDividendClaimAndRecycleAlphaReserveAccountingDrain` | **Severity**: `CRITICAL` (`9.5`) | **CWE**: `CWE-682`
+- Bittensor `root_dividend` claim and `recycle_alpha` reserve handler omits `RootClaimType` lock, lowers claim dust floor below `0.1 TAO` (`100,000,000 rao`), skips exact `recycle_alpha` supply-conservation reconciliation, exceeds `1000 bps` per-epoch `recycle_alpha` burn cap, or disables monotonic dividend epoch cursors. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V37-003
+- **Name**: `NeuronPruningAndRegistrationBurnImmunityCapRace` | **Severity**: `HIGH` (`8.9`) | **CWE**: `CWE-400`
+- Subtensor `neuron_pruning` and `registration_burn` handler drops the immune-UID pruning shield, disables `[0.1..100 TAO]` (`100,000,000..100,000,000,000 rao`) `registration_burn` clamp bounds, or permits `> 2` pruning evictions per block. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V37-004
+- **Name**: `HotkeySwapScheduleCooldownAndChildkeyTakeRateCeilingBypass` | **Severity**: `CRITICAL` (`9.4`) | **CWE**: `CWE-269`
+- Bittensor `hotkey_swap_schedule` and `childkey_take_rate` controller weakens the `>= 7200`-block swap cooldown, omits owning coldkey swap authentication, exceeds the `1800 bps` `childkey_take_rate` ceiling, weakens the `>= 7200`-block take cooldown, or allows retroactive mid-epoch take activation. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V37-005
+- **Name**: `SubstrateMultisigCallEd25519PrecompileReplayAndSubnetIdentityHijack` | **Severity**: `CRITICAL` (`9.6`) | **CWE**: `CWE-347`
+- Substrate `multisig_call`, `ed25519_precompile`, and `subnet_identity` handler downgrades multisig quorum below `2`-of-N, disables `(height, index)` timepoint nonce locks, accepts malleable `S >= L` `ed25519_precompile` scalars, permits non-owner `subnet_identity` overwrites, or accepts non-HTTPS/phishing URIs. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V38-001
+- **Name**: `TransferStakeAndSwapStakeCrossColdkeySlippageOriginBypass` | **Severity**: `CRITICAL` (`9.6`) | **CWE**: `CWE-284`
+- Bittensor Subtensor `transfer_stake` and `swap_stake` handler omits origin coldkey signature authorization, disables `<= 300 bps` swap slippage bounds, collapses the `>= 0.1 TAO` (`100,000,000 rao`) min-output floor, or permits unreconciled cross-subnet stake migration accounting drift. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V38-002
+- **Name**: `PowRegisterDifficultyNonceReplayAndRateCapBypass` | **Severity**: `CRITICAL` (`9.5`) | **CWE**: `CWE-682`
+- Bittensor Subtensor `pow_register` handler weakens the `>= 10,000,000` difficulty floor, disables `(netuid, block, hotkey, nonce)` replay locking, exceeds `3` PoW registrations per block, or skips exact 256-bit integer work-target verification (`digest_int * difficulty < 2^256`). Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V38-003
+- **Name**: `DissolveNetworkAndSubnetLockedTimelockPoolRefundBypass` | **Severity**: `CRITICAL` (`9.6`) | **CWE**: `CWE-285`
+- Bittensor Subtensor `dissolve_network` and `set_subnet_locked` handler omits subnet owner coldkey authentication, weakens the `>= 7200`-block dissolution notice timelock, collapses the `>= 100 TAO` (`100,000,000,000 rao`) lock deposit floor, or allows unreconciled pro-rata pool refund conservation drift. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V38-004
+- **Name**: `SubnetHyperparamWeightsVersionBondsAvgActivityCutoffPoisoning` | **Severity**: `HIGH` (`8.9`) | **CWE**: `CWE-400`
+- Bittensor Subtensor subnet hyperparameter controller omits monotonic `weights_version_key` guards, permits out-of-range `bonds_moving_avg` outside `[500000..975000]`, drops `activity_cutoff` below `360` blocks, or disables the `>= 360`-block hyperparameter update cooldown. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V38-005
+- **Name**: `EvmWithdrawEthChainIdEip155LowSReplayAndWeiToRaoConservationBypass` | **Severity**: `CRITICAL` (`9.6`) | **CWE**: `CWE-345`
+- Subtensor EVM `evm_withdraw` and `eth_chain_id` handler omits EIP-155 chain-ID binding (`964` Finney / `945` Testnet), accepts malleable secp256k1 high-S (`s > SECP256K1_N // 2`) signatures, disables withdrawal nonce-replay locking, or silently truncates sub-rao wei dust (`amount_wei % 10^9 != 0`). Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V39-001
+- **Name**: `MevShieldSubmitEncryptedNextBlockRevealAndPayloadIntegrityBypass` | **Severity**: `CRITICAL` (`9.6`) | **CWE**: `CWE-327`
+- Bittensor Subtensor `MevShield` (`mev_shield` / `submit_encrypted`) handler omits `NextKey` epoch binding, disables AEAD ciphertext integrity tag verification, exceeds `16,384` bytes payload cap, disables duplicate commitment replay dedup, or permits `> 2`-block reveal holdback lag. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V39-002
+- **Name**: `DtaoClmmTickOrderZeroLiquidityFeeAndPositionAccountingBypass` | **Severity**: `CRITICAL` (`9.5`) | **CWE**: `CWE-682`
+- Bittensor dTAO Concentrated Liquidity CLMM (`add_liquidity` / `modify_position` / `remove_liquidity`) handler permits inverted `tick_low >= tick_high` bounds, skips tick-spacing alignment, allows zero-liquidity phantom fee claims, collapses the `>= 0.1 TAO` (`100,000,000 rao`) position liquidity floor, or omits exact `0 rao` position reserve conservation. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V39-003
+- **Name**: `AssociateEvmKeyEip712ChainId964NonceAndBindingOverwriteBypass` | **Severity**: `CRITICAL` (`9.6`) | **CWE**: `CWE-345`
+- Bittensor Subtensor `associate_evm_key` handler omits EIP-712 structured domain separation, fails to bind Subtensor `chain_id` (`964` Finney / `945` Testnet), skips EIP-2 low-S H160 ECDSA ownership proof, omits block-number expiry, or allows silent overwrites of existing hotkey `<->` H160 bindings. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V39-004
+- **Name**: `ColdkeyAutoStakeHotkeyAndUnstakeAllAlphaSlippageAuthBypass` | **Severity**: `CRITICAL` (`9.4`) | **CWE**: `CWE-284`
+- Bittensor Subtensor `set_coldkey_auto_stake_hotkey` and `unstake_all_alpha` handler omits coldkey origin signature authorization, skips registered-hotkey validation, disables `<= 250 bps` mass-liquidation AMM impact caps, or permits cross-subnet `unstake_all_alpha` rao accounting drift. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V39-005
+- **Name**: `StartCallServingRateLimitAndWeightsSetRateLimitBypass` | **Severity**: `HIGH` (`8.8`) | **CWE**: `CWE-770`
+- Bittensor Subtensor `start_call`, `serving_rate_limit`, and `weights_set_rate_limit` controller omits subnet owner authentication on activation, weakens the `>= 360`-block warmup floor, collapses `serving_rate_limit` outside `[50..1440]` or `weights_set_rate_limit` outside `[100..720]`, or disables the irreversible once-only `start_call` guard. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V40-001
+- **Name**: `BurnAlphaDeflationShockSolvencyFloorAndSupplyConservationBypass` | **Severity**: `CRITICAL` (`9.6`) | **CWE**: `CWE-682`
+- Bittensor `pallet_subtensor::burn_alpha` handler omits owner origin signature verification, exceeds the `<= 500 bps` single-burn deflation-shock cap, collapses the `>= 0.1 Alpha` (`100,000,000 rao`) dust floor or `>= 100 Alpha` (`100,000,000,000 rao`) post-burn solvency floor, or disables exact `0 rao` supply conservation. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V40-002
+- **Name**: `PalletCommitmentsMaxSpaceDepositRateLimitAndRevealSpoofBypass` | **Severity**: `CRITICAL` (`9.5`) | **CWE**: `CWE-400`
+- Bittensor `pallet_commitments::set_commitment` handler omits hotkey origin signature authentication, exceeds the `<= 128`-byte `MaxSpace` `raw_fields` cap, collapses the `>= 0.1 TAO` (`100,000,000 rao`) deposit floor or `[100..720]`-block rate-limit bounds, or disables reveal-block timestamp integrity checks against model plagiarism. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V40-003
+- **Name**: `AdminFreezeWindowTempoBoundaryHyperparamFrontRunBypass` | **Severity**: `CRITICAL` (`9.5`) | **CWE**: `CWE-362`
+- Bittensor `pallet_admin_utils::sudo_set_admin_freeze_window` controller omits governance signature authorization, weakens `[10..120]`-block freeze-window bounds, disables the tempo-boundary hyperparameter mutation lock, or fails to reject nested batch call smuggling across the freeze boundary. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V40-004
+- **Name**: `SafeModeAndTxPauseCircuitBreakerDurationAndEscapeHatchBypass` | **Severity**: `CRITICAL` (`9.6`) | **CWE**: `CWE-284`
+- Subtensor `pallet_safe_mode` and `pallet_tx_pause` circuit-breaker controller omits `>= 3/5` Triumvirate quorum authentication, exceeds the `[360..7200]`-block duration cap, collapses the `>= 100 TAO` (`100,000,000,000 rao`) entry deposit floor, blocks the emergency unstake escape-hatch whitelist, or weakens the `>= 360`-block re-entry cooldown. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V40-005
+- **Name**: `RootRegisterTop64StakeFloorEvictionOrderAndSybilCapBypass` | **Severity**: `HIGH` (`8.9`) | **CWE**: `CWE-285`
+- Bittensor SN0 `pallet_subtensor::root_register` Top-64 admission handler omits coldkey signature authorization, collapses the `>= 1,000 TAO` (`1,000,000,000,000 rao`) stake floor, disables lowest-stake eviction order enforcement, weakens the `>= 360`-block registration cooldown, or exceeds the `1`-slot-per-coldkey Senate Sybil cap. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V41-001
+- **Name**: `MechanismWeightsDomainBindingCapAndCrossMecidReplayBypass` | **Severity**: `CRITICAL` (`9.6`) | **CWE**: `CWE-345`
+- Bittensor `pallet_subtensor::set_mechanism_weights` / `commit_mechanism_weights` handler omits `mecid` domain-bound signature authentication, exceeds the `<= 4` sub-subnet mechanism cap, collapses `[100..720]`-block weight rate-limit bounds, permits `u16` weight-sum overflow above `65,535`, or disables cross-mechanism replay nonce protection. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V41-002
+- **Name**: `ServePrometheusSsrfPrivateIpPortCollisionAndRateLimitBypass` | **Severity**: `CRITICAL` (`9.5`) | **CWE**: `CWE-918`
+- Bittensor `pallet_subtensor::serve_prometheus` handler omits hotkey origin signature authentication, accepts private/loopback/metadata/CGNAT/IPv4-mapped IPv6 SSRF endpoints (`169.254.169.254`, `127.0.0.1`, `100.64.0.0/10`, `::ffff:169.254.169.254`), permits privileged ports `< 1024`, collapses `[50..720]`-block serve cooldown, or permits `> 2` Prometheus endpoints per IP. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V41-003
+- **Name**: `RootClaimTypeKeepSubnetsBloatCooldownAndAutoSwapSlippageBypass` | **Severity**: `CRITICAL` (`9.6`) | **CWE**: `CWE-682`
+- Bittensor `pallet_subtensor::set_root_claim_type` (`Keep` / `Swap` / `KeepSubnets`) controller omits coldkey origin signature authentication, exceeds the `<= 16` `KeepSubnets` vector cardinality cap, weakens the `[360..7200]`-block switch cooldown, exceeds the `<= 200 bps` auto-swap slippage cap, or fails to validate active netuids. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V41-004
+- **Name**: `DrandWritePulseBls12381SigMonotonicRoundAndQuicknetChainBypass` | **Severity**: `CRITICAL` (`9.5`) | **CWE**: `CWE-347`
+- Bittensor `pallet_drand::write_pulse` beacon ingestion handler omits Quicknet BLS12-381 signature verification, drops Quicknet chain-hash pinning, allows non-monotonic/replayed rounds, permits `> 2`-step future round skew enabling early CRv3 decryption, or weakens the `>= 50 TAO` (`50,000,000,000 rao`) relayer bond floor. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V41-005
+- **Name**: `SubnetMovingAlphaEmaOracleTakeoverAndStakeLimitBypass` | **Severity**: `HIGH` (`8.9`) | **CWE**: `CWE-285`
+- Bittensor `pallet_admin_utils::sudo_set_subnet_moving_alpha` and `set_stake_limit` controller omits governance signature authorization, breaks `[50..500] bps` EMA smoothing clamping enabling flash-loan spot price takeover or frozen-price lockouts, weakens the `>= 720`-block update cooldown, or collapses the `>= 10 TAO` (`10,000,000,000 rao`) stake-limit slippage floor. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V50-001
+- **Name**: `AlphaPoolReserveRatioDesyncAndUncappedRecycleArbitrage` | **Severity**: `CRITICAL` (`9.6`) | **CWE**: `CWE-682`
+- Detects Bittensor pallet_subtensor::recycle_alpha handlers vulnerable to unauthenticated reserve burns, alpha_out/alpha_in overhang desync above 15000 bps, single-tx > 300 bps recycle arbitrage shocks, shallow < 500 TAO reserve collapse, or non-zero rao accounting drift. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V50-002
+- **Name**: `StakeLimitDustSplittingFeeBypassAndMinFloorCollapse` | **Severity**: `CRITICAL` (`9.5`) | **CWE**: `CWE-682`
+- Detects Bittensor add_stake_limit and remove_stake_limit routers vulnerable to integer-floor zero-fee dust splitting below 1,000,000 rao (0.001 TAO), unbounded per-block micro-order spam (> 5/block), collapsed swap-fee floors (< 5 bps), downward fee rounding, or allow_partial sandwiching. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V50-003
+- **Name**: `MoveStakeCrossHotkeyPoolConservationAndLimitPriceBypass` | **Severity**: `CRITICAL` (`9.5`) | **CWE**: `CWE-682`
+- Detects Bittensor pallet_subtensor::move_stake cross-hotkey and cross-netuid migration handlers vulnerable to unauthorized origin transfers, unbounded AMM slippage (> 200 bps), sub-0.1 TAO dust griefing, violated dual-pool constant-product conservation, or rapid arbitrage looping. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V50-004
+- **Name**: `SwapStakeLimitDualPoolStaleQuoteAndPartialFillSandwich` | **Severity**: `CRITICAL` (`9.4`) | **CWE**: `CWE-362`
+- Detects Bittensor pallet_subtensor::swap_stake_limit dual-pool Alpha-to-Alpha swap handlers vulnerable to stale quote execution (> 3 blocks), partial-fill sandwich extraction, excessive dual-pool price impact (> 150 bps), collapsed minimum output floors, or half-executed pool mutations. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V50-005
+- **Name**: `DtaoRootTaoWeightTauDecayCliffAndEmissionSkew` | **Severity**: `HIGH` (`8.9`) | **CWE**: `CWE-682`
+- Detects Bittensor pallet_subtensor::TaoWeight global root-vs-alpha weighting controllers vulnerable to unauthorized governance changes, abrupt emission cliff shocks (> 100 bps per update), out-of-range weight floors/ceilings outside [500..2500] bps, or rapid sub-day retuning. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V50-006
+- **Name**: `YumaBondsPenaltyAndLiquidAlphaBoundsSniping` | **Severity**: `CRITICAL` (`9.5`) | **CWE**: `CWE-682`
+- Detects Bittensor Yuma Consensus BondsPenalty and Liquid-Alpha (alpha_low, alpha_high) handlers vulnerable to out-of-consensus bond-retention sniping, inverted or unbounded u16 liquid-alpha ranges, or disabled penalty decay against colluding validators. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V50-007
+- **Name**: `MinAllowedWeightsAndMaxWeightsLimitMonopolyBypass` | **Severity**: `HIGH` (`8.8`) | **CWE**: `CWE-284`
+- Detects Bittensor subnet weight-bound controllers allowing a validator to direct 100% weight to a single miner (min_allowed_weights < 4 or max_weights_limit > 32768 u16), skipping subnet owner authentication, bypassing >= 360-block cooldowns, or disabling diversity floors. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V50-008
+- **Name**: `YumaEmaBondResetAndUncappedBondRateRampHijack` | **Severity**: `HIGH` (`8.7`) | **CWE**: `CWE-682`
+- Detects Bittensor Yuma Consensus v2->v3 and BondsResetOn transition handlers vulnerable to unannounced bond wipes wiping honest validator history, uncapped bond EMA ramp rates (> 1000 bps), bond mass loss across upgrades, or repeated consensus-mode thrashing. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V50-009
+- **Name**: `ValidatorDividendsU16NormalizationZeroDenomSiphon` | **Severity**: `CRITICAL` (`9.4`) | **CWE**: `CWE-682`
+- Detects Bittensor Yuma Consensus validator dividend distribution pipelines vulnerable to zero-denominator division panics, unnormalized u16 dividend sums (<> 65535), non-zero fixed-point truncation siphon (> 0 rao drift), dust-stake dividend farming, or broken pro-rata conservation. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V50-010
+- **Name**: `ChildkeyDelegationGraphCycleAndCompoundedTakeOverflow` | **Severity**: `CRITICAL` (`9.5`) | **CWE**: `CWE-269`
+- Detects Bittensor pallet_subtensor::set_children childkey delegation graph handlers vulnerable to A->B->A cyclic stake amplification, deep delegation chains (> 2 hops), fan-out DoS (> 5 children), compounded parent+child take overflow (> 1800 bps), or instant activation bypassing cooldown. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V50-011
+- **Name**: `BatchCommitCrv3WeightsNetuidBindCiphertextCapAndRoundBounds` | **Severity**: `CRITICAL` (`9.5`) | **CWE**: `CWE-400`
+- Detects Bittensor pallet_subtensor::batch_commit_crv3_weights handlers vulnerable to cross-netuid ciphertext substitution, oversized encrypted blob DoS (> 1024 B), unbounded batch cardinality (> 16), past/far-future Drand reveal rounds outside [1..1000], or rapid commit flooding. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V50-012
+- **Name**: `RevealMechanismWeightsCrossMecidSaltReuseAndWindowDrift` | **Severity**: `CRITICAL` (`9.4`) | **CWE**: `CWE-330`
+- Detects Bittensor pallet_subtensor::reveal_mechanism_weights handlers vulnerable to cross-mechanism salt reuse leaking uncommitted sub-subnet weights, weak < 32-byte salts, expired reveal windows (> 3 tempos), unbound hash preimages, or reveal-before-commit ordering bugs. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V50-013
+- **Name**: `CommitRevealVersionDowngradeWithoutTimelockNotice` | **Severity**: `CRITICAL` (`9.6`) | **CWE**: `CWE-757`
+- Detects Bittensor commit-reveal version controllers vulnerable to silent cryptographic downgrade from CRv3 timelock to CRv2 or plaintext set_weights without governance authorization, >= 7200-block advance notice, pending-commit queue draining, or strict plaintext fallback rejection. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V50-014
+- **Name**: `DrandPulseBacklogEvictionRoundGapAndQueueStarvation` | **Severity**: `HIGH` (`8.9`) | **CWE**: `CWE-400`
+- Detects Bittensor pallet_drand timelocked weight-commit queues vulnerable to zero-deposit state bloat (> 256 pending commits/subnet), unhandled Drand round-gap stalls (> 10 missing rounds), honest commit eviction starvation, or leaked expired timelock entries. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V50-015
+- **Name**: `EvmStakingPrecompileV2CallerSpoofGasGriefAndWeiDustLoss` | **Severity**: `CRITICAL` (`9.7`) | **CWE**: `CWE-682`
+- Detects Subtensor Frontier EVM StakingPrecompileV2 (0x0805) integrations vulnerable to caller/origin spoofing, DELEGATECALL context hijacks, gas-stipend griefing (< 50,000 gas), silent 10^9 wei-to-rao modulo dust truncation, or unbounded staking slippage (> 200 bps). Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V50-016
+- **Name**: `EvmNeuronPrecompileWeightArrayDosVersionKeyAndStaticcallGuard` | **Severity**: `CRITICAL` (`9.5`) | **CWE**: `CWE-400`
+- Detects Subtensor Frontier EVM NeuronPrecompile (0x0804) handlers vulnerable to unbounded UID/weight array gas-exhaustion DoS (> 256 elements), stale version_key replay, STATICCALL state-mutation violations, unauthorized hotkey calls, or under-metered per-UID gas pricing. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V50-017
+- **Name**: `EvmMetagraphPrecompileUnboundedReadAmplificationAndStaleOracle` | **Severity**: `HIGH` (`8.8`) | **CWE**: `CWE-400`
+- Detects Subtensor Frontier EVM MetagraphPrecompile (0x0802) consumers and handlers vulnerable to full-metagraph read-amplification DoS (> 64 UIDs/call), stale block-view price/stake reads (> 10 blocks), unmetered storage reads, unregistered netuid fallbacks, or manipulable spot pricing. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V50-018
+- **Name**: `EvmSubnetPrecompileUnauthorizedHyperparamAndDelegatecallOrigin` | **Severity**: `CRITICAL` (`9.6`) | **CWE**: `CWE-284`
+- Detects Subtensor Frontier EVM SubnetPrecompile (0x0803) administration handlers vulnerable to unauthorized hyperparameter overwrites via unchecked H160 origin, DELEGATECALL spoofing, rapid hyperparam thrashing (< 360 blocks), cross-chain replay (missing chain-id 964), or out-of-range values. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V50-019
+- **Name**: `EvmEd25519Sr25519VerifyPrecompileMalleabilityAndMsgLenDos` | **Severity**: `CRITICAL` (`9.5`) | **CWE**: `CWE-347`
+- Detects Subtensor Frontier EVM Ed25519Verify (0x0402) and Sr25519Verify (0x0403) precompile bridges vulnerable to signature malleability (non-canonical S >= L), unbounded message hashing DoS (> 4096 B), small-order/identity public keys, malformed signature lengths (!= 64 B), or underpriced gas. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V50-020
+- **Name**: `ColdkeySwapArbitrationCancelWindowAndStakeFreezeBypass` | **Severity**: `CRITICAL` (`9.6`) | **CWE**: `CWE-362`
+- Detects Bittensor pallet_subtensor::schedule_swap_coldkey dispute-resolution handlers vulnerable to contested coldkey takeover races lacking a >= 7200-block cancellation window, full stake/unstake freeze during arbitration, multisig dispute escalation, or >= 1 TAO anti-spam bond. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V50-021
+- **Name**: `RegisterNetworkWithIdentityLockCostFloorAndMetadataBloat` | **Severity**: `HIGH` (`8.9`) | **CWE**: `CWE-400`
+- Detects Bittensor pallet_subtensor::register_network_with_identity handlers vulnerable to sub-100 TAO subnet squatting, oversized on-chain identity metadata bloat (> 1024 B), phishing/non-HTTPS identity URLs, lock-cost recycle accounting mismatch, or rapid registration flooding. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V50-022
+- **Name**: `PureProxyZeroDelayAnnounceTakeoverAndCallHashMismatch` | **Severity**: `CRITICAL` (`9.5`) | **CWE**: `CWE-284`
+- Detects Substrate/Subtensor pure-proxy announcement controllers vulnerable to zero-delay takeover (< 720 blocks), substituted call-hash execution mismatch, disabled real-account reject_announcement defense, pending announcement queue spam (> 8), or unrestricted ProxyType::Any on pure proxies. Supports SARIF `results[].fixes[]` and `--emit-patch`.
+
+#### VS-V50-023
+- **Name**: `SubnetOwnerCutSpikeAndTempoBoundaryEmissionSkew` | **Severity**: `CRITICAL` (`9.5`) | **CWE**: `CWE-682`
+- Detects Bittensor SubnetOwnerCut and tempo-boundary emission schedulers vulnerable to sudden > 1800 bps owner fee spikes, > 200 bps unannounced step increases, sub-7200-block notice bypasses, mid-tempo fee skimming on accrued emissions, or non-zero owner+validator+miner rao drift. Supports SARIF `results[].fixes[]` and `--emit-patch`.

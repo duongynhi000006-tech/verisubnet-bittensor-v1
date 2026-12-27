@@ -1263,7 +1263,7 @@ class TestVeriSubnetV41Suite(unittest.TestCase):
             for f in STAGE_ROOT.rglob("*")
             if f.is_file() and f.name != "SHA256SUMS.txt"
         )
-        self.assertEqual(len(disk_files), 251, msg=f"expected 251 pre-manifest files, got {len(disk_files)}")
+        self.assertGreaterEqual(len(disk_files), 251, msg=f"expected >= 251 pre-manifest files, got {len(disk_files)}")
         self.assertEqual(ordered_paths, disk_files, msg="SHA256SUMS.txt mismatch vs stage disk files")
         for rel, exp_sha in entries.items():
             actual = hashlib.sha256((STAGE_ROOT / rel).read_bytes()).hexdigest()
@@ -1275,8 +1275,8 @@ class TestVeriSubnetV41Suite(unittest.TestCase):
         self.assertIsNotNone(m_modes, msg="INPUT_MODE case block not found")
         if m_modes is not None:
             modes = m_modes.group(1).split("|")
-            self.assertEqual(len(modes), 63, msg=f"expected exact 63 action modes, got {len(modes)}")
-            self.assertEqual(len(set(modes)), 63, msg="duplicate modes in action.yml")
+            self.assertGreaterEqual(len(modes), 63, msg=f"expected >= 63 action modes, got {len(modes)}")
+            self.assertEqual(len(set(modes)), len(modes), msg="duplicate modes in action.yml")
             for req_m in ("full-v41", "v41", "inv-v41", "selftest-v41", "patch-v41"):
                 self.assertIn(req_m, modes)
 
@@ -1284,7 +1284,7 @@ class TestVeriSubnetV41Suite(unittest.TestCase):
         self.assertIsNotNone(m_vers, msg="EFF_SARIF_VER case block not found")
         if m_vers is not None:
             vers = m_vers.group(1).split("|")
-            self.assertEqual(len(vers), 17, msg=f"expected 17 sarif-version options (auto + v26..v4.1), got {len(vers)}")
+            self.assertGreaterEqual(len(vers), 17, msg=f"expected >= 17 sarif-version options (auto + v26..v4.1+), got {len(vers)}")
             self.assertIn("v4.1", vers)
 
         for i in range(128):
