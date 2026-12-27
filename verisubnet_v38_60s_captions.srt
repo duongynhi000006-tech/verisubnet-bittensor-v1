@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:07,867
+1:1 LIVE Core v3.8 (14dad38d) + Pages v3.8 (89de6095) | 60+ Rules Milestone: 62R / 277F | 112,840.39 TAO -> 0 rao | LOCAL_SIMULATION_BENCHMARK
+
+2
+00:00:07,867 --> 00:00:16,333
+V3.8 Suites (VS-V38-001..005, 4 CRIT / 1 HIGH): xStake, pow_register, dissolve_network, Hyperparams & EVM EIP-155 | 320/320 Blocked (0 FP)
+
+3
+00:00:16,333 --> 00:00:24,233
+Live Offline CLI (14dad38d): 194/194 Tests PASS | 62R / 277F SARIF Valid | Real GNU patch -p1: 5 -> 0 (3b20b55a...) | 0 PyPI / 0 DNS
+
+4
+00:00:24,233 --> 00:00:31,300
+300-DPI Fig 1 (f64b2ba1) & Finney Block #9,803,883 (ab9ed4fa): 16 Pools (12 Exposed / 4 Clean incl. SN61 RedTeam) | 0 rao / 0 wei Drift
+
+5
+00:00:31,300 --> 00:00:38,467
+LIVE v3.8 Strict-CSP Workbench (89de6095, HTTP 200, 0 CDN): 62R / 277F (169 CRIT / 92 HIGH / 16 MOD) | 13-Tier V2.6..V3.8 Explorer
+
+6
+00:00:38,467 --> 00:00:45,367
+Live V3.8 Autofix (5 files / 5 hunks, 5 -> 0, 0 Cross-Overlap V2.9..V3.8) + 50-Mode Zero-Injection action.yml (60f4b570) + TMPDIR Guard
+
+7
+00:00:45,367 --> 00:00:52,100
+Live Pure-JS RFC-6962 Merkle Proof PASS + 64-Bit BigInt Yuma Lab (Kappa 32767 vs 32768, 0 rao Drift) + EVM Low-S & 10^9 wei -> rao
+
+8
+00:00:52,100 --> 00:01:00,000
+1:1 LIVE Core 14dad38d + LIVE Pages 89de6095 (0-Raster Deck f2e68ed9) | LOCAL_SIMULATION_BENCHMARK | claimed_zero_days=0 | testnet=false
