@@ -1,0 +1,2189 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "properties": {
+        "files_patched": 5,
+        "files_scanned": 5,
+        "patch_hunks": 5,
+        "patch_sha256": "e11733d91b385f37c5a06de6189d38ec51bfcf19ec887017edebd428d9932a80",
+        "results_count": 5,
+        "rules_count": 67,
+        "schema": "verisubnet_v39_static_autofix_67rule_sarif_v1"
+      },
+      "results": [
+        {
+          "fixes": [
+            {
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "associate_evm_key_eip712_guard.py"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "endColumn": 61,
+                        "endLine": 22,
+                        "startColumn": 1,
+                        "startLine": 18
+                      },
+                      "insertedContent": {
+                        "text": "    enforce_associate_evm_key_eip712_domain: bool = True,\n    associate_evm_key_chain_id: int = 964,\n    require_associate_evm_key_h160_sig_proof: bool = True,\n    enforce_associate_evm_key_block_expiry: bool = True,\n    reject_associate_evm_key_silent_overwrite: bool = True,"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "description": {
+                "text": "Enforce EIP-712 domain separator, Subtensor chain_id 964, H160 low-S ownership proof, block expiry, and silent-overwrite rejection in execute_associate_evm_key (VS-V39-003)."
+              }
+            }
+          ],
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "associate_evm_key_eip712_guard.py"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 18
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Function `execute_associate_evm_key` permits cross-chain EIP-712 replay, unverified H160 proofs, expired signatures, or silent associate_evm_key overwrites."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a924ee120a9de55975c8531c7901d2b2abe4ce46da7c318831e424987656e272"
+          },
+          "properties": {
+            "cwe": "CWE-345",
+            "verisubnet_severity": "CRITICAL"
+          },
+          "ruleId": "VS-V39-003",
+          "ruleIndex": 64
+        },
+        {
+          "fixes": [
+            {
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "auto_stake_unstake_all_guard.py"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "endColumn": 60,
+                        "endLine": 18,
+                        "startColumn": 1,
+                        "startLine": 14
+                      },
+                      "insertedContent": {
+                        "text": "    require_auto_stake_coldkey_origin_sig: bool = True,\n    enforce_auto_stake_registered_hotkey_check: bool = True,\n    enforce_unstake_all_alpha_slippage_guard: bool = True,\n    max_unstake_all_alpha_impact_bps: int = 250,\n    enforce_unstake_all_alpha_zero_drift_rao: bool = True,"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "description": {
+                "text": "Enforce coldkey origin sig, registered hotkey check, <= 250 bps unstake_all_alpha impact cap, and 0-rao conservation in execute_auto_stake_and_unstake_all_alpha (VS-V39-004)."
+              }
+            }
+          ],
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "auto_stake_unstake_all_guard.py"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Function `execute_auto_stake_and_unstake_all_alpha` permits unauthorized auto-stake redirects, unregistered hotkey routing, or unbounded unstake_all_alpha slippage."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0798ac635cafd89dd5a554e8173b7001be8707808ef211de5a9ac9eb30c2e7a4"
+          },
+          "properties": {
+            "cwe": "CWE-284",
+            "verisubnet_severity": "CRITICAL"
+          },
+          "ruleId": "VS-V39-004",
+          "ruleIndex": 65
+        },
+        {
+          "fixes": [
+            {
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "dtao_clmm_liquidity_guard.py"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "endColumn": 62,
+                        "endLine": 22,
+                        "startColumn": 1,
+                        "startLine": 18
+                      },
+                      "insertedContent": {
+                        "text": "    enforce_clmm_strict_tick_low_lt_high: bool = True,\n    enforce_clmm_tick_spacing_alignment: bool = True,\n    reject_clmm_zero_liquidity_fee_claim: bool = True,\n    min_clmm_position_liquidity_rao: int = 100000000,\n    enforce_clmm_position_reserve_conservation: bool = True,"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "description": {
+                "text": "Enforce strict tick_low < tick_high, tick-spacing alignment, zero-liquidity fee rejection, >= 0.1 TAO floor, and 0-rao reserve conservation in manage_dtao_clmm_position (VS-V39-002)."
+              }
+            }
+          ],
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dtao_clmm_liquidity_guard.py"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 18
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Function `manage_dtao_clmm_position` permits inverted dTAO CLMM ticks, misaligned spacing, zero-liquidity fee drains, dust positions, or reserve drift."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b9a442b9abed2c98c105ceda1a308ec1dde14a3fe948a3222cb93bbb55e2305b"
+          },
+          "properties": {
+            "cwe": "CWE-682",
+            "verisubnet_severity": "CRITICAL"
+          },
+          "ruleId": "VS-V39-002",
+          "ruleIndex": 63
+        },
+        {
+          "fixes": [
+            {
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "mev_shield_encrypted_guard.py"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "endColumn": 48,
+                        "endLine": 23,
+                        "startColumn": 1,
+                        "startLine": 19
+                      },
+                      "insertedContent": {
+                        "text": "    require_mev_shield_next_key_epoch_binding: bool = True,\n    enforce_mev_shield_ciphertext_aead_tag: bool = True,\n    max_mev_shield_encrypted_payload_bytes: int = 16384,\n    enforce_mev_shield_commitment_hash_dedup: bool = True,\n    max_mev_shield_reveal_lag_blocks: int = 1,"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "description": {
+                "text": "Enforce MevShield NextKey epoch binding, AEAD ciphertext tag, <= 16384B cap, commitment dedup, and 1-block reveal lag in submit_mev_shield_encrypted_extrinsic (VS-V39-001)."
+              }
+            }
+          ],
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mev_shield_encrypted_guard.py"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 19
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Function `submit_mev_shield_encrypted_extrinsic` weakens MevShield NextKey epoch binding, AEAD tag integrity, payload cap, commitment dedup, or reveal lag."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c2b5264ab42c40c317145607bae65538c9356a92fd618b28ffaff7c7142b3536"
+          },
+          "properties": {
+            "cwe": "CWE-327",
+            "verisubnet_severity": "CRITICAL"
+          },
+          "ruleId": "VS-V39-001",
+          "ruleIndex": 62
+        },
+        {
+          "fixes": [
+            {
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "start_call_rate_limit_guard.py"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "endColumn": 62,
+                        "endLine": 22,
+                        "startColumn": 1,
+                        "startLine": 18
+                      },
+                      "insertedContent": {
+                        "text": "    require_start_call_subnet_owner_sig: bool = True,\n    min_start_call_warmup_blocks: int = 360,\n    min_serving_rate_limit_blocks: int = 50,\n    min_weights_set_rate_limit_blocks: int = 100,\n    enforce_start_call_irreversible_once_guard: bool = True,"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "description": {
+                "text": "Enforce start_call owner sig, >= 360-block warmup, [50..1440] serving_rate_limit, [100..720] weights_set_rate_limit, and irreversible once-only lock in configure_start_call_and_rate_limits (VS-V39-005)."
+              }
+            }
+          ],
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "start_call_rate_limit_guard.py"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 18
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Function `configure_start_call_and_rate_limits` permits premature start_call activation, collapsed serving/weights rate limits, or duplicate start_call replay."
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "23e7ce42051471b8a7f0981c927b1d96986e479fb9740877cfc88854efa80d1d"
+          },
+          "properties": {
+            "cwe": "CWE-770",
+            "verisubnet_severity": "HIGH"
+          },
+          "ruleId": "VS-V39-005",
+          "ruleIndex": 66
+        }
+      ],
+      "tool": {
+        "driver": {
+          "informationUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1",
+          "name": "VeriSubnet",
+          "rules": [
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A single validator hotkey holds strictly greater than 50% of subnet StakeWeight, allowing unilateral Yuma clipping control and emission capture."
+              },
+              "help": {
+                "text": "Diversify validator stake delegation below 50% per hotkey, enforce VeriSubnet Neural Proof-of-Inference (PoI), and enable Commit-Reveal."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-yuma-001",
+              "id": "VS-YUMA-001",
+              "name": "UnilateralMajorityCartelRisk",
+              "properties": {
+                "category": "YUMA_DECENTRALIZATION",
+                "cwe": "CWE-284",
+                "precision": "very-high",
+                "security-severity": "9.5",
+                "severity": "CRITICAL",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "yuma-consensus",
+                  "decentralization",
+                  "external/cwe/cwe-284"
+                ]
+              },
+              "shortDescription": {
+                "text": "Single validator controls > 50% of on-chain StakeWeight (Nakamoto-50 == 1), enabling unilateral Yuma consensus capture."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Validator StakeWeight concentration leaves the subnet vulnerable to two-validator collusion (Nakamoto-50 == 2) or exceeds HHI >= 2500 bps."
+              },
+              "help": {
+                "text": "Expand the active validator set and cap delegation concentration so Nakamoto-50 >= 3 and HHI < 2500 bps."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-yuma-002",
+              "id": "VS-YUMA-002",
+              "name": "DuopolyOrHighHHIConcentration",
+              "properties": {
+                "category": "YUMA_DECENTRALIZATION",
+                "cwe": "CWE-284",
+                "precision": "very-high",
+                "security-severity": "8.2",
+                "severity": "HIGH",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "yuma-consensus",
+                  "decentralization",
+                  "external/cwe/cwe-284"
+                ]
+              },
+              "shortDescription": {
+                "text": "Subnet StakeWeight exhibits duopoly control (Nakamoto-50 == 2) or high antitrust concentration (HHI >= 2500 bps)."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Three validators hold at least 85.00% of total subnet StakeWeight, exposing Yuma Consensus weights and dividends to small-coalition cartelization."
+              },
+              "help": {
+                "text": "Reduce Top-3 combined StakeWeight share below 85% and deploy cryptographic PoI verification independent of stake."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-yuma-003",
+              "id": "VS-YUMA-003",
+              "name": "Top3CoalitionSupermajorityExposure",
+              "properties": {
+                "category": "YUMA_COALITION_RISK",
+                "cwe": "CWE-693",
+                "precision": "very-high",
+                "security-severity": "7.5",
+                "severity": "HIGH",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "yuma-consensus",
+                  "coalition-risk",
+                  "external/cwe/cwe-693"
+                ]
+              },
+              "shortDescription": {
+                "text": "Top-3 validators jointly control >= 85.00% of StakeWeight, creating acute multi-validator collusion risk."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Subtensor default Kappa = 32767 (0x7fff = 49.999237%) permits unclipped cartel weights at an exact 50.00% stake split."
+              },
+              "help": {
+                "text": "Raise subnet Yuma clipping threshold to strict KAPPA_U16 = 32768 (0x8000 = 50.000763%)."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-yuma-004",
+              "id": "VS-YUMA-004",
+              "name": "OnChainKappa50PctTieBoundaryGap",
+              "properties": {
+                "category": "YUMA_CLIPPING_BOUNDARY",
+                "cwe": "CWE-682",
+                "precision": "very-high",
+                "security-severity": "5.8",
+                "severity": "MODERATE",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "yuma-consensus",
+                  "kappa-boundary",
+                  "external/cwe/cwe-682"
+                ]
+              },
+              "shortDescription": {
+                "text": "Subnet configures Kappa < 32768 (default 32767 = 49.999237%), leaving a 50.00% stake-tie cartel unpenalized."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "An adversarial validator copied weight vectors prior to tempo reveal because commit domain separation or timelock enforcement failed."
+              },
+              "help": {
+                "text": "Enable strict Commit-Reveal with blake2b-256 domain separation (netuid, hotkey, version_key, epoch) and >= 1 tempo reveal lock."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-yuma-005",
+              "id": "VS-YUMA-005",
+              "name": "WeightCopyingFrontRunExposure",
+              "properties": {
+                "category": "WEIGHT_COPYING",
+                "cwe": "CWE-362",
+                "precision": "very-high",
+                "security-severity": "7.8",
+                "severity": "HIGH",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "weight-copying",
+                  "external/cwe/cwe-362"
+                ]
+              },
+              "shortDescription": {
+                "text": "Weight-copying front-run bypassed Commit-Reveal domain separation or timelock window."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Simulation or consensus audit detected non-zero emission leakage to dishonest cartel miners or rao accounting mismatch."
+              },
+              "help": {
+                "text": "Enforce integer rao conservation invariants and VeriSubnet PoI clipping."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-yuma-006",
+              "id": "VS-YUMA-006",
+              "name": "CartelEmissionDrainOrRaoDrift",
+              "properties": {
+                "category": "EMISSION_INTEGRITY",
+                "cwe": "CWE-682",
+                "precision": "very-high",
+                "security-severity": "9.8",
+                "severity": "CRITICAL",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "emission-conservation",
+                  "external/cwe/cwe-682"
+                ]
+              },
+              "shortDescription": {
+                "text": "Non-zero minority cartel emission drain or integer rao conservation drift detected."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "An adversarial miner passed scoring without authentic inference execution."
+              },
+              "help": {
+                "text": "Bind O(1) Merkle-layer challenge commitments to miner hotkey, nonce, and deterministic quantized logit digests."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-poi-001",
+              "id": "VS-POI-001",
+              "name": "SybilRelayOrUnverifiedInferenceLeak",
+              "properties": {
+                "category": "PROOF_OF_INFERENCE",
+                "cwe": "CWE-345",
+                "precision": "very-high",
+                "security-severity": "9.1",
+                "severity": "CRITICAL",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "proof-of-inference",
+                  "external/cwe/cwe-345"
+                ]
+              },
+              "shortDescription": {
+                "text": "Sybil relay theft, lazy layer skip, or tampered logits evaded O(1) Proof-of-Inference verification."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Commit-Reveal v3 accepted a reveal outside the valid epoch window or with mismatched commitment digest."
+              },
+              "help": {
+                "text": "Enforce strict reveal-epoch bounds and constant-time digest equality verification."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-crv3-001",
+              "id": "VS-CRV3-001",
+              "name": "CommitRevealTimelockOrDigestFailure",
+              "properties": {
+                "category": "COMMIT_REVEAL_V3",
+                "cwe": "CWE-347",
+                "precision": "very-high",
+                "security-severity": "8.0",
+                "severity": "HIGH",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "commit-reveal",
+                  "external/cwe/cwe-347"
+                ]
+              },
+              "shortDescription": {
+                "text": "Early, expired, or digest-mismatched CRv3 reveal bypassed verification."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Shallow constant-product dTAO liquidity enables high-impact slippage and sandwich MEV extraction against unguarded stakers."
+              },
+              "help": {
+                "text": "Set explicit caller slippage caps (limit_price / min_alpha_out) and enable dynamic volatility fees."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-dtao-001",
+              "id": "VS-DTAO-001",
+              "name": "DynamicTaoAmmSlippageAndSandwichExposure",
+              "properties": {
+                "category": "DTAO_AMM_LIQUIDITY",
+                "cwe": "CWE-682",
+                "precision": "very-high",
+                "security-severity": "8.4",
+                "severity": "HIGH",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "dtao-amm",
+                  "mev",
+                  "external/cwe/cwe-682"
+                ]
+              },
+              "shortDescription": {
+                "text": "dTAO alpha-pool holds < 10,000 TAO, suffers >= 10.00% price impact on a 1,000-TAO stake, or exposes unprotected sandwich MEV."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Excess circulating alpha overhang or single-holder concentration threatens severe TAO reserve drain on unstake."
+              },
+              "help": {
+                "text": "Monitor Alpha_out/Alpha_in overhang, enforce integer ceiling reserve rounding (k_after >= k_before), and cap single-block exits."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-dtao-002",
+              "id": "VS-DTAO-002",
+              "name": "DynamicTaoReserveDrainOrRoundingLeak",
+              "properties": {
+                "category": "DTAO_AMM_SOLVENCY",
+                "cwe": "CWE-682",
+                "precision": "very-high",
+                "security-severity": "9.2",
+                "severity": "CRITICAL",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "dtao-amm",
+                  "reserve-drain",
+                  "external/cwe/cwe-682"
+                ]
+              },
+              "shortDescription": {
+                "text": "Single-validator Alpha unstake drains >= 25.00% of TAO reserves, Alpha_out/Alpha_in overhang >= 2.00x, or k-invariant fails."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Delayed cross-tempo weight copying undermines independent PoI evaluation despite single-tempo commit locks."
+              },
+              "help": {
+                "text": "Apply asymmetric lead-lag similarity penalties and randomize challenge seeds per validator hotkey."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-crv3-002",
+              "id": "VS-CRV3-002",
+              "name": "CommitRevealCrossTempoDelayedWeightCopying",
+              "properties": {
+                "category": "COMMIT_REVEAL_COLLUSION",
+                "cwe": "CWE-345",
+                "precision": "very-high",
+                "security-severity": "8.1",
+                "severity": "HIGH",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "commit-reveal",
+                  "weight-copying",
+                  "external/cwe/cwe-345"
+                ]
+              },
+              "shortDescription": {
+                "text": "Validator mirrors peer CRv3 weights across tempos (lag=1..3) with >= 9200 bps cosine and >= 1000 bps asymmetric copy margin."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Multiple colluding validators emit near-identical weight vectors to capture dividends without independent miner evaluation."
+              },
+              "help": {
+                "text": "Detect synchronized weight cliques and slash correlated non-PoI weight submissions."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-crv3-003",
+              "id": "VS-CRV3-003",
+              "name": "SybilCartelWeightCliqueCollusion",
+              "properties": {
+                "category": "SYBIL_CLIQUE_COLLUSION",
+                "cwe": "CWE-284",
+                "precision": "very-high",
+                "security-severity": "9.3",
+                "severity": "CRITICAL",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "sybil-clique",
+                  "external/cwe/cwe-284"
+                ]
+              },
+              "shortDescription": {
+                "text": "Synchronized validator clique exhibits lockstep weights (>= 9850 bps cosine, >= 9750 bps Spearman) diverging from PoI consensus."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Cross-block reserve velocity indicates accelerating capital outflow or overhang buildup in the subnet AMM pool."
+              },
+              "help": {
+                "text": "Trigger multi-block reserve velocity circuit breakers and alert subnet LPs."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-dtao-003",
+              "id": "VS-DTAO-003",
+              "name": "DynamicTaoReserveVelocityDrainOrOverhangSurge",
+              "properties": {
+                "category": "DTAO_RESERVE_VELOCITY",
+                "cwe": "CWE-682",
+                "precision": "very-high",
+                "security-severity": "8.3",
+                "severity": "HIGH",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "dtao-amm",
+                  "reserve-velocity",
+                  "external/cwe/cwe-682"
+                ]
+              },
+              "shortDescription": {
+                "text": "Multi-block Finney audit detected rapid dTAO reserve drain (<= -100 bps) or severe Alpha_out/Alpha_in overhang expansion (>= +1000 bps)."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Rapid stake consolidation pushes the subnet toward unilateral > 50% Yuma capture."
+              },
+              "help": {
+                "text": "Alert before Top-1 crosses 50.00%, rebalance validator delegation, and enforce KAPPA_U16=32768."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-yuma-009",
+              "id": "VS-YUMA-009",
+              "name": "EpochStakeConcentrationSurge",
+              "properties": {
+                "category": "YUMA_CONCENTRATION_VELOCITY",
+                "cwe": "CWE-284",
+                "precision": "very-high",
+                "security-severity": "8.5",
+                "severity": "HIGH",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "yuma-consensus",
+                  "stake-concentration-delta",
+                  "external/cwe/cwe-284"
+                ]
+              },
+              "shortDescription": {
+                "text": "Multi-block Finney audit detected Nakamoto-50 regression, >= +250 bps Top-1 StakeWeight surge, or >= +200 bps HHI jump."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Unbounded dTAO add_stake/remove_stake calls without caller slippage bounds or rolling TWAP deviation guards allow attackers to sandwich victim stakes and skew subnet alpha pricing."
+              },
+              "help": {
+                "text": "Enforce explicit min_alpha_out, limit_price, max_slippage_bps <= 100, twap_guard_bps <= 150, and allow_partial = False on all dTAO AMM swaps."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-dtao-004",
+              "id": "VS-DTAO-004",
+              "name": "DynamicTaoAmmPoolSlippageAndTwapManipulation",
+              "properties": {
+                "category": "DTAO_AMM_MANIPULATION",
+                "cwe": "CWE-682",
+                "precision": "very-high",
+                "security-severity": "9.4",
+                "severity": "CRITICAL",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "dtao-amm",
+                  "twap-manipulation",
+                  "slippage",
+                  "external/cwe/cwe-682"
+                ]
+              },
+              "shortDescription": {
+                "text": "dTAO AMM swap omits limit_price/min_alpha_out slippage cap (allow_partial=True) or exposes >= 200 bps TWAP manipulation without twap_guard_bps."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Predictable salts or unseparated CRv2 weight digests allow rival validators to brute-force committed weights offline before reveal or copy revealed weights across adjacent tempos."
+              },
+              "help": {
+                "text": "Generate >= 32 bytes of OS CSPRNG salt (`os.urandom(32)`), bind `(netuid, hotkey, version_key, commit_block)` into blake2b-256 commit preimages, and enforce reveal_block >= commit_block + reveal_period."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-crv2-001",
+              "id": "VS-CRV2-001",
+              "name": "CommitRevealV2ValidatorWeightCopyingAndTimingLeak",
+              "properties": {
+                "category": "COMMIT_REVEAL_V2",
+                "cwe": "CWE-362",
+                "precision": "very-high",
+                "security-severity": "9.2",
+                "severity": "CRITICAL",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "commit-reveal-v2",
+                  "weight-copying",
+                  "timing-attack",
+                  "external/cwe/cwe-362"
+                ]
+              },
+              "shortDescription": {
+                "text": "Commit-Reveal v2 validator uses weak/predictable salt (< 32 bytes), lacks netuid/hotkey/version_key domain separation, or permits early/copycat reveal timing."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Disabling Commit-Reveal v2 or setting a zero tempo reveal lock exposes plaintext validator weights immediately on-chain and enables cross-subnet commit digest replay."
+              },
+              "help": {
+                "text": "Set `commit_reveal_weights_enabled = True` and `commit_reveal_period >= 1` (recommended `2` tempos) with netuid-bound commit digests."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-crv2-002",
+              "id": "VS-CRV2-002",
+              "name": "CommitRevealV2ZeroSaltOrCrossSubnetCommitReplay",
+              "properties": {
+                "category": "COMMIT_REVEAL_V2_CONFIG",
+                "cwe": "CWE-347",
+                "precision": "very-high",
+                "security-severity": "8.3",
+                "severity": "HIGH",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "commit-reveal-v2",
+                  "commit-replay",
+                  "external/cwe/cwe-347"
+                ]
+              },
+              "shortDescription": {
+                "text": "Subnet disables Commit-Reveal v2 (`commit_reveal_weights_enabled=False`) or sets `commit_reveal_period=0`, exposing cross-subnet and same-tempo commit replay."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Immortal Substrate/Subtensor extrinsics or transactions missing genesis_hash/spec_version/nonce binding can be replayed across chain forks, re-orgs, or Finney/Testnet environments."
+              },
+              "help": {
+                "text": "Use a bounded mortal era (`era='mortal'`, `mortal_era_blocks=64`) and bind `genesis_hash`, `spec_version`, `tx_version`, and monotonic account `nonce` in every Subtensor signed payload."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-ext-001",
+              "id": "VS-EXT-001",
+              "name": "SubtensorExtrinsicReplayAndMissingMortalityGuard",
+              "properties": {
+                "category": "SUBTENSOR_EXTRINSIC_REPLAY",
+                "cwe": "CWE-294",
+                "precision": "very-high",
+                "security-severity": "9.1",
+                "severity": "CRITICAL",
+                "tags": [
+                  "security",
+                  "bittensor",
+                  "subtensor",
+                  "extrinsic-replay",
+                  "substrate",
+                  "external/cwe/cwe-294"
+                ]
+              },
+              "shortDescription": {
+                "text": "Subtensor signed extrinsic uses immortal era (`era='immortal'` / `0x00`) or omits genesis_hash, spec_version, tx_version, and monotonic nonce replay protection."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor subnet governance updates modifying tempo_blocks (< 100 or > 720), immunity_period_blocks (< 720), or max_allowed_validators (< 8) without a >= 7200-block timelock and >= 3/5 multisig quorum, plus real Finney governance/tempo anomalies."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-gov-001",
+              "id": "VS-GOV-001",
+              "name": "SubnetOwnerHyperparameterTempoRugpull",
+              "properties": {
+                "cwe": "CWE-284",
+                "precision": "high",
+                "security-severity": "9.2",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-284",
+                  "bittensor",
+                  "governance",
+                  "tempo"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Subnet owner hyperparameter or tempo rugpull without timelock, multisig, or safe bounds."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor dTAO Alpha-to-TAO unstake/stake routines omitting a positive limit_price_rao, exceeding 100 bps max_slippage_bps, or enabling allow_partial=True, plus thin-liquidity Finney pools suffering >= 300 bps slippage on 500-TAO-equivalent unstakes."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-slip-002",
+              "id": "VS-SLIP-002",
+              "name": "DtaoStakingSlippageUnboundedAlphaSandwich",
+              "properties": {
+                "cwe": "CWE-682",
+                "precision": "high",
+                "security-severity": "9.4",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-682",
+                  "bittensor",
+                  "dtao",
+                  "slippage",
+                  "mev"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "dTAO Alpha-to-TAO staking/unstaking slippage floor missing or allow_partial enabled."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor Axon Epistula v2 handlers accepting requests without verifying Epistula-Request-Signature against registered hotkeys, enforcing abs(now - Epistula-Timestamp) <= 8000 ms, and deduplicating Epistula-Uuid nonces, plus Finney thin-validator-set Axon surfaces (< 8 validator permits)."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-epi-003",
+              "id": "VS-EPI-003",
+              "name": "UnauthenticatedAxonEpistulaSignatureNonceReplay",
+              "properties": {
+                "cwe": "CWE-294",
+                "precision": "high",
+                "security-severity": "9.3",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-294",
+                  "bittensor",
+                  "epistula",
+                  "axon",
+                  "replay"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Axon Epistula v2 RPC omits signature verification, timestamp drift window, or UUID nonce replay cache."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Detects delegate take policies permitting take > 1800 bps (18% Bittensor cap), zero increase cooldown (< 100 tempos), or unbounded single-delegate stake share (> 3333 bps), plus real Finney 128-subnet Nakamoto-50=1 census and >= 70% single-delegate stake monopolies."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-del-004",
+              "id": "VS-DEL-004",
+              "name": "UnboundedStakeWeightConcentrationAndDelegateTakeManipulation",
+              "properties": {
+                "cwe": "CWE-269",
+                "precision": "high",
+                "security-severity": "8.1",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-269",
+                  "bittensor",
+                  "delegate",
+                  "stake-concentration"
+                ],
+                "verisubnet_severity": "HIGH"
+              },
+              "shortDescription": {
+                "text": "Unbounded validator delegate take hike (> 1800 bps / no cooldown) or extreme Finney stake concentration."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor dTAO bidirectional alpha-pool swap handlers permitting zero/negative min_out_rao, unbounded price impact (> 150 bps), or disabled x*y=k monotonicity enforcement, plus Finney thin-liquidity pools with >= 300 bps 500-TAO bidirectional swap impact."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v31-001",
+              "id": "VS-V31-001",
+              "name": "DtaoAlphaPoolBidirectionalSlippageSandwichInvariant",
+              "properties": {
+                "cwe": "CWE-682",
+                "precision": "high",
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-682",
+                  "bittensor",
+                  "dtao",
+                  "amm",
+                  "slippage"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "dTAO alpha-pool add_stake/remove_stake omits positive min_out_rao, <=150 bps price-impact bound, or x*y=k invariant check."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects subnet owner fee/emission policies allowing owner_take_bps > 1800, silent emission_burn_bps > 2000, combined > 3000 bps, notice_tempos < 10, or tempo_blocks outside [100, 720], plus Finney subnets whose tempo breaks safe owner-policy notice windows."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v31-002",
+              "id": "VS-V31-002",
+              "name": "SubnetOwnerTakeRateAndEmissionBurnManipulation",
+              "properties": {
+                "cwe": "CWE-284",
+                "precision": "high",
+                "security-severity": "9.2",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-284",
+                  "bittensor",
+                  "emission-burn",
+                  "owner-take"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Subnet owner take-rate (> 1800 bps), silent emission burn (> 2000 bps), short notice (< 10 tempos), or unsafe tempo outside [100, 720]."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor Commit-Reveal v3 weight reveal logic missing min_conceal_tempos >= 1, max_reveal_window_tempos <= 3, tempo-aligned epoch/salt commitment binding, or replay-salt rejection, plus Finney subnets with extreme tempo drift."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v31-003",
+              "id": "VS-V31-003",
+              "name": "CommitRevealV3WeightRevealEpochDriftReplay",
+              "properties": {
+                "cwe": "CWE-294",
+                "precision": "high",
+                "security-severity": "8.6",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-294",
+                  "bittensor",
+                  "crv3",
+                  "replay"
+                ],
+                "verisubnet_severity": "HIGH"
+              },
+              "shortDescription": {
+                "text": "CRv3 weight-reveal handler allows stale salt replay, expired reveal window (> 3 tempos), unbound epoch commitment, or tempo outside [100, 720]."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects multi-nominator stake/unstake reward accounting routines permitting sub-0.1-TAO dust probes (< 100,000,000 rao), disabled remainder reconciliation, or nonzero max_rounding_drift_rao, plus Finney high-overhang subnets amplifying integer dust risk."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v31-004",
+              "id": "VS-V31-004",
+              "name": "ValidatorDelegationRoundingDustDrainAccountingDrift",
+              "properties": {
+                "cwe": "CWE-682",
+                "precision": "high",
+                "security-severity": "8.4",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-682",
+                  "bittensor",
+                  "delegation",
+                  "dust-drain"
+                ],
+                "verisubnet_severity": "HIGH"
+              },
+              "shortDescription": {
+                "text": "Validator delegation accounting omits >= 0.1 TAO dust floor or exact integer divmod remainder reconciliation (nonzero rao drift)."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor coldkey-swap and childkey-take administrative handlers missing >= 36,000-block swap cooldown, multisig approval, <= 1800 bps childkey take cap, >= 7,200-block childkey cooldown, or u16 proportion bounds, plus Finney >= 70% single-hotkey escalation surfaces."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v31-005",
+              "id": "VS-V31-005",
+              "name": "ColdkeySwapAndChildkeyTakePrivilegeEscalation",
+              "properties": {
+                "cwe": "CWE-269",
+                "precision": "high",
+                "security-severity": "9.4",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-269",
+                  "bittensor",
+                  "coldkey-swap",
+                  "childkey-take"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Coldkey swap lacks >= 36,000-block cooldown / multisig, or childkey take (> 1800 bps) / proportion (> 65535) lacks guardrails."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor hotkey-swap and coldkey-swap transition handlers that fail to flush pending weights, invalidate unrevealed commits, freeze active delegation during swap windows, verify destination ownership proofs, or enforce >= 2-tempo swap epoch barriers, plus high-stake Finney swap-carryover targets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v32-001",
+              "id": "VS-V32-001",
+              "name": "HotkeyColdkeySwapPendingWeightAndStakeHijack",
+              "properties": {
+                "cwe": "CWE-362",
+                "precision": "high",
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-362",
+                  "bittensor",
+                  "hotkey-swap",
+                  "delegation"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Hotkey/coldkey swap carries over pending weights/commits or redirects active delegation without freeze, ownership proof, or >= 2-tempo barrier."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects multi-epoch child-hotkey take-rate oscillation and delegation-yield drain patterns where child take is not snapshotted at epoch start, steps exceed 100 bps, lock duration is under 20 tempos, upward hikes lack >= 10-tempo notice, or parent+child take cascades past 1800 bps, plus Finney low-permit high-concentration yield targets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v32-002",
+              "id": "VS-V32-002",
+              "name": "ChildHotkeyTakeRateOscillationAndYieldDrain",
+              "properties": {
+                "cwe": "CWE-682",
+                "precision": "high",
+                "security-severity": "9.3",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-682",
+                  "bittensor",
+                  "childkey-take",
+                  "oscillation"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Child-hotkey take scheduler allows payout-boundary sandwiching, > 100 bps step jumps, < 20-tempo lock, < 10-tempo upward delay, or > 1800 bps multi-hop cascade."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects validator-miner self-dealing emission collusion and clique weight inflation where same-coldkey self-weights are unmasked, Yuma consensus median clipping C_j is disabled, kappa_u16 falls below strict majority 32768, reciprocal clique share exceeds 2500 bps, or bond EMA penalization is disabled, plus Finney top-2 supermajority kappa<32768 subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v32-003",
+              "id": "VS-V32-003",
+              "name": "ValidatorMinerSelfDealingAndCliqueWeightClipping",
+              "properties": {
+                "cwe": "CWE-284",
+                "precision": "high",
+                "security-severity": "9.4",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-284",
+                  "bittensor",
+                  "yuma",
+                  "self-dealing"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Yuma scoring permits same-coldkey self-voting, skips consensus C_j clipping, sets kappa < 32768, exceeds 2500 bps clique share, or disables bond EMA penalty."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor subnet immunity-period and UID deregistration-slot griefing surfaces where immune UIDs can be prematurely pruned, prune order violates strictly-lowest non-immune incentive, recycle burn falls below 100,000,000 rao, burst registrations exceed 1/block, or burn-difficulty adjustment is disabled, plus Finney high-churn inactive-slot subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v32-004",
+              "id": "VS-V32-004",
+              "name": "SubnetImmunityPeriodAndUidDeregistrationGriefing",
+              "properties": {
+                "cwe": "CWE-400",
+                "precision": "high",
+                "security-severity": "8.7",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-400",
+                  "bittensor",
+                  "immunity-period",
+                  "deregistration"
+                ],
+                "verisubnet_severity": "HIGH"
+              },
+              "shortDescription": {
+                "text": "UID registration/pruning allows immune-UID eviction, non-lowest prune ordering, < 0.1 TAO recycle burn, > 1 reg/block, or disabled burn-difficulty adjustment."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Root-proportion vs dTAO Alpha-pool cross-subnet emission arbitrage and pool-insolvency flaws where emission relies on manipulable spot prices rather than EMA prices, cross-subnet slippage exceeds 150 bps, pool reserve floors drop below 1,000 TAO, root_tao_weight_bps exceeds 1800, or subnet emission share exceeds 2500 bps, plus Finney >= 10x root-weighted-to-pool leverage subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v32-005",
+              "id": "VS-V32-005",
+              "name": "RootProportionVsAlphaPoolCrossSubnetEmissionArbitrage",
+              "properties": {
+                "cwe": "CWE-682",
+                "precision": "high",
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-682",
+                  "bittensor",
+                  "root-proportion",
+                  "arbitrage"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Cross-subnet emission router uses unsmoothed spot price, > 150 bps hop slippage, < 1,000 TAO reserve floor, > 1800 bps root weight, or > 2500 bps emission share."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor Commit-Reveal v3 Drand timelock handlers that accept unverified Drand pulse signatures, permit replayed rounds, open reveals prematurely (< 360 blocks), allow unbounded reveal-window withholding (> 720 blocks), or omit >= 500 bps anti-griefing unrevealed commit slashes, plus Finney compressed/oversized tempo or single-permit reveal surfaces."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v33-001",
+              "id": "VS-V33-001",
+              "name": "CommitRevealV3DrandTimelockReplayAndWindowGriefing",
+              "properties": {
+                "cwe": "CWE-347",
+                "precision": "high",
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-347",
+                  "bittensor",
+                  "crv3",
+                  "drand"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "CRv3 Drand reveal omits beacon signature verification, round replay check, >= 360-block delay, <= 720-block window, or >= 500 bps unrevealed slash."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor Senate and Triumvirate proposal handlers vulnerable to quorum threshold spoofing (< 6667 bps), unilateral emergency veto bypasses lacking Triumvirate cosign or >= 1440-block review timelocks, expired/reused vote replays, or uncapped single-senator dominance (> 1500 bps), plus Finney >= 70% single-validator dominance subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v33-002",
+              "id": "VS-V33-002",
+              "name": "SenateTriumvirateQuorumSpoofAndEmergencyVetoBypass",
+              "properties": {
+                "cwe": "CWE-284",
+                "precision": "high",
+                "security-severity": "9.4",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-284",
+                  "bittensor",
+                  "senate",
+                  "triumvirate"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Senate/Triumvirate governance permits < 6667 bps quorum, missing Triumvirate cosign, expired vote reuse, < 1440-block veto timelock, or > 1500 bps senator weight."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor coldkey proxy and multisig delegate handlers that permit ProxyType::Any for staking operations, weaken multisig below 2-of-N signers, leave ephemeral proxies unrevoked past 7200 blocks, or bypass the >= 360-block proxy.announce challenge window, plus Finney >= 1.45M direct Alpha high blast-radius subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v33-003",
+              "id": "VS-V33-003",
+              "name": "ColdkeyProxyMultisigAnyDelegatePrivilegeEscalation",
+              "properties": {
+                "cwe": "CWE-269",
+                "precision": "high",
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-269",
+                  "bittensor",
+                  "coldkey-proxy",
+                  "multisig"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Coldkey staking proxy allows ProxyType::Any escalation, < 2-of-N multisig, unrevoked/unbounded TTL (> 7200 blocks), or < 360-block announcement delay."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Liquid-Alpha and EWMA validator bond scoring handlers exposed to commit-hash mimicry and Sybil weight-copying dividend siphons where Liquid-Alpha bounds are disabled, correlation caps exceed 9200 bps, alpha_high exceeds 58982 u16, bond warmup is under 4 tempos, or lagged weight mimicry is unpenalized, plus Finney high-Gini multi-permit subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v33-004",
+              "id": "VS-V33-004",
+              "name": "LiquidAlphaWeightCopyingEwmaSybilDividendSiphon",
+              "properties": {
+                "cwe": "CWE-345",
+                "precision": "high",
+                "security-severity": "8.6",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-345",
+                  "bittensor",
+                  "liquid-alpha",
+                  "weight-copying"
+                ],
+                "verisubnet_severity": "HIGH"
+              },
+              "shortDescription": {
+                "text": "Liquid-Alpha bond scorer disables bounds, weakens EWMA correlation cap (> 9200 bps), sets alpha_high > 58982, skips >= 4-tempo warmup, or drops mimicry penalty."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor dynamic emission-pool accounting routines that drop integer remainder dust, allow nonzero rao drift, omit recycle-burn vs alpha-reserve reconciliation, weaken the >= 1000 rao distribution dust floor, or fail to cap alpha_out/alpha_in overhang at <= 20000 bps, plus Finney >= 1.95x alpha overhang subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v33-005",
+              "id": "VS-V33-005",
+              "name": "DynamicEmissionPoolDustTruncationAndReserveDrift",
+              "properties": {
+                "cwe": "CWE-682",
+                "precision": "high",
+                "security-severity": "8.5",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-682",
+                  "bittensor",
+                  "emission-pool",
+                  "dust-drift"
+                ],
+                "verisubnet_severity": "HIGH"
+              },
+              "shortDescription": {
+                "text": "Dynamic emission reconciler drops integer dust, permits nonzero drift, skips recycle-burn reserve reconciliation, lowers floor < 1000 rao, or uncaps overhang > 20000 bps."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor dTAO pool stake-entry routines exposed to liquidity sniping and front-run sandwich attacks where add_stake_limit price bounds are disabled, slippage exceeds 100 bps, partial fills are permitted, same-block entry lacks a >= 2-block commit window, or shallow pools (< 20,000 TAO) are unguarded, plus Finney >= 450 bps 1,000-TAO impact pools."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v34-001",
+              "id": "VS-V34-001",
+              "name": "DtaoPoolLiquiditySnipingFrontRunAndCommitWindowLock",
+              "properties": {
+                "cwe": "CWE-362",
+                "precision": "high",
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-362",
+                  "bittensor",
+                  "dtao",
+                  "liquidity-sniping"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "dTAO add_stake_limit omits limit_price enforcement, exceeds 100 bps snipe slippage, allows partial fills, skips >= 2-block commit window, or accepts < 20,000 TAO pools."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor dTAO alpha-stake unwinding routines vulnerable to whale slippage drains and constant-product rounding leaks where remove_stake_limit floors are disabled, post-swap k-invariant checks are omitted, single unwinds exceed 1500 bps of alpha reserves, cooldowns drop below 360 blocks, or per-tempo unwind quotas exceed 1000 bps, plus Finney >= 2000 bps Top-1 unwind shock subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v34-002",
+              "id": "VS-V34-002",
+              "name": "AlphaStakeUnwindingSlippageDrainAndReserveKInvariant",
+              "properties": {
+                "cwe": "CWE-682",
+                "precision": "high",
+                "security-severity": "9.4",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-682",
+                  "bittensor",
+                  "alpha-unwind",
+                  "k-invariant"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Alpha remove_stake_limit omits price floor, skips post-unwind k_after>=k_before invariant, allows > 1500 bps reserve shock, < 360-block cooldown, or > 1000 bps tempo share."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor schedule_swap_coldkey handlers vulnerable to coldkey takeover where the 5-day (>= 36,000-block) timelock is shortened, multisig quorum falls below 2-of-N or omits proof verification, stake transfers remain unfrozen during the timelock window, or proxy delegates can schedule coldkey swaps, plus Finney >= 1M direct-Alpha or >= 85% Top-1 takeover blast-radius subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v34-003",
+              "id": "VS-V34-003",
+              "name": "ColdkeySwapScheduleTimelockAndMultisigQuorumHijack",
+              "properties": {
+                "cwe": "CWE-269",
+                "precision": "high",
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-269",
+                  "bittensor",
+                  "coldkey-swap",
+                  "timelock"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "schedule_swap_coldkey allows < 36000-block timelock, < 2-of-N multisig quorum, missing quorum proof, unfrozen stake during arbitration, or proxy-initiated coldkey swaps."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor neuron weight-setting handlers exposed to off-chain miner bribery and copy-weighting collusion where direct set_weights bypasses commit_weights, PoI benchmark divergence exceeds 1500 bps, peer copy-weighting cosine exceeds 9000 bps, commit salt entropy falls below 256 bits, or bribed validator slashing is disabled, plus Finney >= 85% Top-2 collusion subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v34-004",
+              "id": "VS-V34-004",
+              "name": "NeuronWeightSetBriberyCommitRevealBypassAndCopyCollusion",
+              "properties": {
+                "cwe": "CWE-345",
+                "precision": "high",
+                "security-severity": "8.8",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-345",
+                  "bittensor",
+                  "weight-bribery",
+                  "commit-weights"
+                ],
+                "verisubnet_severity": "HIGH"
+              },
+              "shortDescription": {
+                "text": "Validator set_weights bypasses commit_weights, permits > 1500 bps PoI bribe divergence, > 9000 bps copy-weight cosine, < 256-bit salt, or omits [500..2500] bps bribe slash."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor cross-subnet root/alpha emission schedulers vulnerable to spot-price manipulation and stale tempo checkpoint exploits where EMA pricing is disabled, tempo checkpoints exceed 360 blocks in age, root emission proportion exceeds 1800 bps, single-epoch swings exceed 500 bps, or exact 0 rao checkpoint reconciliation is skipped, plus Finney >= 50x root-leverage or extended-tempo subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v34-005",
+              "id": "VS-V34-005",
+              "name": "CrossSubnetRootAlphaEmissionsManipulationAndStaleTempoCheckpoint",
+              "properties": {
+                "cwe": "CWE-682",
+                "precision": "high",
+                "security-severity": "8.7",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-682",
+                  "bittensor",
+                  "cross-subnet-emissions",
+                  "tempo-checkpoint"
+                ],
+                "verisubnet_severity": "HIGH"
+              },
+              "shortDescription": {
+                "text": "Cross-subnet emission router uses spot price instead of EMA, allows > 360-block stale tempo checkpoints, > 1800 bps root prop, > 500 bps epoch swing, or nonzero checkpoint drift."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor subnet registration and UID recycling handlers exposed to burned_register spam and immunity-period griefing where per-interval rate caps exceed 3, neuron immunity drops below 5,000 blocks, minimum recycle burn falls below 0.1 TAO (100,000,000 rao), or pruning grace epochs are disabled, plus Finney sparse-active/overcapacity eviction subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v35-001",
+              "id": "VS-V35-001",
+              "name": "NeuronRegistrationImmunityRecycleGriefingAndBurnedRegisterSpam",
+              "properties": {
+                "cwe": "CWE-400",
+                "precision": "high",
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-400",
+                  "bittensor",
+                  "burned-register",
+                  "immunity-griefing"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "burned_register omits rate limit, permits > 3 regs/interval, < 5000-block immunity, < 0.1 TAO burn floor, or < 2 pruning grace epochs."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor serve_axon registration handlers vulnerable to SSRF endpoint spoofing (127.0.0.1, 169.254.169.254, ::ffff:169.254.169.254, RFC1918, ULA, CGNAT 100.64.0.0/10) using zero-DNS ipaddress checks and duplicate-IP Sybil validator/miner rings exceeding 1 UID/IP or 4 UIDs/cluster prefix, plus Finney low-permit/high-Gini Sybil subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v35-002",
+              "id": "VS-V35-002",
+              "name": "AxonEndpointSsrfIpSpoofingAndDuplicateIpSybilRing",
+              "properties": {
+                "cwe": "CWE-918",
+                "precision": "high",
+                "security-severity": "9.6",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-918",
+                  "bittensor",
+                  "axon-ssrf",
+                  "sybil-ring"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "serve_axon permits non-global/loopback/metadata/IPv4-mapped-IPv6 SSRF IPs, privileged ports < 1024, > 1 UID/IP, or > 4 UIDs per cluster prefix."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor Yuma consensus weight-vector ingestion routines vulnerable to zero-sum weight DoS, single-UID u16 saturation, self-weight outlier distortion, and extreme Gini inequality starving honest miner/validator dividends, plus Finney >= 8000 bps Gini or < 4 nonzero-target subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v35-003",
+              "id": "VS-V35-003",
+              "name": "YumaWeightVectorSaturationZeroSumAndOutlierDividendStarvation",
+              "properties": {
+                "cwe": "CWE-682",
+                "precision": "high",
+                "security-severity": "8.8",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-682",
+                  "bittensor",
+                  "yuma-weights",
+                  "dividend-starvation"
+                ],
+                "verisubnet_severity": "HIGH"
+              },
+              "shortDescription": {
+                "text": "Yuma weight sanitizer allows zero-sum vectors, < 4 nonzero targets, > 3500 bps single-UID weight, > 500 bps self-weight, or > 7500 bps Gini."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor validator delegate_take schedulers vulnerable to instantaneous fee rug-pulls where take exceeds 1800 bps, step hikes exceed 200 bps, timelocks drop below 7,200 blocks, delegator notice windows fall below 3,600 blocks, or mid-epoch take freezes are disabled, plus Finney >= 4.2M Alpha delegated-out subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v35-004",
+              "id": "VS-V35-004",
+              "name": "ValidatorDelegateTakeInstantaneousRugPullAndMissingNoticeWindow",
+              "properties": {
+                "cwe": "CWE-285",
+                "precision": "high",
+                "security-severity": "9.4",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-285",
+                  "bittensor",
+                  "delegate-take",
+                  "timelock"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "delegate_take permits > 1800 bps cap, > 200 bps single-step hike, < 7200-block timelock, < 3600-block delegator notice, or mid-epoch skim."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor subnet dynamic burn-fee and moving_price EMA controllers exposed to multi-block tempo-skew arbitrage where EMA alpha bounds are disabled, moving_price staleness exceeds 360 blocks, burn-adjustment tempos escape [180..720] blocks, or burn-fee step swings exceed 1500 bps, plus Finney off-tempo / high-EMA-sensitivity subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v35-005",
+              "id": "VS-V35-005",
+              "name": "TempoSkewDynamicBurnFeeAndStaleMovingPriceEmaManipulation",
+              "properties": {
+                "cwe": "CWE-682",
+                "precision": "high",
+                "security-severity": "8.7",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-682",
+                  "bittensor",
+                  "tempo-skew",
+                  "moving-price-ema"
+                ],
+                "verisubnet_severity": "HIGH"
+              },
+              "shortDescription": {
+                "text": "Dynamic burn/EMA window disables moving_price alpha bounds, allows > 360-block staleness, tempo outside [180..720], or > 1500 bps burn step."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Subtensor Frontier EVM precompile (0x0800..0x0805) bridge handlers vulnerable to H160 zero-pad truncation collisions against 32-byte SS58 keys, DELEGATECALL msg.sender spoofing, cross-VM EVM<->Substrate staking reentrancy, cross-chain Testnet-945 replay into Mainnet-964, or unbounded precompile batch loops, plus high-TVL Finney subnets (>= 55,000 TAO)."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v36-001",
+              "id": "VS-V36-001",
+              "name": "SubtensorEvmPrecompileAddressMappingAndDelegatecallBypass",
+              "properties": {
+                "cwe": "CWE-345",
+                "precision": "high",
+                "security-severity": "9.7",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-345",
+                  "bittensor",
+                  "evm-precompile",
+                  "delegatecall"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "EVM precompile (0x0800..0x0805) omits canonical Blake2b('evm:'||H160) mapping, DELEGATECALL block, reentrancy lock, chain-id 964 check, or <= 8 batch cap."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor Dendrite/Synapse RPC client-server exchanges lacking monotonic bt_header_nonce replay protection, bt_header_axon_hotkey response binding, <= 4 MiB streaming byte caps, <= 30s slowloris timeouts, or SHA-256 computed_body_hash verification, plus high-concurrency Finney subnets (>= 20 active neurons or >= 20 validator permits)."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v36-002",
+              "id": "VS-V36-002",
+              "name": "DendriteSynapseHeaderNonceReplayAndStreamingPayloadDos",
+              "properties": {
+                "cwe": "CWE-400",
+                "precision": "high",
+                "security-severity": "9.4",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-400",
+                  "bittensor",
+                  "dendrite-synapse",
+                  "streaming-dos"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Dendrite/Synapse handler allows bt_header_nonce replay, spoofed axon hotkey responses, > 4 MiB streaming OOM bombs, > 30s timeouts, or body-hash tampering."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Subtensor multi-call batch dispatchers using non-atomic Utility::batch instead of Utility::batch_all (allowing partial stake/weight commits when downstream guard calls revert), deep recursive nesting > 2, > 16 calls/batch, > 0.01 TAO priority-tip front-running, or cross-epoch mortality, plus competitive Finney validator-boundary subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v36-003",
+              "id": "VS-V36-003",
+              "name": "SubtensorUtilityBatchNonAtomicRevertAndPriorityTipMev",
+              "properties": {
+                "cwe": "CWE-362",
+                "precision": "high",
+                "security-severity": "8.9",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-362",
+                  "bittensor",
+                  "utility-batch",
+                  "priority-tip-mev"
+                ],
+                "verisubnet_severity": "HIGH"
+              },
+              "shortDescription": {
+                "text": "Utility::batch permits non-atomic partial commits, nesting depth > 2, > 16 calls, > 0.01 TAO priority-tip MEV, or cross-epoch tempo-boundary straddling."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor subnet-lease and pallet_crowdloan escrow controllers permitting mutable beneficiary reassignment, non-pro-rata admin refund sweeps, sub-0.1 TAO dust contributor bloat DoS, indefinite > 2,628,000-block lockups, or premature dissolve with unrefunded escrow, plus Finney >= 1.70x external Alpha overhang subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v36-004",
+              "id": "VS-V36-004",
+              "name": "SubnetLeaseAndCrowdloanBeneficiaryRefundHijack",
+              "properties": {
+                "cwe": "CWE-284",
+                "precision": "high",
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-284",
+                  "bittensor",
+                  "subnet-lease",
+                  "crowdloan"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "Subnet lease/crowdloan allows mutable beneficiary hijack, admin escrow sweeps, < 0.1 TAO dust deposits, > 1-year lease duration, or nonzero-escrow dissolve."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor validator-permit and weight-normalization pipelines vulnerable to NaN/Inf score poisoning, non-deterministic Top-64 vpermit tie-break eviction oscillation, > 100-block stale UID-to-hotkey metagraphs, sub-1,000 TAO dust permit flapping, or unnormalized u16 weights diverging from 65535, plus Finney dust-weight vpermit congestion subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v36-005",
+              "id": "VS-V36-005",
+              "name": "ValidatorPermitTop64TieBreakAndStaleMetagraphNanBypass",
+              "properties": {
+                "cwe": "CWE-682",
+                "precision": "high",
+                "security-severity": "9.0",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-682",
+                  "bittensor",
+                  "vpermit",
+                  "nan-weights"
+                ],
+                "verisubnet_severity": "HIGH"
+              },
+              "shortDescription": {
+                "text": "vpermit/weight pipeline permits NaN/Inf scores, non-deterministic Top-64 ties, > 100-block stale metagraphs, < 1000 TAO stake floor, or non-65535 u16 sum."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor TAO-Flow and multi-mechanism (mechanism_id) sub-subnet emission split handlers vulnerable to non-65535 u16 split drift, phantom sub-subnet bloat (> 4 mechanisms), zero-notice mid-tempo split rug-pulls, cross-mechanism weight replay, or unilateral > 8000 bps emission hijacks, plus high-TVL multi-validator Finney subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v37-001",
+              "id": "VS-V37-001",
+              "name": "TaoFlowMultiMechanismSubSubnetEmissionSplitHijack",
+              "properties": {
+                "cwe": "CWE-682",
+                "precision": "high",
+                "security-severity": "9.6",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-682",
+                  "bittensor",
+                  "tao-flow",
+                  "mechanism-id"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "TAO-Flow multi-mechanism (mechanism_id) split omits u16=65535 sum check, <= 4 mechanism cap, >= 7200-block notice, domain sep, or <= 8000 bps cap."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor root_dividend claim and recycle_alpha reserve controllers permitting unsolicited forced Keep->Swap slippage drains, sub-0.1 TAO micro-claim spam, unreconciled recycle_alpha supply-conservation drift, > 1000 bps per-epoch supply-shock burns, or stale-cursor historical dividend replays, plus high direct-root-stake Finney subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v37-002",
+              "id": "VS-V37-002",
+              "name": "RootDividendClaimAndRecycleAlphaReserveAccountingDrain",
+              "properties": {
+                "cwe": "CWE-682",
+                "precision": "high",
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-682",
+                  "bittensor",
+                  "root-dividend",
+                  "recycle-alpha"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "root_dividend claim & recycle_alpha handler omits RootClaimType lock, >= 0.1 TAO floor, exact burn reconciliation, <= 1000 bps cap, or monotonic cursor."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Subtensor neuron_pruning and registration_burn handlers allowing immune-UID premature eviction during pruning races, collapsed (< 0.1 TAO) or lockout (> 100 TAO) registration_burn bounds, or > 2 evictions per block wiping honest cohorts, plus low-utilization Finney subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v37-003",
+              "id": "VS-V37-003",
+              "name": "NeuronPruningAndRegistrationBurnImmunityCapRace",
+              "properties": {
+                "cwe": "CWE-400",
+                "precision": "high",
+                "security-severity": "8.9",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-400",
+                  "bittensor",
+                  "neuron-pruning",
+                  "registration-burn"
+                ],
+                "verisubnet_severity": "HIGH"
+              },
+              "shortDescription": {
+                "text": "neuron_pruning & registration_burn handler drops immune-UID shield, [0.1..100 TAO] burn clamp bounds, or <= 2 evictions/block rate cap."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor hotkey_swap_schedule and childkey_take_rate controllers permitting rapid < 7200-block hotkey rotation evasion, non-coldkey swap authorization, > 1800 bps childkey_take_rate siphons, < 7200-block take oscillation, or retroactive mid-epoch dividend skimming, plus dominant-validator Finney subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v37-004",
+              "id": "VS-V37-004",
+              "name": "HotkeySwapScheduleCooldownAndChildkeyTakeRateCeilingBypass",
+              "properties": {
+                "cwe": "CWE-269",
+                "precision": "high",
+                "security-severity": "9.4",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-269",
+                  "bittensor",
+                  "hotkey-swap-schedule",
+                  "childkey-take-rate"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "hotkey_swap_schedule & childkey_take_rate handler weakens >= 7200-block cooldowns, coldkey auth, <= 1800 bps ceiling, or next-epoch activation."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Substrate multisig_call, ed25519_precompile, and subnet_identity handlers vulnerable to 1-of-N threshold downgrade, (height, index) timepoint replay, non-canonical S >= L ed25519 signature malleability, unauthorized non-owner subnet_identity overwrites, or javascript:/http: phishing URI injection, plus high-TVL Finney targets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v37-005",
+              "id": "VS-V37-005",
+              "name": "SubstrateMultisigCallEd25519PrecompileReplayAndSubnetIdentityHijack",
+              "properties": {
+                "cwe": "CWE-347",
+                "precision": "high",
+                "security-severity": "9.6",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-347",
+                  "bittensor",
+                  "multisig-call",
+                  "ed25519-precompile",
+                  "subnet-identity"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "multisig_call / ed25519_precompile / subnet_identity handler allows 1-of-N downgrade, timepoint replay, high-S malleability, or phishing URIs."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor Subtensor transfer_stake and swap_stake handlers vulnerable to unauthorized cross-coldkey origin transfers, unbounded > 300 bps swap_stake sandwich slippage drains, sub-0.1 TAO min-output floor collapse, or unreconciled cross-subnet stake migration accounting drift, plus high-liquidity Finney alpha-out subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v38-001",
+              "id": "VS-V38-001",
+              "name": "TransferStakeAndSwapStakeCrossColdkeySlippageOriginBypass",
+              "properties": {
+                "cwe": "CWE-284",
+                "precision": "high",
+                "security-severity": "9.6",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-284",
+                  "bittensor",
+                  "transfer-stake",
+                  "swap-stake"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "transfer_stake / swap_stake omits origin coldkey sig, <= 300 bps slippage cap, >= 0.1 TAO output floor, or cross-subnet conservation."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor Subtensor pow_register handlers allowing difficulty-floor collapse (< 10,000,000), reused PoW nonce seal replays across blocks/hotkeys, > 3 registrations/block Sybil waves, or unverified 256-bit work-target seals, plus elevated-slot or low-active Finney subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v38-002",
+              "id": "VS-V38-002",
+              "name": "PowRegisterDifficultyNonceReplayAndRateCapBypass",
+              "properties": {
+                "cwe": "CWE-682",
+                "precision": "high",
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-682",
+                  "bittensor",
+                  "pow-register",
+                  "work-target"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "pow_register omits >= 10^7 difficulty floor, nonce-replay lock, <= 3 regs/block cap, or exact 256-bit work-target verification."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor Subtensor dissolve_network and set_subnet_locked handlers permitting unauthorized non-owner dissolution calls, < 7200-block instant rug-pull dissolutions, collapsed < 100 TAO subnet lock deposits, or unreconciled pro-rata pool refund drift, plus concentrated high-TVL Finney subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v38-003",
+              "id": "VS-V38-003",
+              "name": "DissolveNetworkAndSubnetLockedTimelockPoolRefundBypass",
+              "properties": {
+                "cwe": "CWE-285",
+                "precision": "high",
+                "security-severity": "9.6",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-285",
+                  "bittensor",
+                  "dissolve-network",
+                  "set-subnet-locked"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "dissolve_network / set_subnet_locked omits owner coldkey sig, >= 7200-block timelock, >= 100 TAO lock deposit, or exact pool refund conservation."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor Subtensor weights_version_key, bonds_moving_avg, and activity_cutoff controllers vulnerable to validator lockout jumps, frozen 100% bonds_moving_avg cartel lock-in, single-block activity_cutoff deactivation attacks, or zero-cooldown hyperparameter whiplash, plus non-standard tempo or high-Top3 Finney subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v38-004",
+              "id": "VS-V38-004",
+              "name": "SubnetHyperparamWeightsVersionBondsAvgActivityCutoffPoisoning",
+              "properties": {
+                "cwe": "CWE-400",
+                "precision": "high",
+                "security-severity": "8.9",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-400",
+                  "bittensor",
+                  "weights-version-key",
+                  "bonds-moving-avg",
+                  "activity-cutoff"
+                ],
+                "verisubnet_severity": "HIGH"
+              },
+              "shortDescription": {
+                "text": "Subnet hyperparam handler omits weights_version_key monotonicity, [500k..975k] bonds_moving_avg bounds, >= 360 activity_cutoff, or >= 360 cooldown."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor Subtensor EVM evm_withdraw and eth_chain_id bridge handlers vulnerable to cross-chain EIP-155 signature replay (Finney 964 vs Testnet 945), non-canonical secp256k1 high-S signature malleability, nonce-replay double withdrawals, or silent sub-rao wei dust truncation losses, plus high-TVL Finney subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v38-005",
+              "id": "VS-V38-005",
+              "name": "EvmWithdrawEthChainIdEip155LowSReplayAndWeiToRaoConservationBypass",
+              "properties": {
+                "cwe": "CWE-345",
+                "precision": "high",
+                "security-severity": "9.6",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-345",
+                  "bittensor",
+                  "evm-withdraw",
+                  "eth-chain-id",
+                  "eip-155"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "evm_withdraw / eth_chain_id omits EIP-155 chain ID (964/945), secp256k1 low-S (<= N/2), nonce-replay lock, or exact 10^9 wei->rao conservation."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor Subtensor MevShield (mev_shield / submit_encrypted) handlers vulnerable to stale NextKey epoch leaks, unauthenticated ciphertext tampering bypassing AEAD tags, oversized > 16,384-byte block n+1 decryption queue DoS, duplicate commitment replays, or unbounded multi-block reveal holdback, plus high-TVL Finney MEV targets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v39-001",
+              "id": "VS-V39-001",
+              "name": "MevShieldSubmitEncryptedNextBlockRevealAndPayloadIntegrityBypass",
+              "properties": {
+                "cwe": "CWE-327",
+                "precision": "high",
+                "security-severity": "9.6",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-327",
+                  "bittensor",
+                  "mev-shield",
+                  "submit-encrypted"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "MevShield submit_encrypted omits NextKey epoch binding, AEAD ciphertext tag, <= 16384B cap, commitment dedup, or <= 2-block reveal lag."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor dTAO Concentrated Liquidity (add_liquidity, modify_position, remove_liquidity) handlers vulnerable to inverted tick_low >= tick_high infinite-mint exploits, misaligned tick spacing corrupting initialized tick bitmaps, zero-liquidity phantom fee-collection drains, sub-0.1 TAO dust position DoS, or reserve accounting drift, plus deep-LP Finney subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v39-002",
+              "id": "VS-V39-002",
+              "name": "DtaoClmmTickOrderZeroLiquidityFeeAndPositionAccountingBypass",
+              "properties": {
+                "cwe": "CWE-682",
+                "precision": "high",
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-682",
+                  "bittensor",
+                  "dtao-clmm",
+                  "add-liquidity"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "dTAO CLMM add/modify/remove_liquidity omits strict tick_low < tick_high, tick-spacing alignment, zero-liquidity fee rejection, >= 0.1 TAO floor, or 0-rao reserve conservation."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor Subtensor associate_evm_key handlers vulnerable to cross-chain EIP-712 signature replays (non-964/945 chain IDs), unverified or malleable high-S secp256k1 H160 ownership proofs, expired block signatures, or silent overwrite hijacks of existing hotkey <-> H160 bindings, plus high-stake Finney subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v39-003",
+              "id": "VS-V39-003",
+              "name": "AssociateEvmKeyEip712ChainId964NonceAndBindingOverwriteBypass",
+              "properties": {
+                "cwe": "CWE-345",
+                "precision": "high",
+                "security-severity": "9.6",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-345",
+                  "bittensor",
+                  "associate-evm-key",
+                  "eip-712"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "associate_evm_key omits EIP-712 domain separator, Subtensor chain_id 964/945, H160 low-S ownership proof, block expiry, or silent-overwrite lock."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor Subtensor set_coldkey_auto_stake_hotkey and unstake_all_alpha handlers vulnerable to unauthorized third-party auto-stake hotkey hijacks, emission routing to unregistered hotkeys, unbounded > 250 bps mass unstake_all_alpha sandwich drains, or cross-subnet rao accounting drift, plus concentrated Finney subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v39-004",
+              "id": "VS-V39-004",
+              "name": "ColdkeyAutoStakeHotkeyAndUnstakeAllAlphaSlippageAuthBypass",
+              "properties": {
+                "cwe": "CWE-284",
+                "precision": "high",
+                "security-severity": "9.4",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-284",
+                  "bittensor",
+                  "auto-stake-hotkey",
+                  "unstake-all-alpha"
+                ],
+                "verisubnet_severity": "CRITICAL"
+              },
+              "shortDescription": {
+                "text": "set_coldkey_auto_stake_hotkey / unstake_all_alpha omits coldkey origin sig, registered hotkey check, <= 250 bps impact guard, or 0-rao conservation."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Detects Bittensor Subtensor start_call, serving_rate_limit, and weights_set_rate_limit controllers vulnerable to unauthorized or zero-warmup premature subnet activation, collapsed 0-block serve_axon state-bloat spam, collapsed 0-block weight-flipping DoS, or duplicate start_call replay resets, plus non-standard tempo or low-active Finney subnets."
+              },
+              "helpUri": "https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V39_MEVSHIELD_CLMM_EVMASSOC_AUTOSTAKE_RATELIMIT.md#vs-v39-005",
+              "id": "VS-V39-005",
+              "name": "StartCallServingRateLimitAndWeightsSetRateLimitBypass",
+              "properties": {
+                "cwe": "CWE-770",
+                "precision": "high",
+                "security-severity": "8.8",
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-770",
+                  "bittensor",
+                  "start-call",
+                  "serving-rate-limit",
+                  "weights-set-rate-limit"
+                ],
+                "verisubnet_severity": "HIGH"
+              },
+              "shortDescription": {
+                "text": "start_call / serving_rate_limit / weights_set_rate_limit omits owner sig, >= 360 warmup, [50..1440] serving cap, [100..720] weights cap, or once-only lock."
+              }
+            }
+          ],
+          "semanticVersion": "3.9.0"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

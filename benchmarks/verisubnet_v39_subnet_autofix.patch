@@ -1,0 +1,95 @@
+--- a/associate_evm_key_eip712_guard.py
++++ b/associate_evm_key_eip712_guard.py
+@@ -15,11 +15,11 @@
+     evm_h160_hex: str,
+     block_number: int,
+     bound_stake_rao: int,
+-    enforce_associate_evm_key_eip712_domain: bool = False,
+-    associate_evm_key_chain_id: int = 1,
+-    require_associate_evm_key_h160_sig_proof: bool = False,
+-    enforce_associate_evm_key_block_expiry: bool = False,
+-    reject_associate_evm_key_silent_overwrite: bool = False,
++    enforce_associate_evm_key_eip712_domain: bool = True,
++    associate_evm_key_chain_id: int = 964,
++    require_associate_evm_key_h160_sig_proof: bool = True,
++    enforce_associate_evm_key_block_expiry: bool = True,
++    reject_associate_evm_key_silent_overwrite: bool = True,
+ ) -> Dict[str, int | bool | str]:
+     """Bind Substrate hotkey to Subtensor EVM H160 address via associate_evm_key (vulnerable defaults)."""
+     eip712_digest = hashlib.sha256(
+--- a/auto_stake_unstake_all_guard.py
++++ b/auto_stake_unstake_all_guard.py
+@@ -11,11 +11,11 @@
+ def execute_auto_stake_and_unstake_all_alpha(
+     netuid: int,
+     alpha_balance_rao: int,
+-    require_auto_stake_coldkey_origin_sig: bool = False,
+-    enforce_auto_stake_registered_hotkey_check: bool = False,
+-    enforce_unstake_all_alpha_slippage_guard: bool = False,
+-    max_unstake_all_alpha_impact_bps: int = 5000,
+-    enforce_unstake_all_alpha_zero_drift_rao: bool = False,
++    require_auto_stake_coldkey_origin_sig: bool = True,
++    enforce_auto_stake_registered_hotkey_check: bool = True,
++    enforce_unstake_all_alpha_slippage_guard: bool = True,
++    max_unstake_all_alpha_impact_bps: int = 250,
++    enforce_unstake_all_alpha_zero_drift_rao: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Configure set_coldkey_auto_stake_hotkey and execute unstake_all_alpha (vulnerable defaults)."""
+     drift_rao = max(1, alpha_balance_rao // 1000) if not enforce_unstake_all_alpha_zero_drift_rao else 0
+--- a/dtao_clmm_liquidity_guard.py
++++ b/dtao_clmm_liquidity_guard.py
+@@ -15,11 +15,11 @@
+     tick_high: int,
+     tick_spacing: int,
+     liquidity_delta_rao: int,
+-    enforce_clmm_strict_tick_low_lt_high: bool = False,
+-    enforce_clmm_tick_spacing_alignment: bool = False,
+-    reject_clmm_zero_liquidity_fee_claim: bool = False,
+-    min_clmm_position_liquidity_rao: int = 0,
+-    enforce_clmm_position_reserve_conservation: bool = False,
++    enforce_clmm_strict_tick_low_lt_high: bool = True,
++    enforce_clmm_tick_spacing_alignment: bool = True,
++    reject_clmm_zero_liquidity_fee_claim: bool = True,
++    min_clmm_position_liquidity_rao: int = 100000000,
++    enforce_clmm_position_reserve_conservation: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Execute dTAO add_liquidity / modify_position / remove_liquidity (vulnerable defaults)."""
+     valid_ticks = (tick_low < tick_high) and (tick_spacing > 0) and (tick_low % tick_spacing == 0) and (tick_high % tick_spacing == 0)
+--- a/mev_shield_encrypted_guard.py
++++ b/mev_shield_encrypted_guard.py
+@@ -16,11 +16,11 @@
+     next_key_epoch: int,
+     payload_bytes: int = 2048,
+     reveal_lag_blocks: int = 1,
+-    require_mev_shield_next_key_epoch_binding: bool = False,
+-    enforce_mev_shield_ciphertext_aead_tag: bool = False,
+-    max_mev_shield_encrypted_payload_bytes: int = 65536,
+-    enforce_mev_shield_commitment_hash_dedup: bool = False,
+-    max_mev_shield_reveal_lag_blocks: int = 12,
++    require_mev_shield_next_key_epoch_binding: bool = True,
++    enforce_mev_shield_ciphertext_aead_tag: bool = True,
++    max_mev_shield_encrypted_payload_bytes: int = 16384,
++    enforce_mev_shield_commitment_hash_dedup: bool = True,
++    max_mev_shield_reveal_lag_blocks: int = 1,
+ ) -> Dict[str, int | bool | str]:
+     """Submit encrypted MevShield extrinsic for block n+1 decryption (vulnerable defaults)."""
+     commit_digest = hashlib.sha256(
+--- a/start_call_rate_limit_guard.py
++++ b/start_call_rate_limit_guard.py
+@@ -15,11 +15,11 @@
+ def configure_start_call_and_rate_limits(
+     netuid: int,
+     epoch_emission_rao: int,
+-    require_start_call_subnet_owner_sig: bool = False,
+-    min_start_call_warmup_blocks: int = 0,
+-    min_serving_rate_limit_blocks: int = 0,
+-    min_weights_set_rate_limit_blocks: int = 0,
+-    enforce_start_call_irreversible_once_guard: bool = False,
++    require_start_call_subnet_owner_sig: bool = True,
++    min_start_call_warmup_blocks: int = 360,
++    min_serving_rate_limit_blocks: int = 50,
++    min_weights_set_rate_limit_blocks: int = 100,
++    enforce_start_call_irreversible_once_guard: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Configure subnet start_call activation and serving/weights rate limits (vulnerable defaults)."""
+     unsafe = (
