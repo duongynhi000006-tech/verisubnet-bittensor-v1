@@ -1,0 +1,95 @@
+--- a/hotkey_swap_childkey_take_guard.py
++++ b/hotkey_swap_childkey_take_guard.py
+@@ -9,11 +9,11 @@
+     netuid: int,
+     delegated_stake_rao: int,
+     proposed_take_bps: int = 1200,
+-    min_hotkey_swap_schedule_cooldown_blocks: int = 0,
+-    require_hotkey_swap_schedule_coldkey_auth: bool = False,
+-    max_childkey_take_rate_bps: int = 5000,
+-    min_childkey_take_rate_cooldown_blocks: int = 0,
+-    enforce_childkey_take_rate_effective_next_epoch: bool = False,
++    min_hotkey_swap_schedule_cooldown_blocks: int = 7200,
++    require_hotkey_swap_schedule_coldkey_auth: bool = True,
++    max_childkey_take_rate_bps: int = 1800,
++    min_childkey_take_rate_cooldown_blocks: int = 7200,
++    enforce_childkey_take_rate_effective_next_epoch: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Permits zero-cooldown hotkey_swap_schedule rotation, non-coldkey swap auth, > 1800 bps childkey_take_rate, and retroactive skim."""
+     guarded = (
+--- a/multisig_ed25519_identity_guard.py
++++ b/multisig_ed25519_identity_guard.py
+@@ -14,11 +14,11 @@
+     sig_s_scalar: int,
+     identity_uri: str,
+     stake_at_risk_rao: int,
+-    min_multisig_call_threshold: int = 1,
+-    enforce_multisig_call_timepoint_nonce_lock: bool = False,
+-    enforce_ed25519_precompile_canonical_s_check: bool = False,
+-    require_subnet_identity_owner_coldkey_sig: bool = False,
+-    enforce_subnet_identity_ascii_uri_allowlist: bool = False,
++    min_multisig_call_threshold: int = 2,
++    enforce_multisig_call_timepoint_nonce_lock: bool = True,
++    enforce_ed25519_precompile_canonical_s_check: bool = True,
++    require_subnet_identity_owner_coldkey_sig: bool = True,
++    enforce_subnet_identity_ascii_uri_allowlist: bool = True,
+ ) -> Dict[str, int | bool | str]:
+     """Permits 1-of-N multisig_call bypass, timepoint replay, malleable ed25519_precompile S-scalars, and phishing subnet_identity URIs."""
+     canonical_s_ok = 0 < sig_s_scalar < ED25519_GROUP_ORDER_L
+--- a/neuron_pruning_reg_burn_guard.py
++++ b/neuron_pruning_reg_burn_guard.py
+@@ -9,11 +9,11 @@
+     netuid: int,
+     burn_fee_rao: int,
+     immune_uid_count: int = 8,
+-    enforce_neuron_pruning_immunity_shield: bool = False,
+-    enforce_registration_burn_cap_bounds: bool = False,
+-    min_registration_burn_floor_rao: int = 1000,
+-    max_registration_burn_ceiling_rao: int = 5000000000000,
+-    max_neuron_pruning_evictions_per_block: int = 32,
++    enforce_neuron_pruning_immunity_shield: bool = True,
++    enforce_registration_burn_cap_bounds: bool = True,
++    min_registration_burn_floor_rao: int = 100000000,
++    max_registration_burn_ceiling_rao: int = 100000000000,
++    max_neuron_pruning_evictions_per_block: int = 2,
+ ) -> Dict[str, int | bool]:
+     """Permits immune neuron pruning eviction races, uncapped registration_burn spikes/collapses, and single-block eviction bursts."""
+     guarded = (
+--- a/root_dividend_recycle_alpha_guard.py
++++ b/root_dividend_recycle_alpha_guard.py
+@@ -9,11 +9,11 @@
+     netuid: int,
+     root_dividend_rao: int,
+     alpha_reserve_rao: int,
+-    enforce_root_dividend_claim_type_lock: bool = False,
+-    min_root_dividend_claim_rao: int = 1000,
+-    enforce_recycle_alpha_burn_reconciliation: bool = False,
+-    max_recycle_alpha_per_epoch_bps: int = 5000,
+-    require_root_dividend_epoch_monotonic_cursor: bool = False,
++    enforce_root_dividend_claim_type_lock: bool = True,
++    min_root_dividend_claim_rao: int = 100000000,
++    enforce_recycle_alpha_burn_reconciliation: bool = True,
++    max_recycle_alpha_per_epoch_bps: int = 1000,
++    require_root_dividend_epoch_monotonic_cursor: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Permits forced RootClaimType swaps, dust micro-claim spam, unreconciled recycle_alpha burns, and epoch replay."""
+     guarded = (
+--- a/tao_flow_mechanism_split_guard.py
++++ b/tao_flow_mechanism_split_guard.py
+@@ -11,11 +11,11 @@
+     netuid: int,
+     epoch_emission_rao: int,
+     raw_mechanism_splits: Sequence[int] = (4000, 3000, 3000),
+-    enforce_mechanism_split_u16_sum_65535: bool = False,
+-    max_sub_subnet_mechanism_count: int = 32,
+-    min_tao_flow_split_notice_blocks: int = 0,
+-    enforce_mechanism_id_weight_domain_sep: bool = False,
+-    max_single_mechanism_emission_bps: int = 10000,
++    enforce_mechanism_split_u16_sum_65535: bool = True,
++    max_sub_subnet_mechanism_count: int = 4,
++    min_tao_flow_split_notice_blocks: int = 7200,
++    enforce_mechanism_id_weight_domain_sep: bool = True,
++    max_single_mechanism_emission_bps: int = 8000,
+ ) -> Dict[str, int | bool]:
+     """Permits mechanism_id emission split sum drift, phantom sub-subnet bloat, and zero-notice TAO-Flow hijacks."""
+     total = sum(max(0, int(w)) for w in raw_mechanism_splits)
