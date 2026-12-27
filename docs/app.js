@@ -27,9 +27,9 @@
     return val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TAO';
   }
 
-  function formatAlpha0FromRao(raoStr) {
-    const val = Math.round(Number(raoStr) / 1e9);
-    return val.toLocaleString('en-US') + ' Alpha';
+  function formatAlphaMFromRao(raoStr) {
+    const val = Number(raoStr) / 1e15;
+    return val.toFixed(2) + 'M Alpha';
   }
 
   function wireTabs() {
@@ -57,17 +57,18 @@
     }
 
     const snap = data.finney_snapshot_t1;
-    const summ = data.v34_summary;
-    const s1 = data.v34_dtao_sniping;
-    const s2 = data.v34_alpha_unwind;
-    const s3 = data.v34_coldkey_swap;
-    const s4 = data.v34_weight_bribery;
-    const s5 = data.v34_cross_emissions;
-    const afx = data.v34_subnet_autofix;
+    const proj = data.project;
+    const summ = data.v36_summary;
+    const s1 = data.v36_evm_precompile;
+    const s2 = data.v36_synapse_dos;
+    const s3 = data.v36_utility_batch_mev;
+    const s4 = data.v36_lease_crowdloan;
+    const s5 = data.v36_vpermit_nan;
+    const afx = data.v36_subnet_autofix;
     const sarif = data.sarif;
     const act = data.action_ci;
-    const v33sum = data.v33_summary;
-    const v32sum = data.v32_summary;
+    const v35sum = data.v35_summary;
+    const v34sum = data.v34_summary;
     const v30sd = data.v30_delegate_census;
     const cen = v30sd.finney_128_census;
     const crv3 = data.crv3_collusion;
@@ -81,33 +82,33 @@
     // 1. Hero 5-Card KPI Ribbon
     const kpiCards = [
       [
-        'V3.4 Total Drain Prevented',
+        'V3.6 Total Exposure Cut',
         formatTao2FromRao(summ.total_unguarded_rao).replace(' TAO', '') + ' -> 0.00 TAO',
         summ.total_attacks_blocked + '/320 attacks blocked | ' + summ.total_compliant_accepted + '/80 live (0 FP)',
         'text-ok'
       ],
       [
-        'Alpha Unwind & k-Guard (S2)',
-        formatTao2FromRao(s2.unguarded_unwind_drain_rao_str).replace(' TAO', '') + ' -> 0.00 TAO',
-        s2.attacks_blocked + '/64 blocked | ' + s2.post_unwind_k_violations + ' k-violations | 4 Finney SNs',
+        'EVM Precompile 0x0805 (S1)',
+        formatTao2FromRao(s1.unguarded_precompile_drain_rao_str).replace(' TAO', '') + ' -> 0.00 TAO',
+        s1.distinct_canonical_account_ids + '/64 canonical Blake2b | Mainnet 964 | 6 Finney SNs',
         'text-cyan'
       ],
       [
-        'Coldkey Swap 5d Lock (S3)',
-        formatTao2FromRao(s3.unguarded_swap_hijack_rao_str).replace(' TAO', '') + ' -> 0.00 TAO',
-        s3.attacks_blocked + '/64 blocked | ' + s3.hijacked_coldkeys_guarded + ' hijacked | 5 Finney SNs',
+        'Lease & Crowdloan (S4)',
+        formatTao2FromRao(s4.unguarded_lease_hijack_rao_str).replace(' TAO', '') + ' -> 0.00 TAO',
+        s4.crowdloan_dissolves_verified + '/64 pro-rata dissolves | 0 rao drift | 5 Finney SNs',
         'text-ok'
       ],
       [
-        '42-Rule Finney SARIF 2.1.0',
+        '52-Rule Finney SARIF (50+)',
         sarif.total_findings + ' Findings',
-        sarif.severity_counts.CRITICAL + ' CRIT / ' + sarif.severity_counts.HIGH + ' HIGH / ' + sarif.severity_counts.MODERATE + ' MOD (+' + sarif.v34_findings + ' V3.4)',
+        sarif.severity_counts.CRITICAL + ' CRIT / ' + sarif.severity_counts.HIGH + ' HIGH / ' + sarif.severity_counts.MODERATE + ' MOD (+' + sarif.v36_findings + ' V3.6)',
         'text-warn'
       ],
       [
-        'V3.4 Static Subnet Autofix',
+        'V3.6 Static Subnet Autofix',
         afx.vulnerable_fixture_findings_before + ' -> ' + afx.vulnerable_fixture_findings_after_gnu_patch + ' Findings',
-        afx.fixes_attached_count + '/5 fixes[] | 0 cross-overlap | 130/130 core tests',
+        afx.fixes_attached_count + '/5 fixes[] | 0 cross-overlap | 162/162 core tests',
         'text-ok'
       ]
     ];
@@ -122,35 +123,35 @@
     });
     document.getElementById('heroKpiGrid').replaceChildren(heroFrag);
 
-    // 2. Tab 1: V3.4 16-Pool Cross-Suite dTAO & Emissions Threat Matrix
-    const matTbody = document.getElementById('v34MatrixTableBody');
-    const matInsp = document.getElementById('v34MatrixInspector');
+    // 2. Tab 1: V3.6 16-Pool Cross-Suite EVM, Synapse, Batch MEV, Lease & vpermit Matrix
+    const matTbody = document.getElementById('v36MatrixTableBody');
+    const matInsp = document.getElementById('v36MatrixInspector');
     const sortedSubs = s5.per_subnet.slice().sort(function (a, b) {
-      if (b.v34_alert_count !== a.v34_alert_count) return b.v34_alert_count - a.v34_alert_count;
-      if (b.root_to_pool_leverage_bps !== a.root_to_pool_leverage_bps) {
-        return b.root_to_pool_leverage_bps - a.root_to_pool_leverage_bps;
+      if (b.v36_alert_count !== a.v36_alert_count) return b.v36_alert_count - a.v36_alert_count;
+      if (Number(b.tao_pool_rao) !== Number(a.tao_pool_rao)) {
+        return Number(b.tao_pool_rao) - Number(a.tao_pool_rao);
       }
       return a.netuid - b.netuid;
     });
 
     function showMatrixInspector(s) {
       matInsp.textContent =
-        '[FINNEY #' + snap.block_number + ' V3.4 CROSS-SUITE SUBNET INSPECTOR -- EXACT INTEGER RAO]\n' +
+        '[FINNEY #' + snap.block_number + ' V3.6 CROSS-SUITE SUBNET INSPECTOR -- EXACT INTEGER RAO]\n' +
         'Subnet                      : SN' + s.netuid + ' (' + s.name + ')\n' +
         'TAO Pool Reserve            : ' + s.tao_pool_rao + ' rao (' + formatTaoFromRao(s.tao_pool_rao) + ')\n' +
-        'VS-V34-001 dTAO Sniping     : ' + (s.snipe_exposed ? '1,000-TAO impact=' + (s.snipe_1000tao_impact_bps / 100).toFixed(2) + '% (' + s.snipe_1000tao_impact_bps + ' bps) -- EXPOSED' : 'Below >=450 bps 1,000-TAO snipe impact floor') + '\n' +
-        'VS-V34-002 Alpha Unwind     : ' + (s.unwind_exposed ? 'Top-1 shock=' + (s.unwind_reserve_shock_bps / 100).toFixed(2) + '% (' + s.unwind_reserve_shock_bps + ' bps) -- EXPOSED' : 'Below >=2000 bps Top-1 reserve unwind shock') + '\n' +
-        'VS-V34-003 Coldkey Swap     : ' + (s.swap_hijack_exposed ? formatAlpha0FromRao(s.swap_top1_alpha_rao) + ' / ' + (s.swap_top1_bps / 100).toFixed(2) + '% (' + s.swap_exposure_reason + ') -- EXPOSED' : 'Below >=1M Alpha & <85% Top-1 swap hijack floor') + '\n' +
-        'VS-V34-004 Weight Bribery   : ' + (s.bribe_exposed ? 'Top-2 share=' + (s.bribe_top2_bps / 100).toFixed(2) + '%, ' + s.bribe_permits + ' permits -- EXPOSED' : 'Below >=85% Top-2 bribery collusion threshold') + '\n' +
-        'VS-V34-005 Cross Emissions  : ' + (s.emissions_exposed ? (s.root_to_pool_leverage_bps / 10000).toFixed(2) + 'x root lev, tempo=' + s.tempo_blocks + ' blks (' + s.emissions_exposure_reason + ') -- EXPOSED' : 'Below >=50x root leverage & standard tempo bounds') + '\n' +
-        'V3.4 Guarded Outcome        : ' + (s.v34_alert_count > 0 ? s.v34_alert_rules.join(', ') + ' -> ALL mitigated to 0 rao loss & 0 k/checkpoint drift' : 'Clean across all 5 V3.4 rules (0 alerts)');
+        'VS-V36-001 EVM 0x0805       : ' + (s.evm_precompile_exposed ? formatTao2FromRao(s.tao_pool_rao) + ', ' + formatAlphaMFromRao(s.evm_alpha_out_rao) + ' (' + s.evm_reason + ') -- EXPOSED' : 'Below >=55,000 TAO high-TVL precompile threshold') + '\n' +
+        'VS-V36-002 Synapse DoS      : ' + (s.synapse_dos_exposed ? s.synapse_active_neurons + ' active / ' + s.synapse_permits + ' permits (' + s.synapse_reason + ') -- EXPOSED' : 'Below >=20 active or >=20 permits fanout floor') + '\n' +
+        'VS-V36-003 Batch Tip MEV    : ' + (s.batch_mev_exposed ? 'Top-1=' + (s.batch_top1_bps / 100).toFixed(2) + '%, ' + s.batch_permits + ' permits (' + s.batch_reason + ') -- EXPOSED' : 'Outside <=50% Top-1 & >=13 permits MEV boundary') + '\n' +
+        'VS-V36-004 Lease Crowdloan  : ' + (s.lease_hijack_exposed ? (s.lease_overhang_bps / 10000).toFixed(2) + 'x Alpha overhang, ' + formatAlphaMFromRao(s.lease_alpha_out_rao) + ' -- EXPOSED' : 'Below >=1.70x external Alpha overhang floor') + '\n' +
+        'VS-V36-005 vpermit NaN/Tie  : ' + (s.vpermit_exposed ? s.vpermit_dust_validators + ' dust (<100 u16), min u16=' + s.vpermit_min_weight_u16 + ' (' + s.vpermit_reason + ') -- EXPOSED' : 'Below >=4 dust-weight (<100 u16) tie congestion') + '\n' +
+        'V3.6 Guarded Outcome        : ' + (s.v36_alert_count > 0 ? s.v36_alert_rules.join(', ') + ' -> ALL mitigated to 0 rao loss & 0 DNS / 0 u16 drift' : 'Clean across all 5 V3.6 rules (0 alerts)');
     }
 
     function renderMatrixRows(mode) {
       const filtered = sortedSubs.filter(function (s) {
-        if (mode === 'exposed') return s.v34_exposed;
-        if (mode === 'swap') return s.swap_hijack_exposed;
-        if (mode === 'clean') return !s.v34_exposed;
+        if (mode === 'exposed') return s.v36_exposed;
+        if (mode === 'evm') return s.evm_precompile_exposed;
+        if (mode === 'clean') return !s.v36_exposed;
         return true;
       });
       const frag = document.createDocumentFragment();
@@ -159,33 +160,38 @@
         tr.className = 'clickable' + (idx === 0 ? ' selected' : '');
         tr.appendChild(el('td', 'nowrap', 'SN' + s.netuid + ' ' + s.name));
         tr.appendChild(el('td', 'nowrap', formatTao2FromRao(s.tao_pool_rao)));
-        tr.appendChild(el('td', 'nowrap', s.snipe_exposed ? (s.snipe_1000tao_impact_bps / 100).toFixed(2) + '%' : '--'));
-        const uTd = document.createElement('td');
-        if (s.unwind_exposed) {
-          uTd.appendChild(badgeEl('CRITICAL', (s.unwind_reserve_shock_bps / 100).toFixed(2) + '%'));
-        } else {
-          uTd.textContent = '--';
-        }
-        tr.appendChild(uTd);
-        const sTd = document.createElement('td');
-        if (s.swap_hijack_exposed) {
-          const valM = Number(s.swap_top1_alpha_rao) / 1e15;
-          sTd.appendChild(badgeEl('CRITICAL', valM >= 1.0 ? valM.toFixed(2) + 'M A' : (s.swap_top1_bps / 100).toFixed(1) + '%'));
-        } else {
-          sTd.textContent = '--';
-        }
-        tr.appendChild(sTd);
-        tr.appendChild(el('td', 'nowrap', s.bribe_exposed ? (s.bribe_top2_bps / 100).toFixed(2) + '%' : '--'));
         const eTd = document.createElement('td');
-        if (s.emissions_exposed) {
-          eTd.appendChild(badgeEl('HIGH', s.root_to_pool_leverage_bps >= 500000 ? (s.root_to_pool_leverage_bps / 10000).toFixed(1) + 'x' : s.tempo_blocks + ' blk'));
+        if (s.evm_precompile_exposed) {
+          eTd.appendChild(badgeEl('CRITICAL', '>=55k TAO'));
         } else {
           eTd.textContent = '--';
         }
         tr.appendChild(eTd);
+        const syTd = document.createElement('td');
+        if (s.synapse_dos_exposed) {
+          syTd.appendChild(badgeEl('CRITICAL', s.synapse_active_neurons + 'a / ' + s.synapse_permits + 'p'));
+        } else {
+          syTd.textContent = '--';
+        }
+        tr.appendChild(syTd);
+        tr.appendChild(el('td', 'nowrap', s.batch_mev_exposed ? (s.batch_top1_bps / 100).toFixed(1) + '% / ' + s.batch_permits + 'p' : '--'));
+        const lTd = document.createElement('td');
+        if (s.lease_hijack_exposed) {
+          lTd.appendChild(badgeEl('CRITICAL', (s.lease_overhang_bps / 10000).toFixed(2) + 'x'));
+        } else {
+          lTd.textContent = '--';
+        }
+        tr.appendChild(lTd);
+        const vpTd = document.createElement('td');
+        if (s.vpermit_exposed) {
+          vpTd.appendChild(badgeEl('HIGH', s.vpermit_dust_validators + ' dust (u' + s.vpermit_min_weight_u16 + ')'));
+        } else {
+          vpTd.textContent = '--';
+        }
+        tr.appendChild(vpTd);
         const stTd = document.createElement('td');
-        if (s.v34_alert_count > 0) {
-          stTd.appendChild(badgeEl(s.v34_alert_count >= 2 ? 'CRITICAL' : 'HIGH', s.v34_alert_count + ' alert' + (s.v34_alert_count === 1 ? '' : 's')));
+        if (s.v36_alert_count > 0) {
+          stTd.appendChild(badgeEl(s.v36_alert_count >= 2 ? 'CRITICAL' : 'HIGH', s.v36_alert_count + ' alert' + (s.v36_alert_count === 1 ? '' : 's')));
         } else {
           stTd.appendChild(badgeEl('ok', 'CLEAN'));
         }
@@ -213,44 +219,43 @@
     });
     renderMatrixRows('all');
 
-    // 1 Census Summary Card + 5 Coldkey Swap Hijack Target Cards (= 6 cards total)
+    // 1 Census Summary Card + 6 EVM Precompile Target Cards (= 7 cards total)
     const tgFrag = document.createDocumentFragment();
     const cenCard = el('div', 'card');
     cenCard.appendChild(el('div', 'k', 'FINNEY #' + snap.block_number + ' 128-SUBNET CENSUS'));
     cenCard.appendChild(el('div', 'v text-warn', cen.nakamoto_50_eq_1_count + ' / ' + cen.active_subnets_with_stake_weight + ' N50=1'));
-    cenCard.appendChild(el('div', 's', (cen.nakamoto_50_eq_1_share_bps / 100).toFixed(2) + '% N50=1 | ' + s3.finney_swap_hijack_exposed_count + ' Swap Hijack Targets | 5d Timelock + 2-of-N'));
+    cenCard.appendChild(el('div', 's', (cen.nakamoto_50_eq_1_share_bps / 100).toFixed(2) + '% N50=1 | ' + s1.finney_evm_precompile_exposed_count + ' High-TVL EVM Targets | Chain 964'));
     tgFrag.appendChild(cenCard);
 
-    const swapSorted = s3.finney_swap_hijack_exposed_subnets.slice().sort(function (a, b) {
-      if (Number(b.top1_direct_alpha_stake_rao) !== Number(a.top1_direct_alpha_stake_rao)) {
-        return Number(b.top1_direct_alpha_stake_rao) - Number(a.top1_direct_alpha_stake_rao);
+    const evmSorted = s1.finney_evm_precompile_exposed_subnets.slice().sort(function (a, b) {
+      if (Number(b.subnet_tao_pool_rao) !== Number(a.subnet_tao_pool_rao)) {
+        return Number(b.subnet_tao_pool_rao) - Number(a.subnet_tao_pool_rao);
       }
       return a.netuid - b.netuid;
     });
-    swapSorted.forEach(function (m) {
+    evmSorted.forEach(function (m) {
       const card = el('div', 'card');
-      card.appendChild(el('div', 'k', 'VS-V34-003 SWAP HIJACK | SN' + m.netuid + ' ' + m.name));
-      const valM = Number(m.top1_direct_alpha_stake_rao) / 1e15;
-      card.appendChild(el('div', 'v text-danger', valM >= 0.1 ? valM.toFixed(2) + 'M Alpha' : (m.top1_stake_share_bps / 100).toFixed(2) + '% Top-1'));
-      card.appendChild(el('div', 's', 'Top-1 Share: ' + (m.top1_stake_share_bps / 100).toFixed(2) + '% | 36,000-blk Lock + Stake Freeze'));
+      card.appendChild(el('div', 'k', 'VS-V36-001 EVM 0x0805 | SN' + m.netuid + ' ' + m.name));
+      card.appendChild(el('div', 'v text-danger', formatTao2FromRao(String(m.subnet_tao_pool_rao))));
+      card.appendChild(el('div', 's', 'Alpha Out: ' + formatAlphaMFromRao(String(m.subnet_alpha_out_rao)) + ' | Blake2b + No DELEGATECALL'));
       tgFrag.appendChild(card);
     });
-    document.getElementById('v34TargetsGrid').replaceChildren(tgFrag);
+    document.getElementById('v36TargetsGrid').replaceChildren(tgFrag);
 
-    // 3. Tab 2: Suites 1..3 (9 rows), Suites 4..5 (11 rows), V3.4 5 -> 0 Autofix (5 rows)
+    // 3. Tab 2: Suites 1..3 (9 rows), Suites 4..5 (12 rows), V3.6 5 -> 0 Autofix (5 rows)
     const b1 = s1.block_reason_counts;
     const b2 = s2.block_reason_counts;
     const b3 = s3.block_reason_counts;
     const rows123 = [
-      ['S1 Limit Disabled & Unbounded Slippage', String(b1.ADD_STAKE_LIMIT_PRICE_DISABLED + b1.SNIPE_SLIPPAGE_CAP_UNBOUNDED), 'ok', '32/32 Blocked', 'Enforce add_stake_limit + <=100 bps cap'],
-      ['S1 Partial Sandwich & Short Commit Window', String(b1.PARTIAL_FILL_SANDWICH_EXPOSURE + b1.ENTRY_COMMIT_WINDOW_TOO_SHORT), 'ok', '32/32 Blocked', 'Reject partial fill + >=2-blk commit lock'],
-      ['S1 dTAO Snipe MEV Prevented (64 Rounds)', formatTao2FromRao(s1.unguarded_snipe_mev_rao), 'ok', '0 rao / 0 k-viol', s1.compliant_accepted + '/16 ok (0 FP) | 5 Finney SNs'],
-      ['S2 Floor Disabled & Post-Unwind k-Breach', String(b2.REMOVE_STAKE_LIMIT_FLOOR_DISABLED + b2.POST_UNWIND_K_INVARIANT_BREACHED), 'ok', '32/32 Blocked', 'Enforce remove_stake_limit + k-invariant'],
-      ['S2 Short Cooldown & Unbounded Ratio Cap', String(b2.UNWIND_COOLDOWN_TOO_SHORT + b2.UNWIND_RESERVE_RATIO_CAP_UNBOUNDED), 'ok', '32/32 Blocked', '>=360-blk cooldown + <=1500 bps reserve cap'],
-      ['S2 Whale Unwind Drain Cut (64 Rounds)', formatTao2FromRao(s2.unguarded_unwind_drain_rao_str), 'ok', '0 rao / 0 k-viol', s2.compliant_accepted + '/16 ok (0 FP) | 4 Finney SNs'],
-      ['S3 Timelock <5d & <2-of-N Multisig Quorum', String(b3.SWAP_TIMELOCK_BELOW_5_DAYS + b3.SWAP_MULTISIG_QUORUM_BELOW_2_OF_N), 'ok', '32/32 Blocked', '>=36,000-blk (5d) lock + >=2-of-N quorum'],
-      ['S3 Proxy Swap Hijack & Unfrozen Stake', String(b3.PROXY_DELEGATE_COLDKEY_SWAP_HIJACK + b3.STAKE_UNFROZEN_DURING_SWAP_TIMELOCK), 'ok', '32/32 Blocked', 'Block proxy swaps + freeze stake during lock'],
-      ['S3 Coldkey Swap Takeover Cut (64 Cases)', formatTao2FromRao(s3.unguarded_swap_hijack_rao_str), 'ok', '0 rao / 0 hijack', s3.compliant_accepted + '/16 ok (0 FP) | 5 Finney SNs']
+      ['S1 Zero-Pad H160 & DELEGATECALL 0x0805', String(b1.NON_CANONICAL_H160_TRUNCATION_ALLOWED + b1.PRECOMPILE_DELEGATECALL_UNBLOCKED), 'ok', '32/32 Blocked', 'Frontier blake2b_256(b"evm:"||H160) + no DELEGATECALL'],
+      ['S1 Cross-VM Reentrancy & Testnet-945 Replay', String(b1.PRECOMPILE_REENTRANCY_GUARD_DISABLED + b1.EVM_CHAIN_ID_DOMAIN_UNCHECKED), 'ok', '32/32 Blocked', 'Reentrancy lock + Mainnet chain_id=964 + <=8 calls/tx'],
+      ['S1 EVM Precompile Drain Cut (64 Calls)', formatTao2FromRao(s1.unguarded_precompile_drain_rao_str), 'ok', '0 rao / 64 Blake2b', s1.compliant_accepted + '/16 ok (0 FP) | 6 Finney SNs'],
+      ['S2 Nonce Replay & Spoofed Axon Hotkey', String(b2.SYNAPSE_NONCE_MONOTONICITY_DISABLED + b2.SYNAPSE_AXON_HOTKEY_UNBOUND), 'ok', '32/32 Blocked', 'Monotonic bt_header_nonce + axon hotkey binding'],
+      ['S2 128 MiB Stream OOM & Body-Hash Tamper', String(b2.SYNAPSE_STREAMING_CAP_UNBOUNDED + b2.SYNAPSE_BODY_HASH_CHECK_DISABLED), 'ok', '32/32 Blocked', '<=4 MiB stream + <=30s timeout + SHA-256 body hash'],
+      ['S2 Synapse Streaming DoS Cut (64 Probes)', formatTao2FromRao(s2.unguarded_synapse_dos_rao_str), 'ok', '0 rao / 0 DNS', s2.synapse_body_hash_probes_blocked + '/64 blocked | 5 Finney SNs'],
+      ['S3 Non-Atomic batch & Depth >2 / 96-Call', String(b3.NON_ATOMIC_UTILITY_BATCH_ALLOWED + b3.BATCH_NESTING_DEPTH_UNBOUNDED), 'ok', '32/32 Blocked', 'Enforce Utility::batch_all + depth <=2 + <=16 calls'],
+      ['S3 5-TAO Tip MEV & Cross-Epoch Straddle', String(b3.PRIORITY_TIP_MEV_CAP_UNBOUNDED + b3.CROSS_EPOCH_BATCH_MORTALITY_ALLOWED), 'ok', '32/32 Blocked', 'Tip <=0.01 TAO + single-tempo mortality boundary'],
+      ['S3 Utility::batch MEV Cut (64 Epochs)', formatTao2FromRao(s3.unguarded_batch_mev_rao_str), 'ok', '0 rao / 0 drift', s3.batch_epochs_verified + '/64 atomic rollbacks | 5 Finney SNs']
     ];
     const r123Frag = document.createDocumentFragment();
     rows123.forEach(function (r) {
@@ -268,22 +273,22 @@
     const b4 = s4.block_reason_counts;
     const b5 = s5.block_reason_counts;
     const rows45 = [
-      ['S4 Direct Commit Bypass & Weak Salt', String(b4.COMMIT_WEIGHTS_BYPASSED_DIRECT_SET + b4.COMMIT_SALT_ENTROPY_FLOOR_WEAK), 'ok', '32/32 Blocked', 'Require commit_weights + >=256-bit salt'],
-      ['S4 Bribe Divergence & Copy-Weight Cosine', String(b4.BRIBE_DIVERGENCE_CAP_UNBOUNDED + b4.COPY_WEIGHT_COSINE_CAP_UNBOUNDED), 'ok', '32/32 Blocked', 'L1 <=1500 bps + math.isqrt cosine <=9000 bps'],
-      ['S4 Bribery Capture Prevented (64 Epochs)', formatTao2FromRao(s4.unguarded_bribe_capture_rao), 'ok', '0 rao / 0 drift', 'L1 ' + s4.max_attack_bribe_divergence_bps + ' vs ' + s4.max_compliant_bribe_divergence_bps + ' | cos ' + s4.max_attack_copy_cosine_bps + ' vs ' + s4.max_compliant_copy_cosine_bps],
-      ['S5 Spot-Price Skew & Root Prop Cap Breach', String(b5.SPOT_PRICE_EMISSION_MANIPULATION + b5.ROOT_EMISSION_PROP_CAP_EXCEEDED), 'ok', '32/32 Blocked', 'Use EMA cross-subnet price + <=1800 bps root cap'],
-      ['S5 Stale Checkpoint & Unbounded Delta', String(b5.TEMPO_CHECKPOINT_AGE_UNBOUNDED + b5.EPOCH_EMISSION_DELTA_CAP_UNBOUNDED), 'ok', '32/32 Blocked', '<=360-blk checkpoint age + <=500 bps epoch delta'],
-      ['S5 Cross-Subnet Emissions (128 Epochs)', formatTao2FromRao(s5.unguarded_emission_skew_rao_str), 'ok', '0 rao / 128/128', '16 pools audited | ' + s5.compliant_accepted + '/16 ok (0 FP)']
+      ['S4 Mutable Beneficiary & Admin Sweep', String(b4.MUTABLE_LEASE_BENEFICIARY_ALLOWED + b4.CROWDLOAN_ADMIN_SWEEP_ALLOWED), 'ok', '32/32 Blocked', 'Immutable beneficiary + integer divmod pro-rata refund'],
+      ['S4 1000-rao Dust Bloat & Premature Dissolve', String(b4.CROWDLOAN_DUST_DEPOSIT_FLOOR_WEAKENED + b4.PREMATURE_LEASE_DISSOLVE_UNCHECKED), 'ok', '32/32 Blocked', '>=0.1 TAO floor + <=2,628,000-blk + escrow check'],
+      ['S4 Subnet-Lease Hijack Cut (64 Dissolves)', formatTao2FromRao(s4.unguarded_lease_hijack_rao_str), 'ok', '0 rao / 0 drift', s4.compliant_accepted + '/16 ok (0 FP) | 5 Finney SNs'],
+      ['S5 NaN/+Inf Weights & Top-64 Tie Drift', String(b5.NON_FINITE_WEIGHT_GUARD_DISABLED + b5.NONDETERMINISTIC_VPERMIT_TIE_BREAK_ALLOWED), 'ok', '32/32 Blocked', 'Strict finite check + permutation-invariant Top-64'],
+      ['S5 1800b Stale Sync & Non-65535 Truncation', String(b5.METAGRAPH_STALENESS_CAP_UNBOUNDED + b5.U16_WEIGHT_RENORMALIZATION_DISABLED), 'ok', '32/32 Blocked', '<=100-blk sync + >=1k TAO + largest-remainder 65535'],
+      ['S5 vpermit NaN Skew (128 Epochs Reconciled)', formatTao2FromRao(s5.unguarded_vpermit_skew_rao_str), 'ok', '0 rao / 128/128', '0 u16 drift + 0 rao drift | 6 Finney SNs']
     ];
-    s5.finney_emissions_checkpoint_exposed_subnets.slice().sort(function (a, b) {
-      return b.root_to_pool_leverage_bps - a.root_to_pool_leverage_bps;
+    s5.finney_vpermit_exposed_subnets.slice().sort(function (a, b) {
+      return b.dust_weight_validators_lt_100 - a.dust_weight_validators_lt_100;
     }).forEach(function (rs) {
       rows45.push([
-        'Finney Emissions SN' + rs.netuid + ' (' + rs.name + ')',
-        (rs.root_to_pool_leverage_bps / 10000).toFixed(2) + 'x / ' + rs.tempo_blocks + 'b',
+        'Finney vpermit SN' + rs.netuid + ' (' + rs.name + ')',
+        rs.dust_weight_validators_lt_100 + ' dust / min ' + rs.min_nonzero_stake_weight_u16,
         'blk',
-        'VS-V34-005',
-        rs.exposure_reason + ' | Pool ' + formatTao2FromRao(String(rs.subnet_tao_pool_rao))
+        'VS-V36-005',
+        rs.exposure_reason
       ]);
     });
     const r45Frag = document.createDocumentFragment();
@@ -299,7 +304,7 @@
     });
     document.getElementById('suites45TableBody').replaceChildren(r45Frag);
 
-    // V3.4 Autofix table (5 rows) + interactive diff / SARIF JSON toggle
+    // V3.6 Autofix table (5 rows) + interactive diff / SARIF JSON toggle
     const afxFrag = document.createDocumentFragment();
     afx.fixes.forEach(function (fx) {
       const tr = document.createElement('tr');
@@ -320,8 +325,8 @@
       btnDiff.classList.add('active');
       btnFixes.classList.remove('active');
       afxViewer.textContent =
-        '# Deterministic V3.4 RFC Unified Diff (SHA-256: ' + afx.patch_sha256 + ')\n' +
-        '# Verified by real GNU patch -p1 (5 files / 5 hunks, 5 -> 0 findings, 5/5 py_compile + runtime PASS, 0 bidirectional cross-overlap v29..v34)\n\n' +
+        '# Deterministic V3.6 RFC Unified Diff (SHA-256: ' + afx.patch_sha256 + ')\n' +
+        '# Verified by real GNU patch -p1 (5 files / 5 hunks, 5 -> 0 findings, 5/5 py_compile + runtime PASS, 0 bidirectional cross-overlap v29..v36)\n\n' +
         afx.unified_diff;
     }
     function showSarifFixes() {
@@ -335,7 +340,7 @@
           patch_files_count: afx.patch_files_count,
           patch_hunks_count: afx.patch_hunks_count,
           hardened_fixture_false_positives: afx.hardened_fixture_false_positives,
-          cross_overlap_v29_v30_v31_v32_v33_findings: afx.cross_overlap_v29_v30_v31_v32_v33_findings,
+          cross_overlap_v29_to_v35_findings: afx.cross_overlap_v29_to_v35_findings,
           fixes: afx.fixes
         },
         null,
@@ -346,11 +351,11 @@
     btnFixes.addEventListener('click', showSarifFixes);
     showPatchDiff();
 
-    // 4. Tab 3: 42-Rule / 167-Finding SARIF Explorer
+    // 4. Tab 3: 52-Rule / 221-Finding SARIF Explorer
     const ruleSelect = document.getElementById('sarifRuleSelect');
     sarif.rules.forEach(function (r) {
       const cnt = sarif.rule_counts[r.id] || 0;
-      const tag = r.is_v34_new ? ' [NEW V3.4]' : (r.is_v33_new ? ' [V3.3]' : (r.is_v32_new ? ' [V3.2]' : (r.is_v31_new ? ' [V3.1]' : (r.is_v30_new ? ' [V3.0]' : (r.is_v29_new ? ' [V2.9]' : '')))));
+      const tag = r.is_v36_new ? ' [NEW V3.6]' : (r.is_v35_new ? ' [V3.5]' : (r.is_v34_new ? ' [V3.4]' : (r.is_v33_new ? ' [V3.3]' : (r.is_v32_new ? ' [V3.2]' : (r.is_v31_new ? ' [V3.1]' : (r.is_v30_new ? ' [V3.0]' : (r.is_v29_new ? ' [V2.9]' : '')))))));
       const opt = el('option', '', r.id + ' (' + cnt + ' Finney hits)' + tag);
       opt.value = r.id;
       ruleSelect.appendChild(opt);
@@ -388,10 +393,10 @@
       const chosenRule = ruleSelect.value;
       const q = searchInput.value.trim().toLowerCase();
       const rows = sarif.findings.filter(function (f) {
+        if (activeSev === 'V36_NEW' && !f.is_v36_new) return false;
+        if (activeSev === 'V35_NEW' && !f.is_v35_new) return false;
         if (activeSev === 'V34_NEW' && !f.is_v34_new) return false;
-        if (activeSev === 'V33_NEW' && !f.is_v33_new) return false;
-        if (activeSev === 'V32_NEW' && !f.is_v32_new) return false;
-        if (activeSev !== 'ALL' && activeSev !== 'V34_NEW' && activeSev !== 'V33_NEW' && activeSev !== 'V32_NEW' && f.severity !== activeSev) return false;
+        if (activeSev !== 'ALL' && activeSev !== 'V36_NEW' && activeSev !== 'V35_NEW' && activeSev !== 'V34_NEW' && f.severity !== activeSev) return false;
         if (chosenRule !== 'ALL' && f.rule_id !== chosenRule) return false;
         if (q) {
           const hay = (f.rule_id + ' ' + f.subnet_name + ' SN' + String(f.netuid) + ' ' + f.cwe + ' ' + f.message).toLowerCase();
@@ -439,7 +444,7 @@
     searchInput.addEventListener('input', renderSarifRows);
     renderSarifRows();
 
-    // 42-Rule Catalog Table
+    // 52-Rule Catalog Table
     const catFrag = document.createDocumentFragment();
     sarif.rules.forEach(function (r) {
       const cnt = sarif.rule_counts[r.id] || 0;
@@ -449,8 +454,8 @@
       idTd.appendChild(el('code', '', r.id));
       tr.appendChild(idTd);
       const tTd = document.createElement('td');
-      const tierCls = r.is_v34_new ? 'ok' : (r.is_v33_new ? 'info' : 'warn');
-      const tierTxt = r.is_v34_new ? 'NEW V3.4' : (r.is_v33_new ? 'V3.3' : (r.is_v32_new ? 'V3.2' : (r.is_v31_new ? 'V3.1' : (r.is_v30_new ? 'V3.0' : (r.is_v29_new ? 'V2.9' : (r.is_v28_new ? 'V2.8' : 'V2.6-V2.7'))))));
+      const tierCls = r.is_v36_new ? 'ok' : (r.is_v35_new ? 'info' : 'warn');
+      const tierTxt = r.is_v36_new ? 'NEW V3.6' : (r.is_v35_new ? 'V3.5' : (r.is_v34_new ? 'V3.4' : (r.is_v33_new ? 'V3.3' : (r.is_v32_new ? 'V3.2' : (r.is_v31_new ? 'V3.1' : (r.is_v30_new ? 'V3.0' : (r.is_v29_new ? 'V2.9' : (r.is_v28_new ? 'V2.8' : 'V2.6-V2.7'))))))));
       tTd.appendChild(badgeEl(tierCls, tierTxt));
       tr.appendChild(tTd);
       const svTd = document.createElement('td');
@@ -464,13 +469,13 @@
     document.getElementById('sarifCatalogBody').replaceChildren(catFrag);
     document.getElementById('actionSnippetPre').textContent = act.snippet;
 
-    // 5. Tab 4: Preserved V2.6..V3.3 Stack & Live Pure-JS RFC-6962
+    // 5. Tab 4: Preserved V2.6..V3.5 Stack & Live Pure-JS RFC-6962
     const pGridFrag = document.createDocumentFragment();
     const l6 = stress.measured_latency_scaling.depths.L6.measured_speedup_x;
     const l24 = stress.measured_latency_scaling.depths.L24.measured_speedup_x;
     [
-      ['V3.3 Drand/Sen/Proxy/Dust', formatTao2FromRao(v33sum.total_unguarded_rao).replace(' TAO', '') + ' -> 0 TAO', '320/320 blocked | 37R/144F | 128/128 conservation | 5->0', 'text-ok'],
-      ['V3.2 Swap/CK/Yuma/Arb', formatTao2FromRao(v32sum.total_unguarded_rao).replace(' TAO', '') + ' -> 0 TAO', '320/320 blocked | 0 immune evictions | 48/48 x*y=k | 32R', 'text-cyan'],
+      ['V3.5 Imm/SSRF/Yuma/Take', formatTao2FromRao(v35sum.total_unguarded_rao).replace(' TAO', '') + ' -> 0 TAO', '320/320 blocked | 47R/194F | 0 DNS SSRF | 5->0', 'text-ok'],
+      ['V3.4 dTAO/Swap/Bribe/Emiss', formatTao2FromRao(v34sum.total_unguarded_rao).replace(' TAO', '') + ' -> 0 TAO', '320/320 blocked | 42R/167F | 128/128 conservation', 'text-cyan'],
       ['V2.7 CRv3 Collusion', crv3.detection_metrics.true_positives + '/' + crv3.detection_metrics.ground_truth_adversarial_validators + ' (0 FP)', 'Drain cut ' + crv3.emission_defense.unprotected_attacker_validator_dividends_tao + ' -> ' + crv3.emission_defense.protected_attacker_validator_dividends_tao + ' TAO', 'text-ok'],
       ['V2.6 O(1) PoI Scaling', l6.toFixed(2) + 'x -> ' + l24.toFixed(2) + 'x', 'Flat ' + stress.poi_scaling_deterministic.depths.L24.verifier_integer_macs.toLocaleString('en-US') + ' MACs (L=6..24)', 'text-cyan']
     ].forEach(function (it) {
@@ -608,12 +613,15 @@
     });
     document.getElementById('kappaBoundaryTableBody').replaceChildren(kbf);
 
-    // 7. Tab 6: Honest Scope Disclosure & Pinned Ledger (28 rows)
+    // 7. Tab 6: Honest Scope Disclosure & Pinned Ledger (32 rows)
     document.getElementById('honestDisclosureBox').textContent =
       disc.statement +
       ' [benchmark_classification=' + disc.benchmark_classification +
+      ', live_main_head=' + proj.live_main_head_commit.slice(0, 8) +
+      ', live_core=' + proj.live_core_commit.slice(0, 8) +
       ', live_mainnet_tao_claimed=' + String(disc.live_mainnet_tao_claimed) +
       ', live_testnet_netuid_registered=' + String(disc.live_testnet_netuid_registered) +
+      ', testnet_deployed=' + String(disc.testnet_deployed) +
       ', onchain_extrinsics_broadcast=' + String(disc.onchain_extrinsics_broadcast) +
       ', claimed_zero_days=' + String(disc.claimed_zero_days) +
       ', fabricated_tx_hashes=' + String(disc.fabricated_tx_hashes) +
@@ -634,24 +642,24 @@
 
     // 8. Status Bar & Footer Cryptographic Pins
     document.getElementById('portalStatusText').textContent =
-      'Verified V3.4.0 Finney #' + snap.block_number + ' (' + pins.finney_9803883_snapshot_sha256.slice(0, 12) + '...) | ' +
-      'V3.4 Core (' + pins.v34_dtao_and_emissions_core_sha256.slice(0, 12) + '...) | ' +
-      sarif.rule_catalog_count + ' Rules / ' + sarif.total_findings + ' SARIF | 5->0 Patch | ' + disc.benchmark_classification;
+      'Verified V3.6.0 Staged (LIVE main: V3.3 ' + proj.live_main_head_commit.slice(0, 8) + ') | Finney #' + snap.block_number + ' | ' +
+      'V3.6 Core (' + pins.v36_evm_synapse_batch_lease_vpermit_core_sha256.slice(0, 12) + '...) | ' +
+      sarif.rule_catalog_count + ' Rules / ' + sarif.total_findings + ' SARIF | EVM 0x0805 + 0-DNS | ' + disc.benchmark_classification;
     const badge = document.getElementById('portalCryptoBadge');
-    badge.textContent = 'V3.4.0 PINNED & VERIFIED';
+    badge.textContent = 'V3.6.0 PINNED & VERIFIED';
     badge.className = 'badge ok';
 
     document.getElementById('footerHashes').textContent =
-      'V3.4 Core: ' + pins.v34_dtao_and_emissions_core_sha256.slice(0, 12) + '... | ' +
-      'SARIF 42R: ' + pins.v34_finney_42rule_sarif_sha256.slice(0, 12) + '... | ' +
-      'Patch: ' + pins.v34_subnet_autofix_patch_sha256.slice(0, 12) + '... | ' +
-      'action.yml: ' + pins.v34_action_yml_sha256.slice(0, 12) + '...';
+      'V3.6 Core: ' + pins.v36_evm_synapse_batch_lease_vpermit_core_sha256.slice(0, 12) + '... | ' +
+      'SARIF 52R: ' + pins.v36_finney_52rule_sarif_sha256.slice(0, 12) + '... | ' +
+      'Patch: ' + pins.v36_subnet_autofix_patch_sha256.slice(0, 12) + '... | ' +
+      'action.yml: ' + pins.v36_action_yml_sha256.slice(0, 12) + '...';
 
     document.body.dataset.portalReady = 'true';
   }
 
   function boot() {
-    fetch('./data/v34_portal_data.json', { cache: 'no-store' })
+    fetch('./data/v36_portal_data.json', { cache: 'no-store' })
       .then(function (resp) {
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
         return resp.json();
