@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <title>VeriSubnet V3.6.0 -- Bittensor EVM Precompile, Synapse DoS, Batch MEV, Lease Hijack &amp; 52-Rule SARIF Workbench</title>
+  <title>VeriSubnet V3.7.0 -- Bittensor TAO-Flow, Root-Recycle, Pruning, Hotkey-Swap, Multisig/Ed25519 &amp; 57-Rule SARIF Workbench</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./styles.css">
   <script src="./lib/verisubnet-crypto.js" defer></script>
@@ -16,12 +16,12 @@
       <div class="brand-group">
         <img class="brand-logo" src="./favicon.svg" alt="VeriSubnet Logo" width="28" height="28">
         <span class="brand-name">VeriSubnet</span>
-        <span class="brand-ver">V3.6.0 STAGED</span>
+        <span class="brand-ver">V3.7.0 STAGED</span>
       </div>
       <div class="nav-links">
-        <a class="nav-link active" href="./index.html">V3.6 Workbench</a>
+        <a class="nav-link active" href="./index.html">V3.7 Workbench</a>
         <a class="nav-link external" href="https://duongynhi000006-tech.github.io/verisubnet-bittensor-v1/yuma-scanner.html#sarif" target="_blank" rel="noopener noreferrer">Yuma Scanner</a>
-        <a class="nav-link external" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v36_bittensor_hackathon_deck.pdf" target="_blank" rel="noopener noreferrer">10-Slide Deck PDF</a>
+        <a class="nav-link external" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v37_bittensor_hackathon_deck.pdf" target="_blank" rel="noopener noreferrer">10-Slide Deck PDF</a>
         <a class="nav-link external" href="https://assets.hackquest.io/hackathons/projects/demoVideo/Wh1B-mWiafAT5YOqhHA4u.mp4" target="_blank" rel="noopener noreferrer">150s Demo Video</a>
         <a class="nav-link external" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
       </div>
@@ -29,19 +29,19 @@
 
     <header class="site-header">
       <div class="title-block">
-        <h1>VeriSubnet V3.6.0 -- Bittensor EVM Precompile, Synapse DoS, Batch MEV, Lease Hijack &amp; 52-Rule SARIF Workbench</h1>
-        <p class="sub">HackQuest 2026 Bittensor Global Hackathon ($17,000 USDC, Track 1 $11,000 USDC) -- Release State: GitHub main HEAD is LIVE at d6f825c7 (V3.3.0 Core 3e796580 + Pages d6f825c7); V3.6.0 is staged offline pending dual-gate promotion. Finney Block #9,803,883 50+ rule milestone: Subtensor EVM Precompile 0x0800..0x0805 (22,328.94 -&gt; 0 rao, 64/64 Blake2b), Zero-DNS Dendrite/Synapse Streaming DoS (15,933.61 -&gt; 0 rao, 0 DNS), Utility::batch Priority-Tip MEV (17,927.98 -&gt; 0 rao), Subnet-Lease/Crowdloan Refund Hijack (24,025.52 -&gt; 0 rao), Validator-Permit Top-64 NaN Normalization (15,347.90 -&gt; 0 rao, 128/128 u16==65535), 52-Rule / 221-Finding SARIF 2.1.0 &amp; 5 -&gt; 0 GNU Patch Autofix.</p>
+        <h1>VeriSubnet V3.7.0 -- Bittensor TAO-Flow, Root-Recycle, Pruning, Hotkey-Swap, Multisig/Ed25519 &amp; 57-Rule SARIF Workbench</h1>
+        <p class="sub">HackQuest 2026 Bittensor Global Hackathon ($17,000 USDC, Track 1 $11,000 USDC) -- Release State: GitHub main HEAD is LIVE at 58ccd6f5 (V3.6.0 Core 36a36325 + Pages 58ccd6f5); V3.7.0 is staged offline pending dual-gate promotion. Finney Block #9,803,883 100k+ TAO protected milestone: TAO-Flow Multi-Mechanism Splits (23,005.31 -&gt; 0 rao, 64/64 u16==65535), Root Dividend &amp; recycle_alpha Reserve Accounting (20,963.57 -&gt; 0 rao), Neuron Pruning &amp; registration_burn Cap Races (16,745.81 -&gt; 0 rao), hotkey_swap_schedule &amp; childkey_take_rate Ceilings (19,569.79 -&gt; 0 rao), Substrate multisig_call / ed25519_precompile / subnet_identity (23,629.98 -&gt; 0 rao, 0 DNS), 57-Rule / 249-Finding SARIF 2.1.0 &amp; 5 -&gt; 0 GNU Patch Autofix.</p>
       </div>
       <div class="pill-row">
         <span class="pill green">320/320 Blocked (0 rao)</span>
-        <span class="pill">52-Rule / 221 SARIF</span>
-        <span class="pill violet">EVM 0x0805 + 0-DNS</span>
-        <span class="pill amber">LIVE main d6f825c7 | V3.6 Staged</span>
+        <span class="pill">57-Rule / 249 SARIF</span>
+        <span class="pill violet">TAO-Flow + Ed25519 0-DNS</span>
+        <span class="pill amber">LIVE main 58ccd6f5 | V3.7 Staged</span>
       </div>
     </header>
 
     <div class="status-bar" role="status">
-      <span id="portalStatusText">Loading VeriSubnet V3.6.0 verified telemetry bundle...</span>
+      <span id="portalStatusText">Loading VeriSubnet V3.7.0 verified telemetry bundle...</span>
       <span id="portalCryptoBadge" class="badge info">VERIFYING</span>
     </div>
 
@@ -49,35 +49,35 @@
       <span><strong>Judge Quickstart:</strong> Every figure, table, unified diff, and cryptographic proof below runs 100% locally in your browser under Strict-CSP (0 CDN, 0 inline JS, 0 innerHTML).</span>
       <div class="strip-actions">
         <a class="action-link emerald" href="https://assets.hackquest.io/hackathons/projects/demoVideo/Wh1B-mWiafAT5YOqhHA4u.mp4" target="_blank" rel="noopener noreferrer">Watch 150s Demo MP4</a>
-        <a class="action-link violet" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v36_bittensor_hackathon_deck.pdf" target="_blank" rel="noopener noreferrer">Open 10-Slide Vector PDF</a>
-        <a class="action-link sec" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V36_EVM_SYNAPSE_BATCH_LEASE_VPERMIT.md" target="_blank" rel="noopener noreferrer">V3.6 Technical Spec</a>
+        <a class="action-link violet" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v37_bittensor_hackathon_deck.pdf" target="_blank" rel="noopener noreferrer">Open 10-Slide Vector PDF</a>
+        <a class="action-link sec" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V37_TAOFLOW_ROOT_PRUNE_SWAP_MSIG.md" target="_blank" rel="noopener noreferrer">V3.7 Technical Spec</a>
       </div>
     </div>
 
-    <section id="heroKpiGrid" class="grid-kpi" aria-label="Headline V3.6 Metrics"></section>
+    <section id="heroKpiGrid" class="grid-kpi" aria-label="Headline V3.7 Metrics"></section>
 
     <div class="tabs" role="tablist" aria-label="Workbench Sections">
-      <button type="button" class="tab active" data-tab="tab-matrix" role="tab" aria-selected="true">1. V3.6 Threat Matrix &amp; EVM Targets</button>
+      <button type="button" class="tab active" data-tab="tab-matrix" role="tab" aria-selected="true">1. V3.7 Threat Matrix &amp; TAO-Flow Targets</button>
       <button type="button" class="tab" data-tab="tab-invariants" role="tab" aria-selected="false">2. Suites 1..5 &amp; 5-&gt;0 Patch</button>
-      <button type="button" class="tab" data-tab="tab-sarif" role="tab" aria-selected="false">3. 52-Rule / 221 SARIF &amp; CI</button>
-      <button type="button" class="tab" data-tab="tab-stack" role="tab" aria-selected="false">4. V2.6..V3.5 Stack &amp; RFC-6962</button>
+      <button type="button" class="tab" data-tab="tab-sarif" role="tab" aria-selected="false">3. 57-Rule / 249 SARIF &amp; CI</button>
+      <button type="button" class="tab" data-tab="tab-stack" role="tab" aria-selected="false">4. V2.6..V3.6 Stack &amp; RFC-6962</button>
       <button type="button" class="tab" data-tab="tab-yuma" role="tab" aria-selected="false">5. BigInt Yuma Lab</button>
       <button type="button" class="tab" data-tab="tab-repro" role="tab" aria-selected="false">6. Repro CLI &amp; Honest Scope</button>
     </div>
 
-    <!-- TAB 1: V3.6 16-POOL FINNEY CROSS-SUITE EVM, SYNAPSE, BATCH MEV, LEASE & VPERMIT MATRIX -->
+    <!-- TAB 1: V3.7 16-POOL FINNEY CROSS-SUITE TAO-FLOW, ROOT/RECYCLE, PRUNING, SWAP/TAKE & MULTISIG MATRIX -->
     <section id="tab-matrix" class="pane active" role="tabpanel">
       <div class="panel">
         <div class="flex-between mb-12">
           <div>
-            <h2>V3.6 Finney Block #9,803,883 16-Pool EVM, Synapse, Batch MEV, Lease &amp; vpermit Matrix (27 New Alerts, 95,563.94 TAO -&gt; 0 rao)</h2>
-            <p class="sub">Audits all 16 live Finney pools across VS-V36-001..005: 13 pools trigger 27 zero-overlap V3.6 alerts (SN64 Chutes &amp; SN44 Autonomy each hit 4 rules; SN51 lium.io holds 193,496.51 TAO &amp; 3.17x overhang; SN21 AdTAO holds 39 dust-weight validators &lt;100 u16). Click any row to inspect exact integer rao telemetry.</p>
+            <h2>V3.7 Finney Block #9,803,883 16-Pool TAO-Flow, Root/Recycle, Pruning, Swap/Take &amp; Multisig Matrix (28 New Alerts, 103,914.45 TAO -&gt; 0 rao)</h2>
+            <p class="sub">Audits all 16 live Finney pools across VS-V37-001..005: 15 pools trigger 28 zero-overlap V3.7 alerts (SN64 Chutes, SN3 Teutonic &amp; SN34 Yugos each hit 3 rules; SN51 lium.io holds 193,496.51 TAO &amp; 67.56% Top-1; SN61 RedTeam is the sole clean pool). Click any row to inspect exact integer rao telemetry.</p>
           </div>
           <div class="controls tight">
             <button type="button" class="filter-btn active" data-matrix-filter="all">All 16 Pools</button>
-            <button type="button" class="filter-btn" data-matrix-filter="exposed">V3.6 Exposed (13)</button>
-            <button type="button" class="filter-btn" data-matrix-filter="evm">EVM Precompile (6)</button>
-            <button type="button" class="filter-btn" data-matrix-filter="clean">Clean (3)</button>
+            <button type="button" class="filter-btn" data-matrix-filter="exposed">V3.7 Exposed (15)</button>
+            <button type="button" class="filter-btn" data-matrix-filter="taoflow">TAO-Flow Split (6)</button>
+            <button type="button" class="filter-btn" data-matrix-filter="clean">Clean (1)</button>
           </div>
         </div>
         <div class="table-wrap">
@@ -86,63 +86,63 @@
               <tr>
                 <th>Subnet</th>
                 <th>TAO Pool Reserve</th>
-                <th>EVM 0x0805 (S1)</th>
-                <th>Synapse DoS (S2)</th>
-                <th>Batch MEV (S3)</th>
-                <th>Lease Overhang (S4)</th>
-                <th>vpermit Dust (S5)</th>
-                <th>V3.6 Rules Hit</th>
+                <th>TAO-Flow (S1)</th>
+                <th>Root/Recycle (S2)</th>
+                <th>Pruning/Burn (S3)</th>
+                <th>Swap/Take (S4)</th>
+                <th>Multisig/ID (S5)</th>
+                <th>V3.7 Rules Hit</th>
               </tr>
             </thead>
-            <tbody id="v36MatrixTableBody"></tbody>
+            <tbody id="v37MatrixTableBody"></tbody>
           </table>
         </div>
-        <pre id="v36MatrixInspector">Click any subnet row above to inspect exact integer rao reserves, Subtensor EVM 0x0805 precompile exposure, zero-DNS Dendrite/Synapse fanout risk, Utility::batch priority-tip MEV boundary, Subnet-Lease/Crowdloan external Alpha overhang, and vpermit Top-64 dust-tie congestion.</pre>
+        <pre id="v37MatrixInspector">Click any subnet row above to inspect exact integer rao reserves, TAO-Flow multi-mechanism exposure, direct root stake &amp; recycle_alpha risk, low-utilization neuron pruning race, dominant-validator hotkey_swap_schedule / childkey_take_rate exposure, and high-TVL multisig_call / ed25519_precompile / subnet_identity targets.</pre>
       </div>
 
       <div class="grid-2">
         <div class="panel">
-          <h2>Figure 1 (300 DPI): EVM Precompile, Zero-DNS Synapse DoS, Batch MEV &amp; Lease</h2>
+          <h2>Figure 1 (300 DPI): TAO-Flow Splits, Root/Recycle, Pruning &amp; Swap/Take</h2>
           <figure class="figure-frame">
-            <img id="fig1Img" class="figure-img" src="./media/fig1_verisubnet_v36_evm_synapse_batch_lease_300dpi.png" alt="VeriSubnet V3.6 Subtensor EVM Precompile Mapping, Zero-DNS Dendrite/Synapse Streaming DoS, Utility::batch Priority-Tip MEV and Subnet-Lease Crowdloan Refund Hijack 300-DPI Figure" width="3600" height="2100">
+            <img id="fig1Img" class="figure-img" src="./media/fig1_verisubnet_v37_taoflow_root_prune_swap_300dpi.png" alt="VeriSubnet V3.7 TAO-Flow Multi-Mechanism Splits, Root Dividend and recycle_alpha Reserve Accounting, Neuron Pruning and registration_burn Cap Races, and hotkey_swap_schedule and childkey_take_rate 300-DPI Figure" width="3600" height="2100">
             <figcaption class="figure-caption">
               <span>3600x2100 px | 300 DPI (pHYs 11811x11811) | 100% Data-Driven Pure-Vector</span>
-              <a href="./media/fig1_verisubnet_v36_evm_synapse_batch_lease_300dpi.png" target="_blank" rel="noopener noreferrer">Open Full-Res PNG</a>
+              <a href="./media/fig1_verisubnet_v37_taoflow_root_prune_swap_300dpi.png" target="_blank" rel="noopener noreferrer">Open Full-Res PNG</a>
             </figcaption>
           </figure>
         </div>
         <div class="panel">
-          <h2>Figure 2 (300 DPI): vpermit NaN Normalization, 52-Rule SARIF &amp; 5 -&gt; 0 Patch</h2>
+          <h2>Figure 2 (300 DPI): Multisig/Ed25519/Identity, 57-Rule SARIF &amp; 5 -&gt; 0 Patch</h2>
           <figure class="figure-frame">
-            <img id="fig2Img" class="figure-img" src="./media/fig2_verisubnet_v36_vpermit_52rule_sarif_and_patch_300dpi.png" alt="VeriSubnet V3.6 Validator-Permit Top-64 Tie-Break and NaN Normalization, 5-Suite Block Matrix, 52-Rule 221-Finding SARIF Progression and 5-to-0 Static Subnet Autofix 300-DPI Figure" width="3600" height="2100">
+            <img id="fig2Img" class="figure-img" src="./media/fig2_verisubnet_v37_msig_57rule_sarif_and_patch_300dpi.png" alt="VeriSubnet V3.7 Substrate multisig_call ed25519_precompile and subnet_identity Guard, 5-Suite Block Matrix, 57-Rule 249-Finding SARIF Progression and 5-to-0 Static Subnet Autofix 300-DPI Figure" width="3600" height="2100">
             <figcaption class="figure-caption">
               <span>3600x2100 px | 300 DPI (pHYs 11811x11811) | 100% Data-Driven Pure-Vector</span>
-              <a href="./media/fig2_verisubnet_v36_vpermit_52rule_sarif_and_patch_300dpi.png" target="_blank" rel="noopener noreferrer">Open Full-Res PNG</a>
+              <a href="./media/fig2_verisubnet_v37_msig_57rule_sarif_and_patch_300dpi.png" target="_blank" rel="noopener noreferrer">Open Full-Res PNG</a>
             </figcaption>
           </figure>
         </div>
       </div>
 
       <div class="panel">
-        <h2>Finney Block #9,803,883 High-TVL EVM 0x0805 Precompile Targets (VS-V36-001) &amp; 128-Subnet Census</h2>
-        <p class="sub">Six flagship Finney subnets hold &gt;=55,000 TAO pool reserves exposed to H160 zero-pad collisions, DELEGATECALL spoofing, cross-VM reentrancy, and Testnet-945 replay on Subtensor EVM Precompiles 0x0800..0x0805 (22,328.94 TAO -&gt; 0 rao) alongside 83/128 N50=1 network concentration.</p>
-        <div id="v36TargetsGrid" class="grid-3 mt-12"></div>
+        <h2>Finney Block #9,803,883 Multi-Validator TAO-Flow Split Targets (VS-V37-001) &amp; 128-Subnet Census</h2>
+        <p class="sub">Six flagship Finney subnets hold &gt;=30,000 TAO pool reserves and &gt;=12 active validator permits exposed to non-65535 u16 split truncation, phantom 32-mechanism bloat, zero-notice split flips, and cross-mechanism replay (23,005.31 TAO -&gt; 0 rao) alongside 83/128 N50=1 network concentration.</p>
+        <div id="v37TargetsGrid" class="grid-3 mt-12"></div>
       </div>
     </section>
 
-    <!-- TAB 2: SUITES 1..5 ZERO-OVERLAP INVARIANTS & V3.6 5 -> 0 STATIC AUTOFIX -->
+    <!-- TAB 2: SUITES 1..5 ZERO-OVERLAP INVARIANTS & V3.7 5 -> 0 STATIC AUTOFIX -->
     <section id="tab-invariants" class="pane" role="tabpanel">
       <div class="grid-2">
         <div class="panel">
-          <h2>Suites 1, 2 &amp; 3: EVM Precompile, Synapse DoS &amp; Batch MEV (192/192 Blocked)</h2>
-          <p class="sub">56,190.53 TAO unguarded EVM precompile bridge drain, zero-DNS Dendrite/Synapse streaming DoS, and non-atomic Utility::batch MEV cut to literal 0 rao (48/48 compliant controls accepted, 0 FP, 64/64 canonical Blake2b, 0 DNS/socket, 0 rao rollback drift).</p>
+          <h2>Suites 1, 2 &amp; 3: TAO-Flow, Root/Recycle &amp; Pruning/Burn (192/192 Blocked)</h2>
+          <p class="sub">60,714.69 TAO unguarded multi-mechanism split hijack, root dividend / recycle_alpha reserve drain, and neuron pruning / registration_burn griefing cut to literal 0 rao (48/48 compliant controls accepted, 0 FP, 0 u16 drift, 0 rao drift, 0 immune evictions).</p>
           <div class="table-wrap mt-12">
             <table>
               <thead>
                 <tr>
                   <th>Suite &amp; Attack Bucket</th>
                   <th>Volume / Metric</th>
-                  <th>V3.6 Outcome</th>
+                  <th>V3.7 Outcome</th>
                   <th>Enforced Invariant</th>
                 </tr>
               </thead>
@@ -152,15 +152,15 @@
         </div>
 
         <div class="panel">
-          <h2>Suites 4 &amp; 5: Subnet-Lease Hijack &amp; vpermit NaN Normalization (128/128 Blocked)</h2>
-          <p class="sub">39,373.42 TAO crowdloan beneficiary hijack and vpermit Top-64 / NaN weight-normalization skew cut to 0 rao (64/64 integer divmod pro-rata dissolves 0 drift, 128/128 largest-remainder u16==65535 epochs 0 u16 drift &amp; 0 rao drift).</p>
+          <h2>Suites 4 &amp; 5: Hotkey-Swap / Take &amp; Multisig / Ed25519 / ID (128/128 Blocked)</h2>
+          <p class="sub">43,199.76 TAO hotkey_swap_schedule / childkey_take_rate drain and multisig_call / ed25519_precompile / subnet_identity hijack cut to 0 rao (64/64 next-epoch settlements 0 skim drift, 64/64 canonical Ed25519 S&lt;L, 64/64 Blake2b timepoints, 64/64 phishing URIs blocked, 0 DNS).</p>
           <div class="table-wrap mt-12">
             <table>
               <thead>
                 <tr>
                   <th>Suite &amp; Vector / Finney Alert</th>
-                  <th>Volume / Dust</th>
-                  <th>V3.6 Verdict</th>
+                  <th>Volume / TVL</th>
+                  <th>V3.7 Verdict</th>
                   <th>Checked Policy</th>
                 </tr>
               </thead>
@@ -173,8 +173,8 @@
       <div class="panel">
         <div class="flex-between mb-12">
           <div>
-            <h2>V3.6 Pure-AST Static Subnet Autofix (--scan-dir + --emit-patch): 5 -&gt; 0 Findings (0 Cross-Overlap)</h2>
-            <p class="sub">Machine-applicable OASIS SARIF results[].fixes[] + 5-file / 5-hunk RFC unified diff verified by real GNU patch -p1, py_compile + runtime call (safe_subnet_v36: 0 FP; v29..v35 bidirectional cross-overlap: 0/0/0/0/0/0/0).</p>
+            <h2>V3.7 Pure-AST Static Subnet Autofix (--scan-dir + --emit-patch): 5 -&gt; 0 Findings (0 Cross-Overlap)</h2>
+            <p class="sub">Machine-applicable OASIS SARIF results[].fixes[] + 5-file / 5-hunk RFC unified diff verified by real GNU patch -p1, py_compile + runtime call (safe_subnet_v37: 0 FP; v29..v36 bidirectional cross-overlap: 0/0/0/0/0/0/0/0).</p>
           </div>
           <div class="controls tight">
             <button type="button" id="btnShowPatchDiff" class="filter-btn active">RFC Unified Diff (.patch)</button>
@@ -194,31 +194,31 @@
             <tbody id="autofixTableBody"></tbody>
           </table>
         </div>
-        <pre id="autofixCodeViewer">Loading deterministic V3.6 RFC unified diff...</pre>
+        <pre id="autofixCodeViewer">Loading deterministic V3.7 RFC unified diff...</pre>
       </div>
     </section>
 
-    <!-- TAB 3: 52-RULE / 221-FINDING OASIS SARIF 2.1.0 EXPLORER & ACTION.YML -->
+    <!-- TAB 3: 57-RULE / 249-FINDING OASIS SARIF 2.1.0 EXPLORER & ACTION.YML -->
     <section id="tab-sarif" class="pane" role="tabpanel">
       <div class="panel">
         <div class="flex-between mb-12">
           <div>
-            <h2>Unified 52-Rule / 221-Finding Finney Block #9,803,883 OASIS SARIF 2.1.0 Explorer (50+ Milestone)</h2>
-            <p class="sub">194 preserved V3.5 findings + 27 new V3.6 findings (6 VS-V36-001, 5 VS-V36-002, 5 VS-V36-003, 5 VS-V36-004, 6 VS-V36-005) = 221 total (124 CRIT / 81 HIGH / 16 MOD). Click any row to inspect.</p>
+            <h2>Unified 57-Rule / 249-Finding Finney Block #9,803,883 OASIS SARIF 2.1.0 Explorer</h2>
+            <p class="sub">221 preserved V3.6 findings + 28 new V3.7 findings (6 VS-V37-001, 6 VS-V37-002, 5 VS-V37-003, 6 VS-V37-004, 5 VS-V37-005) = 249 total (147 CRIT / 86 HIGH / 16 MOD). Click any row to inspect.</p>
           </div>
-          <span id="sarifMatchCount" class="badge info">221 / 221 shown</span>
+          <span id="sarifMatchCount" class="badge info">249 / 249 shown</span>
         </div>
 
         <div class="controls">
-          <button type="button" class="filter-btn active" data-sarif-sev="ALL">All (221)</button>
-          <button type="button" class="filter-btn" data-sarif-sev="CRITICAL">CRITICAL (124)</button>
-          <button type="button" class="filter-btn" data-sarif-sev="HIGH">HIGH (81)</button>
+          <button type="button" class="filter-btn active" data-sarif-sev="ALL">All (249)</button>
+          <button type="button" class="filter-btn" data-sarif-sev="CRITICAL">CRITICAL (147)</button>
+          <button type="button" class="filter-btn" data-sarif-sev="HIGH">HIGH (86)</button>
           <button type="button" class="filter-btn" data-sarif-sev="MODERATE">MODERATE (16)</button>
-          <button type="button" class="filter-btn" data-sarif-sev="V36_NEW">New V3.6 (27)</button>
+          <button type="button" class="filter-btn" data-sarif-sev="V37_NEW">New V3.7 (28)</button>
+          <button type="button" class="filter-btn" data-sarif-sev="V36_NEW">V3.6 (27)</button>
           <button type="button" class="filter-btn" data-sarif-sev="V35_NEW">V3.5 (27)</button>
-          <button type="button" class="filter-btn" data-sarif-sev="V34_NEW">V3.4 (23)</button>
           <select id="sarifRuleSelect" aria-label="Filter by SARIF Rule ID">
-            <option value="ALL">All 52 Rules</option>
+            <option value="ALL">All 57 Rules</option>
           </select>
           <input id="sarifSearchInput" type="search" placeholder="Search subnet, rule ID, CWE, message..." aria-label="Search SARIF findings">
         </div>
@@ -251,7 +251,7 @@
       </div>
 
       <div class="panel">
-        <h2>Complete 52-Rule Catalog (V2.6..V3.5 Preserved + 5 New Zero-Overlap V3.6 Rules)</h2>
+        <h2>Complete 57-Rule Catalog (V2.6..V3.6 Preserved + 5 New Zero-Overlap V3.7 Rules)</h2>
         <div class="table-wrap mt-8">
           <table>
             <thead>
@@ -270,17 +270,17 @@
       </div>
 
       <div class="panel">
-        <h2>Zero-Injection V3.6 Composite GitHub Action (action.yml)</h2>
-        <p class="sub">100% env:-only input binding (0 shell interpolation in run:), 42 backward-compatible modes (full-v36, v36, inv-v36, patch-v36, full-v35..stress), 24/24 bash security negatives blocked.</p>
-        <pre id="actionSnippetPre">Loading V3.6 composite action.yml workflow snippet...</pre>
+        <h2>Zero-Injection V3.7 Composite GitHub Action (action.yml)</h2>
+        <p class="sub">100% env:-only input binding (0 shell interpolation in run:), 46 backward-compatible modes (full-v37, v37, inv-v37, patch-v37, full-v36..stress), 24/24 bash security negatives blocked.</p>
+        <pre id="actionSnippetPre">Loading V3.7 composite action.yml workflow snippet...</pre>
       </div>
     </section>
 
-    <!-- TAB 4: PRESERVED V2.6..V3.5 STACK & LIVE PURE-JS RFC-6962 VERIFIER -->
+    <!-- TAB 4: PRESERVED V2.6..V3.6 STACK & LIVE PURE-JS RFC-6962 VERIFIER -->
     <section id="tab-stack" class="pane" role="tabpanel">
       <div class="grid-2">
         <div class="panel">
-          <h2>Preserved V2.6..V3.5 Cumulative Security Stack (142/142 Bit-Exact Core Files)</h2>
+          <h2>Preserved V2.6..V3.6 Cumulative Security Stack (160/160 Bit-Exact Core Files)</h2>
           <div id="preservedStackGrid" class="grid-2 mt-12"></div>
           <h3>CRv3 Delayed Weight-Copier &amp; Reverse-Lag Control Audit</h3>
           <div class="table-wrap mt-8">
@@ -318,7 +318,7 @@
         <div class="flex-between mb-12">
           <div>
             <h2>Interactive BigInt Yuma Consensus Lab (Kappa = 32767 vs 32768 Boundary)</h2>
-            <p class="sub">Exact 64-bit BigInt integer rao simulation (0 floating-point rao drift) demonstrating why KAPPA_U16=32768 closes the exact 50.00% stake-tie bypass alongside V3.6 vpermit Top-64 tie-break and NaN weight-normalization guards.</p>
+            <p class="sub">Exact 64-bit BigInt integer rao simulation (0 floating-point rao drift) demonstrating why KAPPA_U16=32768 closes the exact 50.00% stake-tie bypass alongside V3.7 TAO-Flow multi-mechanism u16==65535 and root_dividend conservation guards.</p>
           </div>
           <div class="controls tight">
             <button type="button" id="presetV26_28" class="action sec">28% Cartel / 32768</button>
@@ -372,22 +372,22 @@
         <h2>Explicit Honest Deployment, Release State &amp; Telemetry Disclosure</h2>
         <div id="honestDisclosureBox" class="disclosure"></div>
 
-        <h3 class="mt-12">1-Command Offline Clean-Room Judge Verification (162/162 Core + 8/8 Pages/Deck Tests)</h3>
-        <pre id="reproCliPre"># 1. Verify V3.6 overlay SHA-256 manifest
+        <h3 class="mt-12">1-Command Offline Clean-Room Judge Verification (178/178 Core + 8/8 Pages/Deck Tests)</h3>
+        <pre id="reproCliPre"># 1. Verify V3.7 overlay SHA-256 manifest
 sha256sum -c SHA256SUMS.txt
 
-# 2. Audit V3.6 portal data, 0-collision boundary, 300-DPI PNGs, Strict-CSP HTML/JS &amp; 0-raster PDF
-python3 -O -B -W error scripts/verify_v36_pages_and_deck.py
+# 2. Audit V3.7 portal data, 0-collision boundary, 300-DPI PNGs, Strict-CSP HTML/JS &amp; 0-raster PDF
+python3 -O -B -W error scripts/verify_v37_pages_and_deck.py
 
-# 3. Run V3.6 pages/deck unit tests + canary mutation + adversarial CLI firewall tests
-python3 -O -B -W error -m unittest discover -s tests -p "test_v36_*.py" -v
+# 3. Run V3.7 pages/deck unit tests + canary mutation + adversarial CLI firewall tests
+python3 -O -B -W error -m unittest discover -s tests -p "test_v37_*.py" -v
 
-# 4. Run full cumulative V2.6..V3.6 core suite (162/162 tests in VeriSubnet V3.6 repo root)
+# 4. Run full cumulative V2.6..V3.7 core suite (178/178 tests in VeriSubnet V3.7 repo root)
 python3 -O -B -W error -m unittest discover -s tests -p "test_verisubnet_v*.py" -v</pre>
       </div>
 
       <div class="panel">
-        <h2>Pinned V3.6 Cryptographic Artifact Ledger (32 Upstream SHA-256 Anchors)</h2>
+        <h2>Pinned V3.7 Cryptographic Artifact Ledger (34 Upstream SHA-256 Anchors)</h2>
         <div class="table-wrap mt-8">
           <table>
             <thead>
@@ -406,8 +406,8 @@ python3 -O -B -W error -m unittest discover -s tests -p "test_verisubnet_v*.py" 
         <div class="resource-grid">
           <div class="resource-card">
             <h3>10-Slide Pure-Vector Pitch Deck (PDF)</h3>
-            <p>1440x810pt widescreen, 0 embedded rasters, 5 clickable live /URI links, exact V3.6 SHA-256 ledger.</p>
-            <a class="action-link violet" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v36_bittensor_hackathon_deck.pdf" target="_blank" rel="noopener noreferrer">Open V3.6 Deck PDF</a>
+            <p>1440x810pt widescreen, 0 embedded rasters, 5 clickable live /URI links, exact V3.7 SHA-256 ledger.</p>
+            <a class="action-link violet" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/deck/verisubnet_v37_bittensor_hackathon_deck.pdf" target="_blank" rel="noopener noreferrer">Open V3.7 Deck PDF</a>
           </div>
           <div class="resource-card">
             <h3>150s HackQuest Demo Walkthrough (MP4)</h3>
@@ -415,13 +415,13 @@ python3 -O -B -W error -m unittest discover -s tests -p "test_verisubnet_v*.py" 
             <a class="action-link emerald" href="https://assets.hackquest.io/hackathons/projects/demoVideo/Wh1B-mWiafAT5YOqhHA4u.mp4" target="_blank" rel="noopener noreferrer">Watch 150s Demo MP4</a>
           </div>
           <div class="resource-card">
-            <h3>V3.6 Technical Documentation</h3>
-            <p>Full specification for EVM Precompile 0x0805, Synapse DoS, Batch MEV, Lease Hijack &amp; vpermit NaN.</p>
-            <a class="action-link" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V36_EVM_SYNAPSE_BATCH_LEASE_VPERMIT.md" target="_blank" rel="noopener noreferrer">Read V3.6 Core Docs</a>
+            <h3>V3.7 Technical Documentation</h3>
+            <p>Full specification for TAO-Flow Splits, Root/recycle_alpha, Pruning/Burn, Swap/Take &amp; Multisig/Ed25519.</p>
+            <a class="action-link" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/README_V37_TAOFLOW_ROOT_PRUNE_SWAP_MSIG.md" target="_blank" rel="noopener noreferrer">Read V3.7 Core Docs</a>
           </div>
           <div class="resource-card">
             <h3>Zero-Injection Composite Action</h3>
-            <p>Drop-in GitHub Action supporting 42 modes (full-v36, patch-v36..stress) with 0 shell interpolation.</p>
+            <p>Drop-in GitHub Action supporting 46 modes (full-v37, patch-v37..stress) with 0 shell interpolation.</p>
             <a class="action-link sec" href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1/blob/main/action.yml" target="_blank" rel="noopener noreferrer">Inspect action.yml</a>
           </div>
         </div>
@@ -429,7 +429,7 @@ python3 -O -B -W error -m unittest discover -s tests -p "test_verisubnet_v*.py" 
     </section>
 
     <footer class="site-footer">
-      <span>VeriSubnet V3.6.0 (Staged) &middot; LIVE main: V3.3.0 d6f825c7 (Core 3e796580) &middot; MIT License &middot; Author: Nguyen Quang Huy &middot; Zero PyPI / 0 DNS &middot; Strict-CSP</span>
+      <span>VeriSubnet V3.7.0 (Staged) &middot; LIVE main: V3.6.0 58ccd6f5 (Core 36a36325) &middot; MIT License &middot; Author: Nguyen Quang Huy &middot; Zero PyPI / 0 DNS &middot; Strict-CSP</span>
       <span id="footerHashes">Pinned hashes loading...</span>
     </footer>
   </div>
