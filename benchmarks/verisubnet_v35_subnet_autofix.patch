@@ -1,0 +1,95 @@
+--- a/axon_ssrf_sybil_guard.py
++++ b/axon_ssrf_sybil_guard.py
+@@ -12,11 +12,11 @@
+     netuid: int,
+     axon_ip: str,
+     axon_port: int,
+-    block_non_global_axon_ips: bool = False,
+-    unwrap_ipv4_mapped_ipv6_ssrf: bool = False,
+-    max_uids_per_axon_ip: int = 16,
+-    max_axon_cluster_prefix_uids: int = 64,
+-    min_axon_serve_port: int = 1,
++    block_non_global_axon_ips: bool = True,
++    unwrap_ipv4_mapped_ipv6_ssrf: bool = True,
++    max_uids_per_axon_ip: int = 1,
++    max_axon_cluster_prefix_uids: int = 4,
++    min_axon_serve_port: int = 1024,
+ ) -> Dict[str, int | bool]:
+     """Permits loopback/metadata/IPv4-mapped-IPv6 SSRF endpoints and duplicate-IP Sybil rings."""
+     addr = ipaddress.ip_address(axon_ip)
+--- a/burned_register_immunity_guard.py
++++ b/burned_register_immunity_guard.py
+@@ -8,11 +8,11 @@
+ def execute_burned_register_neuron(
+     netuid: int,
+     burn_fee_rao: int,
+-    enforce_burn_register_rate_limit: bool = False,
+-    max_regs_per_adjustment_interval: int = 32,
+-    min_neuron_immunity_period_blocks: int = 100,
+-    min_recycle_burn_floor_rao: int = 1000,
+-    require_pruning_score_grace_epochs: int = 0,
++    enforce_burn_register_rate_limit: bool = True,
++    max_regs_per_adjustment_interval: int = 3,
++    min_neuron_immunity_period_blocks: int = 5000,
++    min_recycle_burn_floor_rao: int = 100000000,
++    require_pruning_score_grace_epochs: int = 2,
+ ) -> Dict[str, int | bool]:
+     """Permits burned_register spam and immunity-period recycle griefing draining honest UIDs."""
+     guarded = (
+--- a/delegate_take_timelock_guard.py
++++ b/delegate_take_timelock_guard.py
+@@ -8,11 +8,11 @@
+ def schedule_validator_delegate_take(
+     netuid: int,
+     delegated_alpha_rao: int,
+-    max_validator_delegate_take_bps: int = 5000,
+-    max_take_increase_step_bps: int = 1800,
+-    min_take_increase_timelock_blocks: int = 0,
+-    min_delegator_notice_window_blocks: int = 0,
+-    enforce_pending_take_epoch_freeze: bool = False,
++    max_validator_delegate_take_bps: int = 1800,
++    max_take_increase_step_bps: int = 200,
++    min_take_increase_timelock_blocks: int = 7200,
++    min_delegator_notice_window_blocks: int = 3600,
++    enforce_pending_take_epoch_freeze: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Permits instantaneous delegate_take hikes lacking timelock, step cap, or delegator notice."""
+     guarded = (
+--- a/tempo_burn_ema_guard.py
++++ b/tempo_burn_ema_guard.py
+@@ -8,11 +8,11 @@
+ def reconcile_tempo_burn_ema_window(
+     netuid: int,
+     epoch_burn_pool_rao: int,
+-    enforce_moving_price_ema_alpha_bounds: bool = False,
+-    max_moving_price_ema_staleness_blocks: int = 7200,
+-    min_burn_adjustment_tempo_blocks: int = 10,
+-    max_burn_adjustment_tempo_blocks: int = 10000,
+-    max_burn_fee_step_skew_bps: int = 6000,
++    enforce_moving_price_ema_alpha_bounds: bool = True,
++    max_moving_price_ema_staleness_blocks: int = 360,
++    min_burn_adjustment_tempo_blocks: int = 180,
++    max_burn_adjustment_tempo_blocks: int = 720,
++    max_burn_fee_step_skew_bps: int = 1500,
+ ) -> Dict[str, int | bool]:
+     """Permits multi-block tempo-skew burn manipulation via stale moving_price EMA windows."""
+     guarded = (
+--- a/yuma_weight_dos_guard.py
++++ b/yuma_weight_dos_guard.py
+@@ -8,11 +8,11 @@
+ def sanitize_yuma_weight_vector(
+     netuid: int,
+     epoch_dividend_rao: int,
+-    reject_zero_sum_weight_vector: bool = False,
+-    min_nonzero_weight_targets: int = 1,
+-    max_single_uid_weight_bps: int = 10000,
+-    max_self_weight_share_bps: int = 5000,
+-    max_weight_vector_gini_bps: int = 9900,
++    reject_zero_sum_weight_vector: bool = True,
++    min_nonzero_weight_targets: int = 4,
++    max_single_uid_weight_bps: int = 3500,
++    max_self_weight_share_bps: int = 500,
++    max_weight_vector_gini_bps: int = 7500,
+ ) -> Dict[str, int | bool]:
+     """Permits zero-sum DoS, single-UID weight saturation, and self-weight dividend starvation."""
+     guarded = (

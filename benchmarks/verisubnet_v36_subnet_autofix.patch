@@ -1,0 +1,95 @@
+--- a/dendrite_synapse_stream_guard.py
++++ b/dendrite_synapse_stream_guard.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     payload_bytes: bytes,
+     claimed_body_hash: str,
+-    require_synapse_bt_header_nonce_monotonic: bool = False,
+-    verify_synapse_response_hotkey_binding: bool = False,
+-    max_synapse_streaming_bytes: int = 134217728,
+-    max_synapse_timeout_seconds: int = 300,
+-    reject_synapse_body_hash_mismatch: bool = False,
++    require_synapse_bt_header_nonce_monotonic: bool = True,
++    verify_synapse_response_hotkey_binding: bool = True,
++    max_synapse_streaming_bytes: int = 4194304,
++    max_synapse_timeout_seconds: int = 30,
++    reject_synapse_body_hash_mismatch: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Permits bt_header_nonce replay, spoofed axon hotkey responses, 128 MiB streaming OOM bombs, and body-hash tampering."""
+     computed = hashlib.sha256(payload_bytes).hexdigest()
+--- a/evm_precompile_bridge_guard.py
++++ b/evm_precompile_bridge_guard.py
+@@ -10,11 +10,11 @@
+     netuid: int,
+     h160_hex: str,
+     stake_rao: int,
+-    enforce_canonical_h160_to_ss58_prefix: bool = False,
+-    reject_precompile_delegatecall_context: bool = False,
+-    enforce_precompile_reentrancy_lock: bool = False,
+-    verify_evm_chain_id_964_domain: bool = False,
+-    max_precompile_batch_calls_per_tx: int = 64,
++    enforce_canonical_h160_to_ss58_prefix: bool = True,
++    reject_precompile_delegatecall_context: bool = True,
++    enforce_precompile_reentrancy_lock: bool = True,
++    verify_evm_chain_id_964_domain: bool = True,
++    max_precompile_batch_calls_per_tx: int = 8,
+ ) -> Dict[str, int | bool | str]:
+     """Permits H160 zero-pad truncation collisions, DELEGATECALL spoofing, cross-VM reentrancy, and wrong chain-id replay."""
+     clean_hex = h160_hex.lower().removeprefix("0x")
+--- a/subnet_lease_crowdloan_guard.py
++++ b/subnet_lease_crowdloan_guard.py
+@@ -8,11 +8,11 @@
+ def settle_subnet_lease_crowdloan_refund(
+     netuid: int,
+     escrow_total_rao: int,
+-    enforce_immutable_lease_beneficiary: bool = False,
+-    enforce_crowdloan_pro_rata_refund_only: bool = False,
+-    min_crowdloan_deposit_cap_rao: int = 1000,
+-    max_lease_duration_blocks: int = 20000000,
+-    require_lease_dissolve_escrow_check: bool = False,
++    enforce_immutable_lease_beneficiary: bool = True,
++    enforce_crowdloan_pro_rata_refund_only: bool = True,
++    min_crowdloan_deposit_cap_rao: int = 100000000,
++    max_lease_duration_blocks: int = 2628000,
++    require_lease_dissolve_escrow_check: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Permits mutable beneficiary hijack, admin escrow sweeps, dust-contributor bloat, indefinite lockups, and premature dissolve."""
+     guarded = (
+--- a/utility_batch_tip_mev_guard.py
++++ b/utility_batch_tip_mev_guard.py
+@@ -8,11 +8,11 @@
+ def execute_subtensor_utility_batch(
+     netuid: int,
+     batch_value_rao: int,
+-    require_utility_batch_all_atomicity: bool = False,
+-    max_batch_call_depth: int = 8,
+-    max_batch_calls_count: int = 128,
+-    max_extrinsic_priority_tip_rao: int = 5000000000,
+-    reject_cross_epoch_batch_mortality: bool = False,
++    require_utility_batch_all_atomicity: bool = True,
++    max_batch_call_depth: int = 2,
++    max_batch_calls_count: int = 16,
++    max_extrinsic_priority_tip_rao: int = 10000000,
++    reject_cross_epoch_batch_mortality: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Permits non-atomic Utility::batch partial commits, deep nesting DoS, 5-TAO priority-tip MEV, and cross-epoch batch straddling."""
+     guarded = (
+--- a/vpermit_metagraph_nan_guard.py
++++ b/vpermit_metagraph_nan_guard.py
+@@ -8,11 +8,11 @@
+ def normalize_vpermit_weights_u16(
+     netuid: int,
+     epoch_pool_rao: int,
+-    reject_non_finite_weight_values: bool = False,
+-    enforce_deterministic_vpermit_tie_break: bool = False,
+-    max_metagraph_sync_staleness_blocks: int = 1800,
+-    min_vpermit_alpha_stake_floor_rao: int = 1000000000,
+-    require_u16_max_weight_renormalization: bool = False,
++    reject_non_finite_weight_values: bool = True,
++    enforce_deterministic_vpermit_tie_break: bool = True,
++    max_metagraph_sync_staleness_blocks: int = 100,
++    min_vpermit_alpha_stake_floor_rao: int = 1000000000000,
++    require_u16_max_weight_renormalization: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Permits NaN/Inf weight poisoning, non-deterministic Top-64 vpermit ties, 1800-block stale metagraphs, and unnormalized u16 weights."""
+     guarded = (

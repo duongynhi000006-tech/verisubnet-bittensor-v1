@@ -1,0 +1,393 @@
+{
+  "deterministic_core_sha256": "e07482cb34530749d41dcfbe85f3d644a9fa4f5fc0d7a7a8732ae5ea41550b13",
+  "finney_t1_block_hash": "0x7c7850c31a8166972be3b11394e623e8fcc82bedaa0d0eb9bb0ab38a65bec6d0",
+  "finney_t1_block_number": 9803883,
+  "finney_t1_snapshot_sha256": "ab9ed4fa18d22626504d05f3403b381ff0c33d39e1f8282aa6aa3320c79fa972",
+  "honest_scope_disclosure": {
+    "claimed_zero_days": 0,
+    "fabricated_tx_hashes": 0,
+    "live_mainnet_tao_claimed": false,
+    "live_testnet_netuid_registered": false,
+    "onchain_extrinsics_broadcast": false,
+    "paid_gpu_usd": 0.0,
+    "read_only_finney_snapshot_anchor": true,
+    "scope": "LOCAL_SIMULATION_BENCHMARK"
+  },
+  "invariants": {
+    "suite_1_all_64_evm_precompile_attacks_blocked_canonical_blake2b": true,
+    "suite_2_all_64_synapse_replay_oom_attacks_blocked_zero_dns": true,
+    "suite_3_all_64_utility_batch_mev_attacks_blocked_zero_rollback_drift": true,
+    "suite_4_all_64_lease_crowdloan_hijacks_blocked_zero_refund_drift": true,
+    "suite_5_all_64_vpermit_nan_stale_attacks_blocked_128_zero_drift": true
+  },
+  "schema": "verisubnet_v36_evm_synapse_batch_lease_vpermit_report_v1",
+  "suite_1_evm_precompile_bridge": {
+    "attack_block_rate_bps": 10000,
+    "attack_precompile_calls": 64,
+    "attacks_blocked": 64,
+    "block_reason_counts": {
+      "EVM_CHAIN_ID_DOMAIN_UNCHECKED": 16,
+      "NON_CANONICAL_H160_TRUNCATION_ALLOWED": 16,
+      "PRECOMPILE_DELEGATECALL_UNBLOCKED": 16,
+      "PRECOMPILE_REENTRANCY_GUARD_DISABLED": 16
+    },
+    "compliant_accepted": 16,
+    "compliant_false_rejects": 0,
+    "compliant_precompile_calls": 16,
+    "distinct_canonical_account_ids": 64,
+    "evm_mapping_probes_verified": 64,
+    "finney_evm_precompile_exposed_count": 6,
+    "finney_evm_precompile_exposed_netuids": [
+      3,
+      4,
+      8,
+      44,
+      51,
+      64
+    ],
+    "finney_evm_precompile_exposed_subnets": [
+      {
+        "exposure_reason": "HIGH_TVL_EVM_0X0805_STAKING_PRECOMPILE_TARGET",
+        "name": "Teutonic",
+        "netuid": 3,
+        "subnet_alpha_out_rao": 3683492075254708,
+        "subnet_tao_pool_rao": 63032774713831,
+        "subnet_tao_pool_tao_str": "63032.774713831"
+      },
+      {
+        "exposure_reason": "HIGH_TVL_EVM_0X0805_STAKING_PRECOMPILE_TARGET",
+        "name": "Targon",
+        "netuid": 4,
+        "subnet_alpha_out_rao": 4215189022510724,
+        "subnet_tao_pool_rao": 128377116049204,
+        "subnet_tao_pool_tao_str": "128377.116049204"
+      },
+      {
+        "exposure_reason": "HIGH_TVL_EVM_0X0805_STAKING_PRECOMPILE_TARGET",
+        "name": "Vanta",
+        "netuid": 8,
+        "subnet_alpha_out_rao": 4332800718156041,
+        "subnet_tao_pool_rao": 95083646052454,
+        "subnet_tao_pool_tao_str": "95083.646052454"
+      },
+      {
+        "exposure_reason": "HIGH_TVL_EVM_0X0805_STAKING_PRECOMPILE_TARGET",
+        "name": "Autonomy",
+        "netuid": 44,
+        "subnet_alpha_out_rao": 4495902214782497,
+        "subnet_tao_pool_rao": 55809080273917,
+        "subnet_tao_pool_tao_str": "55809.080273917"
+      },
+      {
+        "exposure_reason": "HIGH_TVL_EVM_0X0805_STAKING_PRECOMPILE_TARGET",
+        "name": "lium.io",
+        "netuid": 51,
+        "subnet_alpha_out_rao": 5108380119327243,
+        "subnet_tao_pool_rao": 193496509609536,
+        "subnet_tao_pool_tao_str": "193496.509609536"
+      },
+      {
+        "exposure_reason": "HIGH_TVL_EVM_0X0805_STAKING_PRECOMPILE_TARGET",
+        "name": "Chutes",
+        "netuid": 64,
+        "subnet_alpha_out_rao": 3812997619606323,
+        "subnet_tao_pool_rao": 181681488636415,
+        "subnet_tao_pool_tao_str": "181681.488636415"
+      }
+    ],
+    "guarded_precompile_drain_rao": 0,
+    "rule_id": "VS-V36-001",
+    "subnets_audited": 16,
+    "unguarded_precompile_drain_rao": 22328939649313,
+    "unguarded_precompile_drain_tao_str": "22328.939649313",
+    "zero_pad_collisions_eliminated": 64
+  },
+  "suite_2_dendrite_synapse_dos": {
+    "attack_block_rate_bps": 10000,
+    "attack_synapse_exchanges": 64,
+    "attacks_blocked": 64,
+    "block_reason_counts": {
+      "SYNAPSE_AXON_HOTKEY_UNBOUND": 16,
+      "SYNAPSE_BODY_HASH_CHECK_DISABLED": 16,
+      "SYNAPSE_NONCE_MONOTONICITY_DISABLED": 16,
+      "SYNAPSE_STREAMING_CAP_UNBOUNDED": 16
+    },
+    "compliant_accepted": 16,
+    "compliant_false_rejects": 0,
+    "compliant_synapse_exchanges": 16,
+    "finney_synapse_dos_exposed_count": 5,
+    "finney_synapse_dos_exposed_netuids": [
+      13,
+      21,
+      56,
+      61,
+      64
+    ],
+    "finney_synapse_dos_exposed_subnets": [
+      {
+        "active_neurons": 48,
+        "exposure_reason": "HIGH_ACTIVE_MINER_STREAMING_FANOUT",
+        "name": "Data Universe",
+        "netuid": 13,
+        "validator_permit_count": 8
+      },
+      {
+        "active_neurons": 8,
+        "exposure_reason": "HIGH_VALIDATOR_PERMIT_DENDRITE_FANOUT",
+        "name": "AdTAO",
+        "netuid": 21,
+        "validator_permit_count": 53
+      },
+      {
+        "active_neurons": 22,
+        "exposure_reason": "HIGH_ACTIVE_MINER_STREAMING_FANOUT",
+        "name": "Gradients",
+        "netuid": 56,
+        "validator_permit_count": 12
+      },
+      {
+        "active_neurons": 52,
+        "exposure_reason": "HIGH_ACTIVE_MINER_STREAMING_FANOUT",
+        "name": "RedTeam",
+        "netuid": 61,
+        "validator_permit_count": 10
+      },
+      {
+        "active_neurons": 13,
+        "exposure_reason": "HIGH_VALIDATOR_PERMIT_DENDRITE_FANOUT",
+        "name": "Chutes",
+        "netuid": 64,
+        "validator_permit_count": 21
+      }
+    ],
+    "guarded_synapse_dos_rao": 0,
+    "rule_id": "VS-V36-002",
+    "subnets_audited": 16,
+    "synapse_body_hash_probes_blocked": 64,
+    "synapse_body_hash_probes_verified": 64,
+    "unguarded_synapse_dos_rao": 15933605225373,
+    "unguarded_synapse_dos_tao_str": "15933.605225373",
+    "zero_socket_dns_lookups": true
+  },
+  "suite_3_utility_batch_mev": {
+    "attack_block_rate_bps": 10000,
+    "attack_utility_batches": 64,
+    "attacks_blocked": 64,
+    "batch_epochs_verified": 64,
+    "batch_rollback_drift_rao": 0,
+    "block_reason_counts": {
+      "BATCH_NESTING_DEPTH_UNBOUNDED": 16,
+      "CROSS_EPOCH_BATCH_MORTALITY_ALLOWED": 16,
+      "NON_ATOMIC_UTILITY_BATCH_ALLOWED": 16,
+      "PRIORITY_TIP_MEV_CAP_UNBOUNDED": 16
+    },
+    "compliant_accepted": 16,
+    "compliant_false_rejects": 0,
+    "compliant_utility_batches": 16,
+    "finney_batch_mev_exposed_count": 5,
+    "finney_batch_mev_exposed_netuids": [
+      8,
+      9,
+      19,
+      44,
+      64
+    ],
+    "finney_batch_mev_exposed_subnets": [
+      {
+        "exposure_reason": "COMPETITIVE_MULTI_VALIDATOR_BATCH_TIP_MEV_BOUNDARY",
+        "name": "Vanta",
+        "netuid": 8,
+        "top1_share_bps": 4590,
+        "validator_permit_count": 14
+      },
+      {
+        "exposure_reason": "COMPETITIVE_MULTI_VALIDATOR_BATCH_TIP_MEV_BOUNDARY",
+        "name": "iota",
+        "netuid": 9,
+        "top1_share_bps": 4904,
+        "validator_permit_count": 13
+      },
+      {
+        "exposure_reason": "COMPETITIVE_MULTI_VALIDATOR_BATCH_TIP_MEV_BOUNDARY",
+        "name": "blockmachine",
+        "netuid": 19,
+        "top1_share_bps": 4441,
+        "validator_permit_count": 14
+      },
+      {
+        "exposure_reason": "COMPETITIVE_MULTI_VALIDATOR_BATCH_TIP_MEV_BOUNDARY",
+        "name": "Autonomy",
+        "netuid": 44,
+        "top1_share_bps": 2700,
+        "validator_permit_count": 16
+      },
+      {
+        "exposure_reason": "COMPETITIVE_MULTI_VALIDATOR_BATCH_TIP_MEV_BOUNDARY",
+        "name": "Chutes",
+        "netuid": 64,
+        "top1_share_bps": 2792,
+        "validator_permit_count": 21
+      }
+    ],
+    "guarded_batch_mev_rao": 0,
+    "rule_id": "VS-V36-003",
+    "subnets_audited": 16,
+    "unguarded_batch_mev_rao": 17927981616329,
+    "unguarded_batch_mev_tao_str": "17927.981616329"
+  },
+  "suite_4_subnet_lease_crowdloan": {
+    "attack_block_rate_bps": 10000,
+    "attack_lease_crowdloan_ops": 64,
+    "attacks_blocked": 64,
+    "block_reason_counts": {
+      "CROWDLOAN_ADMIN_SWEEP_ALLOWED": 16,
+      "CROWDLOAN_DUST_DEPOSIT_FLOOR_WEAKENED": 16,
+      "MUTABLE_LEASE_BENEFICIARY_ALLOWED": 16,
+      "PREMATURE_LEASE_DISSOLVE_UNCHECKED": 16
+    },
+    "compliant_accepted": 16,
+    "compliant_false_rejects": 0,
+    "compliant_lease_crowdloan_ops": 16,
+    "crowdloan_dissolves_verified": 64,
+    "finney_lease_crowdloan_exposed_count": 5,
+    "finney_lease_crowdloan_exposed_netuids": [
+      8,
+      9,
+      44,
+      51,
+      61
+    ],
+    "finney_lease_crowdloan_exposed_subnets": [
+      {
+        "alpha_overhang_bps": 17132,
+        "exposure_reason": "HIGH_EXTERNAL_ALPHA_OVERHANG_LEASE_DISSOLVE_EXPOSURE",
+        "name": "Vanta",
+        "netuid": 8,
+        "subnet_alpha_out_rao": 4332800718156041
+      },
+      {
+        "alpha_overhang_bps": 20402,
+        "exposure_reason": "HIGH_EXTERNAL_ALPHA_OVERHANG_LEASE_DISSOLVE_EXPOSURE",
+        "name": "iota",
+        "netuid": 9,
+        "subnet_alpha_out_rao": 4625521600010727
+      },
+      {
+        "alpha_overhang_bps": 19719,
+        "exposure_reason": "HIGH_EXTERNAL_ALPHA_OVERHANG_LEASE_DISSOLVE_EXPOSURE",
+        "name": "Autonomy",
+        "netuid": 44,
+        "subnet_alpha_out_rao": 4495902214782497
+      },
+      {
+        "alpha_overhang_bps": 31715,
+        "exposure_reason": "HIGH_EXTERNAL_ALPHA_OVERHANG_LEASE_DISSOLVE_EXPOSURE",
+        "name": "lium.io",
+        "netuid": 51,
+        "subnet_alpha_out_rao": 5108380119327243
+      },
+      {
+        "alpha_overhang_bps": 21678,
+        "exposure_reason": "HIGH_EXTERNAL_ALPHA_OVERHANG_LEASE_DISSOLVE_EXPOSURE",
+        "name": "RedTeam",
+        "netuid": 61,
+        "subnet_alpha_out_rao": 4674287383642721
+      }
+    ],
+    "guarded_lease_hijack_rao": 0,
+    "refund_conservation_drift_rao": 0,
+    "rule_id": "VS-V36-004",
+    "subnets_audited": 16,
+    "unguarded_lease_hijack_rao": 24025515128421,
+    "unguarded_lease_hijack_tao_str": "24025.515128421"
+  },
+  "suite_5_vpermit_metagraph_nan": {
+    "attack_block_rate_bps": 10000,
+    "attack_vpermit_cases": 64,
+    "attacks_blocked": 64,
+    "block_reason_counts": {
+      "METAGRAPH_STALENESS_CAP_UNBOUNDED": 16,
+      "NONDETERMINISTIC_VPERMIT_TIE_BREAK_ALLOWED": 16,
+      "NON_FINITE_WEIGHT_GUARD_DISABLED": 16,
+      "U16_WEIGHT_RENORMALIZATION_DISABLED": 16
+    },
+    "compliant_accepted": 16,
+    "compliant_false_rejects": 0,
+    "compliant_vpermit_cases": 16,
+    "finney_vpermit_exposed_count": 6,
+    "finney_vpermit_exposed_netuids": [
+      1,
+      4,
+      19,
+      21,
+      44,
+      64
+    ],
+    "finney_vpermit_exposed_subnets": [
+      {
+        "dust_weight_validators_lt_100": 4,
+        "exposure_reason": "VPERMIT_BOUNDARY_DUST_WEIGHT_TIE_CONGESTION",
+        "min_nonzero_stake_weight_u16": 27,
+        "name": "Apex",
+        "netuid": 1
+      },
+      {
+        "dust_weight_validators_lt_100": 6,
+        "exposure_reason": "VPERMIT_BOUNDARY_DUST_WEIGHT_TIE_CONGESTION",
+        "min_nonzero_stake_weight_u16": 28,
+        "name": "Targon",
+        "netuid": 4
+      },
+      {
+        "dust_weight_validators_lt_100": 4,
+        "exposure_reason": "VPERMIT_BOUNDARY_DUST_WEIGHT_TIE_CONGESTION",
+        "min_nonzero_stake_weight_u16": 28,
+        "name": "blockmachine",
+        "netuid": 19
+      },
+      {
+        "dust_weight_validators_lt_100": 39,
+        "exposure_reason": "VPERMIT_BOUNDARY_DUST_WEIGHT_TIE_CONGESTION",
+        "min_nonzero_stake_weight_u16": 16,
+        "name": "AdTAO",
+        "netuid": 21
+      },
+      {
+        "dust_weight_validators_lt_100": 6,
+        "exposure_reason": "VPERMIT_BOUNDARY_DUST_WEIGHT_TIE_CONGESTION",
+        "min_nonzero_stake_weight_u16": 16,
+        "name": "Autonomy",
+        "netuid": 44
+      },
+      {
+        "dust_weight_validators_lt_100": 9,
+        "exposure_reason": "VPERMIT_BOUNDARY_DUST_WEIGHT_TIE_CONGESTION",
+        "min_nonzero_stake_weight_u16": 21,
+        "name": "Chutes",
+        "netuid": 64
+      }
+    ],
+    "guarded_vpermit_skew_rao": 0,
+    "rule_id": "VS-V36-005",
+    "subnets_audited": 16,
+    "u16_sum_drift_total": 0,
+    "unguarded_vpermit_skew_rao": 15347902073812,
+    "unguarded_vpermit_skew_tao_str": "15347.902073812",
+    "vpermit_emission_drift_rao": 0,
+    "vpermit_epochs_all_reconciled": true,
+    "vpermit_epochs_reconciled": 128,
+    "vpermit_epochs_verified": 128
+  },
+  "tool": "verisubnet-v36-evm-synapse-batch-lease-vpermit-auditor",
+  "totals": {
+    "total_attacks": 320,
+    "total_attacks_blocked": 320,
+    "total_compliant": 80,
+    "total_compliant_accepted": 80,
+    "total_compliant_false_rejects": 0,
+    "total_guarded_exposure_rao": 0,
+    "total_unguarded_exposure_rao": 95563943693248,
+    "total_unguarded_exposure_tao_str": "95563.943693248"
+  },
+  "version": "3.6.0"
+}

@@ -1,5 +1,5 @@
-name: "VeriSubnet V3.4 -- Bittensor dTAO Sniping, Alpha Unwind, Coldkey Swap, Bribery & 42-Rule SARIF + Patch Gate"
-description: "Zero-dependency Bittensor subnet security CI gate: audits dTAO add_stake_limit liquidity sniping, remove_stake_limit alpha-stake unwinding & post-swap k-invariant, schedule_swap_coldkey timelock & multisig hijack, neuron weight-set bribery & copy-weighting collusion, cross-subnet root/alpha emissions & stale tempo checkpoints, CRv3/Drand, Senate/Triumvirate, coldkey proxy/multisig, Liquid-Alpha weight-copy, emission-pool dust, hotkey/childkey/Yuma/dereg/root-arb, bidirectional dTAO AMM, governance/tempo rugpulls, Axon Epistula v2, Finney 128-subnet concentration, and 64-miner x 100-tempo stress invariants, exporting strict 42-rule GitHub Code Scanning OASIS SARIF v2.1.0 (with machine-applicable results[].fixes[]) and deterministic RFC unified-diff --emit-patch files."
+name: "VeriSubnet V3.6 -- Bittensor EVM Precompile, Dendrite/Synapse, Utility::batch, Subnet-Lease, vpermit & 52-Rule SARIF + Patch Gate"
+description: "Zero-dependency Bittensor subnet security CI gate: audits Subtensor EVM precompile (0x0800..0x0805) H160<->SS58 mapping/DELEGATECALL/reentrancy, Dendrite/Synapse bt_header_nonce replay/streaming OOM DoS, Utility::batch non-atomic partial failure/priority-tip MEV, Subnet-Lease/Crowdloan beneficiary refund hijacks, vpermit Top-64 tie-break/stale-metagraph NaN weights, neuron registration/immunity griefing, Axon SSRF, Yuma DoS, delegate_take rug-pulls, tempo-burn EMA, dTAO sniping, alpha unwind, coldkey swap, bribery, cross-subnet emissions, CRv3/Drand, Senate/Triumvirate, coldkey proxy/multisig, Liquid-Alpha weight-copy, emission-pool dust, hotkey/childkey/Yuma/dereg/root-arb, bidirectional dTAO AMM, governance/tempo rugpulls, Axon Epistula v2, Finney 128-subnet concentration, and 64-miner x 100-tempo stress invariants, exporting strict 52-rule GitHub Code Scanning OASIS SARIF v2.1.0 (with machine-applicable results[].fixes[]) and deterministic RFC unified-diff --emit-patch files."
 author: "Nguyen Quang Huy"
 
 branding:
@@ -8,15 +8,15 @@ branding:
 
 inputs:
   mode:
-    description: "Execution mode: 'full-v34' (v2.6..v3.4 + 42-rule SARIF), 'v34' (v3.4 audit + 42-rule SARIF), 'inv-v34' (v3.4 audit only), 'patch-v34' (static V3.4 subnet scan + 42-rule SARIF fixes[] + --emit-patch), 'full-v33', 'v33', 'inv-v33', 'patch-v33', 'full-v32', 'v32', 'inv-v32', 'patch-v32', 'full-v31', 'v31', 'amm-v31', 'patch-v31', 'full-v30', 'v30', 'gov', 'patch-v30', 'full-v29', 'v29', 'crv2', 'patch', 'full', 'v28', 'delta', 'all', 'v27', 'dtao', 'crv3', 'both', 'sarif', or 'stress'"
+    description: "Execution mode: 'full-v36' (v2.6..v3.6 + 52-rule SARIF), 'v36' (v3.6 audit + 52-rule SARIF), 'inv-v36' (v3.6 audit only), 'patch-v36' (static V3.6 subnet scan + 52-rule SARIF fixes[] + --emit-patch), 'full-v35', 'v35', 'inv-v35', 'patch-v35', 'full-v34', 'v34', 'inv-v34', 'patch-v34', 'full-v33', 'v33', 'inv-v33', 'patch-v33', 'full-v32', 'v32', 'inv-v32', 'patch-v32', 'full-v31', 'v31', 'amm-v31', 'patch-v31', 'full-v30', 'v30', 'gov', 'patch-v30', 'full-v29', 'v29', 'crv2', 'patch', 'full', 'v28', 'delta', 'all', 'v27', 'dtao', 'crv3', 'both', 'sarif', or 'stress'"
     required: false
-    default: "full-v34"
+    default: "full-v36"
   audit-input:
     description: "Optional path to Finney snapshot JSON, verisubnet-audit JSON, legacy SARIF, or findings JSON"
     required: false
     default: ""
   scan-dir:
-    description: "Optional relative Bittensor subnet source directory for static V2.9/V3.0/V3.1/V3.2/V3.3/V3.4 SARIF fixes[] & --emit-patch scan"
+    description: "Optional relative Bittensor subnet source directory for static V2.9..V3.6 SARIF fixes[] & --emit-patch scan"
     required: false
     default: ""
   sarif-output:
@@ -24,7 +24,7 @@ inputs:
     required: false
     default: "verisubnet.sarif.json"
   sarif-version:
-    description: "SARIF catalog: 'auto' (v3.4 for full-v34/v34/patch-v34, v3.3 for full-v33/v33/patch-v33, v3.2 for full-v32/v32/patch-v32, v3.1 for full-v31/v31/patch-v31, v30 for full-v30/v30/patch-v30, v29 for full-v29/v29/patch, v28 for full/v28, v27 for all/v27, v26 for both/sarif), 'v3.4' (42 rules), 'v3.3' (37 rules), 'v3.2' (32 rules), 'v3.1' (27 rules), 'v30' (22 rules), 'v29' (18 rules), 'v28' (14 rules), 'v27' (12 rules), or 'v26' (8 rules)"
+    description: "SARIF catalog: 'auto' (v3.6 for full-v36/v36/patch-v36, v3.5 for full-v35/v35/patch-v35, v3.4 for full-v34/v34/patch-v34, v3.3 for full-v33/v33/patch-v33, v3.2 for full-v32/v32/patch-v32, v3.1 for full-v31/v31/patch-v31, v30 for full-v30/v30/patch-v30, v29 for full-v29/v29/patch, v28 for full/v28, v27 for all/v27, v26 for both/sarif), 'v3.6' (52 rules), 'v3.5' (47 rules), 'v3.4' (42 rules), 'v3.3' (37 rules), 'v3.2' (32 rules), 'v3.1' (27 rules), 'v30' (22 rules), 'v29' (18 rules), 'v28' (14 rules), 'v27' (12 rules), or 'v26' (8 rules)"
     required: false
     default: "auto"
   patch-output:
@@ -71,6 +71,14 @@ inputs:
     description: "Safe relative output file path for V3.4 dTAO sniping, alpha unwind, coldkey swap, bribery & cross-subnet emissions report JSON"
     required: false
     default: "verisubnet_v34_dtao_and_emissions_report.json"
+  v35-report-output:
+    description: "Safe relative output file path for V3.5 immunity griefing, Axon SSRF/Sybil, Yuma weight DoS, delegate_take rug-pull & tempo-burn EMA report JSON"
+    required: false
+    default: "verisubnet_v35_immunity_axon_and_take_report.json"
+  v36-report-output:
+    description: "Safe relative output file path for V3.6 EVM precompile, Dendrite/Synapse, Utility::batch, Subnet-Lease & vpermit report JSON"
+    required: false
+    default: "verisubnet_v36_evm_synapse_batch_lease_vpermit_report.json"
   verify-committed-stress:
     description: "Verify bit-exact parity against committed 64-miner x 100-tempo stress report ('true' or 'false')"
     required: false
@@ -105,6 +113,14 @@ inputs:
     default: "true"
   verify-committed-v34:
     description: "Verify bit-exact parity against committed V3.4 dTAO sniping, alpha unwind, coldkey swap, bribery & emissions report ('true' or 'false')"
+    required: false
+    default: "true"
+  verify-committed-v35:
+    description: "Verify bit-exact parity against committed V3.5 immunity griefing, Axon SSRF, Yuma DoS, delegate_take & tempo-burn report ('true' or 'false')"
+    required: false
+    default: "true"
+  verify-committed-v36:
+    description: "Verify bit-exact parity against committed V3.6 EVM precompile, Dendrite/Synapse, Utility::batch, Subnet-Lease & vpermit report ('true' or 'false')"
     required: false
     default: "true"
   fail-on:
@@ -153,14 +169,20 @@ outputs:
   v34-report-file:
     description: "Path to the generated V3.4 dTAO sniping, alpha unwind, coldkey swap, bribery & cross-subnet emissions report JSON"
     value: ${{ steps.verisubnet-gate.outputs.v34-report-file }}
+  v35-report-file:
+    description: "Path to the generated V3.5 immunity griefing, Axon SSRF, Yuma DoS, delegate_take & tempo-burn report JSON"
+    value: ${{ steps.verisubnet-gate.outputs.v35-report-file }}
+  v36-report-file:
+    description: "Path to the generated V3.6 EVM precompile, Dendrite/Synapse, Utility::batch, Subnet-Lease & vpermit report JSON"
+    value: ${{ steps.verisubnet-gate.outputs.v36-report-file }}
   exit-code:
-    description: "Exit code returned by the VeriSubnet V3.4 security gate (0 = passed, 1 = severity gate breached)"
+    description: "Exit code returned by the VeriSubnet V3.6 security gate (0 = passed, 1 = severity gate breached)"
     value: ${{ steps.verisubnet-gate.outputs.exit-code }}
 
 runs:
   using: "composite"
   steps:
-    - name: Run VeriSubnet V3.4 dTAO Sniping, Alpha Unwind, Coldkey Swap, Bribery & 42-Rule SARIF/Patch Gate
+    - name: Run VeriSubnet V3.6 EVM Precompile, Synapse, Batch, Lease, vpermit & 52-Rule SARIF/Patch Gate
       id: verisubnet-gate
       shell: bash
       env:
@@ -181,6 +203,8 @@ runs:
         INPUT_V32_REPORT_OUTPUT: ${{ inputs.v32-report-output }}
         INPUT_V33_REPORT_OUTPUT: ${{ inputs.v33-report-output }}
         INPUT_V34_REPORT_OUTPUT: ${{ inputs.v34-report-output }}
+        INPUT_V35_REPORT_OUTPUT: ${{ inputs.v35-report-output }}
+        INPUT_V36_REPORT_OUTPUT: ${{ inputs.v36-report-output }}
         INPUT_VERIFY_COMMITTED_STRESS: ${{ inputs.verify-committed-stress }}
         INPUT_VERIFY_COMMITTED_V27: ${{ inputs.verify-committed-v27 }}
         INPUT_VERIFY_COMMITTED_V28: ${{ inputs.verify-committed-v28 }}
@@ -190,6 +214,8 @@ runs:
         INPUT_VERIFY_COMMITTED_V32: ${{ inputs.verify-committed-v32 }}
         INPUT_VERIFY_COMMITTED_V33: ${{ inputs.verify-committed-v33 }}
         INPUT_VERIFY_COMMITTED_V34: ${{ inputs.verify-committed-v34 }}
+        INPUT_VERIFY_COMMITTED_V35: ${{ inputs.verify-committed-v35 }}
+        INPUT_VERIFY_COMMITTED_V36: ${{ inputs.verify-committed-v36 }}
         INPUT_FAIL_ON: ${{ inputs.fail-on }}
         INPUT_ARTIFACT_URI: ${{ inputs.artifact-uri }}
       run: |
@@ -211,6 +237,8 @@ runs:
         EFF_V32_OUT="${INPUT_V32_REPORT_OUTPUT:-verisubnet_v32_hotkey_childkey_dereg_report.json}"
         EFF_V33_OUT="${INPUT_V33_REPORT_OUTPUT:-verisubnet_v33_crv3_senate_proxy_wcopy_report.json}"
         EFF_V34_OUT="${INPUT_V34_REPORT_OUTPUT:-verisubnet_v34_dtao_and_emissions_report.json}"
+        EFF_V35_OUT="${INPUT_V35_REPORT_OUTPUT:-verisubnet_v35_immunity_axon_and_take_report.json}"
+        EFF_V36_OUT="${INPUT_V36_REPORT_OUTPUT:-verisubnet_v36_evm_synapse_batch_lease_vpermit_report.json}"
         EFF_VERIFY_V27="${INPUT_VERIFY_COMMITTED_V27:-true}"
         EFF_VERIFY_V28="${INPUT_VERIFY_COMMITTED_V28:-true}"
         EFF_VERIFY_V29="${INPUT_VERIFY_COMMITTED_V29:-true}"
@@ -219,13 +247,15 @@ runs:
         EFF_VERIFY_V32="${INPUT_VERIFY_COMMITTED_V32:-true}"
         EFF_VERIFY_V33="${INPUT_VERIFY_COMMITTED_V33:-true}"
         EFF_VERIFY_V34="${INPUT_VERIFY_COMMITTED_V34:-true}"
+        EFF_VERIFY_V35="${INPUT_VERIFY_COMMITTED_V35:-true}"
+        EFF_VERIFY_V36="${INPUT_VERIFY_COMMITTED_V36:-true}"
         EFF_SCAN_DIR="${INPUT_SCAN_DIR:-}"
         EFF_PATCH_OUT="${INPUT_PATCH_OUTPUT:-}"
 
         case "${INPUT_MODE}" in
-          both|sarif|stress|all|v27|dtao|crv3|full|v28|delta|full-v29|v29|crv2|patch|full-v30|v30|gov|patch-v30|full-v31|v31|amm-v31|patch-v31|full-v32|v32|inv-v32|patch-v32|full-v33|v33|inv-v33|patch-v33|full-v34|v34|inv-v34|patch-v34) ;;
+          both|sarif|stress|all|v27|dtao|crv3|full|v28|delta|full-v29|v29|crv2|patch|full-v30|v30|gov|patch-v30|full-v31|v31|amm-v31|patch-v31|full-v32|v32|inv-v32|patch-v32|full-v33|v33|inv-v33|patch-v33|full-v34|v34|inv-v34|patch-v34|full-v35|v35|inv-v35|patch-v35|full-v36|v36|inv-v36|patch-v36) ;;
           *)
-            echo "ERROR: invalid mode '${INPUT_MODE}' (allowed: full-v34, v34, inv-v34, patch-v34, full-v33, v33, inv-v33, patch-v33, full-v32, v32, inv-v32, patch-v32, full-v31, v31, amm-v31, patch-v31, full-v30, v30, gov, patch-v30, full-v29, v29, crv2, patch, full, v28, delta, all, v27, dtao, crv3, both, sarif, stress)" >&2
+            echo "ERROR: invalid mode '${INPUT_MODE}' (allowed: full-v36, v36, inv-v36, patch-v36, full-v35, v35, inv-v35, patch-v35, full-v34, v34, inv-v34, patch-v34, full-v33, v33, inv-v33, patch-v33, full-v32, v32, inv-v32, patch-v32, full-v31, v31, amm-v31, patch-v31, full-v30, v30, gov, patch-v30, full-v29, v29, crv2, patch, full, v28, delta, all, v27, dtao, crv3, both, sarif, stress)" >&2
             exit 2
             ;;
         esac
@@ -247,7 +277,9 @@ runs:
           "verify-committed-v31:${EFF_VERIFY_V31}" \
           "verify-committed-v32:${EFF_VERIFY_V32}" \
           "verify-committed-v33:${EFF_VERIFY_V33}" \
-          "verify-committed-v34:${EFF_VERIFY_V34}"; do
+          "verify-committed-v34:${EFF_VERIFY_V34}" \
+          "verify-committed-v35:${EFF_VERIFY_V35}" \
+          "verify-committed-v36:${EFF_VERIFY_V36}"; do
           lbl="${pair%%:*}"
           val="${pair#*:}"
           case "${val}" in
@@ -260,9 +292,9 @@ runs:
         done
 
         case "${EFF_SARIF_VER}" in
-          auto|v26|v27|v28|v29|v30|v3.1|v3.2|v3.3|v3.4) ;;
+          auto|v26|v27|v28|v29|v30|v3.1|v3.2|v3.3|v3.4|v3.5|v3.6) ;;
           *)
-            echo "ERROR: invalid sarif-version '${EFF_SARIF_VER}' (allowed: auto, v26, v27, v28, v29, v30, v3.1, v3.2, v3.3, v3.4)" >&2
+            echo "ERROR: invalid sarif-version '${EFF_SARIF_VER}' (allowed: auto, v26, v27, v28, v29, v30, v3.1, v3.2, v3.3, v3.4, v3.5, v3.6)" >&2
             exit 2
             ;;
         esac
@@ -370,6 +402,8 @@ runs:
         V32_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v32_hotkey_childkey_dereg_auditor.py"
         V33_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v33_crv3_senate_proxy_wcopy_auditor.py"
         V34_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v34_dtao_and_emissions_auditor.py"
+        V35_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v35_immunity_axon_and_take_auditor.py"
+        V36_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v36_evm_synapse_batch_lease_vpermit_auditor.py"
         SARIF_V26_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v26_sarif_exporter.py"
         SARIF_V27_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v27_sarif_exporter.py"
         SARIF_V28_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v28_sarif_exporter.py"
@@ -379,6 +413,8 @@ runs:
         SARIF_V32_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v32_sarif_and_patch_exporter.py"
         SARIF_V33_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v33_sarif_and_patch_exporter.py"
         SARIF_V34_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v34_sarif_and_patch_exporter.py"
+        SARIF_V35_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v35_sarif_and_patch_exporter.py"
+        SARIF_V36_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v36_sarif_and_patch_exporter.py"
 
         COMMITTED_STRESS="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v26_64miner_100tempo_stress_report.json"
         COMMITTED_DTAO="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v27_dtao_amm_audit_report.json"
@@ -390,6 +426,8 @@ runs:
         COMMITTED_V32="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v32_hotkey_childkey_dereg_report.json"
         COMMITTED_V33="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v33_crv3_senate_proxy_wcopy_report.json"
         COMMITTED_V34="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v34_dtao_and_emissions_report.json"
+        COMMITTED_V35="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v35_immunity_axon_and_take_report.json"
+        COMMITTED_V36="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v36_evm_synapse_batch_lease_vpermit_report.json"
         COMMITTED_T1_SNAP="${VERISUBNET_ACTION_PATH}/benchmarks/finney_block_9803883_live_snapshot.json"
         COMMITTED_SARIF_V26="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v26_finney_code_scanning.sarif.json"
         COMMITTED_SARIF_V27="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v27_finney_12rule_code_scanning.sarif.json"
@@ -400,12 +438,16 @@ runs:
         COMMITTED_SARIF_V32="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v32_finney_32rule_code_scanning.sarif.json"
         COMMITTED_SARIF_V33="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v33_finney_37rule_code_scanning.sarif.json"
         COMMITTED_SARIF_V34="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v34_finney_42rule_code_scanning.sarif.json"
+        COMMITTED_SARIF_V35="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v35_finney_47rule_code_scanning.sarif.json"
+        COMMITTED_SARIF_V36="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v36_finney_52rule_code_scanning.sarif.json"
         DEFAULT_V29_FIXTURE="${VERISUBNET_ACTION_PATH}/fixtures/v29_bittensor_subnet/vulnerable_subnet_dtao_crv2"
         DEFAULT_V30_FIXTURE="${VERISUBNET_ACTION_PATH}/fixtures/v30_subnet_gov_slippage_epistula/vulnerable_subnet_v30"
         DEFAULT_V31_FIXTURE="${VERISUBNET_ACTION_PATH}/fixtures/v31_dtao_amm_and_extrinsic/vulnerable_subnet_v31"
         DEFAULT_V32_FIXTURE="${VERISUBNET_ACTION_PATH}/fixtures/v32_hotkey_childkey_dereg_arb/vulnerable_subnet_v32"
         DEFAULT_V33_FIXTURE="${VERISUBNET_ACTION_PATH}/fixtures/v33_crv3_senate_proxy_wcopy/vulnerable_subnet_v33"
         DEFAULT_V34_FIXTURE="${VERISUBNET_ACTION_PATH}/fixtures/v34_dtao_and_emissions/vulnerable_subnet_v34"
+        DEFAULT_V35_FIXTURE="${VERISUBNET_ACTION_PATH}/fixtures/v35_immunity_axon_and_take/vulnerable_subnet_v35"
+        DEFAULT_V36_FIXTURE="${VERISUBNET_ACTION_PATH}/fixtures/v36_evm_synapse_batch_lease_vpermit/vulnerable_subnet_v36"
 
         EMITTED_SARIF=""
         EMITTED_PATCH=""
@@ -419,9 +461,11 @@ runs:
         EMITTED_V32=""
         EMITTED_V33=""
         EMITTED_V34=""
+        EMITTED_V35=""
+        EMITTED_V36=""
         FINAL_RC=0
 
-        if [ "${INPUT_MODE}" = "both" ] || [ "${INPUT_MODE}" = "stress" ] || [ "${INPUT_MODE}" = "all" ] || [ "${INPUT_MODE}" = "full" ] || [ "${INPUT_MODE}" = "full-v29" ] || [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ]; then
+        if [ "${INPUT_MODE}" = "both" ] || [ "${INPUT_MODE}" = "stress" ] || [ "${INPUT_MODE}" = "all" ] || [ "${INPUT_MODE}" = "full" ] || [ "${INPUT_MODE}" = "full-v29" ] || [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ]; then
           validate_safe_rel_path "stress-report-output" "${INPUT_STRESS_REPORT_OUTPUT}"
           if [ ! -f "${STRESS_SCRIPT}" ]; then
             echo "ERROR: stress benchmark script missing" >&2
@@ -437,7 +481,7 @@ runs:
           EMITTED_STRESS="${INPUT_STRESS_REPORT_OUTPUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "all" ] || [ "${INPUT_MODE}" = "v27" ] || [ "${INPUT_MODE}" = "dtao" ] || [ "${INPUT_MODE}" = "full" ] || [ "${INPUT_MODE}" = "full-v29" ] || [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ]; then
+        if [ "${INPUT_MODE}" = "all" ] || [ "${INPUT_MODE}" = "v27" ] || [ "${INPUT_MODE}" = "dtao" ] || [ "${INPUT_MODE}" = "full" ] || [ "${INPUT_MODE}" = "full-v29" ] || [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ]; then
           validate_safe_rel_path "dtao-report-output" "${EFF_DTAO_OUT}"
           DTAO_ARGS=(-O -B -W error "${DTAO_SCRIPT}")
           if [ "${EFF_VERIFY_V27}" = "true" ]; then
@@ -449,7 +493,7 @@ runs:
           EMITTED_DTAO="${EFF_DTAO_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "all" ] || [ "${INPUT_MODE}" = "v27" ] || [ "${INPUT_MODE}" = "crv3" ] || [ "${INPUT_MODE}" = "full" ] || [ "${INPUT_MODE}" = "full-v29" ] || [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ]; then
+        if [ "${INPUT_MODE}" = "all" ] || [ "${INPUT_MODE}" = "v27" ] || [ "${INPUT_MODE}" = "crv3" ] || [ "${INPUT_MODE}" = "full" ] || [ "${INPUT_MODE}" = "full-v29" ] || [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ]; then
           validate_safe_rel_path "crv3-report-output" "${EFF_CRV3_OUT}"
           CRV3_ARGS=(-O -B -W error "${CRV3_SCRIPT}")
           if [ "${EFF_VERIFY_V27}" = "true" ]; then
@@ -461,7 +505,7 @@ runs:
           EMITTED_CRV3="${EFF_CRV3_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "full" ] || [ "${INPUT_MODE}" = "v28" ] || [ "${INPUT_MODE}" = "delta" ] || [ "${INPUT_MODE}" = "full-v29" ] || [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ]; then
+        if [ "${INPUT_MODE}" = "full" ] || [ "${INPUT_MODE}" = "v28" ] || [ "${INPUT_MODE}" = "delta" ] || [ "${INPUT_MODE}" = "full-v29" ] || [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ]; then
           validate_safe_rel_path "delta-report-output" "${EFF_DELTA_OUT}"
           DELTA_ARGS=(-O -B -W error "${DELTA_SCRIPT}")
           if [ "${EFF_VERIFY_V28}" = "true" ]; then
@@ -473,7 +517,7 @@ runs:
           EMITTED_DELTA="${EFF_DELTA_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "full-v29" ] || [ "${INPUT_MODE}" = "v29" ] || [ "${INPUT_MODE}" = "crv2" ] || [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ]; then
+        if [ "${INPUT_MODE}" = "full-v29" ] || [ "${INPUT_MODE}" = "v29" ] || [ "${INPUT_MODE}" = "crv2" ] || [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ]; then
           validate_safe_rel_path "v29-report-output" "${EFF_V29_OUT}"
           if [ ! -f "${V29_SCRIPT}" ]; then
             echo "ERROR: V2.9 auditor script missing" >&2
@@ -489,7 +533,7 @@ runs:
           EMITTED_V29="${EFF_V29_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "v30" ] || [ "${INPUT_MODE}" = "gov" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ]; then
+        if [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "v30" ] || [ "${INPUT_MODE}" = "gov" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ]; then
           validate_safe_rel_path "v30-report-output" "${EFF_V30_OUT}"
           if [ -n "${INPUT_AUDIT_INPUT}" ]; then
             validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
@@ -511,7 +555,7 @@ runs:
           EMITTED_V30="${EFF_V30_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "v31" ] || [ "${INPUT_MODE}" = "amm-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ]; then
+        if [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "v31" ] || [ "${INPUT_MODE}" = "amm-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ]; then
           validate_safe_rel_path "v31-report-output" "${EFF_V31_OUT}"
           if [ -n "${INPUT_AUDIT_INPUT}" ]; then
             validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
@@ -533,7 +577,7 @@ runs:
           EMITTED_V31="${EFF_V31_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "v32" ] || [ "${INPUT_MODE}" = "inv-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ]; then
+        if [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "v32" ] || [ "${INPUT_MODE}" = "inv-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ]; then
           validate_safe_rel_path "v32-report-output" "${EFF_V32_OUT}"
           if [ -n "${INPUT_AUDIT_INPUT}" ]; then
             validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
@@ -555,7 +599,7 @@ runs:
           EMITTED_V32="${EFF_V32_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "v33" ] || [ "${INPUT_MODE}" = "inv-v33" ] || [ "${INPUT_MODE}" = "full-v34" ]; then
+        if [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "v33" ] || [ "${INPUT_MODE}" = "inv-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ]; then
           validate_safe_rel_path "v33-report-output" "${EFF_V33_OUT}"
           if [ -n "${INPUT_AUDIT_INPUT}" ]; then
             validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
@@ -577,7 +621,7 @@ runs:
           EMITTED_V33="${EFF_V33_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "v34" ] || [ "${INPUT_MODE}" = "inv-v34" ]; then
+        if [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "v34" ] || [ "${INPUT_MODE}" = "inv-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ]; then
           validate_safe_rel_path "v34-report-output" "${EFF_V34_OUT}"
           if [ -n "${INPUT_AUDIT_INPUT}" ]; then
             validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
@@ -599,7 +643,99 @@ runs:
           EMITTED_V34="${EFF_V34_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "patch-v34" ]; then
+        if [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "v35" ] || [ "${INPUT_MODE}" = "inv-v35" ] || [ "${INPUT_MODE}" = "full-v36" ]; then
+          validate_safe_rel_path "v35-report-output" "${EFF_V35_OUT}"
+          if [ -n "${INPUT_AUDIT_INPUT}" ]; then
+            validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
+          fi
+          if [ ! -f "${V35_SCRIPT}" ]; then
+            echo "ERROR: V3.5 auditor script missing" >&2
+            exit 2
+          fi
+          V35_ARGS=(-O -B -W error "${V35_SCRIPT}")
+          if [ "${EFF_VERIFY_V35}" = "true" ]; then
+            V35_ARGS+=(--verify-report "${COMMITTED_V35}" --out-json "${EFF_V35_OUT}")
+          else
+            V35_ARGS+=(--run-bench --out-json "${EFF_V35_OUT}")
+            if [ -n "${INPUT_AUDIT_INPUT}" ]; then
+              V35_ARGS+=(--snapshot "${INPUT_AUDIT_INPUT}")
+            fi
+          fi
+          "${PYTHON_BIN}" "${V35_ARGS[@]}" >/dev/null
+          EMITTED_V35="${EFF_V35_OUT}"
+        fi
+
+        if [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "v36" ] || [ "${INPUT_MODE}" = "inv-v36" ]; then
+          validate_safe_rel_path "v36-report-output" "${EFF_V36_OUT}"
+          if [ -n "${INPUT_AUDIT_INPUT}" ]; then
+            validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
+          fi
+          if [ ! -f "${V36_SCRIPT}" ]; then
+            echo "ERROR: V3.6 auditor script missing" >&2
+            exit 2
+          fi
+          V36_ARGS=(-O -B -W error "${V36_SCRIPT}")
+          if [ "${EFF_VERIFY_V36}" = "true" ]; then
+            V36_ARGS+=(--verify-report "${COMMITTED_V36}" --out-json "${EFF_V36_OUT}")
+          else
+            V36_ARGS+=(--run-bench --out-json "${EFF_V36_OUT}")
+            if [ -n "${INPUT_AUDIT_INPUT}" ]; then
+              V36_ARGS+=(--snapshot "${INPUT_AUDIT_INPUT}")
+            fi
+          fi
+          "${PYTHON_BIN}" "${V36_ARGS[@]}" >/dev/null
+          EMITTED_V36="${EFF_V36_OUT}"
+        fi
+
+        if [ "${INPUT_MODE}" = "patch-v36" ]; then
+          validate_safe_rel_path "sarif-output" "${INPUT_SARIF_OUTPUT}"
+          TARGET_SCAN="${EFF_SCAN_DIR}"
+          if [ -n "${TARGET_SCAN}" ]; then
+            validate_safe_scan_dir "scan-dir" "${TARGET_SCAN}"
+          else
+            TARGET_SCAN="${DEFAULT_V36_FIXTURE}"
+          fi
+          PATCH36_ARGS=(-O -B -W error "${SARIF_V36_SCRIPT}" --scan-dir "${TARGET_SCAN}" --out-sarif "${INPUT_SARIF_OUTPUT}" --fail-on "${INPUT_FAIL_ON}")
+          if [ -n "${EFF_PATCH_OUT}" ]; then
+            validate_safe_rel_path "patch-output" "${EFF_PATCH_OUT}"
+            PATCH36_ARGS+=(--emit-patch "${EFF_PATCH_OUT}")
+            EMITTED_PATCH="${EFF_PATCH_OUT}"
+          fi
+          set +e
+          "${PYTHON_BIN}" "${PATCH36_ARGS[@]}" >/dev/null
+          PATCH_RC=$?
+          set -e
+          if [ "${PATCH_RC}" -ne 0 ] && [ "${PATCH_RC}" -ne 1 ]; then
+            exit "${PATCH_RC}"
+          fi
+          "${PYTHON_BIN}" -O -B -W error "${SARIF_V36_SCRIPT}" --validate-sarif "${INPUT_SARIF_OUTPUT}" >/dev/null
+          EMITTED_SARIF="${INPUT_SARIF_OUTPUT}"
+          FINAL_RC="${PATCH_RC}"
+        elif [ "${INPUT_MODE}" = "patch-v35" ]; then
+          validate_safe_rel_path "sarif-output" "${INPUT_SARIF_OUTPUT}"
+          TARGET_SCAN="${EFF_SCAN_DIR}"
+          if [ -n "${TARGET_SCAN}" ]; then
+            validate_safe_scan_dir "scan-dir" "${TARGET_SCAN}"
+          else
+            TARGET_SCAN="${DEFAULT_V35_FIXTURE}"
+          fi
+          PATCH35_ARGS=(-O -B -W error "${SARIF_V35_SCRIPT}" --scan-dir "${TARGET_SCAN}" --out-sarif "${INPUT_SARIF_OUTPUT}" --fail-on "${INPUT_FAIL_ON}")
+          if [ -n "${EFF_PATCH_OUT}" ]; then
+            validate_safe_rel_path "patch-output" "${EFF_PATCH_OUT}"
+            PATCH35_ARGS+=(--emit-patch "${EFF_PATCH_OUT}")
+            EMITTED_PATCH="${EFF_PATCH_OUT}"
+          fi
+          set +e
+          "${PYTHON_BIN}" "${PATCH35_ARGS[@]}" >/dev/null
+          PATCH_RC=$?
+          set -e
+          if [ "${PATCH_RC}" -ne 0 ] && [ "${PATCH_RC}" -ne 1 ]; then
+            exit "${PATCH_RC}"
+          fi
+          "${PYTHON_BIN}" -O -B -W error "${SARIF_V35_SCRIPT}" --validate-sarif "${INPUT_SARIF_OUTPUT}" >/dev/null
+          EMITTED_SARIF="${INPUT_SARIF_OUTPUT}"
+          FINAL_RC="${PATCH_RC}"
+        elif [ "${INPUT_MODE}" = "patch-v34" ]; then
           validate_safe_rel_path "sarif-output" "${INPUT_SARIF_OUTPUT}"
           TARGET_SCAN="${EFF_SCAN_DIR}"
           if [ -n "${TARGET_SCAN}" ]; then
@@ -743,11 +879,15 @@ runs:
           "${PYTHON_BIN}" -O -B -W error "${SARIF_V29_SCRIPT}" --validate-sarif "${INPUT_SARIF_OUTPUT}" >/dev/null
           EMITTED_SARIF="${INPUT_SARIF_OUTPUT}"
           FINAL_RC="${PATCH_RC}"
-        elif [ "${INPUT_MODE}" = "both" ] || [ "${INPUT_MODE}" = "sarif" ] || [ "${INPUT_MODE}" = "all" ] || [ "${INPUT_MODE}" = "v27" ] || [ "${INPUT_MODE}" = "full" ] || [ "${INPUT_MODE}" = "v28" ] || [ "${INPUT_MODE}" = "full-v29" ] || [ "${INPUT_MODE}" = "v29" ] || [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "v30" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "v34" ]; then
+        elif [ "${INPUT_MODE}" = "both" ] || [ "${INPUT_MODE}" = "sarif" ] || [ "${INPUT_MODE}" = "all" ] || [ "${INPUT_MODE}" = "v27" ] || [ "${INPUT_MODE}" = "full" ] || [ "${INPUT_MODE}" = "v28" ] || [ "${INPUT_MODE}" = "full-v29" ] || [ "${INPUT_MODE}" = "v29" ] || [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "v30" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "v35" ] || [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "v36" ]; then
           validate_safe_rel_path "sarif-output" "${INPUT_SARIF_OUTPUT}"
           RESOLVED_SARIF_VER="${EFF_SARIF_VER}"
           if [ "${RESOLVED_SARIF_VER}" = "auto" ]; then
-            if [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "v34" ]; then
+            if [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "v36" ]; then
+              RESOLVED_SARIF_VER="v3.6"
+            elif [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "v35" ]; then
+              RESOLVED_SARIF_VER="v3.5"
+            elif [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "v34" ]; then
               RESOLVED_SARIF_VER="v3.4"
             elif [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "v33" ]; then
               RESOLVED_SARIF_VER="v3.3"
@@ -768,7 +908,49 @@ runs:
             fi
           fi
 
-          if [ "${RESOLVED_SARIF_VER}" = "v3.4" ]; then
+          if [ "${RESOLVED_SARIF_VER}" = "v3.6" ]; then
+            EFF_V36_SNAP="${COMMITTED_T1_SNAP}"
+            if [ -n "${INPUT_AUDIT_INPUT}" ]; then
+              validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
+              EFF_V36_SNAP="${INPUT_AUDIT_INPUT}"
+            fi
+            V36_SARIF_ARGS=(-O -B -W error "${SARIF_V36_SCRIPT}" --export-finney-sarif --snapshot "${EFF_V36_SNAP}" --v28-delta "${COMMITTED_DELTA}" --v29-report "${COMMITTED_V29}" --out-sarif "${INPUT_SARIF_OUTPUT}" --fail-on "${INPUT_FAIL_ON}")
+            if [ -n "${INPUT_ARTIFACT_URI}" ]; then
+              validate_safe_rel_path "artifact-uri" "${INPUT_ARTIFACT_URI}"
+              V36_SARIF_ARGS+=(--artifact-uri "${INPUT_ARTIFACT_URI}")
+            fi
+            set +e
+            "${PYTHON_BIN}" "${V36_SARIF_ARGS[@]}" >/dev/null
+            SARIF_RC=$?
+            set -e
+            if [ "${SARIF_RC}" -ne 0 ] && [ "${SARIF_RC}" -ne 1 ]; then
+              exit "${SARIF_RC}"
+            fi
+            "${PYTHON_BIN}" -O -B -W error "${SARIF_V36_SCRIPT}" --validate-sarif "${INPUT_SARIF_OUTPUT}" >/dev/null
+            EMITTED_SARIF="${INPUT_SARIF_OUTPUT}"
+            FINAL_RC="${SARIF_RC}"
+          elif [ "${RESOLVED_SARIF_VER}" = "v3.5" ]; then
+            EFF_V35_SNAP="${COMMITTED_T1_SNAP}"
+            if [ -n "${INPUT_AUDIT_INPUT}" ]; then
+              validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
+              EFF_V35_SNAP="${INPUT_AUDIT_INPUT}"
+            fi
+            V35_SARIF_ARGS=(-O -B -W error "${SARIF_V35_SCRIPT}" --export-finney-sarif --snapshot "${EFF_V35_SNAP}" --v28-delta "${COMMITTED_DELTA}" --v29-report "${COMMITTED_V29}" --out-sarif "${INPUT_SARIF_OUTPUT}" --fail-on "${INPUT_FAIL_ON}")
+            if [ -n "${INPUT_ARTIFACT_URI}" ]; then
+              validate_safe_rel_path "artifact-uri" "${INPUT_ARTIFACT_URI}"
+              V35_SARIF_ARGS+=(--artifact-uri "${INPUT_ARTIFACT_URI}")
+            fi
+            set +e
+            "${PYTHON_BIN}" "${V35_SARIF_ARGS[@]}" >/dev/null
+            SARIF_RC=$?
+            set -e
+            if [ "${SARIF_RC}" -ne 0 ] && [ "${SARIF_RC}" -ne 1 ]; then
+              exit "${SARIF_RC}"
+            fi
+            "${PYTHON_BIN}" -O -B -W error "${SARIF_V35_SCRIPT}" --validate-sarif "${INPUT_SARIF_OUTPUT}" >/dev/null
+            EMITTED_SARIF="${INPUT_SARIF_OUTPUT}"
+            FINAL_RC="${SARIF_RC}"
+          elif [ "${RESOLVED_SARIF_VER}" = "v3.4" ]; then
             EFF_V34_SNAP="${COMMITTED_T1_SNAP}"
             if [ -n "${INPUT_AUDIT_INPUT}" ]; then
               validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
@@ -949,6 +1131,8 @@ runs:
           printf 'v32-report-file=%s\n' "${EMITTED_V32}" >> "${GITHUB_OUTPUT}"
           printf 'v33-report-file=%s\n' "${EMITTED_V33}" >> "${GITHUB_OUTPUT}"
           printf 'v34-report-file=%s\n' "${EMITTED_V34}" >> "${GITHUB_OUTPUT}"
+          printf 'v35-report-file=%s\n' "${EMITTED_V35}" >> "${GITHUB_OUTPUT}"
+          printf 'v36-report-file=%s\n' "${EMITTED_V36}" >> "${GITHUB_OUTPUT}"
           printf 'exit-code=%s\n' "${FINAL_RC}" >> "${GITHUB_OUTPUT}"
         fi
 
