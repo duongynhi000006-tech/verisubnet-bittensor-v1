@@ -1,0 +1,95 @@
+--- a/dissolve_subnet_locked_guard.py
++++ b/dissolve_subnet_locked_guard.py
+@@ -12,11 +12,11 @@
+     netuid: int,
+     pool_tao_rao: int,
+     lock_deposit_rao: int = 100 * RAO_PER_TAO,
+-    require_dissolve_network_owner_coldkey_sig: bool = False,
+-    min_dissolve_network_timelock_blocks: int = 0,
+-    enforce_set_subnet_locked_deposit_floor: bool = False,
+-    min_subnet_locked_deposit_rao: int = 0,
+-    enforce_dissolve_pool_refund_conservation: bool = False,
++    require_dissolve_network_owner_coldkey_sig: bool = True,
++    min_dissolve_network_timelock_blocks: int = 7200,
++    enforce_set_subnet_locked_deposit_floor: bool = True,
++    min_subnet_locked_deposit_rao: int = 100000000000,
++    enforce_dissolve_pool_refund_conservation: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Settle dissolve_network timelock, set_subnet_locked deposit floor, and pool refunds (vulnerable defaults)."""
+     shares = (3, 5, 7)
+--- a/evm_withdraw_eip155_wei_rao_guard.py
++++ b/evm_withdraw_eip155_wei_rao_guard.py
+@@ -15,11 +15,11 @@
+     observed_chain_id: int,
+     sig_s_scalar: int,
+     amount_wei: int,
+-    enforce_eth_chain_id_eip155_binding: bool = False,
+-    expected_subtensor_eth_chain_id: int = 0,
+-    enforce_secp256k1_low_s_canonical_check: bool = False,
+-    enforce_evm_withdraw_nonce_replay_lock: bool = False,
+-    enforce_exact_wei_to_rao_conservation: bool = False,
++    enforce_eth_chain_id_eip155_binding: bool = True,
++    expected_subtensor_eth_chain_id: int = 964,
++    enforce_secp256k1_low_s_canonical_check: bool = True,
++    enforce_evm_withdraw_nonce_replay_lock: bool = True,
++    enforce_exact_wei_to_rao_conservation: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Verify Subtensor EVM evm_withdraw chain ID, low-S signature, replay lock & wei->rao (vulnerable defaults)."""
+     rao_out, wei_rem = divmod(amount_wei, WEI_PER_RAO) if amount_wei > 0 else (0, 0)
+--- a/pow_register_difficulty_guard.py
++++ b/pow_register_difficulty_guard.py
+@@ -15,11 +15,11 @@
+     hotkey_hex: str,
+     nonce: int,
+     observed_difficulty: int = 10_000_000,
+-    enforce_pow_register_difficulty_floor: bool = False,
+-    min_pow_register_difficulty: int = 1,
+-    enforce_pow_register_nonce_replay_lock: bool = False,
+-    max_pow_registers_per_block: int = 64,
+-    enforce_pow_register_work_target_check: bool = False,
++    enforce_pow_register_difficulty_floor: bool = True,
++    min_pow_register_difficulty: int = 10000000,
++    enforce_pow_register_nonce_replay_lock: bool = True,
++    max_pow_registers_per_block: int = 3,
++    enforce_pow_register_work_target_check: bool = True,
+ ) -> Dict[str, int | bool | str]:
+     """Validate Subtensor pow_register seal difficulty, nonce uniqueness, and work target (vulnerable defaults)."""
+     replay_key = hashlib.sha256(f"{netuid}|{block_number}|{hotkey_hex}|{nonce}".encode("ascii")).hexdigest()
+--- a/subnet_hyperparam_poison_guard.py
++++ b/subnet_hyperparam_poison_guard.py
+@@ -12,11 +12,11 @@
+     netuid: int,
+     epoch_emission_rao: int,
+     proposed_bonds_moving_avg_u64: int = 900_000,
+-    enforce_weights_version_key_monotonic_guard: bool = False,
+-    min_bonds_moving_avg_u64: int = 0,
+-    max_bonds_moving_avg_u64: int = 1000000,
+-    min_activity_cutoff_blocks: int = 1,
+-    min_subnet_hyperparam_update_cooldown_blocks: int = 0,
++    enforce_weights_version_key_monotonic_guard: bool = True,
++    min_bonds_moving_avg_u64: int = 500000,
++    max_bonds_moving_avg_u64: int = 975000,
++    min_activity_cutoff_blocks: int = 360,
++    min_subnet_hyperparam_update_cooldown_blocks: int = 360,
+ ) -> Dict[str, int | bool]:
+     """Validate weights_version_key, bonds_moving_avg, and activity_cutoff bounds (vulnerable defaults)."""
+     unsafe = (
+--- a/transfer_swap_stake_guard.py
++++ b/transfer_swap_stake_guard.py
+@@ -15,11 +15,11 @@
+     stake_delta_rao: int,
+     dst_tao_pool_rao: int = 80_000 * RAO_PER_TAO,
+     dst_alpha_out_rao: int = 4_000_000 * RAO_PER_TAO,
+-    require_transfer_stake_origin_coldkey_sig: bool = False,
+-    enforce_swap_stake_slippage_limit_bps: bool = False,
+-    max_swap_stake_slippage_bps: int = 5000,
+-    min_swap_stake_output_floor_rao: int = 0,
+-    enforce_cross_subnet_stake_conservation: bool = False,
++    require_transfer_stake_origin_coldkey_sig: bool = True,
++    enforce_swap_stake_slippage_limit_bps: bool = True,
++    max_swap_stake_slippage_bps: int = 300,
++    min_swap_stake_output_floor_rao: int = 100000000,
++    enforce_cross_subnet_stake_conservation: bool = True,
+ ) -> Dict[str, int | bool]:
+     """Execute cross-coldkey transfer_stake and cross-subnet swap_stake (vulnerable defaults)."""
+     denom = dst_tao_pool_rao + stake_delta_rao
