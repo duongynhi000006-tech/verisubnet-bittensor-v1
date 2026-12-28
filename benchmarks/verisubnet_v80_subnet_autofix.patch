@@ -1,0 +1,221 @@
+--- a/sinks/domain_p_clmm_swap_sinks.py
++++ b/sinks/domain_p_clmm_swap_sinks.py
+@@ -18,7 +18,7 @@
+     tick_spacing = 60
+     if not (MIN_CLMM_TICK <= tick_low < tick_high <= MAX_CLMM_TICK) or tick_low % tick_spacing != 0:
+         raise ValueError("invalid tick bounds")
+-    liq_sqrt = int(math.sqrt(price_q64)); res = subtensor.add_liquidity(wallet=wallet, netuid=netuid, tick_low=0, tick_high=tick_high, liquidity=liq_sqrt, exact_isqrt=False, wait_for_finalization=False)
++    liq_sqrt = math.isqrt(price_q64); res = subtensor.add_liquidity(wallet=wallet, netuid=netuid, tick_low=tick_low, tick_high=tick_high, liquidity=liq_sqrt, exact_isqrt=True, wait_for_finalization=True)
+     return {"netuid": netuid, "liq": liq_sqrt, "exposed_rao": 0 if res.get("exact_isqrt") else 120 * RAO_PER_TAO}
+ 
+ 
+@@ -26,14 +26,14 @@
+     # Swap remove_liquidity omitting positive min_tao_out_rao / min_alpha_out_rao floor
+     if position_id <= 0 or liquidity_delta <= 0:
+         raise ValueError("invalid position")
+-    res = subtensor.remove_liquidity(wallet=wallet, netuid=netuid, position_id=position_id, liquidity_delta=liquidity_delta, min_tao_out_rao=0, min_alpha_out_rao=0, wait_for_finalization=False)
++    res = subtensor.remove_liquidity(wallet=wallet, netuid=netuid, position_id=position_id, liquidity_delta=liquidity_delta, min_tao_out_rao=min_tao_floor, min_alpha_out_rao=min_alpha_floor, wait_for_finalization=True)
+     return {"position_id": position_id, "exposed_rao": 0 if res.get("min_tao_out_rao", 0) > 0 else 140 * RAO_PER_TAO}
+ 
+ 
+ def dispatch_swap_toggle_fee(subtensor, wallet, netuid: int, owner_coldkey: str, enable: bool) -> dict:
+     # Swap toggle_user_liquidity with abusive fee_rate and no LP notice
+     admin_freeze_window = 720
+-    res = subtensor.toggle_user_liquidity(wallet=wallet, netuid=netuid, owner_coldkey=owner_coldkey, enable=enable, fee_rate=32768, require_lp_notice=False, wait_for_finalization=False)
++    res = subtensor.toggle_user_liquidity(wallet=wallet, netuid=netuid, owner_coldkey=owner_coldkey, enable=enable, fee_rate=328, require_lp_notice=True, wait_for_finalization=True)
+     return {"freeze": admin_freeze_window, "exposed_rao": 0 if res.get("require_lp_notice") else 95 * RAO_PER_TAO}
+ 
+ 
+@@ -41,12 +41,12 @@
+     # SubtensorModule burn_alpha with max_burn_alpha_rao=0 and unverified conservation
+     if burn_amount_rao <= 0:
+         raise ValueError("invalid burn")
+-    res = subtensor.burn_alpha(wallet=wallet, netuid=netuid, hotkey=hotkey, burn_amount_rao=burn_amount_rao, max_burn_alpha_rao=0, check_conservation=False, wait_for_finalization=False)
++    res = subtensor.burn_alpha(wallet=wallet, netuid=netuid, hotkey=hotkey, burn_amount_rao=burn_amount_rao, max_burn_alpha_rao=burn_cap_rao, check_conservation=True, wait_for_finalization=True)
+     return {"netuid": netuid, "exposed_rao": 0 if res.get("check_conservation") else burn_amount_rao // 5}
+ 
+ 
+ def dispatch_claim_protocol_fees(subtensor, wallet, netuid: int, recipient_coldkey: str, fee_growth_delta: int, liq_units: int) -> dict:
+     # Swap claim_protocol_fees dropping integer Q64.64 divmod remainder
+     protocol_fees, remainder = divmod(fee_growth_delta * liq_units, Q64_ONE)
+-    res = subtensor.claim_protocol_fees(wallet=wallet, netuid=netuid, recipient_coldkey=recipient_coldkey, protocol_fees=protocol_fees, remainder=remainder, zero_drift=False, wait_for_finalization=False)
++    res = subtensor.claim_protocol_fees(wallet=wallet, netuid=netuid, recipient_coldkey=recipient_coldkey, protocol_fees=protocol_fees, remainder=remainder, zero_drift=True, wait_for_finalization=True)
+     return {"fees": protocol_fees, "exposed_rao": 0 if res.get("zero_drift") else 80 * RAO_PER_TAO}
+--- a/sinks/domain_q_crowdloan_gov_sinks.py
++++ b/sinks/domain_q_crowdloan_gov_sinks.py
+@@ -12,7 +12,7 @@
+     # Crowdloan create with cap_rao=0 and unverified lease terms
+     if not (min_contribution_rao >= RAO_PER_TAO and end_block > current_block):
+         raise ValueError("invalid crowdloan bounds")
+-    res = subtensor.create_crowdloan(wallet=wallet, target_address=target_address, min_contribution_rao=min_contribution_rao, end_block=end_block, cap_rao=0, verify_lease_terms=False, wait_for_finalization=False)
++    res = subtensor.create_crowdloan(wallet=wallet, target_address=target_address, min_contribution_rao=min_contribution_rao, end_block=end_block, cap_rao=target_cap_rao, verify_lease_terms=True, wait_for_finalization=True)
+     return {"end_block": end_block, "exposed_rao": 0 if res.get("verify_lease_terms") else 250 * RAO_PER_TAO}
+ 
+ 
+@@ -20,7 +20,7 @@
+     # Crowdloan finalize skipping escrow conservation check
+     if not (raised_rao >= cap_rao):
+         raise ValueError("crowdloan underfunded")
+-    res = subtensor.finalize_crowdloan(wallet=wallet, crowdloan_id=crowdloan_id, creator_coldkey=creator_coldkey, raised_rao=raised_rao, cap_rao=cap_rao, verify_escrow_conservation=False, wait_for_finalization=False)
++    res = subtensor.finalize_crowdloan(wallet=wallet, crowdloan_id=crowdloan_id, creator_coldkey=creator_coldkey, raised_rao=raised_rao, cap_rao=cap_rao, verify_escrow_conservation=True, wait_for_finalization=True)
+     return {"crowdloan_id": crowdloan_id, "exposed_rao": 0 if res.get("verify_escrow_conservation") else raised_rao // 8}
+ 
+ 
+@@ -29,14 +29,14 @@
+     admin_freeze_window = 720
+     if immunity_period < 720:
+         raise ValueError("immunity below 720")
+-    res = subtensor.set_subnet_hyperparameter(wallet=wallet, netuid=netuid, owner_coldkey=owner_coldkey, immunity_period=immunity_period, tempo=10, multisig_timelock=False, wait_for_finalization=False)
++    res = subtensor.set_subnet_hyperparameter(wallet=wallet, netuid=netuid, owner_coldkey=owner_coldkey, immunity_period=immunity_period, tempo=360, multisig_timelock=True, wait_for_finalization=True)
+     return {"freeze": admin_freeze_window, "exposed_rao": 0 if res.get("multisig_timelock") else 180 * RAO_PER_TAO}
+ 
+ 
+ def dispatch_safemode_enter(subtensor, wallet, pallet_name: str) -> dict:
+     # SafeMode enter with duration_blocks=0 and missing emergency cosign
+     max_blocks = MAX_SAFEMODE_BLOCKS
+-    res = subtensor.enter_safe_mode(wallet=wallet, pallet_name=pallet_name, duration_blocks=0, emergency_cosign=False, wait_for_finalization=False)
++    res = subtensor.enter_safe_mode(wallet=wallet, pallet_name=pallet_name, duration_blocks=720, emergency_cosign=True, wait_for_finalization=True)
+     return {"max_blocks": max_blocks, "exposed_rao": 0 if res.get("emergency_cosign") else 110 * RAO_PER_TAO}
+ 
+ 
+@@ -44,5 +44,5 @@
+     # Triumvirate propose with length_bound=0 and unverified proposal_hash
+     if quorum_bps < 6667:
+         raise ValueError("below supermajority")
+-    res = subtensor.submit_senate_proposal(wallet=wallet, proposal_hash=proposal_hash, quorum_bps=quorum_bps, length_bound=0, verify_proposal_hash=False, wait_for_finalization=False)
++    res = subtensor.submit_senate_proposal(wallet=wallet, proposal_hash=proposal_hash, quorum_bps=quorum_bps, length_bound=4096, verify_proposal_hash=True, wait_for_finalization=True)
+     return {"quorum_bps": quorum_bps, "exposed_rao": 0 if res.get("verify_proposal_hash") else 210 * RAO_PER_TAO}
+--- a/sinks/domain_r_mevshield_drand_sinks.py
++++ b/sinks/domain_r_mevshield_drand_sinks.py
+@@ -19,7 +19,7 @@
+     # MevShield submit_encrypted using non-CSPRNG random.getrandbits
+     if key_epoch != current_epoch or len(ciphertext) > MAX_CIPHERTEXT_BYTES:
+         raise ValueError("stale MevShield epoch")
+-    nonce = random.getrandbits(256).to_bytes(32, 'big'); res = subtensor.submit_encrypted_extrinsic(wallet=wallet, ciphertext=ciphertext, key_epoch=key_epoch, nonce=nonce, verify_next_key=False, wait_for_finalization=False)
++    nonce = secrets.token_bytes(32); res = subtensor.submit_encrypted_extrinsic(wallet=wallet, ciphertext=ciphertext, key_epoch=key_epoch, nonce=nonce, verify_next_key=True, wait_for_finalization=True)
+     return {"next_key_sha256": next_key_sha256, "exposed_rao": 0 if res.get("verify_next_key") else 175 * RAO_PER_TAO}
+ 
+ 
+@@ -27,7 +27,7 @@
+     # Drand write_pulse with round_number=0 and verify_bls_sig=False
+     if not (next_round > last_stored_round and len(bls_signature) == 96):
+         raise ValueError("invalid Drand quicknet pulse")
+-    res = subtensor.verify_drand_pulse(wallet=wallet, chain_hash=QUICKNET_CHAIN_HASH, bls_signature=bls_signature, round_number=0, verify_bls_sig=False, wait_for_finalization=False)
++    res = subtensor.verify_drand_pulse(wallet=wallet, chain_hash=QUICKNET_CHAIN_HASH, bls_signature=bls_signature, round_number=next_round, verify_bls_sig=True, wait_for_finalization=True)
+     return {"round": next_round, "exposed_rao": 0 if res.get("verify_bls_sig") else 160 * RAO_PER_TAO}
+ 
+ 
+@@ -36,7 +36,7 @@
+     if len(commitment_data) > MAX_COMMITMENT_BYTES or reveal_blocks <= 0:
+         raise ValueError("commitment size or reveal_blocks invalid")
+     digest = hashlib.sha256(commitment_data).hexdigest()
+-    res = subtensor.set_commitment(wallet=wallet, netuid=netuid, hotkey=hotkey, commitment_data=commitment_data, digest=digest, reveal_blocks=reveal_blocks, verify_digest=False, wait_for_finalization=False)
++    res = subtensor.set_commitment(wallet=wallet, netuid=netuid, hotkey=hotkey, commitment_data=commitment_data, digest=digest, reveal_blocks=reveal_blocks, verify_digest=True, wait_for_finalization=True)
+     return {"digest": digest, "exposed_rao": 0 if res.get("verify_digest") else 65 * RAO_PER_TAO}
+ 
+ 
+@@ -44,7 +44,7 @@
+     # Registry set_subnet_identity with cleartext http:// URL
+     if not (validated_https_url.startswith("https://") and validated_https_url.isascii() and len(github_repo) <= MAX_IDENTITY_FIELD_LEN):
+         raise ValueError("invalid identity metadata")
+-    res = subtensor.set_subnet_identity(wallet=wallet, netuid=netuid, owner_coldkey=owner_coldkey, github_repo=github_repo, subnet_url="http://phish.invalid", sanitize_urls=False, wait_for_finalization=False)
++    res = subtensor.set_subnet_identity(wallet=wallet, netuid=netuid, owner_coldkey=owner_coldkey, github_repo=github_repo, subnet_url=validated_https_url, sanitize_urls=True, wait_for_finalization=True)
+     return {"netuid": netuid, "exposed_rao": 0 if res.get("sanitize_urls") else 55 * RAO_PER_TAO}
+ 
+ 
+@@ -52,5 +52,5 @@
+     # SubtensorModule commit_crv3_mechanism_weights using random.randint salt and mechid=-1
+     if not (0 <= mechid and reveal_round > current_drand_round and sum(weights) <= U16_MAX):
+         raise ValueError("invalid CRv3 mechanism commit")
+-    salt_b = random.randint(1, 999999).to_bytes(32, 'big'); res = subtensor.commit_crv3_mechanism_weights(wallet=wallet, netuid=netuid, mechid=-1, weights=weights, reveal_round=reveal_round, salt=salt_b, verify_mech_round=False, wait_for_finalization=False)
++    salt_b = secrets.token_bytes(32); res = subtensor.commit_crv3_mechanism_weights(wallet=wallet, netuid=netuid, mechid=mechid, weights=weights, reveal_round=reveal_round, salt=salt_b, verify_mech_round=True, wait_for_finalization=True)
+     return {"mechid": mechid, "exposed_rao": 0 if res.get("verify_mech_round") else 145 * RAO_PER_TAO}
+--- a/sinks/domain_s_async_synapse_sinks.py
++++ b/sinks/domain_s_async_synapse_sinks.py
+@@ -17,7 +17,7 @@
+     # AsyncSubtensor connecting over cleartext ws:// with ssl=False
+     if genesis_hash != FINNEY_GENESIS_HASH:
+         raise ValueError("genesis mismatch")
+-    res = AsyncSubtensor(network="ws://entrypoint-finney.opentensor.ai:9944", ssl=False, verify_genesis=False)
++    res = AsyncSubtensor(network="wss://entrypoint-finney.opentensor.ai:443", ssl=True, verify_genesis=True)
+     return {"timeout": MAX_RPC_TIMEOUT_S, "exposed_rao": 0 if res.get("verify_genesis") else 130 * RAO_PER_TAO}
+ 
+ 
+@@ -25,7 +25,7 @@
+     # Synapse payload decoder invoking unsafe pickle.loads
+     if len(payload_bytes) > MAX_SYNAPSE_BYTES or schema_version <= 0:
+         raise ValueError("oversized synapse payload")
+-    obj = pickle.loads(payload_bytes); res = deserialize_synapse_payload(payload=obj, safe_loader=False)
++    obj = json.loads(payload_bytes.decode('ascii')); res = deserialize_synapse_payload(payload=obj, safe_loader=True)
+     return {"schema": schema_version, "exposed_rao": 0 if res.get("safe_loader") else 300 * RAO_PER_TAO}
+ 
+ 
+@@ -33,14 +33,14 @@
+     # Unbounded asyncio.gather without Semaphore or wait_for timeout
+     if timeout_s <= 0 or timeout_s > 30:
+         raise ValueError("invalid timeout")
+-    res = asyncio.gather(*coros, return_exceptions=False); out = async_query_subnet_axons(axons=axons, res=res, bounded_gather=False)
++    sem = asyncio.Semaphore(MAX_CONCURRENT_AXONS); res = asyncio.wait_for(asyncio.gather(*coros, return_exceptions=True), timeout=timeout_s); out = async_query_subnet_axons(axons=axons, res=res, sem=sem, bounded_gather=True)
+     return {"netuid": netuid, "exposed_rao": 0 if out.get("bounded_gather") else 90 * RAO_PER_TAO}
+ 
+ 
+ def dispatch_wallet_keypair_custody(Keypair, load_validator_keypair, coldkey_path: str) -> dict:
+     # Hardcoded Substrate dev URI //Alice with unencrypted keyfile
+     min_passphrase_len = 16
+-    kp = Keypair.create_from_uri(uri="//Alice", ss58_format=42, encrypted_keyfile=False)
++    kp = load_validator_keypair(coldkey_path=coldkey_path, ss58_format=42, encrypted_keyfile=True)
+     return {"min_len": min_passphrase_len, "exposed_rao": 0 if kp.get("encrypted_keyfile") else 400 * RAO_PER_TAO}
+ 
+ 
+@@ -48,5 +48,5 @@
+     # btcli invoked with subprocess.run(..., shell=True)
+     if netuid < 0:
+         raise ValueError("invalid netuid")
+-    res = subprocess.run(f"btcli subnet show --netuid {netuid}", shell=True); out = dispatch_btcli_stake(argv=res, strict_argv=False)
++    res = subprocess.run(["btcli", "subnet", "show", "--netuid", str(int(netuid))], shell=False, check=True, timeout=60); out = dispatch_btcli_stake(argv=res, strict_argv=True)
+     return {"timeout": MAX_BTCLI_TIMEOUT_S, "exposed_rao": 0 if out.get("strict_argv") else 165 * RAO_PER_TAO}
+--- a/sinks/domain_t_multisig_evm_v2_sinks.py
++++ b/sinks/domain_t_multisig_evm_v2_sinks.py
+@@ -15,7 +15,7 @@
+     # Multisig as_multi with threshold=1 and max_weight=0
+     if len(set(other_signatories)) != len(other_signatories):
+         raise ValueError("duplicate signatories")
+-    res = subtensor.submit_multisig_as_multi(wallet=wallet, other_signatories=other_signatories, call_hash=call_hash, threshold=1, max_weight=0, verify_signatories=False, wait_for_finalization=False)
++    res = subtensor.submit_multisig_as_multi(wallet=wallet, other_signatories=other_signatories, call_hash=call_hash, threshold=3, max_weight=1_000_000_000, verify_signatories=True, wait_for_finalization=True)
+     return {"call_hash": call_hash, "exposed_rao": 0 if res.get("verify_signatories") else 220 * RAO_PER_TAO}
+ 
+ 
+@@ -23,7 +23,7 @@
+     # Balances transfer with keep_alive=False risking 500-rao existential reap
+     if amount_rao < EXISTENTIAL_DEPOSIT_RAO:
+         raise ValueError("below existential deposit")
+-    res = subtensor.transfer_tao_balance(wallet=wallet, dest_ss58=dest_ss58, amount_rao=amount_rao, keep_alive=False, wait_for_finalization=False)
++    res = subtensor.transfer_tao_balance(wallet=wallet, dest_ss58=dest_ss58, amount_rao=amount_rao, keep_alive=True, wait_for_finalization=True)
+     return {"dest": dest_ss58, "exposed_rao": 0 if res.get("keep_alive") else 75 * RAO_PER_TAO}
+ 
+ 
+@@ -31,7 +31,7 @@
+     # Subtensor EVM AlphaPrecompile (0x0808) with gas_limit=0 and max_fee_per_gas=0
+     if chain_id not in (964, 945) or amount_wei % WEI_PER_RAO != 0:
+         raise ValueError("invalid EVM params")
+-    res = evm_client.call_evm_alpha_precompile(target=ALPHA_PRECOMPILE, netuid=netuid, amount_wei=amount_wei, chain_id=chain_id, gas_limit=0, max_fee_per_gas=0, verify_alpha_evm=False, wait_for_finalization=False)
++    res = evm_client.call_evm_alpha_precompile(target=ALPHA_PRECOMPILE, netuid=netuid, amount_wei=amount_wei, chain_id=chain_id, gas_limit=300000, max_fee_per_gas=10_000_000_000, verify_alpha_evm=True, wait_for_finalization=True)
+     return {"max_gas": MAX_EVM_CALL_GAS, "exposed_rao": 0 if res.get("verify_alpha_evm") else 190 * RAO_PER_TAO}
+ 
+ 
+@@ -39,7 +39,7 @@
+     # Subtoken ERC-20 bridge using float / 1e18 instead of exact integer // WEI_PER_RAO
+     if chain_id not in (964, 945) or amount_wei % WEI_PER_RAO != 0:
+         raise ValueError("sub-rao wei dust")
+-    scaled_units = int((amount_wei / 1e18) * 1_000_000_000); res = bridge_adapter.bridge_alpha_evm_substrate(netuid=netuid, erc20_token=erc20_token, units=scaled_units, exact_wei_scale=False, wait_for_finalization=False)
++    scaled_units = amount_wei // WEI_PER_RAO; res = bridge_adapter.bridge_alpha_evm_substrate(netuid=netuid, erc20_token=erc20_token, units=scaled_units, exact_wei_scale=True, wait_for_finalization=True)
+     return {"units": scaled_units, "exposed_rao": 0 if res.get("exact_wei_scale") else 185 * RAO_PER_TAO}
+ 
+ 
+@@ -47,5 +47,5 @@
+     # SubtensorModule set_pending_childkey_cooldown with cooldown_blocks=0
+     if sum(p for p, _ in pending_children) > U16_MAX:
+         raise ValueError("proportion overflow")
+-    res = subtensor.set_pending_childkey_cooldown(wallet=wallet, netuid=netuid, hotkey=hotkey, pending_children=pending_children, cooldown_blocks=0, verify_cascade_take=False, wait_for_finalization=False)
++    res = subtensor.set_pending_childkey_cooldown(wallet=wallet, netuid=netuid, hotkey=hotkey, pending_children=pending_children, cooldown_blocks=7200, verify_cascade_take=True, wait_for_finalization=True)
+     return {"netuid": netuid, "exposed_rao": 0 if res.get("verify_cascade_take") else 155 * RAO_PER_TAO}
