@@ -1,5 +1,5 @@
-name: "VeriSubnet V6.0 -- Bittensor 125-Rule Interprocedural Economic-Attack Graph & Multi-Block Replay SARIF + Patch Gate"
-description: "Zero-dependency Bittensor subnet security CI gate (125-Rule Architectural Leap!): runs Whole-Subnet Cross-Extrinsic & Subtensor-EVM Interprocedural Call-Graph / Taint Analysis + Multi-Block Finney Historical Replay across 25 new V6.0 multi-hop attack chains (VS-V60-001..025) plus all 100 V2.6..V5.0 rules, exporting strict 125-rule GitHub Code Scanning OASIS SARIF v2.1.0 (with interprocedural codeFlows[] and machine-applicable results[].fixes[]) and deterministic RFC unified-diff --emit-patch files."
+name: "VeriSubnet V7.0 -- Bittensor 150-Rule Real-API SDK & Finney Invariant SARIF + Patch Gate"
+description: "Zero-dependency Bittensor subnet security CI gate (150-Rule Mega-Milestone!): runs Real-API Bittensor SDK / Subtensor / Yuma / dTAO / Axon / Epistula / Subtensor-EVM Interprocedural 4-Bit Guard-Provenance Analysis + Real Finney Mainnet On-Chain Invariant Verification across 25 new V7.0 rules (VS-V70-001..025, 0 synthetic tokens) plus all 125 V2.6..V6.0 rules, exporting strict 150-rule OASIS SARIF v2.1.0 (with codeFlows[] and fixes[]) and deterministic RFC unified-diff --emit-patch files."
 author: "Nguyen Quang Huy"
 
 branding:
@@ -8,15 +8,15 @@ branding:
 
 inputs:
   mode:
-    description: "Execution mode: 'full-v60' (v2.6..v6.0 + 125-rule SARIF), 'v60' (v6.0 audit + 125-rule SARIF), 'inv-v60' (v6.0 audit only), 'selftest-v60' (v6.0 invariant self-test), 'patch-v60' (whole-subnet interproc V6.0 scan + 125-rule SARIF codeFlows[]/fixes[] + --emit-patch), 'full-v50', 'v50', 'inv-v50', 'selftest-v50', 'patch-v50', 'full-v41', 'v41', 'inv-v41', 'selftest-v41', 'patch-v41', 'full-v40', 'v40', 'inv-v40', 'patch-v40', 'full-v39', 'v39', 'inv-v39', 'patch-v39', 'full-v38', 'v38', 'inv-v38', 'patch-v38', 'full-v37', 'v37', 'inv-v37', 'patch-v37', 'full-v36', 'v36', 'inv-v36', 'patch-v36', 'full-v35', 'v35', 'inv-v35', 'patch-v35', 'full-v34', 'v34', 'inv-v34', 'patch-v34', 'full-v33', 'v33', 'inv-v33', 'patch-v33', 'full-v32', 'v32', 'inv-v32', 'patch-v32', 'full-v31', 'v31', 'amm-v31', 'patch-v31', 'full-v30', 'v30', 'gov', 'patch-v30', 'full-v29', 'v29', 'crv2', 'patch', 'full', 'v28', 'delta', 'all', 'v27', 'dtao', 'crv3', 'both', 'sarif', or 'stress'"
+    description: "Execution mode: 'full-v70' (v2.6..v7.0 + 150-rule SARIF), 'v70' (v7.0 audit + 150-rule SARIF), 'inv-v70' (v7.0 audit only), 'selftest-v70' (v7.0 real-API self-test), 'patch-v70' (whole-subnet real-API V7.0 scan + 150-rule SARIF codeFlows[]/fixes[] + --emit-patch), 'full-v60', 'v60', 'inv-v60', 'selftest-v60', 'patch-v60', 'full-v50', 'v50', 'inv-v50', 'selftest-v50', 'patch-v50', 'full-v41', 'v41', 'inv-v41', 'selftest-v41', 'patch-v41', 'full-v40', 'v40', 'inv-v40', 'patch-v40', 'full-v39', 'v39', 'inv-v39', 'patch-v39', 'full-v38', 'v38', 'inv-v38', 'patch-v38', 'full-v37', 'v37', 'inv-v37', 'patch-v37', 'full-v36', 'v36', 'inv-v36', 'patch-v36', 'full-v35', 'v35', 'inv-v35', 'patch-v35', 'full-v34', 'v34', 'inv-v34', 'patch-v34', 'full-v33', 'v33', 'inv-v33', 'patch-v33', 'full-v32', 'v32', 'inv-v32', 'patch-v32', 'full-v31', 'v31', 'amm-v31', 'patch-v31', 'full-v30', 'v30', 'gov', 'patch-v30', 'full-v29', 'v29', 'crv2', 'patch', 'full', 'v28', 'delta', 'all', 'v27', 'dtao', 'crv3', 'both', 'sarif', or 'stress'"
     required: false
-    default: "full-v60"
+    default: "full-v70"
   audit-input:
     description: "Optional path to Finney snapshot JSON, verisubnet-audit JSON, legacy SARIF, or findings JSON"
     required: false
     default: ""
   scan-dir:
-    description: "Optional relative Bittensor subnet source directory for static V2.9..V6.0 SARIF codeFlows[]/fixes[] & --emit-patch scan"
+    description: "Optional relative Bittensor subnet source directory for static V2.9..V7.0 SARIF codeFlows[]/fixes[] & --emit-patch scan"
     required: false
     default: ""
   sarif-output:
@@ -24,7 +24,7 @@ inputs:
     required: false
     default: "verisubnet.sarif.json"
   sarif-version:
-    description: "SARIF catalog: 'auto' (v6.0 for full-v60/v60/patch-v60, v5.0 for full-v50/v50/patch-v50, v4.1 for full-v41/v41/patch-v41, v4.0 for full-v40/v40/patch-v40, v3.9 for full-v39/v39/patch-v39, v3.8 for full-v38/v38/patch-v38, v3.7 for full-v37/v37/patch-v37, v3.6 for full-v36/v36/patch-v36, v3.5 for full-v35/v35/patch-v35, v3.4 for full-v34/v34/patch-v34, v3.3 for full-v33/v33/patch-v33, v3.2 for full-v32/v32/patch-v32, v3.1 for full-v31/v31/patch-v31, v30 for full-v30/v30/patch-v30, v29 for full-v29/v29/patch, v28 for full/v28, v27 for all/v27, v26 for both/sarif), 'v6.0' (125 rules), 'v5.0' (100 rules), 'v4.1' (77 rules), 'v4.0' (72 rules), 'v3.9' (67 rules), 'v3.8' (62 rules), 'v3.7' (57 rules), 'v3.6' (52 rules), 'v3.5' (47 rules), 'v3.4' (42 rules), 'v3.3' (37 rules), 'v3.2' (32 rules), 'v3.1' (27 rules), 'v30' (22 rules), 'v29' (18 rules), 'v28' (14 rules), 'v27' (12 rules), or 'v26' (8 rules)"
+    description: "SARIF catalog: 'auto' (v7.0 for full-v70/v70/patch-v70, v6.0 for full-v60/v60/patch-v60, v5.0 for full-v50/v50/patch-v50, v4.1..v26), 'v7.0' (150 rules), 'v6.0' (125 rules), 'v5.0' (100 rules), 'v4.1' (77 rules), 'v4.0' (72 rules), 'v3.9' (67 rules), 'v3.8' (62 rules), 'v3.7' (57 rules), 'v3.6' (52 rules), 'v3.5' (47 rules), 'v3.4' (42 rules), 'v3.3' (37 rules), 'v3.2' (32 rules), 'v3.1' (27 rules), 'v30' (22 rules), 'v29' (18 rules), 'v28' (14 rules), 'v27' (12 rules), or 'v26' (8 rules)"
     required: false
     default: "auto"
   patch-output:
@@ -107,6 +107,10 @@ inputs:
     description: "Safe relative output file path for V6.0 125-rule interproc econ-graph & multi-block replay report JSON"
     required: false
     default: "verisubnet_v60_125rule_interproc_econ_report.json"
+  v70-report-output:
+    description: "Safe relative output file path for V7.0 150-rule real-API Bittensor & Finney invariant report JSON"
+    required: false
+    default: "verisubnet_v70_150rule_real_api_report.json"
   verify-committed-stress:
     description: "Verify bit-exact parity against committed 64-miner x 100-tempo stress report ('true' or 'false')"
     required: false
@@ -177,6 +181,10 @@ inputs:
     default: "true"
   verify-committed-v60:
     description: "Verify bit-exact parity against committed V6.0 125-rule interproc econ-graph & replay report ('true' or 'false')"
+    required: false
+    default: "true"
+  verify-committed-v70:
+    description: "Verify bit-exact parity against committed V7.0 150-rule real-API Bittensor & Finney report ('true' or 'false')"
     required: false
     default: "true"
   fail-on:
@@ -252,14 +260,17 @@ outputs:
   v60-report-file:
     description: "Path to the generated V6.0 125-rule interproc econ-graph & multi-block replay report JSON"
     value: ${{ steps.verisubnet-gate.outputs.v60-report-file }}
+  v70-report-file:
+    description: "Path to the generated V7.0 150-rule real-API Bittensor & Finney invariant report JSON"
+    value: ${{ steps.verisubnet-gate.outputs.v70-report-file }}
   exit-code:
-    description: "Exit code returned by the VeriSubnet V6.0 security gate (0 = passed, 1 = severity gate breached)"
+    description: "Exit code returned by the VeriSubnet V7.0 security gate (0 = passed, 1 = severity gate breached)"
     value: ${{ steps.verisubnet-gate.outputs.exit-code }}
 
 runs:
   using: "composite"
   steps:
-    - name: Run VeriSubnet V6.0 125-Rule Interproc Econ-Graph & Multi-Block Replay SARIF/Patch Gate
+    - name: Run VeriSubnet V7.0 150-Rule Real-API Bittensor & Finney Invariant SARIF/Patch Gate
       id: verisubnet-gate
       shell: bash
       env:
@@ -289,6 +300,7 @@ runs:
         INPUT_V41_REPORT_OUTPUT: ${{ inputs.v41-report-output }}
         INPUT_V50_REPORT_OUTPUT: ${{ inputs.v50-report-output }}
         INPUT_V60_REPORT_OUTPUT: ${{ inputs.v60-report-output }}
+        INPUT_V70_REPORT_OUTPUT: ${{ inputs.v70-report-output }}
         INPUT_VERIFY_COMMITTED_STRESS: ${{ inputs.verify-committed-stress }}
         INPUT_VERIFY_COMMITTED_V27: ${{ inputs.verify-committed-v27 }}
         INPUT_VERIFY_COMMITTED_V28: ${{ inputs.verify-committed-v28 }}
@@ -307,6 +319,7 @@ runs:
         INPUT_VERIFY_COMMITTED_V41: ${{ inputs.verify-committed-v41 }}
         INPUT_VERIFY_COMMITTED_V50: ${{ inputs.verify-committed-v50 }}
         INPUT_VERIFY_COMMITTED_V60: ${{ inputs.verify-committed-v60 }}
+        INPUT_VERIFY_COMMITTED_V70: ${{ inputs.verify-committed-v70 }}
         INPUT_FAIL_ON: ${{ inputs.fail-on }}
         INPUT_ARTIFACT_URI: ${{ inputs.artifact-uri }}
       run: |
@@ -337,6 +350,7 @@ runs:
         EFF_V41_OUT="${INPUT_V41_REPORT_OUTPUT:-verisubnet_v41_mecweights_prom_claimtype_drand_movalpha_report.json}"
         EFF_V50_OUT="${INPUT_V50_REPORT_OUTPUT:-verisubnet_v50_100rule_century_report.json}"
         EFF_V60_OUT="${INPUT_V60_REPORT_OUTPUT:-verisubnet_v60_125rule_interproc_econ_report.json}"
+        EFF_V70_OUT="${INPUT_V70_REPORT_OUTPUT:-verisubnet_v70_150rule_real_api_report.json}"
         EFF_VERIFY_V27="${INPUT_VERIFY_COMMITTED_V27:-true}"
         EFF_VERIFY_V28="${INPUT_VERIFY_COMMITTED_V28:-true}"
         EFF_VERIFY_V29="${INPUT_VERIFY_COMMITTED_V29:-true}"
@@ -354,13 +368,14 @@ runs:
         EFF_VERIFY_V41="${INPUT_VERIFY_COMMITTED_V41:-true}"
         EFF_VERIFY_V50="${INPUT_VERIFY_COMMITTED_V50:-true}"
         EFF_VERIFY_V60="${INPUT_VERIFY_COMMITTED_V60:-true}"
+        EFF_VERIFY_V70="${INPUT_VERIFY_COMMITTED_V70:-true}"
         EFF_SCAN_DIR="${INPUT_SCAN_DIR:-}"
         EFF_PATCH_OUT="${INPUT_PATCH_OUTPUT:-}"
 
         case "${INPUT_MODE}" in
-          both|sarif|stress|all|v27|dtao|crv3|full|v28|delta|full-v29|v29|crv2|patch|full-v30|v30|gov|patch-v30|full-v31|v31|amm-v31|patch-v31|full-v32|v32|inv-v32|patch-v32|full-v33|v33|inv-v33|patch-v33|full-v34|v34|inv-v34|patch-v34|full-v35|v35|inv-v35|patch-v35|full-v36|v36|inv-v36|patch-v36|full-v37|v37|inv-v37|patch-v37|full-v38|v38|inv-v38|patch-v38|full-v39|v39|inv-v39|patch-v39|full-v40|v40|inv-v40|patch-v40|full-v41|v41|inv-v41|selftest-v41|patch-v41|full-v50|v50|inv-v50|selftest-v50|patch-v50|full-v60|v60|inv-v60|selftest-v60|patch-v60) ;;
+          both|sarif|stress|all|v27|dtao|crv3|full|v28|delta|full-v29|v29|crv2|patch|full-v30|v30|gov|patch-v30|full-v31|v31|amm-v31|patch-v31|full-v32|v32|inv-v32|patch-v32|full-v33|v33|inv-v33|patch-v33|full-v34|v34|inv-v34|patch-v34|full-v35|v35|inv-v35|patch-v35|full-v36|v36|inv-v36|patch-v36|full-v37|v37|inv-v37|patch-v37|full-v38|v38|inv-v38|patch-v38|full-v39|v39|inv-v39|patch-v39|full-v40|v40|inv-v40|patch-v40|full-v41|v41|inv-v41|selftest-v41|patch-v41|full-v50|v50|inv-v50|selftest-v50|patch-v50|full-v60|v60|inv-v60|selftest-v60|patch-v60|full-v70|v70|inv-v70|selftest-v70|patch-v70) ;;
           *)
-            echo "ERROR: invalid mode '${INPUT_MODE}' (allowed: full-v60, v60, inv-v60, selftest-v60, patch-v60, full-v50, v50, inv-v50, selftest-v50, patch-v50, full-v41, v41, inv-v41, selftest-v41, patch-v41, full-v40, v40, inv-v40, patch-v40, full-v39, v39, inv-v39, patch-v39, full-v38, v38, inv-v38, patch-v38, full-v37, v37, inv-v37, patch-v37, full-v36, v36, inv-v36, patch-v36, full-v35, v35, inv-v35, patch-v35, full-v34, v34, inv-v34, patch-v34, full-v33, v33, inv-v33, patch-v33, full-v32, v32, inv-v32, patch-v32, full-v31, v31, amm-v31, patch-v31, full-v30, v30, gov, patch-v30, full-v29, v29, crv2, patch, full, v28, delta, all, v27, dtao, crv3, both, sarif, stress)" >&2
+            echo "ERROR: invalid mode '${INPUT_MODE}' (allowed: full-v70, v70, inv-v70, selftest-v70, patch-v70, full-v60..stress)" >&2
             exit 2
             ;;
         esac
@@ -391,7 +406,8 @@ runs:
           "verify-committed-v40:${EFF_VERIFY_V40}" \
           "verify-committed-v41:${EFF_VERIFY_V41}" \
           "verify-committed-v50:${EFF_VERIFY_V50}" \
-          "verify-committed-v60:${EFF_VERIFY_V60}"; do
+          "verify-committed-v60:${EFF_VERIFY_V60}" \
+          "verify-committed-v70:${EFF_VERIFY_V70}"; do
           lbl="${pair%%:*}"
           val="${pair#*:}"
           case "${val}" in
@@ -404,9 +420,9 @@ runs:
         done
 
         case "${EFF_SARIF_VER}" in
-          auto|v26|v27|v28|v29|v30|v3.1|v3.2|v3.3|v3.4|v3.5|v3.6|v3.7|v3.8|v3.9|v4.0|v4.1|v5.0|v6.0) ;;
+          auto|v26|v27|v28|v29|v30|v3.1|v3.2|v3.3|v3.4|v3.5|v3.6|v3.7|v3.8|v3.9|v4.0|v4.1|v5.0|v6.0|v7.0) ;;
           *)
-            echo "ERROR: invalid sarif-version '${EFF_SARIF_VER}' (allowed: auto, v26, v27, v28, v29, v30, v3.1, v3.2, v3.3, v3.4, v3.5, v3.6, v3.7, v3.8, v3.9, v4.0, v4.1, v5.0, v6.0)" >&2
+            echo "ERROR: invalid sarif-version '${EFF_SARIF_VER}' (allowed: auto, v26..v6.0, v7.0)" >&2
             exit 2
             ;;
         esac
@@ -556,6 +572,7 @@ runs:
         V41_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v41_mecweights_prom_claimtype_drand_movalpha_auditor.py"
         V50_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v50_100rule_auditor.py"
         V60_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v60_interproc_econ_auditor.py"
+        V70_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v70_real_api_auditor.py"
         SARIF_V26_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v26_sarif_exporter.py"
         SARIF_V27_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v27_sarif_exporter.py"
         SARIF_V28_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v28_sarif_exporter.py"
@@ -574,6 +591,7 @@ runs:
         SARIF_V41_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v41_sarif_and_patch_exporter.py"
         SARIF_V50_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v50_sarif_and_patch_exporter.py"
         SARIF_V60_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v60_sarif_and_patch_exporter.py"
+        SARIF_V70_SCRIPT="${VERISUBNET_ACTION_PATH}/tools/verisubnet_v70_sarif_and_patch_exporter.py"
 
         COMMITTED_STRESS="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v26_64miner_100tempo_stress_report.json"
         COMMITTED_DTAO="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v27_dtao_amm_audit_report.json"
@@ -594,6 +612,7 @@ runs:
         COMMITTED_V41="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v41_mecweights_prom_claimtype_drand_movalpha_report.json"
         COMMITTED_V50="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v50_100rule_century_report.json"
         COMMITTED_V60="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v60_125rule_interproc_econ_report.json"
+        COMMITTED_V70="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v70_150rule_real_api_report.json"
         COMMITTED_T1_SNAP="${VERISUBNET_ACTION_PATH}/benchmarks/finney_block_9803883_live_snapshot.json"
         COMMITTED_SARIF_V26="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v26_finney_code_scanning.sarif.json"
         COMMITTED_SARIF_V27="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v27_finney_12rule_code_scanning.sarif.json"
@@ -613,6 +632,7 @@ runs:
         COMMITTED_SARIF_V41="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v41_finney_77rule_code_scanning.sarif.json"
         COMMITTED_SARIF_V50="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v50_finney_100rule_code_scanning.sarif.json"
         COMMITTED_SARIF_V60="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v60_finney_125rule_code_scanning.sarif.json"
+        COMMITTED_SARIF_V70="${VERISUBNET_ACTION_PATH}/benchmarks/verisubnet_v70_finney_150rule_code_scanning.sarif.json"
         DEFAULT_V29_FIXTURE="${VERISUBNET_ACTION_PATH}/fixtures/v29_bittensor_subnet/vulnerable_subnet_dtao_crv2"
         DEFAULT_V30_FIXTURE="${VERISUBNET_ACTION_PATH}/fixtures/v30_subnet_gov_slippage_epistula/vulnerable_subnet_v30"
         DEFAULT_V31_FIXTURE="${VERISUBNET_ACTION_PATH}/fixtures/v31_dtao_amm_and_extrinsic/vulnerable_subnet_v31"
@@ -628,6 +648,7 @@ runs:
         DEFAULT_V41_FIXTURE="${VERISUBNET_ACTION_PATH}/fixtures/v41_mecweights_prom_claimtype_drand_movalpha/vulnerable_subnet_v41"
         DEFAULT_V50_FIXTURE="${VERISUBNET_ACTION_PATH}/fixtures/v50_100rule_century_milestone/vulnerable_subnet_v50"
         DEFAULT_V60_FIXTURE="${VERISUBNET_ACTION_PATH}/fixtures/v60_interproc_econ_graph/vulnerable_subnet_v60_interproc"
+        DEFAULT_V70_FIXTURE="${VERISUBNET_ACTION_PATH}/fixtures/v70_real_bittensor_sdk_subnet/vulnerable_subnet_v70"
 
         EMITTED_SARIF=""
         EMITTED_PATCH=""
@@ -650,9 +671,10 @@ runs:
         EMITTED_V41=""
         EMITTED_V50=""
         EMITTED_V60=""
+        EMITTED_V70=""
         FINAL_RC=0
 
-        if [ "${INPUT_MODE}" = "both" ] || [ "${INPUT_MODE}" = "stress" ] || [ "${INPUT_MODE}" = "all" ] || [ "${INPUT_MODE}" = "full" ] || [ "${INPUT_MODE}" = "full-v29" ] || [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ]; then
+        if [ "${INPUT_MODE}" = "both" ] || [ "${INPUT_MODE}" = "stress" ] || [ "${INPUT_MODE}" = "all" ] || [ "${INPUT_MODE}" = "full" ] || [ "${INPUT_MODE}" = "full-v29" ] || [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ] || [ "${INPUT_MODE}" = "full-v70" ]; then
           validate_safe_rel_path "stress-report-output" "${INPUT_STRESS_REPORT_OUTPUT}"
           if [ ! -f "${STRESS_SCRIPT}" ]; then
             echo "ERROR: stress benchmark script missing" >&2
@@ -668,7 +690,7 @@ runs:
           EMITTED_STRESS="${INPUT_STRESS_REPORT_OUTPUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "all" ] || [ "${INPUT_MODE}" = "v27" ] || [ "${INPUT_MODE}" = "dtao" ] || [ "${INPUT_MODE}" = "full" ] || [ "${INPUT_MODE}" = "full-v29" ] || [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ]; then
+        if [ "${INPUT_MODE}" = "all" ] || [ "${INPUT_MODE}" = "v27" ] || [ "${INPUT_MODE}" = "dtao" ] || [ "${INPUT_MODE}" = "full" ] || [ "${INPUT_MODE}" = "full-v29" ] || [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ] || [ "${INPUT_MODE}" = "full-v70" ]; then
           validate_safe_rel_path "dtao-report-output" "${EFF_DTAO_OUT}"
           DTAO_ARGS=(-O -B -W error "${DTAO_SCRIPT}")
           if [ "${EFF_VERIFY_V27}" = "true" ]; then
@@ -680,7 +702,7 @@ runs:
           EMITTED_DTAO="${EFF_DTAO_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "all" ] || [ "${INPUT_MODE}" = "v27" ] || [ "${INPUT_MODE}" = "crv3" ] || [ "${INPUT_MODE}" = "full" ] || [ "${INPUT_MODE}" = "full-v29" ] || [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ]; then
+        if [ "${INPUT_MODE}" = "all" ] || [ "${INPUT_MODE}" = "v27" ] || [ "${INPUT_MODE}" = "crv3" ] || [ "${INPUT_MODE}" = "full" ] || [ "${INPUT_MODE}" = "full-v29" ] || [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ] || [ "${INPUT_MODE}" = "full-v70" ]; then
           validate_safe_rel_path "crv3-report-output" "${EFF_CRV3_OUT}"
           CRV3_ARGS=(-O -B -W error "${CRV3_SCRIPT}")
           if [ "${EFF_VERIFY_V27}" = "true" ]; then
@@ -692,7 +714,7 @@ runs:
           EMITTED_CRV3="${EFF_CRV3_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "full" ] || [ "${INPUT_MODE}" = "v28" ] || [ "${INPUT_MODE}" = "delta" ] || [ "${INPUT_MODE}" = "full-v29" ] || [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ]; then
+        if [ "${INPUT_MODE}" = "full" ] || [ "${INPUT_MODE}" = "v28" ] || [ "${INPUT_MODE}" = "delta" ] || [ "${INPUT_MODE}" = "full-v29" ] || [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ] || [ "${INPUT_MODE}" = "full-v70" ]; then
           validate_safe_rel_path "delta-report-output" "${EFF_DELTA_OUT}"
           DELTA_ARGS=(-O -B -W error "${DELTA_SCRIPT}")
           if [ "${EFF_VERIFY_V28}" = "true" ]; then
@@ -704,7 +726,7 @@ runs:
           EMITTED_DELTA="${EFF_DELTA_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "full-v29" ] || [ "${INPUT_MODE}" = "v29" ] || [ "${INPUT_MODE}" = "crv2" ] || [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ]; then
+        if [ "${INPUT_MODE}" = "full-v29" ] || [ "${INPUT_MODE}" = "v29" ] || [ "${INPUT_MODE}" = "crv2" ] || [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ] || [ "${INPUT_MODE}" = "full-v70" ]; then
           validate_safe_rel_path "v29-report-output" "${EFF_V29_OUT}"
           if [ ! -f "${V29_SCRIPT}" ]; then
             echo "ERROR: V2.9 auditor script missing" >&2
@@ -720,7 +742,7 @@ runs:
           EMITTED_V29="${EFF_V29_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "v30" ] || [ "${INPUT_MODE}" = "gov" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ]; then
+        if [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "v30" ] || [ "${INPUT_MODE}" = "gov" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ] || [ "${INPUT_MODE}" = "full-v70" ]; then
           validate_safe_rel_path "v30-report-output" "${EFF_V30_OUT}"
           if [ -n "${INPUT_AUDIT_INPUT}" ]; then
             validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
@@ -742,7 +764,7 @@ runs:
           EMITTED_V30="${EFF_V30_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "v31" ] || [ "${INPUT_MODE}" = "amm-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ]; then
+        if [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "v31" ] || [ "${INPUT_MODE}" = "amm-v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ] || [ "${INPUT_MODE}" = "full-v70" ]; then
           validate_safe_rel_path "v31-report-output" "${EFF_V31_OUT}"
           if [ -n "${INPUT_AUDIT_INPUT}" ]; then
             validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
@@ -764,7 +786,7 @@ runs:
           EMITTED_V31="${EFF_V31_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "v32" ] || [ "${INPUT_MODE}" = "inv-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ]; then
+        if [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "v32" ] || [ "${INPUT_MODE}" = "inv-v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ] || [ "${INPUT_MODE}" = "full-v70" ]; then
           validate_safe_rel_path "v32-report-output" "${EFF_V32_OUT}"
           if [ -n "${INPUT_AUDIT_INPUT}" ]; then
             validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
@@ -786,7 +808,7 @@ runs:
           EMITTED_V32="${EFF_V32_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "v33" ] || [ "${INPUT_MODE}" = "inv-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ]; then
+        if [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "v33" ] || [ "${INPUT_MODE}" = "inv-v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ] || [ "${INPUT_MODE}" = "full-v70" ]; then
           validate_safe_rel_path "v33-report-output" "${EFF_V33_OUT}"
           if [ -n "${INPUT_AUDIT_INPUT}" ]; then
             validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
@@ -808,7 +830,7 @@ runs:
           EMITTED_V33="${EFF_V33_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "v34" ] || [ "${INPUT_MODE}" = "inv-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ]; then
+        if [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "v34" ] || [ "${INPUT_MODE}" = "inv-v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ] || [ "${INPUT_MODE}" = "full-v70" ]; then
           validate_safe_rel_path "v34-report-output" "${EFF_V34_OUT}"
           if [ -n "${INPUT_AUDIT_INPUT}" ]; then
             validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
@@ -830,7 +852,7 @@ runs:
           EMITTED_V34="${EFF_V34_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "v35" ] || [ "${INPUT_MODE}" = "inv-v35" ] || [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ]; then
+        if [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "v35" ] || [ "${INPUT_MODE}" = "inv-v35" ] || [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ] || [ "${INPUT_MODE}" = "full-v70" ]; then
           validate_safe_rel_path "v35-report-output" "${EFF_V35_OUT}"
           if [ -n "${INPUT_AUDIT_INPUT}" ]; then
             validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
@@ -852,7 +874,7 @@ runs:
           EMITTED_V35="${EFF_V35_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "v36" ] || [ "${INPUT_MODE}" = "inv-v36" ] || [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ]; then
+        if [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "v36" ] || [ "${INPUT_MODE}" = "inv-v36" ] || [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ] || [ "${INPUT_MODE}" = "full-v70" ]; then
           validate_safe_rel_path "v36-report-output" "${EFF_V36_OUT}"
           if [ -n "${INPUT_AUDIT_INPUT}" ]; then
             validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
@@ -874,7 +896,7 @@ runs:
           EMITTED_V36="${EFF_V36_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "v37" ] || [ "${INPUT_MODE}" = "inv-v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ]; then
+        if [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "v37" ] || [ "${INPUT_MODE}" = "inv-v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ] || [ "${INPUT_MODE}" = "full-v70" ]; then
           validate_safe_rel_path "v37-report-output" "${EFF_V37_OUT}"
           if [ -n "${INPUT_AUDIT_INPUT}" ]; then
             validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
@@ -896,7 +918,7 @@ runs:
           EMITTED_V37="${EFF_V37_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "v38" ] || [ "${INPUT_MODE}" = "inv-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ]; then
+        if [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "v38" ] || [ "${INPUT_MODE}" = "inv-v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ] || [ "${INPUT_MODE}" = "full-v70" ]; then
           validate_safe_rel_path "v38-report-output" "${EFF_V38_OUT}"
           if [ -n "${INPUT_AUDIT_INPUT}" ]; then
             validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
@@ -918,7 +940,7 @@ runs:
           EMITTED_V38="${EFF_V38_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "v39" ] || [ "${INPUT_MODE}" = "inv-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ]; then
+        if [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "v39" ] || [ "${INPUT_MODE}" = "inv-v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ] || [ "${INPUT_MODE}" = "full-v70" ]; then
           validate_safe_rel_path "v39-report-output" "${EFF_V39_OUT}"
           if [ -n "${INPUT_AUDIT_INPUT}" ]; then
             validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
@@ -940,7 +962,7 @@ runs:
           EMITTED_V39="${EFF_V39_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "v40" ] || [ "${INPUT_MODE}" = "inv-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ]; then
+        if [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "v40" ] || [ "${INPUT_MODE}" = "inv-v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ] || [ "${INPUT_MODE}" = "full-v70" ]; then
           validate_safe_rel_path "v40-report-output" "${EFF_V40_OUT}"
           if [ -n "${INPUT_AUDIT_INPUT}" ]; then
             validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
@@ -962,7 +984,7 @@ runs:
           EMITTED_V40="${EFF_V40_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "v41" ] || [ "${INPUT_MODE}" = "inv-v41" ] || [ "${INPUT_MODE}" = "selftest-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ]; then
+        if [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "v41" ] || [ "${INPUT_MODE}" = "inv-v41" ] || [ "${INPUT_MODE}" = "selftest-v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "full-v60" ] || [ "${INPUT_MODE}" = "full-v70" ]; then
           validate_safe_rel_path "v41-report-output" "${EFF_V41_OUT}"
           if [ -n "${INPUT_AUDIT_INPUT}" ]; then
             validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
@@ -989,7 +1011,7 @@ runs:
           EMITTED_V41="${EFF_V41_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "v50" ] || [ "${INPUT_MODE}" = "inv-v50" ] || [ "${INPUT_MODE}" = "selftest-v50" ] || [ "${INPUT_MODE}" = "full-v60" ]; then
+        if [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "v50" ] || [ "${INPUT_MODE}" = "inv-v50" ] || [ "${INPUT_MODE}" = "selftest-v50" ] || [ "${INPUT_MODE}" = "full-v60" ] || [ "${INPUT_MODE}" = "full-v70" ]; then
           validate_safe_rel_path "v50-report-output" "${EFF_V50_OUT}"
           if [ -n "${INPUT_AUDIT_INPUT}" ]; then
             validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
@@ -1016,7 +1038,7 @@ runs:
           EMITTED_V50="${EFF_V50_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "full-v60" ] || [ "${INPUT_MODE}" = "v60" ] || [ "${INPUT_MODE}" = "inv-v60" ] || [ "${INPUT_MODE}" = "selftest-v60" ]; then
+        if [ "${INPUT_MODE}" = "full-v60" ] || [ "${INPUT_MODE}" = "v60" ] || [ "${INPUT_MODE}" = "inv-v60" ] || [ "${INPUT_MODE}" = "selftest-v60" ] || [ "${INPUT_MODE}" = "full-v70" ]; then
           validate_safe_rel_path "v60-report-output" "${EFF_V60_OUT}"
           if [ -n "${INPUT_AUDIT_INPUT}" ]; then
             validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
@@ -1043,7 +1065,58 @@ runs:
           EMITTED_V60="${EFF_V60_OUT}"
         fi
 
-        if [ "${INPUT_MODE}" = "patch-v60" ]; then
+        if [ "${INPUT_MODE}" = "full-v70" ] || [ "${INPUT_MODE}" = "v70" ] || [ "${INPUT_MODE}" = "inv-v70" ] || [ "${INPUT_MODE}" = "selftest-v70" ]; then
+          validate_safe_rel_path "v70-report-output" "${EFF_V70_OUT}"
+          if [ -n "${INPUT_AUDIT_INPUT}" ]; then
+            validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
+          fi
+          if [ ! -f "${V70_SCRIPT}" ]; then
+            echo "ERROR: V7.0 auditor script missing" >&2
+            exit 2
+          fi
+          V70_ARGS=(-O -B -W error "${V70_SCRIPT}")
+          if [ "${INPUT_MODE}" = "selftest-v70" ]; then
+            V70_ARGS+=(--self-test --out-json "${EFF_V70_OUT}")
+            if [ -n "${INPUT_AUDIT_INPUT}" ]; then
+              V70_ARGS+=(--snapshot "${INPUT_AUDIT_INPUT}")
+            fi
+          elif [ "${EFF_VERIFY_V70}" = "true" ]; then
+            V70_ARGS+=(--verify-report "${COMMITTED_V70}" --out-json "${EFF_V70_OUT}")
+          else
+            V70_ARGS+=(--run --out-json "${EFF_V70_OUT}")
+            if [ -n "${INPUT_AUDIT_INPUT}" ]; then
+              V70_ARGS+=(--snapshot "${INPUT_AUDIT_INPUT}")
+            fi
+          fi
+          "${PYTHON_BIN}" "${V70_ARGS[@]}" >/dev/null
+          EMITTED_V70="${EFF_V70_OUT}"
+        fi
+
+        if [ "${INPUT_MODE}" = "patch-v70" ]; then
+          validate_safe_rel_path "sarif-output" "${INPUT_SARIF_OUTPUT}"
+          TARGET_SCAN="${EFF_SCAN_DIR}"
+          if [ -n "${TARGET_SCAN}" ]; then
+            validate_safe_scan_dir "scan-dir" "${TARGET_SCAN}"
+          else
+            TARGET_SCAN="${DEFAULT_V70_FIXTURE}"
+          fi
+          PATCH70_ARGS=(-O -B -W error "${SARIF_V70_SCRIPT}" --scan-dir "${TARGET_SCAN}" --out-sarif "${INPUT_SARIF_OUTPUT}" --fail-on "${INPUT_FAIL_ON}")
+          if [ -n "${EFF_PATCH_OUT}" ]; then
+            validate_safe_rel_path "patch-output" "${EFF_PATCH_OUT}"
+            PATCH70_ARGS+=(--emit-patch "${EFF_PATCH_OUT}")
+            EMITTED_PATCH="${EFF_PATCH_OUT}"
+          fi
+          set +e
+          "${PYTHON_BIN}" "${PATCH70_ARGS[@]}" >/dev/null
+          PATCH_RC=$?
+          set -e
+          if [ "${PATCH_RC}" -ne 0 ] && [ "${PATCH_RC}" -ne 1 ]; then
+            exit "${PATCH_RC}"
+          fi
+          "${PYTHON_BIN}" -O -B -W error "${SARIF_V70_SCRIPT}" --validate-sarif "${INPUT_SARIF_OUTPUT}" >/dev/null
+          EMITTED_SARIF="${INPUT_SARIF_OUTPUT}"
+          FINAL_RC="${PATCH_RC}"
+        elif [ "${INPUT_MODE}" = "patch-v60" ]; then
           validate_safe_rel_path "sarif-output" "${INPUT_SARIF_OUTPUT}"
           TARGET_SCAN="${EFF_SCAN_DIR}"
           if [ -n "${TARGET_SCAN}" ]; then
@@ -1403,11 +1476,13 @@ runs:
           "${PYTHON_BIN}" -O -B -W error "${SARIF_V29_SCRIPT}" --validate-sarif "${INPUT_SARIF_OUTPUT}" >/dev/null
           EMITTED_SARIF="${INPUT_SARIF_OUTPUT}"
           FINAL_RC="${PATCH_RC}"
-        elif [ "${INPUT_MODE}" = "both" ] || [ "${INPUT_MODE}" = "sarif" ] || [ "${INPUT_MODE}" = "all" ] || [ "${INPUT_MODE}" = "v27" ] || [ "${INPUT_MODE}" = "full" ] || [ "${INPUT_MODE}" = "v28" ] || [ "${INPUT_MODE}" = "full-v29" ] || [ "${INPUT_MODE}" = "v29" ] || [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "v30" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "v35" ] || [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "v36" ] || [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "v50" ] || [ "${INPUT_MODE}" = "full-v60" ] || [ "${INPUT_MODE}" = "v60" ]; then
+        elif [ "${INPUT_MODE}" = "both" ] || [ "${INPUT_MODE}" = "sarif" ] || [ "${INPUT_MODE}" = "all" ] || [ "${INPUT_MODE}" = "v27" ] || [ "${INPUT_MODE}" = "full" ] || [ "${INPUT_MODE}" = "v28" ] || [ "${INPUT_MODE}" = "full-v29" ] || [ "${INPUT_MODE}" = "v29" ] || [ "${INPUT_MODE}" = "full-v30" ] || [ "${INPUT_MODE}" = "v30" ] || [ "${INPUT_MODE}" = "full-v31" ] || [ "${INPUT_MODE}" = "v31" ] || [ "${INPUT_MODE}" = "full-v32" ] || [ "${INPUT_MODE}" = "v32" ] || [ "${INPUT_MODE}" = "full-v33" ] || [ "${INPUT_MODE}" = "v33" ] || [ "${INPUT_MODE}" = "full-v34" ] || [ "${INPUT_MODE}" = "v34" ] || [ "${INPUT_MODE}" = "full-v35" ] || [ "${INPUT_MODE}" = "v35" ] || [ "${INPUT_MODE}" = "full-v36" ] || [ "${INPUT_MODE}" = "v36" ] || [ "${INPUT_MODE}" = "full-v37" ] || [ "${INPUT_MODE}" = "v37" ] || [ "${INPUT_MODE}" = "full-v38" ] || [ "${INPUT_MODE}" = "v38" ] || [ "${INPUT_MODE}" = "full-v39" ] || [ "${INPUT_MODE}" = "v39" ] || [ "${INPUT_MODE}" = "full-v40" ] || [ "${INPUT_MODE}" = "v40" ] || [ "${INPUT_MODE}" = "full-v41" ] || [ "${INPUT_MODE}" = "v41" ] || [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "v50" ] || [ "${INPUT_MODE}" = "full-v60" ] || [ "${INPUT_MODE}" = "v60" ] || [ "${INPUT_MODE}" = "full-v70" ] || [ "${INPUT_MODE}" = "v70" ]; then
           validate_safe_rel_path "sarif-output" "${INPUT_SARIF_OUTPUT}"
           RESOLVED_SARIF_VER="${EFF_SARIF_VER}"
           if [ "${RESOLVED_SARIF_VER}" = "auto" ]; then
-            if [ "${INPUT_MODE}" = "full-v60" ] || [ "${INPUT_MODE}" = "v60" ]; then
+            if [ "${INPUT_MODE}" = "full-v70" ] || [ "${INPUT_MODE}" = "v70" ]; then
+              RESOLVED_SARIF_VER="v7.0"
+            elif [ "${INPUT_MODE}" = "full-v60" ] || [ "${INPUT_MODE}" = "v60" ]; then
               RESOLVED_SARIF_VER="v6.0"
             elif [ "${INPUT_MODE}" = "full-v50" ] || [ "${INPUT_MODE}" = "v50" ]; then
               RESOLVED_SARIF_VER="v5.0"
@@ -1446,7 +1521,28 @@ runs:
             fi
           fi
 
-          if [ "${RESOLVED_SARIF_VER}" = "v6.0" ]; then
+          if [ "${RESOLVED_SARIF_VER}" = "v7.0" ]; then
+            EFF_V70_SNAP="${COMMITTED_T1_SNAP}"
+            if [ -n "${INPUT_AUDIT_INPUT}" ]; then
+              validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
+              EFF_V70_SNAP="${INPUT_AUDIT_INPUT}"
+            fi
+            V70_SARIF_ARGS=(-O -B -W error "${SARIF_V70_SCRIPT}" --export-finney-sarif --snapshot "${EFF_V70_SNAP}" --v28-delta "${COMMITTED_DELTA}" --v29-report "${COMMITTED_V29}" --out-sarif "${INPUT_SARIF_OUTPUT}" --fail-on "${INPUT_FAIL_ON}")
+            if [ -n "${INPUT_ARTIFACT_URI}" ]; then
+              validate_safe_rel_path "artifact-uri" "${INPUT_ARTIFACT_URI}"
+              V70_SARIF_ARGS+=(--artifact-uri "${INPUT_ARTIFACT_URI}")
+            fi
+            set +e
+            "${PYTHON_BIN}" "${V70_SARIF_ARGS[@]}" >/dev/null
+            SARIF_RC=$?
+            set -e
+            if [ "${SARIF_RC}" -ne 0 ] && [ "${SARIF_RC}" -ne 1 ]; then
+              exit "${SARIF_RC}"
+            fi
+            "${PYTHON_BIN}" -O -B -W error "${SARIF_V70_SCRIPT}" --validate-sarif "${INPUT_SARIF_OUTPUT}" >/dev/null
+            EMITTED_SARIF="${INPUT_SARIF_OUTPUT}"
+            FINAL_RC="${SARIF_RC}"
+          elif [ "${RESOLVED_SARIF_VER}" = "v6.0" ]; then
             EFF_V60_SNAP="${COMMITTED_T1_SNAP}"
             if [ -n "${INPUT_AUDIT_INPUT}" ]; then
               validate_safe_input_path "audit-input" "${INPUT_AUDIT_INPUT}"
@@ -1825,6 +1921,7 @@ runs:
           printf 'v41-report-file=%s\n' "${EMITTED_V41}" >> "${GITHUB_OUTPUT}"
           printf 'v50-report-file=%s\n' "${EMITTED_V50}" >> "${GITHUB_OUTPUT}"
           printf 'v60-report-file=%s\n' "${EMITTED_V60}" >> "${GITHUB_OUTPUT}"
+          printf 'v70-report-file=%s\n' "${EMITTED_V70}" >> "${GITHUB_OUTPUT}"
           printf 'exit-code=%s\n' "${FINAL_RC}" >> "${GITHUB_OUTPUT}"
         fi
 

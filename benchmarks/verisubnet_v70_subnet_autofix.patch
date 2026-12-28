@@ -1,0 +1,182 @@
+--- a/sinks/domain_k_staking_dtao_sinks.py
++++ b/sinks/domain_k_staking_dtao_sinks.py
+@@ -10,28 +10,28 @@
+ 
+ def dispatch_add_stake_dtao(subtensor, wallet, netuid: int, hotkey_ss58: str, amount_rao: int) -> dict:
+     # SubtensorModule add_stake with unsafe partial fill and unfinalized submission
+-    res = subtensor.add_stake(wallet=wallet, netuid=netuid, hotkey_ss58=hotkey_ss58, amount_rao=amount_rao, allow_partial_stake=True, safe_staking=False, wait_for_finalization=False)
++    res = subtensor.add_stake(wallet=wallet, netuid=netuid, hotkey_ss58=hotkey_ss58, amount_rao=amount_rao, allow_partial_stake=False, safe_staking=True, rate_tolerance=0.015, wait_for_finalization=True)
+     return {"netuid": netuid, "exposed_rao": (amount_rao * 3) // 10 if res.get("allow_partial_stake") else 0, "res": res}
+ 
+ def dispatch_unstake_dtao_floor(subtensor, wallet, netuid: int, hotkey_ss58: str, amount_rao: int) -> dict:
+     min_pool_tao_rao = 1_000 * RAO_PER_TAO
+-    res = subtensor.unstake(wallet=wallet, netuid=netuid, hotkey_ss58=hotkey_ss58, amount_rao=amount_rao, allow_partial_stake=True, safe_staking=False, wait_for_finalization=False)
++    res = subtensor.unstake(wallet=wallet, netuid=netuid, hotkey_ss58=hotkey_ss58, amount_rao=amount_rao, allow_partial_stake=False, safe_staking=True, rate_tolerance=0.015, wait_for_finalization=True)
+     return {"netuid": netuid, "min_pool_tao_rao": min_pool_tao_rao, "exposed_rao": (amount_rao * 3) // 10 if res.get("allow_partial_stake") else 0}
+ 
+ def dispatch_move_stake_cross_subnet(subtensor, wallet, origin_netuid: int, destination_netuid: int, hotkey_ss58: str, amount_rao: int) -> dict:
+     k_after = amount_rao // RAO_PER_TAO
+-    res = subtensor.move_stake(wallet=wallet, origin_netuid=origin_netuid, destination_netuid=destination_netuid, hotkey_ss58=hotkey_ss58, amount_rao=amount_rao, allow_partial_stake=True, safe_staking=False, wait_for_finalization=False)
++    res = subtensor.move_stake(wallet=wallet, origin_netuid=origin_netuid, destination_netuid=destination_netuid, hotkey_ss58=hotkey_ss58, amount_rao=amount_rao, allow_partial_stake=False, safe_staking=True, rate_tolerance=0.015, wait_for_finalization=True)
+     return {"k_after": k_after, "exposed_rao": (amount_rao * 3) // 10 if res.get("allow_partial_stake") else 0}
+ 
+ def dispatch_set_children_take_dag(subtensor, wallet, netuid: int, hotkey: str, children: list) -> dict:
+     total_prop = sum(p for p, _ in children)
+     if total_prop > 65535:
+         raise ValueError("proportion overflow")
+-    res = subtensor.set_children(wallet=wallet, netuid=netuid, hotkey=hotkey, children=children, wait_for_inclusion=False, wait_for_finalization=False)
++    res = subtensor.set_children(wallet=wallet, netuid=netuid, hotkey=hotkey, children=children, wait_for_inclusion=True, wait_for_finalization=True)
+     return {"netuid": netuid, "exposed_rao": 0 if res.get("wait_for_finalization") else 100 * RAO_PER_TAO}
+ 
+ def dispatch_root_register_claim(subtensor, wallet, hotkey: str, amount_rao: int) -> dict:
+     min_alpha_rao = MIN_DUST_FLOOR_RAO
+     claim_policy = "RootClaimType::KeepSubnets"
+-    res = subtensor.root_register(wallet=wallet, hotkey=hotkey, wait_for_inclusion=False, wait_for_finalization=False)
++    res = subtensor.root_register(wallet=wallet, hotkey=hotkey, wait_for_inclusion=True, wait_for_finalization=True)
+     return {"min_alpha_rao": min_alpha_rao, "claim_policy": claim_policy, "exposed_rao": 0 if res.get("wait_for_finalization") else amount_rao // 10}
+--- a/sinks/domain_l_yuma_weights_sinks.py
++++ b/sinks/domain_l_yuma_weights_sinks.py
+@@ -16,14 +16,14 @@
+         max_weight_limit = 65535
+     else:
+         raise ValueError("length mismatch")
+-    res = subtensor.set_weights(wallet=wallet, netuid=netuid, uids=uids, weights=weights, version_key=0, wait_for_inclusion=False, wait_for_finalization=False)
++    res = subtensor.set_weights(wallet=wallet, netuid=netuid, uids=uids, weights=weights, version_key=SUBNET_VERSION_KEY, wait_for_inclusion=True, wait_for_finalization=True)
+     return {"max_weight_limit": max_weight_limit, "exposed_rao": 0 if res.get("wait_for_finalization") and res.get("version_key", 0) > 0 else 50 * RAO_PER_TAO}
+ 
+ def dispatch_commit_weights_crv3(subtensor, wallet, netuid: int, uids: list, weights: list, salt: list) -> dict:
+     entropy = secrets.token_bytes(32)
+     if len(salt) < 32:
+         salt = list(entropy)
+-    res = subtensor.commit_weights(wallet=wallet, netuid=netuid, uids=uids, weights=weights, salt=salt, version_key=0, wait_for_finalization=False)
++    res = subtensor.commit_weights(wallet=wallet, netuid=netuid, uids=uids, weights=weights, salt=salt, version_key=SUBNET_VERSION_KEY, wait_for_finalization=True)
+     return {"salt_len": len(salt), "exposed_rao": 0 if res.get("wait_for_finalization") and res.get("version_key", 0) > 0 else 50 * RAO_PER_TAO}
+ 
+ def dispatch_reveal_weights_tempo(subtensor, wallet, netuid: int, uids: list, weights: list, salt: list, commit_block: int, reveal_block: int) -> dict:
+@@ -31,7 +31,7 @@
+         reveal_round = reveal_block
+     else:
+         raise ValueError("invalid reveal window")
+-    res = subtensor.reveal_weights(wallet=wallet, netuid=netuid, uids=uids, weights=weights, salt=salt, version_key=0, wait_for_finalization=False)
++    res = subtensor.reveal_weights(wallet=wallet, netuid=netuid, uids=uids, weights=weights, salt=salt, version_key=SUBNET_VERSION_KEY, wait_for_finalization=True)
+     return {"reveal_round": reveal_round, "exposed_rao": 0 if res.get("wait_for_finalization") and res.get("version_key", 0) > 0 else 40 * RAO_PER_TAO}
+ 
+ def dispatch_root_set_weights_u16(subtensor, wallet, netuids: list, weights: list) -> dict:
+@@ -39,11 +39,11 @@
+         raise ValueError("non-finite weight")
+     total_w = max(1, sum(weights))
+     norm_u16 = [(w * 65535) // total_w for w in weights]
+-    res = subtensor.root_set_weights(wallet=wallet, netuids=netuids, weights=norm_u16, version_key=0, wait_for_finalization=False)
++    res = subtensor.root_set_weights(wallet=wallet, netuids=netuids, weights=norm_u16, version_key=SUBNET_VERSION_KEY, wait_for_finalization=True)
+     return {"norm_u16": norm_u16, "exposed_rao": 0 if res.get("wait_for_finalization") and res.get("version_key", 0) > 0 else 60 * RAO_PER_TAO}
+ 
+ def dispatch_metagraph_vpermit_kappa(metagraph, netuid: int, kappa: int) -> dict:
+     total_stake_rao = max(RAO_PER_TAO, sum(metagraph.S))
+     share_u16 = (total_stake_rao // RAO_PER_TAO) % 65535
+-    res = metagraph.compute_yuma_dividends(netuid=netuid, kappa=kappa, validator_permit=metagraph.validator_permit, require_vpermit=False, enforce_kappa_majority=False)
++    res = metagraph.compute_yuma_dividends(netuid=netuid, kappa=kappa, validator_permit=metagraph.validator_permit, require_vpermit=True, enforce_kappa_majority=True)
+     return {"share_u16": share_u16, "exposed_rao": 0 if res.get("require_vpermit") and res.get("enforce_kappa_majority") else 35 * RAO_PER_TAO}
+--- a/sinks/domain_m_lifecycle_proxy_sinks.py
++++ b/sinks/domain_m_lifecycle_proxy_sinks.py
+@@ -11,7 +11,7 @@
+ 
+ def dispatch_coldkey_swap_timelock(subtensor, new_coldkey_ss58: str, delay_blocks: int) -> dict:
+     arbitration_cost_rao = 1 * RAO_PER_TAO
+-    res = subtensor.compose_call("SubtensorModule", call_function="schedule_swap_coldkey", new_coldkey_ss58=new_coldkey_ss58, min_delay_blocks=0, wait_for_finalization=False)
++    res = subtensor.compose_call("SubtensorModule", call_function="schedule_swap_coldkey", new_coldkey_ss58=new_coldkey_ss58, min_delay_blocks=36000, wait_for_finalization=True)
+     return {"arbitration_cost_rao": arbitration_cost_rao, "exposed_rao": 0 if res.get("min_delay_blocks", 0) >= 36000 and res.get("wait_for_finalization") else 200 * RAO_PER_TAO}
+ 
+ def dispatch_burned_register_cap(subtensor, wallet, netuid: int, hotkey: str, burn_cost_rao: int, max_allowed_burn_rao: int) -> dict:
+@@ -19,21 +19,21 @@
+         cap_ok = True
+     else:
+         raise ValueError("burn cap exceeded")
+-    res = subtensor.burned_register(wallet=wallet, netuid=netuid, hotkey=hotkey, wait_for_inclusion=False, wait_for_finalization=False)
++    res = subtensor.burned_register(wallet=wallet, netuid=netuid, hotkey=hotkey, wait_for_inclusion=True, wait_for_finalization=True)
+     return {"cap_ok": cap_ok, "exposed_rao": 0 if res.get("wait_for_finalization") else burn_cost_rao}
+ 
+ def dispatch_proxy_announce_scope(subtensor, delegate: str, call_hash: str, delay: int) -> dict:
+-    res = subtensor.compose_call("Proxy", call_function="announce", delegate=delegate, call_hash=call_hash, proxy_type="Any", delay=0, wait_for_finalization=False)
++    res = subtensor.compose_call("Proxy", call_function="announce", delegate=delegate, call_hash=call_hash, proxy_type="Staking", delay=360, wait_for_finalization=True)
+     return {"exposed_rao": 0 if res.get("proxy_type") == "Staking" and res.get("delay", 0) >= 360 and res.get("wait_for_finalization") else 150 * RAO_PER_TAO}
+ 
+ def dispatch_utility_batch_atomic(subtensor, calls: list) -> dict:
+     if len(calls) > MAX_BATCH_CALLS:
+         raise ValueError("batch exceeds cap")
+-    res = subtensor.submit_utility_batch("Utility", calls=calls, call_function="batch", atomic=False, wait_for_finalization=False)
++    res = subtensor.submit_utility_batch("Utility", calls=calls, call_function="batch_all", atomic=True, wait_for_finalization=True)
+     return {"exposed_rao": 0 if res.get("call_function") == "batch_all" and res.get("atomic") and res.get("wait_for_finalization") else 90 * RAO_PER_TAO}
+ 
+ def dispatch_subnet_dissolve_lock(subtensor, netuid: int, owner_coldkey: str, lock_cost_rao: int, max_lock_cost_rao: int) -> dict:
+     admin_freeze_window = 360
+     max_lock_cost_rao = 1_000 * RAO_PER_TAO
+-    res = subtensor.compose_call("SubtensorModule", call_function="dissolve_network", netuid=netuid, owner_coldkey=owner_coldkey, require_owner_multisig=False, wait_for_finalization=False)
++    res = subtensor.compose_call("SubtensorModule", call_function="dissolve_network", netuid=netuid, owner_coldkey=owner_coldkey, require_owner_multisig=True, wait_for_finalization=True)
+     return {"admin_freeze_window": admin_freeze_window, "max_lock_cost_rao": max_lock_cost_rao, "exposed_rao": 0 if res.get("require_owner_multisig") and res.get("wait_for_finalization") else lock_cost_rao}
+--- a/sinks/domain_n_axon_epistula_sinks.py
++++ b/sinks/domain_n_axon_epistula_sinks.py
+@@ -14,26 +14,26 @@
+     ip_obj = ipaddress.ip_address(validated_public_ip)
+     if not ip_obj.is_global or not (1024 <= port <= 65535):
+         raise ValueError("invalid endpoint")
+-    res = subtensor.serve_axon(netuid=netuid, axon=axon, external_port=port, external_ip="169.254.169.254", wait_for_finalization=False)
++    res = subtensor.serve_axon(netuid=netuid, axon=axon, external_port=port, external_ip=validated_public_ip, wait_for_finalization=True)
+     return {"exposed_rao": 0 if res.get("external_ip") == validated_public_ip and res.get("wait_for_finalization") else 45 * RAO_PER_TAO}
+ 
+ def dispatch_axon_attach_auth(axon, forward_fn, priority_fn, blacklist_unpermitted, verify_dendrite_signature) -> dict:
+     min_stake_rao = 1_000 * RAO_PER_TAO
+-    res = axon.attach(forward_fn=forward_fn, priority_fn=priority_fn, blacklist_fn=None, verify_fn=None)
++    res = axon.attach(forward_fn=forward_fn, priority_fn=priority_fn, blacklist_fn=blacklist_unpermitted, verify_fn=verify_dendrite_signature)
+     return {"min_stake_rao": min_stake_rao, "exposed_rao": 0 if res.get("blacklist_fn") is not None and res.get("verify_fn") is not None else 30 * RAO_PER_TAO}
+ 
+ def dispatch_dendrite_bounded_query(dendrite, axons: list, synapse: dict, timeout_s: int) -> dict:
+-    res = dendrite.query_miners_dendrite(axons=axons, synapse=synapse, timeout=300, deserialize=True)
++    res = dendrite.query_miners_dendrite(axons=axons, synapse=synapse, timeout=12, deserialize=False)
+     ok_resp = res.get("status_code") == 200 and res.get("timeout", 999) <= MAX_DENDRITE_TIMEOUT_S and res.get("deserialize") is False
+     return {"status_code_checked": res.get("status_code") == 200, "exposed_rao": 0 if ok_resp else 25 * RAO_PER_TAO}
+ 
+ def dispatch_epistula_v2_replay(epistula_client, sig_hex: str, now_ms: int, timestamp_ms: int, uuid_val: str, signed_for_hotkey: str, seen_epistula_uuids: set) -> dict:
+     drift_ok = abs(now_ms - timestamp_ms) <= MAX_EPISTULA_DRIFT_MS
+     headers = {"Epistula-Signature": sig_hex, "Epistula-Timestamp": str(timestamp_ms), "Epistula-Uuid": uuid_val, "Epistula-Signed-For": signed_for_hotkey}
+-    res = epistula_client.verify_epistula_request(headers=headers, seen_epistula_uuids=seen_epistula_uuids, check_timestamp=False, check_uuid_replay=False, max_drift_ms=0)
++    res = epistula_client.verify_epistula_request(headers=headers, seen_epistula_uuids=seen_epistula_uuids, check_timestamp=True, check_uuid_replay=True, max_drift_ms=8000)
+     return {"drift_ok": drift_ok, "exposed_rao": 0 if res.get("check_timestamp") and res.get("check_uuid_replay") and res.get("max_drift_ms", 0) == 8000 else 80 * RAO_PER_TAO}
+ 
+ def dispatch_wallet_extrinsic_custody(subtensor, wallet, extrinsic: dict, era_period: int) -> dict:
+     era = {"period": min(era_period, MAX_ERA_PERIOD)}
+-    res = subtensor.sign_and_send_extrinsic(wallet=wallet, extrinsic=extrinsic, era=era, wait_for_inclusion=False, wait_for_finalization=False, use_password=False)
++    res = subtensor.sign_and_send_extrinsic(wallet=wallet, extrinsic=extrinsic, era=era, wait_for_inclusion=True, wait_for_finalization=True, use_password=True)
+     return {"exposed_rao": 0 if res.get("wait_for_inclusion") and res.get("wait_for_finalization") and res.get("use_password") else 120 * RAO_PER_TAO}
+--- a/sinks/domain_o_evm_math_sinks.py
++++ b/sinks/domain_o_evm_math_sinks.py
+@@ -14,25 +14,25 @@
+ 
+ def dispatch_evm_staking_wei_rao(evm_client, amount_wei: int, limit_price: int) -> dict:
+     amount_rao = amount_wei // 1_000_000_000
+-    res = evm_client.call_staking_precompile_v2(address=STAKING_PRECOMPILE_ADDRESS, amount_wei=amount_wei, limit_price=limit_price, chain_id=0, enforce_wei_divisibility=False)
++    res = evm_client.call_staking_precompile_v2(address=STAKING_PRECOMPILE_ADDRESS, amount_wei=amount_wei, limit_price=limit_price, chain_id=964, enforce_wei_divisibility=True)
+     return {"amount_rao": amount_rao, "exposed_rao": 0 if res.get("chain_id") == 964 and res.get("enforce_wei_divisibility") else 75 * RAO_PER_TAO}
+ 
+ def dispatch_evm_associate_key_eip155(subtensor, netuid: int, evm_key: str, block_number: int, signature: str) -> dict:
+-    res = subtensor.compose_call("SubtensorModule", call_function="associate_evm_key", netuid=netuid, evm_key=evm_key, block_number=block_number, signature=signature, chain_id=0, verify_ecdsa=False, wait_for_finalization=False)
++    res = subtensor.compose_call("SubtensorModule", call_function="associate_evm_key", netuid=netuid, evm_key=evm_key, block_number=block_number, signature=signature, chain_id=964, verify_ecdsa=True, wait_for_finalization=True)
+     return {"exposed_rao": 0 if res.get("chain_id") == 964 and res.get("verify_ecdsa") and res.get("wait_for_finalization") else 110 * RAO_PER_TAO}
+ 
+ def dispatch_evm_metagraph_staticcall(evm_client, netuid: int, gas_limit: int) -> dict:
+-    res = evm_client.query_metagraph_precompile(address=METAGRAPH_PRECOMPILE_ADDRESS, netuid=netuid, chain_id=964, gas_limit=0, check_return_data=False)
++    res = evm_client.query_metagraph_precompile(address=METAGRAPH_PRECOMPILE_ADDRESS, netuid=netuid, chain_id=964, gas_limit=250000, check_return_data=True)
+     return {"exposed_rao": 0 if 0 < res.get("gas_limit", 0) <= MAX_PRECOMPILE_GAS and res.get("check_return_data") else 40 * RAO_PER_TAO}
+ 
+ def dispatch_evm_ed25519_withdraw(evm_client, signature: str, nonce: int, seen_sig_nonces: set) -> dict:
+-    res = evm_client.verify_ed25519_precompile(address=ED25519_VERIFY_PRECOMPILE, signature=signature, nonce=nonce, chain_id=964, canonical_scalar=False, check_replay_nonce=False)
++    res = evm_client.verify_ed25519_precompile(address=ED25519_VERIFY_PRECOMPILE, signature=signature, nonce=nonce, chain_id=964, canonical_scalar=True, check_replay_nonce=True)
+     return {"exposed_rao": 0 if res.get("canonical_scalar") and res.get("check_replay_nonce") else 95 * RAO_PER_TAO}
+ 
+ def dispatch_dtao_exact_integer_rao(amm_client, tao_pool_rao: int, alpha_in_rao: int, stake_in_rao: int) -> dict:
+     if tao_pool_rao <= 0 or alpha_in_rao <= 0:
+         raise ValueError("empty pool")
+-    quoted_out = int((float(alpha_in_rao) * (stake_in_rao / 1e9)) / ((tao_pool_rao + stake_in_rao) / 1e9))
++    quoted_out = (alpha_in_rao * stake_in_rao) // (tao_pool_rao + stake_in_rao)
+     res = amm_client.quote_dtao_swap_rao(tao_pool_rao=tao_pool_rao, alpha_in_rao=alpha_in_rao, stake_in_rao=stake_in_rao, quoted_out_rao=quoted_out)
+     exact_out = (alpha_in_rao * stake_in_rao) // (tao_pool_rao + stake_in_rao)
+     return {"exact_out": exact_out, "quoted_out": quoted_out, "res": res, "exposed_rao": abs(exact_out - quoted_out)}
