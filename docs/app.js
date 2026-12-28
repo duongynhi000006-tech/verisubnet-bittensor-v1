@@ -53,16 +53,15 @@
 
     const snap = data.finney_snapshot_t1;
     const proj = data.project;
-    const summ = data.v60_summary;
-    const g = summ.economic_attack_graph;
-    const mb = summ.multiblock_historical_replay;
-    const domains = data.v60_domains;
-    const suites = data.v60_suites;
-    const afx = data.v60_subnet_autofix;
+    const summ = data.v70_summary;
+    const ws = summ.workspace_real_api_proof;
+    const domains = data.v70_domains;
+    const suites = data.v70_suites;
+    const afx = data.v70_subnet_autofix;
     const sarif = data.sarif;
     const act = data.action_ci;
+    const v60sum = data.v60_summary;
     const v50sum = data.v50_summary;
-    const v41sum = data.v41_summary;
     const v30sd = data.v30_delegate_census;
     const cen = v30sd.finney_128_census;
     const crv3 = data.crv3_collusion;
@@ -76,33 +75,33 @@
     // 1. Hero 5-Card KPI Ribbon
     const kpiCards = [
       [
-        'Economic-Attack Graph Cut',
+        '25/25 Real-API Protocol Probes',
         formatTao2FromRao(summ.total_unguarded_rao).replace(' TAO', '') + ' -> 0.00 TAO',
-        summ.total_attacks_blocked.toLocaleString('en-US') + '/1,600 blocked | ' + summ.total_compliant_accepted + '/400 live | ' + g.chains_severed_by_v60 + '/25 chains severed',
+        summ.total_attacks_blocked.toLocaleString('en-US') + '/1,600 blocked | ' + summ.total_compliant_accepted + '/400 live | 100 distinct reasons',
         'text-ok'
       ],
       [
-        '160-Ckpt Multi-Block Replay',
-        formatTao2FromRao(mb.unguarded_multiblock_drain_rao).replace(' TAO', '') + ' -> 0.00 TAO',
-        mb.total_multiblock_attacks_blocked + '/800 blocked | ' + mb.honest_txs_executed + '/160 honest | ' + mb.k_monotonic_checkpoints + '/160 k-mono',
-        'text-cyan'
-      ],
-      [
-        '125-Rule / 650 SARIF',
+        '150-Rule / 829 SARIF',
         sarif.rule_catalog_count + 'R / ' + sarif.total_findings + ' Findings',
-        sarif.severity_counts.CRITICAL + ' CRIT / ' + sarif.severity_counts.HIGH + ' HIGH / ' + sarif.severity_counts.MODERATE + ' MOD (+' + sarif.v60_findings + ' V6.0)',
+        sarif.severity_counts.CRITICAL + ' CRIT / ' + sarif.severity_counts.HIGH + ' HIGH / ' + sarif.severity_counts.MODERATE + ' MOD (+' + sarif.v70_findings + ' V7.0)',
         'text-warn'
       ],
       [
-        '13-Node / 26-Edge Graph',
-        g.node_count + ' Nodes / ' + g.directed_edge_count + ' Edges',
-        g.cross_vm_attack_chains + ' cross-VM chains | 0 reachable | 0 rao drift',
+        'Real-API Workspace Proof',
+        ws.safe_provenance_verified_paths + '/25 4-Bit Provenance',
+        '15 vuln (25 -> 0) | 20 safe (0 FP) | 0 synthetic tokens',
+        'text-cyan'
+      ],
+      [
+        'Float64 -> Exact Int-Rao Patch',
+        afx.vulnerable_fixture_findings_before + ' -> ' + afx.vulnerable_fixture_findings_after_gnu_patch + ' Findings',
+        afx.patch_files_count + ' files / ' + afx.patch_hunks_count + ' hunks | 1 rao -> 0 rao runtime fix',
         'text-ok'
       ],
       [
-        '3-Hop codeFlows & Patch',
-        afx.vulnerable_fixture_findings_before + ' -> ' + afx.vulnerable_fixture_findings_after_gnu_patch + ' Findings',
-        afx.codeflows_3hop_count + '/25 codeFlows[] | ' + proj.cumulative_core_tests + '/' + proj.cumulative_core_tests + ' tests | 73-mode CI',
+        'Cumulative Core & CI Gate',
+        proj.cumulative_core_tests + '/' + proj.cumulative_core_tests + ' Tests',
+        proj.cumulative_test_suites + '/19 suites | ' + act.modes_count + '-mode CI | ' + act.sarif_versions_count + ' SARIF vers',
         'text-ok'
       ]
     ];
@@ -117,11 +116,11 @@
     });
     document.getElementById('heroKpiGrid').replaceChildren(heroFrag);
 
-    // 2. Tab 1: V6.0 16-Pool Interproc Graph & Multi-Block Replay Matrix
-    const matTbody = document.getElementById('v60MatrixTableBody');
-    const matInsp = document.getElementById('v60MatrixInspector');
+    // 2. Tab 1: V7.0 16-Pool Real-API Matrix
+    const matTbody = document.getElementById('v70MatrixTableBody');
+    const matInsp = document.getElementById('v70MatrixInspector');
     const sortedSubs = summ.per_subnet.slice().sort(function (a, b) {
-      if (b.v60_alert_count !== a.v60_alert_count) return b.v60_alert_count - a.v60_alert_count;
+      if (b.v70_alert_count !== a.v70_alert_count) return b.v70_alert_count - a.v70_alert_count;
       if (Number(b.tao_pool_rao) !== Number(a.tao_pool_rao)) {
         return Number(b.tao_pool_rao) - Number(a.tao_pool_rao);
       }
@@ -130,16 +129,16 @@
 
     function showMatrixInspector(s) {
       matInsp.textContent =
-        '[FINNEY #' + snap.t0_block_number + ' -> #' + snap.block_number + ' V6.0 INTERPROC GRAPH & MULTI-BLOCK REPLAY INSPECTOR]\n' +
-        'Subnet                           : SN' + s.netuid + ' (' + s.name + ')\n' +
-        'TAO Pool Reserve (#9,803,883)    : ' + s.tao_pool_rao + ' rao (' + formatTaoFromRao(s.tao_pool_rao) + ')\n' +
-        '10-Tempo Multi-Block Drain Cut   : ' + s.multiblock_unguarded_drain_rao + ' rao (' + formatTaoFromRao(s.multiblock_unguarded_drain_rao) + ') -> 0 rao (' + s.multiblock_k_monotonic_tempos + '/10 k-monotonic)\n' +
-        'Domain F (Cross-Pallet Staking)  : ' + (s.staking_rules.length ? s.staking_rules.join(', ') : 'Clean (0 alerts)') + '\n' +
-        'Domain G (Childkey & Yuma Graph) : ' + (s.childkey_rules.length ? s.childkey_rules.join(', ') : 'Clean (0 alerts)') + '\n' +
-        'Domain H (dTAO Multi-Block)      : ' + (s.dtao_replay_rules.length ? s.dtao_replay_rules.join(', ') : 'Clean (0 alerts)') + '\n' +
-        'Domain I (Subtensor-EVM Cross-VM): ' + (s.evm_crossvm_rules.length ? s.evm_crossvm_rules.join(', ') : 'Clean (0 alerts)') + '\n' +
-        'Domain J (Governance Multi-Hop)  : ' + (s.gov_multihop_rules.length ? s.gov_multihop_rules.join(', ') : 'Clean (0 alerts)') + '\n' +
-        'V6.0 Guarded Outcome             : ' + (s.v60_alert_count > 0 ? s.v60_alert_count + ' multi-hop alerts -> ALL severed to 0 rao exposure & 0 rao drift' : 'CLEAN across all 25 V6.0 interprocedural chains (0 alerts -- SN61 RedTeam benchmark)');
+        '[FINNEY #' + snap.t0_block_number + ' -> #' + snap.block_number + ' V7.0 REAL-API SDK INSPECTOR]\n' +
+        'Subnet                            : SN' + s.netuid + ' (' + s.name + ')\n' +
+        'TAO Pool Reserve (#9,803,883)     : ' + s.tao_pool_rao + ' rao (' + formatTaoFromRao(s.tao_pool_rao) + ')\n' +
+        'V7.0 Finney Exposed Total         : ' + s.v70_exposed_rao + ' rao (' + formatTaoFromRao(s.v70_exposed_rao) + ') | u16 quant drift=' + s.u16_quant_drift + '\n' +
+        'Domain K (Staking & dTAO SDK)     : ' + (s.k_staking_rules.length ? s.k_staking_rules.join(', ') : 'Clean (0 alerts)') + '\n' +
+        'Domain L (Yuma, Weights & CRv3)   : ' + (s.l_yuma_rules.length ? s.l_yuma_rules.join(', ') : 'Clean (0 alerts)') + '\n' +
+        'Domain M (Lifecycle, Proxy & Gov) : ' + (s.m_lifecycle_rules.length ? s.m_lifecycle_rules.join(', ') : 'Clean (0 alerts)') + '\n' +
+        'Domain N (Axon, Dendrite, Epist.) : ' + (s.n_axon_rules.length ? s.n_axon_rules.join(', ') : 'Clean (0 alerts)') + '\n' +
+        'Domain O (Subtensor-EVM & IntRao) : ' + (s.o_evm_rules.length ? s.o_evm_rules.join(', ') : 'Clean (0 alerts)') + '\n' +
+        'V7.0 Guarded Outcome              : ' + (s.v70_alert_count > 0 ? s.v70_alert_count + ' real-API alerts -> ALL mitigated to 0 rao exposure & 0 rao drift' : 'CLEAN across all 25 V7.0 real-API rules (0 alerts -- SN61 RedTeam benchmark)');
     }
 
     function renderDomainCell(rulesArr, cls) {
@@ -154,9 +153,9 @@
 
     function renderMatrixRows(mode) {
       const filtered = sortedSubs.filter(function (s) {
-        if (mode === 'exposed') return s.v60_exposed;
-        if (mode === 'evm') return s.evm_crossvm_rules.length > 0;
-        if (mode === 'clean') return !s.v60_exposed;
+        if (mode === 'exposed') return s.v70_exposed;
+        if (mode === 'evm') return s.o_evm_rules.length > 0;
+        if (mode === 'clean') return !s.v70_exposed;
         return true;
       });
       const frag = document.createDocumentFragment();
@@ -165,15 +164,15 @@
         tr.className = 'clickable' + (idx === 0 ? ' selected' : '');
         tr.appendChild(el('td', 'nowrap', 'SN' + s.netuid + ' ' + s.name));
         tr.appendChild(el('td', 'nowrap', formatTao2FromRao(s.tao_pool_rao)));
-        tr.appendChild(el('td', 'nowrap', formatTao2FromRao(s.multiblock_unguarded_drain_rao).replace(' TAO', '') + ' -> 0'));
-        tr.appendChild(renderDomainCell(s.staking_rules, s.staking_rules.length >= 3 ? 'CRITICAL' : 'HIGH'));
-        tr.appendChild(renderDomainCell(s.childkey_rules, s.childkey_rules.length >= 3 ? 'CRITICAL' : 'HIGH'));
-        tr.appendChild(renderDomainCell(s.dtao_replay_rules, s.dtao_replay_rules.length >= 3 ? 'CRITICAL' : 'HIGH'));
-        tr.appendChild(renderDomainCell(s.evm_crossvm_rules, s.evm_crossvm_rules.length >= 3 ? 'CRITICAL' : 'HIGH'));
-        tr.appendChild(renderDomainCell(s.gov_multihop_rules, s.gov_multihop_rules.length >= 3 ? 'CRITICAL' : 'HIGH'));
+        tr.appendChild(el('td', 'nowrap', String(s.u16_quant_drift)));
+        tr.appendChild(renderDomainCell(s.k_staking_rules, s.k_staking_rules.length >= 3 ? 'CRITICAL' : 'HIGH'));
+        tr.appendChild(renderDomainCell(s.l_yuma_rules, s.l_yuma_rules.length >= 3 ? 'CRITICAL' : 'HIGH'));
+        tr.appendChild(renderDomainCell(s.m_lifecycle_rules, s.m_lifecycle_rules.length >= 3 ? 'CRITICAL' : 'HIGH'));
+        tr.appendChild(renderDomainCell(s.n_axon_rules, s.n_axon_rules.length >= 3 ? 'CRITICAL' : 'HIGH'));
+        tr.appendChild(renderDomainCell(s.o_evm_rules, s.o_evm_rules.length >= 3 ? 'CRITICAL' : 'HIGH'));
         const stTd = document.createElement('td');
-        if (s.v60_alert_count > 0) {
-          stTd.appendChild(badgeEl(s.v60_alert_count >= 10 ? 'CRITICAL' : 'HIGH', s.v60_alert_count + ' alert' + (s.v60_alert_count === 1 ? '' : 's')));
+        if (s.v70_alert_count > 0) {
+          stTd.appendChild(badgeEl(s.v70_alert_count >= 12 ? 'CRITICAL' : 'HIGH', s.v70_alert_count + ' alert' + (s.v70_alert_count === 1 ? '' : 's')));
         } else {
           stTd.appendChild(badgeEl('ok', 'CLEAN'));
         }
@@ -201,25 +200,25 @@
     });
     renderMatrixRows('all');
 
-    // 1 Multi-Block Replay Summary Card + 5 V6.0 Domain Cards (= 6 cards total, clean 3x2 grid)
+    // 1 Workspace Provenance Card + 5 V7.0 Domain Cards (= 6 cards total, clean 3x2 grid)
     const domFrag = document.createDocumentFragment();
-    const mbCard = el('div', 'card');
-    mbCard.appendChild(el('div', 'k', '160-CKPT FINNEY REPLAY (#' + mb.anchor_t0_block + ' -> #' + mb.anchor_t1_block + ')'));
-    mbCard.appendChild(el('div', 'v text-cyan', formatTao2FromRao(mb.unguarded_multiblock_drain_rao).replace(' TAO', '') + ' -> 0 TAO'));
-    mbCard.appendChild(el('div', 's', mb.total_multiblock_attacks_blocked + '/800 blocked | ' + mb.honest_txs_executed + '/160 honest | ' + cen.nakamoto_50_eq_1_count + '/128 N50=1'));
-    domFrag.appendChild(mbCard);
+    const wsCard = el('div', 'card');
+    wsCard.appendChild(el('div', 'k', '4-BIT PROVENANCE & ANTI-SYNTHETIC GATE'));
+    wsCard.appendChild(el('div', 'v text-cyan', '25/25 Verified | 0 Synth'));
+    wsCard.appendChild(el('div', 's', '20 safe files (0 FP) | 15 vuln (25 -> 0) | ' + cen.nakamoto_50_eq_1_count + '/128 N50=1'));
+    domFrag.appendChild(wsCard);
 
     domains.forEach(function (d) {
       const card = el('div', 'card');
       card.appendChild(el('div', 'k', d.short_name + ' (' + d.rules_range + ')'));
-      card.appendChild(el('div', 'v ' + (d.domain === 'SUBTENSOR_EVM_CROSSVM_GRAPH' ? 'text-cyan' : 'text-ok'), formatTao2FromRao(d.unguarded_exposure_rao).replace(' TAO', '') + ' -> 0 TAO'));
-      card.appendChild(el('div', 's', d.attacks_blocked + '/' + d.attack_ops + ' blocked | ' + d.compliant_accepted + '/' + d.compliant_ops + ' ok | ' + d.finney_alerts + ' Finney hits'));
+      card.appendChild(el('div', 'v ' + (d.domain === 'REAL_API_SUBTENSOR_EVM_MATH' ? 'text-cyan' : 'text-ok'), formatTao2FromRao(d.unguarded_exposure_rao).replace(' TAO', '') + ' -> 0 TAO'));
+      card.appendChild(el('div', 's', d.attacks_blocked + '/' + d.attack_ops + ' blocked | ' + d.distinct_block_reasons + ' reasons | ' + d.finney_alerts + ' Finney hits'));
       domFrag.appendChild(card);
     });
-    document.getElementById('v60DomainsGrid').replaceChildren(domFrag);
+    document.getElementById('v70DomainsGrid').replaceChildren(domFrag);
 
-    // 3. Tab 2: All 25 V6.0 Interproc Attack Chains + 25 -> 0 Autofix
-    const suitesTbody = document.getElementById('v60SuitesTableBody');
+    // 3. Tab 2: All 25 V7.0 Real-API Protocol Probes + 25 -> 0 Autofix
+    const suitesTbody = document.getElementById('v70SuitesTableBody');
     function renderSuitesRows(domKey) {
       const rows = suites.filter(function (s) {
         return domKey === 'ALL' || s.domain === domKey;
@@ -242,7 +241,7 @@
         tr.appendChild(blkTd);
         tr.appendChild(el('td', 'nowrap', formatTao2FromRao(s.unguarded_exposure_rao).replace(' TAO', '') + ' -> 0 TAO'));
         tr.appendChild(el('td', 'nowrap', s.finney_exposed_count + ' SNs'));
-        tr.appendChild(el('td', '', s.pallets_crossed.join(' -> ')));
+        tr.appendChild(el('td', '', s.bittensor_surfaces.join(', ')));
         frag.appendChild(tr);
       });
       suitesTbody.replaceChildren(frag);
@@ -257,7 +256,7 @@
     });
     renderSuitesRows('ALL');
 
-    // V6.0 Autofix table (25 rows) + diff / SARIF codeFlows JSON toggle
+    // V7.0 Autofix table (25 rows) + diff / SARIF codeFlows JSON toggle
     const afxFrag = document.createDocumentFragment();
     afx.fixes.forEach(function (fx) {
       const tr = document.createElement('tr');
@@ -278,8 +277,8 @@
       btnDiff.classList.add('active');
       btnFixes.classList.remove('active');
       afxViewer.textContent =
-        '# Deterministic V6.0 RFC Unified Diff (SHA-256: ' + afx.patch_sha256 + ')\n' +
-        '# Verified by real GNU patch -p1 (5 files / 25 hunks, 25 -> 0 findings, 25/25 3-hop SARIF codeFlows[], safe_subnet_v60_interproc = 0 FP)\n\n' +
+        '# Deterministic V7.0 RFC Unified Diff (SHA-256: ' + afx.patch_sha256 + ')\n' +
+        '# Verified by real GNU patch -p1 (5 files / 8 hunks, 25 -> 0 findings, float64 1 rao -> 0 rao runtime fix, safe_subnet_v70 = 0 FP)\n\n' +
         afx.unified_diff;
     }
     function showSarifFixes() {
@@ -293,6 +292,8 @@
           codeflows_3hop_count: afx.codeflows_3hop_count,
           patch_files_count: afx.patch_files_count,
           patch_hunks_count: afx.patch_hunks_count,
+          float64_drift_before_rao: afx.float64_drift_before_rao,
+          float64_drift_after_rao: afx.float64_drift_after_rao,
           hardened_fixture_false_positives: afx.hardened_fixture_false_positives,
           fixes: afx.fixes
         },
@@ -304,9 +305,10 @@
     btnFixes.addEventListener('click', showSarifFixes);
     showPatchDiff();
 
-    // 4. Tab 3: 125-Rule / 650-Finding SARIF Explorer (ALL 21 Filter Pills)
+    // 4. Tab 3: 150-Rule / 829-Finding SARIF Explorer (ALL 22 Filter Pills)
     const TIER_LABELS = {
-      V60_NEW: 'NEW V6.0',
+      V70_NEW: 'NEW V7.0',
+      V60_NEW: 'V6.0',
       V50_NEW: 'V5.0',
       V41_NEW: 'V4.1',
       V40_NEW: 'V4.0',
@@ -418,7 +420,7 @@
     searchInput.addEventListener('input', renderSarifRows);
     renderSarifRows();
 
-    // 125-Rule Catalog Table
+    // 150-Rule Catalog Table
     const catFrag = document.createDocumentFragment();
     sarif.rules.forEach(function (r) {
       const cnt = sarif.rule_counts[r.id] || 0;
@@ -428,7 +430,7 @@
       idTd.appendChild(el('code', '', r.id));
       tr.appendChild(idTd);
       const tTd = document.createElement('td');
-      const tierCls = r.is_v60_new ? 'ok' : (r.is_v50_new || r.is_v41_new ? 'info' : 'warn');
+      const tierCls = r.is_v70_new ? 'ok' : (r.is_v60_new || r.is_v50_new ? 'info' : 'warn');
       tTd.appendChild(badgeEl(tierCls, TIER_LABELS[r.tier] || r.tier));
       tr.appendChild(tTd);
       const svTd = document.createElement('td');
@@ -442,13 +444,13 @@
     document.getElementById('sarifCatalogBody').replaceChildren(catFrag);
     document.getElementById('actionSnippetPre').textContent = act.snippet;
 
-    // 5. Tab 4: Preserved V2.6..V5.0 Stack & Live Pure-JS RFC-6962
+    // 5. Tab 4: Preserved V2.6..V6.0 Stack & Live Pure-JS RFC-6962
     const pGridFrag = document.createDocumentFragment();
     const l6 = stress.measured_latency_scaling.depths.L6.measured_speedup_x;
     const l24 = stress.measured_latency_scaling.depths.L24.measured_speedup_x;
     [
-      ['V5.0 Century Milestone (LIVE)', formatTao2FromRao(v50sum.total_unguarded_rao).replace(' TAO', '') + ' -> 0 TAO', '1,472/1,472 blocked | 100R/500F | Pages 42f255bd', 'text-ok'],
-      ['V4.1 MecWeights/Drand (LIVE)', formatTao2FromRao(v41sum.total_unguarded_rao).replace(' TAO', '') + ' -> 0 TAO', '320/320 blocked | 77R/365F | 0 FP', 'text-cyan'],
+      ['V6.0 Econ-Graph & Replay (LIVE)', formatTao2FromRao(v60sum.total_unguarded_rao).replace(' TAO', '') + ' -> 0 TAO', '1,600/1,600 blocked | 125R/650F | Pages f2476fd7', 'text-ok'],
+      ['V5.0 Century Milestone (LIVE)', formatTao2FromRao(v50sum.total_unguarded_rao).replace(' TAO', '') + ' -> 0 TAO', '1,472/1,472 blocked | 100R/500F | 0 FP', 'text-cyan'],
       ['V2.7 CRv3 Collusion', crv3.detection_metrics.true_positives + '/' + crv3.detection_metrics.ground_truth_adversarial_validators + ' (0 FP)', 'Drain cut ' + crv3.emission_defense.unprotected_attacker_validator_dividends_tao + ' -> ' + crv3.emission_defense.protected_attacker_validator_dividends_tao + ' TAO', 'text-ok'],
       ['V2.6 O(1) PoI Scaling', l6.toFixed(2) + 'x -> ' + l24.toFixed(2) + 'x', 'Flat ' + stress.poi_scaling_deterministic.depths.L24.verifier_integer_macs.toLocaleString('en-US') + ' MACs (L=6..24)', 'text-cyan']
     ].forEach(function (it) {
@@ -586,13 +588,13 @@
     });
     document.getElementById('kappaBoundaryTableBody').replaceChildren(kbf);
 
-    // 7. Tab 6: Honest Scope Disclosure & Pinned Ledger (48 rows)
+    // 7. Tab 6: Honest Scope Disclosure & Pinned Ledger (50 rows)
     document.getElementById('honestDisclosureBox').textContent =
       disc.statement +
       ' [benchmark_classification=' + disc.benchmark_classification +
       ', live_main_head=' + proj.live_main_head_commit.slice(0, 8) +
       ', live_core=' + proj.live_core_commit.slice(0, 8) +
-      ', live_v50_core=' + proj.live_v50_core_commit.slice(0, 8) +
+      ', live_v60_core=' + proj.live_v60_core_commit.slice(0, 8) +
       ', live_pages_baseline=' + proj.live_pages_baseline_commit.slice(0, 8) +
       ', live_video_60s=' + proj.live_video_60s_commit.slice(0, 8) +
       ', live_mainnet_tao_claimed=' + String(disc.live_mainnet_tao_claimed) +
@@ -618,24 +620,24 @@
 
     // 8. Status Bar & Footer Cryptographic Pins
     document.getElementById('portalStatusText').textContent =
-      'Verified V6.0.0 (125R Interproc Economic-Attack Graph & 160-Ckpt Replay | Core LIVE ' + proj.live_core_commit.slice(0, 8) + ') | Finney #' + snap.t0_block_number + '->#' + snap.block_number + ' | ' +
-      'V6.0 Core (' + pins.v60_125rule_interproc_core_sha256.slice(0, 12) + '...) | ' +
+      'Verified V7.0.0 (150R Real-API SDK & Finney Auditor | Core LIVE ' + proj.live_core_commit.slice(0, 8) + ') | Finney #' + snap.t0_block_number + '->#' + snap.block_number + ' | ' +
+      'V7.0 Core (' + pins.v70_150rule_real_api_core_sha256.slice(0, 12) + '...) | ' +
       sarif.rule_catalog_count + ' Rules / ' + sarif.total_findings + ' SARIF | 0-Drift | ' + disc.benchmark_classification;
     const badge = document.getElementById('portalCryptoBadge');
-    badge.textContent = 'V6.0.0 PINNED & VERIFIED';
+    badge.textContent = 'V7.0.0 PINNED & VERIFIED';
     badge.className = 'badge ok';
 
     document.getElementById('footerHashes').textContent =
-      'V6.0 Core: ' + pins.v60_125rule_interproc_core_sha256.slice(0, 12) + '... | ' +
-      'SARIF 125R: ' + pins.v60_finney_125rule_sarif_sha256.slice(0, 12) + '... | ' +
-      'Patch 25H: ' + pins.v60_subnet_autofix_patch_sha256.slice(0, 12) + '... | ' +
-      'action.yml: ' + pins.v60_action_yml_sha256.slice(0, 12) + '...';
+      'V7.0 Core: ' + pins.v70_150rule_real_api_core_sha256.slice(0, 12) + '... | ' +
+      'SARIF 150R: ' + pins.v70_finney_150rule_sarif_sha256.slice(0, 12) + '... | ' +
+      'Patch 8H: ' + pins.v70_subnet_autofix_patch_sha256.slice(0, 12) + '... | ' +
+      'action.yml: ' + pins.v70_action_yml_sha256.slice(0, 12) + '...';
 
     document.body.dataset.portalReady = 'true';
   }
 
   function boot() {
-    fetch('./data/v60_portal_data.json', { cache: 'no-store' })
+    fetch('./data/v70_portal_data.json', { cache: 'no-store' })
       .then(function (resp) {
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
         return resp.json();
