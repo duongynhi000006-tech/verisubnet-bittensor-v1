@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>VeriSubnet v9.0.0 — 200-Rule Double-Century Bittensor Security Workbench</title>
+  <title>VeriSubnet v10.0.0 — 225-Rule Capstone Bittensor Security Workbench</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -13,17 +13,17 @@
     <div class="container header-inner">
       <div class="brand-block">
         <div class="badge-row">
-          <span class="badge badge-emerald">VERISUBNET v9.0.0</span>
-          <span class="badge badge-sky">LIVE CORE 3605b781</span>
-          <span class="badge badge-violet">200 RULES / 1,282 FINNEY</span>
+          <span class="badge badge-emerald">VERISUBNET v10.0.0</span>
+          <span class="badge badge-sky">LIVE CORE 88271ba6</span>
+          <span class="badge badge-violet">225 RULES / 1,531 FINNEY</span>
         </div>
-        <h1>VeriSubnet v9.0.0 — 200-Rule Real-API Bittensor Auditor</h1>
-        <p class="subtitle">6-Bit Non-Bypassable AST+Taint Provenance (0x3f), 8 Disjoint V9.0 AST Detectors, Real Finney Snapshots (#9,800,186 -&gt; #9,803,883) &amp; GNU Patch CI Gate</p>
+        <h1>VeriSubnet v10.0.0 — 225-Rule Real-API Bittensor Auditor</h1>
+        <p class="subtitle">7-Bit Cross-Module AST+Taint Provenance (0x7f), 8 Disjoint V10.0 AST Detectors, Real Finney Snapshots (#9,800,186 -&gt; #9,803,883) &amp; GNU Patch CI Gate</p>
       </div>
       <nav class="tab-bar" role="tablist" aria-label="Workbench Views">
         <button class="tab-btn active" type="button" data-tab="overview" role="tab" aria-selected="true">1. Overview &amp; Finney</button>
-        <button class="tab-btn" type="button" data-tab="catalog" role="tab" aria-selected="false">2. 200-Rule Catalog</button>
-        <button class="tab-btn" type="button" data-tab="astlab" role="tab" aria-selected="false">3. 6-Bit &amp; 8/8 AST Lab</button>
+        <button class="tab-btn" type="button" data-tab="catalog" role="tab" aria-selected="false">2. 225-Rule Catalog</button>
+        <button class="tab-btn" type="button" data-tab="astlab" role="tab" aria-selected="false">3. 7-Bit &amp; 8/8 AST Lab</button>
         <button class="tab-btn" type="button" data-tab="explorer" role="tab" aria-selected="false">4. Finney Explorer &amp; Deck</button>
       </nav>
     </div>
@@ -41,40 +41,40 @@
         <article class="kpi-card kpi-emerald">
           <span class="kpi-label">OASIS SARIF 2.1.0 RULES</span>
           <strong class="kpi-val" id="kpi-rules">--</strong>
-          <span class="kpi-sub">175 Prior + 25 V9.0 Real-API (0 synthetic)</span>
+          <span class="kpi-sub">200 Prior + 25 V10.0 Real-API (0 synthetic)</span>
         </article>
         <article class="kpi-card kpi-sky">
           <span class="kpi-label">FINNEY MAINNET FINDINGS</span>
           <strong class="kpi-val" id="kpi-finney">--</strong>
-          <span class="kpi-sub" id="kpi-finney-sub">914 CRIT / 352 HIGH / 16 MOD (SN61=0)</span>
+          <span class="kpi-sub" id="kpi-finney-sub">1,092 CRIT / 423 HIGH / 16 MOD (SN61=0)</span>
         </article>
         <article class="kpi-card kpi-violet">
-          <span class="kpi-label">6-BIT AST+TAINT ENGINE</span>
+          <span class="kpi-label">7-BIT CROSS-MOD ENGINE</span>
           <strong class="kpi-val" id="kpi-mask">--</strong>
-          <span class="kpi-sub">Dual Non-Bypassable Locks (0x10 &amp; 0x20)</span>
+          <span class="kpi-sub">Triple Lock (0x10, 0x20 &amp; 0x40 = 0x70)</span>
         </article>
         <article class="kpi-card kpi-gold">
-          <span class="kpi-label">PEAK RAW u16 DRIFT</span>
-          <strong class="kpi-val" id="kpi-u16">--</strong>
-          <span class="kpi-sub">16/16 Flagship Subnets Reconciled to 0</span>
+          <span class="kpi-label">PEAK dTAO AMM IMPACT</span>
+          <strong class="kpi-val" id="kpi-amm">--</strong>
+          <span class="kpi-sub">16/16 Flagship Subnets k_preserved=1</span>
         </article>
         <article class="kpi-card kpi-emerald">
           <span class="kpi-label">GNU PATCH REMEDIATION</span>
           <strong class="kpi-val" id="kpi-patch">--</strong>
-          <span class="kpi-sub">25 hunks / 5 files / 25/25 0x3f proven</span>
+          <span class="kpi-sub">25 hunks / 5 files / 25/25 0x7f proven</span>
         </article>
         <article class="kpi-card kpi-sky">
           <span class="kpi-label">CUMULATIVE OFFLINE TESTS</span>
           <strong class="kpi-val" id="kpi-tests">--</strong>
-          <span class="kpi-sub">21 suites (v2.6..v9.0), 0 warnings/skips</span>
+          <span class="kpi-sub">22 suites (v2.6..v10.0), 0 warnings/skips</span>
         </article>
       </div>
 
       <div class="two-col">
         <article class="card">
           <div class="card-head">
-            <h2>5 New V9.0 Real-API Domains (VS-V90-001..025)</h2>
-            <span class="pill pill-emerald" id="pill-exposure">1,346,014.67 TAO -&gt; 0 rao</span>
+            <h2>5 New V10.0 Real-API Domains (VS-V100-001..025)</h2>
+            <span class="pill pill-emerald">1,364,734.79 TAO -&gt; 0 rao</span>
           </div>
           <div class="table-wrap">
             <table class="data-table">
@@ -94,16 +94,16 @@
 
         <article class="card">
           <div class="card-head">
-            <h2>Flagship u16 Dividend Drift (16/16 Subnets)</h2>
-            <span class="pill pill-gold">SN21 Peak: 26 ULPs -&gt; 0</span>
+            <h2>Flagship dTAO AMM 1k-TAO Impact (16/16 Subnets)</h2>
+            <span class="pill pill-gold">SN21 Peak: 1,440 bps (k=1)</span>
           </div>
-          <div id="u16-bars" class="bar-list"></div>
+          <div id="amm-bars" class="bar-list"></div>
         </article>
       </div>
 
       <article class="card">
         <div class="card-head">
-          <h2>Pinned LIVE v9.0.0 Core Cryptographic Custody Ledger</h2>
+          <h2>Pinned LIVE v10.0.0 Core Cryptographic Custody Ledger</h2>
           <span class="pill pill-emerald">0 Non-README Core Collisions</span>
         </div>
         <div class="meta-grid" id="custody-grid"></div>
@@ -113,13 +113,13 @@
     <section id="view-catalog" class="view-panel">
       <article class="card">
         <div class="card-head">
-          <h2>Complete 200-Rule OASIS SARIF v2.1.0 Catalog</h2>
-          <span class="pill pill-sky" id="catalog-count">200 / 200 rules</span>
+          <h2>Complete 225-Rule OASIS SARIF v2.1.0 Catalog</h2>
+          <span class="pill pill-sky" id="catalog-count">225 / 225 rules</span>
         </div>
         <div class="filter-row">
           <label class="filter-field">
             <span>Search ID / Name / CWE</span>
-            <input id="cat-search" type="search" placeholder="e.g. VS-V90-025, CWE-327, Bridge, Yuma">
+            <input id="cat-search" type="search" placeholder="e.g. VS-V100-025, CWE-295, Senate, AMM">
           </label>
           <label class="filter-field">
             <span>Severity</span>
@@ -133,9 +133,9 @@
           <label class="filter-field">
             <span>Release Scope</span>
             <select id="cat-scope">
-              <option value="ALL">All 200 Rules</option>
-              <option value="V90">V9.0 New (25 Rules)</option>
-              <option value="PRIOR">Prior Suites (175 Rules)</option>
+              <option value="ALL">All 225 Rules</option>
+              <option value="V100">V10.0 New (25 Rules)</option>
+              <option value="PRIOR">Prior Suites (200 Rules)</option>
             </select>
           </label>
         </div>
@@ -159,16 +159,16 @@
     <section id="view-astlab" class="view-panel">
       <article class="card">
         <div class="card-head">
-          <h2>6-Bit V90TaintProvenanceMask (0x3f) Bit Specification</h2>
-          <span class="pill pill-emerald">Dual Lock: 0x10 &amp; 0x20</span>
+          <h2>7-Bit V100CrossModuleProvenanceMask (0x7f) Specification</h2>
+          <span class="pill pill-emerald">Triple Lock: 0x10, 0x20 &amp; 0x40</span>
         </div>
         <div class="bit-grid" id="bit-grid"></div>
       </article>
 
       <article class="card">
         <div class="card-head">
-          <h2>8/8 Disjoint V9.0 Structural Python AST Hazard Detectors</h2>
-          <span class="pill pill-violet">Extracted from verisubnet_v90_ast_taint_scanner.py</span>
+          <h2>8/8 Disjoint V10.0 Structural Python AST Hazard Detectors</h2>
+          <span class="pill pill-violet">Extracted from verisubnet_v100_provenance_scanner.py</span>
         </div>
         <div class="hazard-grid" id="hazard-grid"></div>
       </article>
@@ -177,40 +177,40 @@
     <section id="view-explorer" class="view-panel">
       <article class="card">
         <div class="card-head">
-          <h2>300-DPI Publication Figures &amp; 10-Slide Pure-Vector Deck</h2>
-          <a class="action-btn" href="deck/verisubnet_v90_bittensor_hackathon_deck.pdf" target="_blank" rel="noopener noreferrer">Open 10-Slide Vector Pitch Deck (PDF)</a>
+          <h2>300-DPI Publication Figures &amp; 10-Slide Pure-Vector Capstone Deck</h2>
+          <a class="action-btn" href="deck/verisubnet_v100_bittensor_capstone_deck.pdf" target="_blank" rel="noopener noreferrer">Open 10-Slide Vector Pitch Deck (PDF)</a>
         </div>
         <div class="fig-grid">
           <figure class="fig-card">
-            <img src="media/fig1_verisubnet_v90_200rule_ast_taint_300dpi.png" alt="VeriSubnet v9.0.0 200-Rule Growth and 5 New Real-API Domains 300-DPI Figure">
-            <figcaption>Figure 1 (300 DPI): Double-Century 100 -&gt; 200 Rule Expansion &amp; 5 V9.0 Real-API Domains (250 Finney Findings, 1.346M TAO -&gt; 0 rao).</figcaption>
+            <img src="media/fig1_verisubnet_v100_225rule_7bit_capstone_300dpi.png" alt="VeriSubnet v10.0.0 225-Rule Capstone Expansion and 5 Real-API Domains 300-DPI Figure">
+            <figcaption>Figure 1 (300 DPI): Capstone 125 -&gt; 225 Rule Expansion &amp; 5 V10.0 Real-API Domains (249 Finney Findings, 1.365M TAO -&gt; 0 rao).</figcaption>
           </figure>
           <figure class="fig-card">
-            <img src="media/fig2_verisubnet_v90_finney_1282f_u16_drift_300dpi.png" alt="VeriSubnet v9.0.0 Flagship u16 Dividend Drift and 1,282 Finney Proof 300-DPI Figure">
-            <figcaption>Figure 2 (300 DPI): 16/16 Flagship Subnets u16 Truncation Drift (SN21 Peak 26 ULPs -&gt; 0) &amp; 1,282-Finding Cumulative Proof.</figcaption>
+            <img src="media/fig2_verisubnet_v100_finney_1531f_amm_impact_300dpi.png" alt="VeriSubnet v10.0.0 Flagship dTAO AMM Impact and 1,531 Finney Proof 300-DPI Figure">
+            <figcaption>Figure 2 (300 DPI): 16/16 Flagship dTAO AMM 1k-TAO Impact (SN21 Peak 1,440 bps, k=1) &amp; 1,531-Finding Cumulative Proof.</figcaption>
           </figure>
         </div>
       </article>
 
       <article class="card">
         <div class="card-head">
-          <h2>Real Finney Mainnet V9.0 Findings Explorer (250 Findings)</h2>
-          <span class="pill pill-sky" id="finney-count">250 / 250 findings</span>
+          <h2>Real Finney Mainnet V10.0 Findings Explorer (249 Findings)</h2>
+          <span class="pill pill-sky" id="finney-count">249 / 249 findings</span>
         </div>
         <div class="filter-row">
           <label class="filter-field">
             <span>Filter Subnet / Rule / Evidence</span>
-            <input id="fin-search" type="search" placeholder="e.g. SN21, VS-V90-001, Bridge, Staking">
+            <input id="fin-search" type="search" placeholder="e.g. SN21, VS-V100-001, Senate, mTLS">
           </label>
           <label class="filter-field">
             <span>Domain</span>
             <select id="fin-domain">
-              <option value="ALL">All 5 V9.0 Domains</option>
-              <option value="REAL_API_SUBNET_EVM_PRECOMPILE_SOLIDITY">Domain U: Subtensor EVM</option>
-              <option value="REAL_API_CROSS_CHAIN_BRIDGE_RELAY">Domain V: Cross-Chain Bridge</option>
-              <option value="REAL_API_METAGRAPH_YUMA_BOND_INTEGRITY">Domain W: Metagraph &amp; Yuma</option>
-              <option value="REAL_API_VALIDATOR_SCORING_ANTI_GAMING">Domain X: Validator Anti-Gaming</option>
-              <option value="REAL_API_COLDKEY_SUBNET_LIFECYCLE_OPS">Domain Y: Coldkey &amp; Ops</option>
+              <option value="ALL">All 5 V10.0 Domains</option>
+              <option value="REAL_API_DTAO_AMM_SLIPPAGE_MEV_LP">Domain Z1: dTAO AMM</option>
+              <option value="REAL_API_ROOT_SENATE_GOVERNANCE_TIMELOCK">Domain Z2: Root &amp; Senate</option>
+              <option value="REAL_API_CONSENSUS_V3_YUMA_BONDS_COPYING">Domain Z3: Consensus v3</option>
+              <option value="REAL_API_SUBNET_HYPERPARAM_MUTATION_BOUNDS">Domain Z4: Hyperparams</option>
+              <option value="REAL_API_CROSS_SUBNET_AXON_DENDRITE_MTLS">Domain Z5: Axon mTLS</option>
             </select>
           </label>
         </div>
@@ -234,10 +234,10 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>VeriSubnet v9.0.0 (MIT) — LIVE Core <code>3605b781a439</code></span>
+      <span>VeriSubnet v10.0.0 Capstone (MIT) — LIVE Core <code>88271ba6b7ef</code></span>
       <div class="footer-links">
         <a href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
-        <a href="deck/verisubnet_v90_bittensor_hackathon_deck.pdf" target="_blank" rel="noopener noreferrer">Pitch Deck PDF</a>
+        <a href="deck/verisubnet_v100_bittensor_capstone_deck.pdf" target="_blank" rel="noopener noreferrer">Pitch Deck PDF</a>
         <a href="https://assets.hackquest.io/hackathons/projects/demoVideo/Wh1B-mWiafAT5YOqhHA4u.mp4" target="_blank" rel="noopener noreferrer">150s Demo Video</a>
       </div>
     </div>

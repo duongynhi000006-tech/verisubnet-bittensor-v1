@@ -35,9 +35,9 @@
     document.getElementById('kpi-rules').textContent = k.rules_total + ' Rules';
     document.getElementById('kpi-finney').textContent = k.finney_findings_total.toLocaleString('en-US');
     document.getElementById('kpi-finney-sub').textContent =
-      k.finney_critical + ' CRIT / ' + k.finney_high + ' HIGH / ' + k.finney_moderate + ' MOD (SN61=0)';
+      k.finney_critical.toLocaleString('en-US') + ' CRIT / ' + k.finney_high + ' HIGH / ' + k.finney_moderate + ' MOD (SN61=0)';
     document.getElementById('kpi-mask').textContent = k.provenance_mask_hex + ' / ' + k.ast_hazards_count;
-    document.getElementById('kpi-u16').textContent = k.peak_u16_drift_subnet + ': ' + k.peak_u16_drift_ulp + ' ULP';
+    document.getElementById('kpi-amm').textContent = k.peak_amm_impact_subnet + ': ' + k.peak_amm_impact_bps + ' bps';
     document.getElementById('kpi-patch').textContent = k.workspace_vuln_findings + ' -> 0';
     document.getElementById('kpi-tests').textContent = k.cumulative_unit_tests + ' / ' + k.cumulative_unit_tests;
 
@@ -55,25 +55,20 @@
       dBody.appendChild(tr);
     });
 
-    const bars = document.getElementById('u16-bars');
+    const bars = document.getElementById('amm-bars');
     clearNode(bars);
-    const maxDrift = Math.max(1, data.flagship_u16_subnets[0].raw_u16_drift);
-    data.flagship_u16_subnets.slice(0, 10).forEach(function (s) {
+    const maxBps = Math.max(1, data.flagship_amm_subnets[0].impact_bps);
+    data.flagship_amm_subnets.slice(0, 10).forEach(function (s) {
       const row = el('div', 'bar-row');
       row.appendChild(el('span', '', s.subnet + ' (' + s.name + ')'));
       const track = el('div', 'bar-track');
-      const fill = el('div', s.raw_u16_drift >= 10 ? 'bar-fill bar-fill-peak' : 'bar-fill');
-      fill.setAttribute('data-pct', String(Math.round((s.raw_u16_drift / maxDrift) * 100)));
+      const fill = el('div', s.impact_bps >= 1000 ? 'bar-fill bar-fill-peak' : 'bar-fill');
+      const pct = Math.min(100, Math.max(5, Math.round(((s.impact_bps / maxBps) * 100) / 5) * 5));
+      fill.classList.add('w-' + pct);
       track.appendChild(fill);
       row.appendChild(track);
-      row.appendChild(el('span', '', s.raw_u16_drift + ' -> 0'));
+      row.appendChild(el('span', '', s.impact_bps + ' bps'));
       bars.appendChild(row);
-    });
-
-    // Apply width via CSS custom-free class buckets (zero inline style attr!)
-    bars.querySelectorAll('.bar-fill').forEach(function (bf) {
-      const pct = Number(bf.getAttribute('data-pct') || '0');
-      bf.classList.add('w-' + Math.min(100, Math.max(10, Math.round(pct / 5) * 5)));
     });
 
     const cGrid = document.getElementById('custody-grid');
@@ -81,10 +76,10 @@
     const h = data.core_artifact_hashes;
     const entries = [
       ['LIVE Core Commit (main)', data.live_core_commit],
-      ['Core SHA256SUMS.txt (486 files)', h.core_sha256sums_sha256],
+      ['Core SHA256SUMS.txt (531 files)', h.core_sha256sums_sha256],
       ['deterministic_core_sha256', h.deterministic_core_sha256],
-      ['V9.0 Real-API Report SHA-256', h.report_sha256],
-      ['Finney 200-Rule SARIF SHA-256', h.finney_sarif_sha256],
+      ['V10.0 Real-API Report SHA-256', h.report_sha256],
+      ['Finney 225-Rule SARIF SHA-256', h.finney_sarif_sha256],
       ['Autofix Unified Patch SHA-256', h.patch_sha256]
     ];
     entries.forEach(function (pair) {
@@ -106,17 +101,17 @@
       const q = (searchEl.value || '').trim().toLowerCase();
       const sev = sevEl.value;
       const scope = scopeEl.value;
-      const filtered = data.catalog_200.filter(function (r) {
+      const filtered = data.catalog_225.filter(function (r) {
         if (sev !== 'ALL' && r.severity !== sev) return false;
-        if (scope === 'V90' && !r.is_v90) return false;
-        if (scope === 'PRIOR' && r.is_v90) return false;
+        if (scope === 'V100' && !r.is_v100) return false;
+        if (scope === 'PRIOR' && r.is_v100) return false;
         if (q) {
           const hay = (r.id + ' ' + r.name + ' ' + r.cwe + ' ' + r.short).toLowerCase();
           if (hay.indexOf(q) === -1) return false;
         }
         return true;
       });
-      countPill.textContent = filtered.length + ' / ' + data.catalog_200.length + ' rules';
+      countPill.textContent = filtered.length + ' / ' + data.catalog_225.length + ' rules';
       clearNode(tbody);
       filtered.forEach(function (r) {
         const tr = el('tr');
@@ -181,7 +176,7 @@
     function draw() {
       const q = (searchEl.value || '').trim().toLowerCase();
       const dom = domEl.value;
-      const filtered = data.finney_v90_findings.filter(function (f) {
+      const filtered = data.finney_v100_findings.filter(function (f) {
         if (dom !== 'ALL' && f.domain !== dom) return false;
         if (q) {
           const hay = (f.subnet + ' ' + f.subnet_name + ' ' + f.rule_id + ' ' + f.rule_name + ' ' + f.evidence).toLowerCase();
@@ -189,7 +184,7 @@
         }
         return true;
       });
-      countPill.textContent = filtered.length + ' / ' + data.finney_v90_findings.length + ' findings';
+      countPill.textContent = filtered.length + ' / ' + data.finney_v100_findings.length + ' findings';
       clearNode(tbody);
       filtered.slice(0, 120).forEach(function (f) {
         const tr = el('tr');
@@ -211,9 +206,9 @@
     draw();
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
+  function boot() {
     bindTabs();
-    fetch('data/verisubnet_v90_portal_data.json')
+    fetch('data/verisubnet_v100_portal_data.json')
       .then(function (resp) {
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
         return resp.json();
@@ -228,5 +223,11 @@
         document.getElementById('kpi-rules').textContent = 'LOAD ERR';
         console.error('Portal load failed:', err);
       });
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
 })();
