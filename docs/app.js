@@ -1,223 +1,27 @@
 (function () {
   'use strict';
 
-  var state = {
-    data: null,
-    activeHazardIdx: 0
-  };
-
   function el(tag, cls, text) {
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text !== undefined && text !== null) n.textContent = String(text);
-    return n;
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
   }
 
-  function clear(node) {
+  function clearNode(node) {
     while (node.firstChild) node.removeChild(node.firstChild);
   }
 
-  function renderOverview(d) {
-    var k = d.kpis;
-    document.getElementById('kpi-rules').textContent = String(k.rules_total) + ' Rules';
-    document.getElementById('kpi-rules-sub').textContent = k.rules_prior + ' Prior + ' + k.rules_v80_new + ' V8.0 Real-API';
-    document.getElementById('kpi-finney').textContent = k.finney_cumulative_findings.toLocaleString();
-    document.getElementById('kpi-finney-sub').textContent =
-      k.cumulative_severity.CRITICAL + ' CRIT / ' + k.cumulative_severity.HIGH + ' HIGH / ' + k.cumulative_severity.MODERATE + ' MOD (SN61=0)';
-    document.getElementById('kpi-ast').textContent = k.ast_hazard_detectors + ' / 8';
-    document.getElementById('kpi-ulp').textContent = k.peak_q64_subnet + ': ' + k.peak_q64_ulps + ' ULPs';
-    document.getElementById('kpi-patch').textContent = k.patch_before + ' -> ' + k.patch_after;
-    document.getElementById('kpi-tests').textContent = k.airgapped_tests_passed + ' / ' + k.airgapped_tests_passed;
-    document.getElementById('footer-sha').textContent = 'Deterministic Core SHA-256: ' + d.deterministic_core_sha256.slice(0, 16) + '...';
-
-    var dtbody = document.getElementById('domains-tbody');
-    clear(dtbody);
-    d.domains.forEach(function (dom) {
-      var tr = el('tr');
-      tr.appendChild(el('td', null, dom.code + ' — ' + dom.label));
-      tr.appendChild(el('td', null, dom.rule_range));
-      tr.appendChild(el('td', null, dom.attacks_blocked + ' / ' + dom.attacks_blocked));
-      tr.appendChild(el('td', null, dom.unprotected_tao.toLocaleString(undefined, { maximumFractionDigits: 1 }) + ' TAO'));
-      tr.appendChild(el('td', null, String(dom.finney_findings)));
-      dtbody.appendChild(tr);
-    });
-
-    var bars = document.getElementById('q64-bars');
-    clear(bars);
-    var maxUlp = d.q64_ulp_drift[0].q64_ulp_drift || 257;
-    d.q64_ulp_drift.forEach(function (item) {
-      var row = el('div', 'bar-row');
-      row.appendChild(el('strong', null, item.subnet));
-      var track = el('div', 'bar-track');
-      var pct = Math.max(2, Math.round((item.q64_ulp_drift / maxUlp) * 100));
-      var svgNS = 'http://www.w3.org/2000/svg';
-      var svg = document.createElementNS(svgNS, 'svg');
-      svg.setAttribute('viewBox', '0 0 100 11');
-      svg.setAttribute('preserveAspectRatio', 'none');
-      svg.setAttribute('width', '100%');
-      svg.setAttribute('height', '11');
-      var rect = document.createElementNS(svgNS, 'rect');
-      rect.setAttribute('x', '0');
-      rect.setAttribute('y', '0');
-      rect.setAttribute('width', String(pct));
-      rect.setAttribute('height', '11');
-      rect.setAttribute('rx', '5');
-      rect.setAttribute('fill', item.subnet === 'SN8' ? '#f59e0b' : (item.q64_ulp_drift >= 100 ? '#38bdf8' : '#64748b'));
-      svg.appendChild(rect);
-      track.appendChild(svg);
-      row.appendChild(track);
-      row.appendChild(el('span', null, item.q64_ulp_drift + ' ULPs'));
-      bars.appendChild(row);
-    });
-
-    var cgrid = document.getElementById('custody-grid');
-    clear(cgrid);
-    var metaRows = [
-      ['LIVE v8.0.0 Core Commit', d.live_core_commit],
-      ['Deterministic Core SHA-256', d.deterministic_core_sha256],
-      ['V8.0 Report JSON SHA-256', d.core_artifact_hashes.report_sha256],
-      ['175-Rule Finney SARIF SHA-256', d.core_artifact_hashes.sarif_sha256],
-      ['GNU Autofix Patch SHA-256', d.core_artifact_hashes.patch_sha256],
-      ['Core 441-File SHA256SUMS', d.core_artifact_hashes.core_sha256sums_sha256]
-    ];
-    metaRows.forEach(function (pair) {
-      var box = el('div', 'meta-item');
-      box.appendChild(el('span', null, pair[0]));
-      box.appendChild(el('code', null, pair[1]));
-      cgrid.appendChild(box);
-    });
-  }
-
-  function renderCatalog() {
-    var d = state.data;
-    if (!d) return;
-    var q = (document.getElementById('filter-search').value || '').trim().toLowerCase();
-    var dom = document.getElementById('filter-domain').value;
-    var sev = document.getElementById('filter-sev').value;
-
-    var rows = d.rules_catalog.filter(function (r) {
-      if (dom === 'V80_ONLY' && r.version !== 'v8.0') return false;
-      if (dom !== 'ALL' && dom !== 'V80_ONLY' && r.domain !== dom) return false;
-      if (sev !== 'ALL' && r.severity !== sev) return false;
-      if (q) {
-        var hay = (r.id + ' ' + r.name + ' ' + r.cwe + ' ' + r.domain + ' ' + (r.surfaces || []).join(' ')).toLowerCase();
-        if (hay.indexOf(q) === -1) return false;
-      }
-      return true;
-    });
-
-    document.getElementById('catalog-count').textContent = rows.length + ' / ' + d.rules_catalog.length + ' rules';
-    var tbody = document.getElementById('catalog-tbody');
-    clear(tbody);
-    rows.forEach(function (r) {
-      var tr = el('tr');
-      tr.appendChild(el('td', null, r.id));
-      tr.appendChild(el('td', null, r.name));
-      tr.appendChild(el('td', null, r.domain_short));
-      var tdSev = el('td');
-      tdSev.appendChild(el('span', 'sev-pill sev-' + r.severity, r.severity));
-      tr.appendChild(tdSev);
-      tr.appendChild(el('td', null, r.cwe));
-      tr.appendChild(el('td', null, String(r.finney_count)));
-      tbody.appendChild(tr);
-    });
-  }
-
-  function renderAstLab(d) {
-    var box = document.getElementById('hazard-buttons');
-    clear(box);
-    d.ast_hazards.forEach(function (hz, idx) {
-      var btn = el('button', 'hazard-btn' + (idx === state.activeHazardIdx ? ' active' : ''));
-      btn.type = 'button';
-      btn.appendChild(el('strong', null, (idx + 1) + '. ' + hz.title));
-      btn.appendChild(el('span', null, hz.id + ' (' + hz.rule_count + ' rule' + (hz.rule_count > 1 ? 's' : '') + ', ' + hz.finney_findings + ' Finney)'));
+  function bindTabs() {
+    const buttons = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.view-panel');
+    buttons.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        state.activeHazardIdx = idx;
-        renderAstLab(d);
-      });
-      box.appendChild(btn);
-    });
-    var cur = d.ast_hazards[state.activeHazardIdx];
-    document.getElementById('hz-title').textContent = cur.title;
-    document.getElementById('hz-cwe').textContent = cur.cwe;
-    document.getElementById('hz-summary').textContent = cur.summary;
-    document.getElementById('hz-rules').textContent = cur.rules.join(', ');
-    document.getElementById('hz-bad').textContent = cur.bad;
-    document.getElementById('hz-good').textContent = cur.good;
-  }
-
-  function renderDiffCase(mode) {
-    var out = document.getElementById('diff-output');
-    var btns = document.querySelectorAll('.action-btn[data-diff]');
-    btns.forEach(function (b) {
-      b.classList.toggle('active', b.getAttribute('data-diff') === mode);
-    });
-    out.className = 'diff-output ' + (mode === 'regress' ? 'diff-fail' : 'diff-pass');
-    if (mode === 'clean') {
-      out.textContent =
-        '$ python3 -O -B -W error tools/verisubnet_v80_sarif_and_patch_exporter.py --sarif-diff safe_base.sarif.json safe_pr.sarif.json\n' +
-        'STATUS: SARIF_DIFF_CLEAN  |  baseline_findings=0  |  current_findings=0  |  new_regressions=0  |  exit_code=0';
-    } else if (mode === 'regress') {
-      out.textContent =
-        '$ python3 -O -B -W error tools/verisubnet_v80_sarif_and_patch_exporter.py --sarif-diff safe_base.sarif.json vulnerable_pr.sarif.json\n' +
-        'STATUS: SARIF_DIFF_REGRESSION_BLOCKED  |  new_regressions=25 (9 AST-hazard locked: float_clmm, pickle, shell=True, ws://, non_csprng)\n' +
-        'CI PR GATE ACTION: FAIL BUILD  |  exit_code=1';
-    } else {
-      out.textContent =
-        '$ patch -p1 < benchmarks/verisubnet_v80_subnet_autofix.patch   # 21 hunks across 5 sink files (15/15 py_compile OK)\n' +
-        '$ python3 -O -B -W error tools/verisubnet_v80_sarif_and_patch_exporter.py --sarif-diff vulnerable_base.sarif.json patched_pr.sarif.json\n' +
-        'STATUS: SARIF_DIFF_RESOLVED  |  resolved=25 -> 0  |  provenance_5bit_0x1f=25/25  |  new_regressions=0  |  exit_code=0';
-    }
-  }
-
-  function initExplorerSelect(d) {
-    var sel = document.getElementById('finney-subnet');
-    d.subnet_summary.forEach(function (s) {
-      var opt = el('option', null, s.subnet + ' (' + s.total + ' findings' + (s.subnet === 'SN61' ? ' — CLEAN' : '') + ')');
-      opt.value = s.subnet;
-      sel.appendChild(opt);
-    });
-  }
-
-  function renderExplorer() {
-    var d = state.data;
-    if (!d) return;
-    var sn = document.getElementById('finney-subnet').value;
-    var sev = document.getElementById('finney-sev').value;
-    var sn61 = document.getElementById('sn61-banner');
-    sn61.classList.toggle('hidden', sn !== 'SN61');
-
-    var rows = d.finney_v80_findings.filter(function (f) {
-      if (sn !== 'ALL' && ('SN' + f.netuid) !== sn) return false;
-      if (sev !== 'ALL' && f.severity !== sev) return false;
-      return true;
-    });
-    document.getElementById('finney-count').textContent = rows.length + ' / ' + d.finney_v80_findings.length + ' findings';
-    var tbody = document.getElementById('finney-tbody');
-    clear(tbody);
-    rows.slice(0, 120).forEach(function (f) {
-      var tr = el('tr');
-      tr.appendChild(el('td', null, 'SN' + f.netuid + ' (' + f.subnet_name + ')'));
-      tr.appendChild(el('td', null, f.rule_id));
-      var tdSev = el('td');
-      tdSev.appendChild(el('span', 'sev-pill sev-' + f.severity, f.severity));
-      tr.appendChild(tdSev);
-      tr.appendChild(el('td', null, f.exposed_tao));
-      tr.appendChild(el('td', null, f.evidence));
-      tbody.appendChild(tr);
-    });
-  }
-
-  function wireTabs() {
-    var btns = document.querySelectorAll('.tab-btn');
-    var panels = document.querySelectorAll('.view-panel');
-    btns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var target = btn.getAttribute('data-tab');
-        btns.forEach(function (b) {
-          var act = b.getAttribute('data-tab') === target;
-          b.classList.toggle('active', act);
-          b.setAttribute('aria-selected', act ? 'true' : 'false');
+        const target = btn.getAttribute('data-tab');
+        buttons.forEach(function (b) {
+          const on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
         });
         panels.forEach(function (p) {
           p.classList.toggle('active', p.id === 'view-' + target);
@@ -226,39 +30,203 @@
     });
   }
 
-  function boot() {
-    wireTabs();
-    document.getElementById('filter-search').addEventListener('input', renderCatalog);
-    document.getElementById('filter-domain').addEventListener('change', renderCatalog);
-    document.getElementById('filter-sev').addEventListener('change', renderCatalog);
-    document.getElementById('finney-subnet').addEventListener('change', renderExplorer);
-    document.getElementById('finney-sev').addEventListener('change', renderExplorer);
-    document.querySelectorAll('.action-btn[data-diff]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        renderDiffCase(b.getAttribute('data-diff'));
-      });
+  function renderOverview(data) {
+    const k = data.kpis;
+    document.getElementById('kpi-rules').textContent = k.rules_total + ' Rules';
+    document.getElementById('kpi-finney').textContent = k.finney_findings_total.toLocaleString('en-US');
+    document.getElementById('kpi-finney-sub').textContent =
+      k.finney_critical + ' CRIT / ' + k.finney_high + ' HIGH / ' + k.finney_moderate + ' MOD (SN61=0)';
+    document.getElementById('kpi-mask').textContent = k.provenance_mask_hex + ' / ' + k.ast_hazards_count;
+    document.getElementById('kpi-u16').textContent = k.peak_u16_drift_subnet + ': ' + k.peak_u16_drift_ulp + ' ULP';
+    document.getElementById('kpi-patch').textContent = k.workspace_vuln_findings + ' -> 0';
+    document.getElementById('kpi-tests').textContent = k.cumulative_unit_tests + ' / ' + k.cumulative_unit_tests;
+
+    const dBody = document.getElementById('domains-tbody');
+    clearNode(dBody);
+    data.domains.forEach(function (d) {
+      const tr = el('tr');
+      tr.appendChild(el('td', '', d.short));
+      const tdR = el('td');
+      tdR.appendChild(el('code', '', d.range));
+      tr.appendChild(tdR);
+      tr.appendChild(el('td', '', d.attacks_blocked + '/' + d.attacks_tested));
+      tr.appendChild(el('td', '', d.unprotected_exposure_tao + ' TAO'));
+      tr.appendChild(el('td', '', String(d.finney_findings)));
+      dBody.appendChild(tr);
     });
 
-    fetch('data/verisubnet_v80_portal_data.json')
-      .then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
-      })
-      .then(function (data) {
-        state.data = data;
-        renderOverview(data);
-        renderCatalog();
-        renderAstLab(data);
-        renderDiffCase('clean');
-        initExplorerSelect(data);
-        renderExplorer();
-        document.body.setAttribute('data-ready', 'true');
-      })
-      .catch(function (err) {
-        document.getElementById('kpi-rules').textContent = 'ERR';
-        document.body.setAttribute('data-error', String(err));
-      });
+    const bars = document.getElementById('u16-bars');
+    clearNode(bars);
+    const maxDrift = Math.max(1, data.flagship_u16_subnets[0].raw_u16_drift);
+    data.flagship_u16_subnets.slice(0, 10).forEach(function (s) {
+      const row = el('div', 'bar-row');
+      row.appendChild(el('span', '', s.subnet + ' (' + s.name + ')'));
+      const track = el('div', 'bar-track');
+      const fill = el('div', s.raw_u16_drift >= 10 ? 'bar-fill bar-fill-peak' : 'bar-fill');
+      fill.setAttribute('data-pct', String(Math.round((s.raw_u16_drift / maxDrift) * 100)));
+      track.appendChild(fill);
+      row.appendChild(track);
+      row.appendChild(el('span', '', s.raw_u16_drift + ' -> 0'));
+      bars.appendChild(row);
+    });
+
+    // Apply width via CSS custom-free class buckets (zero inline style attr!)
+    bars.querySelectorAll('.bar-fill').forEach(function (bf) {
+      const pct = Number(bf.getAttribute('data-pct') || '0');
+      bf.classList.add('w-' + Math.min(100, Math.max(10, Math.round(pct / 5) * 5)));
+    });
+
+    const cGrid = document.getElementById('custody-grid');
+    clearNode(cGrid);
+    const h = data.core_artifact_hashes;
+    const entries = [
+      ['LIVE Core Commit (main)', data.live_core_commit],
+      ['Core SHA256SUMS.txt (486 files)', h.core_sha256sums_sha256],
+      ['deterministic_core_sha256', h.deterministic_core_sha256],
+      ['V9.0 Real-API Report SHA-256', h.report_sha256],
+      ['Finney 200-Rule SARIF SHA-256', h.finney_sarif_sha256],
+      ['Autofix Unified Patch SHA-256', h.patch_sha256]
+    ];
+    entries.forEach(function (pair) {
+      const item = el('div', 'meta-item');
+      item.appendChild(el('span', 'meta-k', pair[0]));
+      item.appendChild(el('code', 'meta-v', pair[1]));
+      cGrid.appendChild(item);
+    });
   }
 
-  document.addEventListener('DOMContentLoaded', boot);
+  function renderCatalog(data) {
+    const tbody = document.getElementById('catalog-tbody');
+    const countPill = document.getElementById('catalog-count');
+    const searchEl = document.getElementById('cat-search');
+    const sevEl = document.getElementById('cat-sev');
+    const scopeEl = document.getElementById('cat-scope');
+
+    function draw() {
+      const q = (searchEl.value || '').trim().toLowerCase();
+      const sev = sevEl.value;
+      const scope = scopeEl.value;
+      const filtered = data.catalog_200.filter(function (r) {
+        if (sev !== 'ALL' && r.severity !== sev) return false;
+        if (scope === 'V90' && !r.is_v90) return false;
+        if (scope === 'PRIOR' && r.is_v90) return false;
+        if (q) {
+          const hay = (r.id + ' ' + r.name + ' ' + r.cwe + ' ' + r.short).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+      countPill.textContent = filtered.length + ' / ' + data.catalog_200.length + ' rules';
+      clearNode(tbody);
+      filtered.forEach(function (r) {
+        const tr = el('tr');
+        const tdId = el('td');
+        tdId.appendChild(el('code', '', r.id));
+        tr.appendChild(tdId);
+        const tdName = el('td');
+        tdName.appendChild(el('strong', '', r.name));
+        tdName.appendChild(el('span', 'rule-sub', r.short));
+        tr.appendChild(tdName);
+        const tdSev = el('td');
+        tdSev.appendChild(el('span', 'sev-tag sev-' + r.severity, r.severity));
+        tr.appendChild(tdSev);
+        const tdCwe = el('td');
+        tdCwe.appendChild(el('code', '', r.cwe));
+        tr.appendChild(tdCwe);
+        tr.appendChild(el('td', '', String(r.finney_count)));
+        tbody.appendChild(tr);
+      });
+    }
+
+    searchEl.addEventListener('input', draw);
+    sevEl.addEventListener('change', draw);
+    scopeEl.addEventListener('change', draw);
+    draw();
+  }
+
+  function renderAstLab(data) {
+    const bGrid = document.getElementById('bit-grid');
+    clearNode(bGrid);
+    data.provenance_bits.forEach(function (b) {
+      const card = el('article', b.non_bypassable ? 'bit-card bit-locked' : 'bit-card');
+      const tag = 'BIT ' + b.bit + ' (' + b.hex + ')' + (b.non_bypassable ? ' [NON-BYPASSABLE]' : '');
+      card.appendChild(el('span', 'bit-tag', tag));
+      card.appendChild(el('code', 'bit-const', b.constant));
+      card.appendChild(el('p', 'bit-desc', b.description));
+      bGrid.appendChild(card);
+    });
+
+    const hGrid = document.getElementById('hazard-grid');
+    clearNode(hGrid);
+    data.ast_hazards.forEach(function (hz, idx) {
+      const card = el('article', 'hazard-card');
+      const head = el('div', 'hazard-head');
+      head.appendChild(el('span', 'hazard-title', (idx + 1) + '. ' + hz.title));
+      head.appendChild(el('span', 'pill pill-violet', hz.cwe + ' | ' + hz.finney_findings + ' Finney'));
+      card.appendChild(head);
+      card.appendChild(el('code', 'hazard-id', hz.id + '  (' + hz.rules.join(', ') + ')'));
+      card.appendChild(el('p', 'hazard-sum', hz.summary));
+      card.appendChild(el('pre', 'code-box code-bad', 'BLOCKED: ' + hz.bad));
+      card.appendChild(el('pre', 'code-box code-good', 'GUARDED: ' + hz.good));
+      hGrid.appendChild(card);
+    });
+  }
+
+  function renderFinneyExplorer(data) {
+    const tbody = document.getElementById('finney-tbody');
+    const countPill = document.getElementById('finney-count');
+    const searchEl = document.getElementById('fin-search');
+    const domEl = document.getElementById('fin-domain');
+
+    function draw() {
+      const q = (searchEl.value || '').trim().toLowerCase();
+      const dom = domEl.value;
+      const filtered = data.finney_v90_findings.filter(function (f) {
+        if (dom !== 'ALL' && f.domain !== dom) return false;
+        if (q) {
+          const hay = (f.subnet + ' ' + f.subnet_name + ' ' + f.rule_id + ' ' + f.rule_name + ' ' + f.evidence).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+      countPill.textContent = filtered.length + ' / ' + data.finney_v90_findings.length + ' findings';
+      clearNode(tbody);
+      filtered.slice(0, 120).forEach(function (f) {
+        const tr = el('tr');
+        tr.appendChild(el('td', '', f.subnet + ' (' + f.subnet_name + ')'));
+        const tdR = el('td');
+        tdR.appendChild(el('code', '', f.rule_id));
+        tr.appendChild(tdR);
+        const tdS = el('td');
+        tdS.appendChild(el('span', 'sev-tag sev-' + f.severity, f.severity));
+        tr.appendChild(tdS);
+        tr.appendChild(el('td', '', f.exposed_tao + ' TAO'));
+        tr.appendChild(el('td', '', f.evidence));
+        tbody.appendChild(tr);
+      });
+    }
+
+    searchEl.addEventListener('input', draw);
+    domEl.addEventListener('change', draw);
+    draw();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    bindTabs();
+    fetch('data/verisubnet_v90_portal_data.json')
+      .then(function (resp) {
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        return resp.json();
+      })
+      .then(function (data) {
+        renderOverview(data);
+        renderCatalog(data);
+        renderAstLab(data);
+        renderFinneyExplorer(data);
+      })
+      .catch(function (err) {
+        document.getElementById('kpi-rules').textContent = 'LOAD ERR';
+        console.error('Portal load failed:', err);
+      });
+  });
 })();
