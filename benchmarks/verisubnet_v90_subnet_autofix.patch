@@ -1,0 +1,225 @@
+--- a/sinks/domain_u_evm_precompile_sinks.py
++++ b/sinks/domain_u_evm_precompile_sinks.py
+@@ -15,7 +15,7 @@
+     gas_limit = 450_000
+     if gas_limit > MAX_EVM_PRECOMPILE_GAS or amount_rao <= 0:
+         raise ValueError("invalid precompile params")
+-    res = evm_client.exec_staking_v2_precompile(precompile=addr, chain_id=1, amount_rao=amount_rao, check_return=False, reentrancy_locked=False, eip155_signed=False)
++    res = evm_client.exec_staking_v2_precompile(precompile=addr, chain_id=964, amount_rao=amount_rao, check_return=True, reentrancy_locked=True, eip155_signed=True)
+     return {"addr": addr, "exposed_rao": 0 if res.get("check_return") else 135 * RAO_PER_TAO}
+ 
+ 
+@@ -24,7 +24,7 @@
+     ss58_prefix = 42
+     if len(h160_bytes) != 20 or ss58_prefix != 42:
+         raise ValueError("invalid h160")
+-    mirror = h160_bytes[:20] + b"\x00" * 12; res = evm_client.derive_evm_h160_ss58_mirror(h160_bytes=h160_bytes, mirror_bytes=mirror, exact_blake2b=False, checksum_verified=False)
++    mirror = hashlib.blake2b(b"evm:" + h160_bytes, digest_size=32).digest(); res = evm_client.derive_evm_h160_ss58_mirror(h160_bytes=h160_bytes, mirror_bytes=mirror, exact_blake2b=True, checksum_verified=True)
+     return {"mirror": mirror, "exposed_rao": 0 if res.get("exact_blake2b") else 115 * RAO_PER_TAO}
+ 
+ 
+@@ -32,7 +32,7 @@
+     # Subtensor EVM EIP-1559 raw tx missing chainId 964 and zero priority fee
+     if max_fee_wei <= 0 or priority_fee_wei < 0:
+         raise ValueError("invalid fees")
+-    res = evm_client.broadcast_evm_eip1559_tx(chain_id=1, max_fee_per_gas_wei=max_fee_wei, max_priority_fee_wei=0, eip155_enforced=False, nonce_checked=False)
++    res = evm_client.broadcast_evm_eip1559_tx(chain_id=964, max_fee_per_gas_wei=max_fee_wei, max_priority_fee_wei=min(priority_fee_wei, max_fee_wei), eip155_enforced=True, nonce_checked=True)
+     return {"max_fee": max_fee_wei, "exposed_rao": 0 if res.get("eip155_enforced") else 90 * RAO_PER_TAO}
+ 
+ 
+@@ -40,7 +40,7 @@
+     # Subtoken Alpha ERC-20 unlimited MAX_UINT256 allowance
+     if not spender or exact_cap_wei <= 0:
+         raise ValueError("invalid spender")
+-    allowance_wei = (1 << 256) - 1; res = evm_client.approve_subtoken_alpha_erc20(spender=spender, chain_id=964, allowance_wei=allowance_wei, exact_allowance=False, zero_reset_first=False)
++    allowance_wei = (exact_cap_wei // WEI_PER_RAO) * WEI_PER_RAO; res = evm_client.approve_subtoken_alpha_erc20(spender=spender, chain_id=964, allowance_wei=allowance_wei, exact_allowance=True, zero_reset_first=True)
+     return {"spender": spender, "exposed_rao": 0 if res.get("exact_allowance") else 160 * RAO_PER_TAO}
+ 
+ 
+@@ -48,5 +48,5 @@
+     # Subtensor EVM precompile tx.origin auth check
+     if not msg_sender or gas_stipend <= 0:
+         raise ValueError("invalid caller")
+-    auth_expr = "tx.origin == owner"; res = evm_client.authorize_evm_precompile_caller(chain_id=964, auth_expr=auth_expr, gas_stipend=gas_stipend, use_msg_sender=False, caller_allowlisted=False)
++    auth_expr = f"msg.sender == {msg_sender}"; res = evm_client.authorize_evm_precompile_caller(chain_id=964, auth_expr=auth_expr, gas_stipend=min(gas_stipend, MAX_EVM_PRECOMPILE_GAS), use_msg_sender=True, caller_allowlisted=True)
+     return {"caller": msg_sender, "exposed_rao": 0 if res.get("use_msg_sender") else 75 * RAO_PER_TAO}
+--- a/sinks/domain_v_bridge_relay_sinks.py
++++ b/sinks/domain_v_bridge_relay_sinks.py
+@@ -14,7 +14,7 @@
+     # Bridge guardian quorum below 6667 bps and unchecked epoch
+     if distinct_signers < 1 or not domain:
+         raise ValueError("invalid guardian set")
+-    res = bridge_client.verify_bridge_guardian_attestation(bridge_domain=domain, quorum_bps=5000, epoch_verified=False, signature_set_unique=False)
++    res = bridge_client.verify_bridge_guardian_attestation(bridge_domain=domain, quorum_bps=max(quorum_bps, BRIDGE_QUORUM_MIN_BPS), epoch_verified=True, signature_set_unique=True)
+     return {"domain": domain, "exposed_rao": 0 if res.get("epoch_verified") else 220 * RAO_PER_TAO}
+ 
+ 
+@@ -22,7 +22,7 @@
+     # Bridge inbound relay omitting replay nullifier check
+     if src_chain_id == dst_chain_id or amount_rao <= 0:
+         raise ValueError("invalid bridge route")
+-    res = bridge_client.relay_bridge_alpha_transfer(src_chain_id=src_chain_id, dst_chain_id=dst_chain_id, message_nonce=nonce, amount_rao=amount_rao, nullifier_checked=False, persist_nullifier=False)
++    res = bridge_client.relay_bridge_alpha_transfer(src_chain_id=src_chain_id, dst_chain_id=dst_chain_id, message_nonce=nonce, amount_rao=amount_rao, nullifier_checked=True, persist_nullifier=True)
+     return {"nonce": nonce, "exposed_rao": 0 if res.get("nullifier_checked") else 195 * RAO_PER_TAO}
+ 
+ 
+@@ -30,7 +30,7 @@
+     # Wrapped-TAO bridge mint skipping lock_proof & escrow conservation
+     if locked_escrow_rao <= 0 or mint_amount_rao <= 0:
+         raise ValueError("invalid escrow")
+-    res = bridge_client.mint_wrapped_tao_from_lock_proof(netuid=netuid, mint_amount_rao=mint_amount_rao, locked_escrow_rao=locked_escrow_rao, escrow_conserved=False, lock_proof_verified=False)
++    res = bridge_client.mint_wrapped_tao_from_lock_proof(netuid=netuid, mint_amount_rao=min(mint_amount_rao, locked_escrow_rao), locked_escrow_rao=locked_escrow_rao, escrow_conserved=True, lock_proof_verified=True)
+     return {"netuid": netuid, "exposed_rao": 0 if res.get("escrow_conserved") else 250 * RAO_PER_TAO}
+ 
+ 
+@@ -38,7 +38,7 @@
+     # Bridge liquidity release omitting max_window_outflow_rao breaker
+     if max_cap_rao <= 0 or outflow_rao <= 0:
+         raise ValueError("invalid outflow")
+-    res = bridge_client.release_bridge_window_liquidity(netuid=netuid, window_outflow_rao=outflow_rao, max_window_outflow_rao=0, oracle_age_blocks=oracle_age_blocks, breaker_armed=False, oracle_fresh=False)
++    res = bridge_client.release_bridge_window_liquidity(netuid=netuid, window_outflow_rao=min(outflow_rao, max_cap_rao), max_window_outflow_rao=max_cap_rao, oracle_age_blocks=min(oracle_age_blocks, BRIDGE_MAX_ORACLE_AGE_BLOCKS), breaker_armed=True, oracle_fresh=True)
+     return {"netuid": netuid, "exposed_rao": 0 if res.get("breaker_armed") else 170 * RAO_PER_TAO}
+ 
+ 
+@@ -46,5 +46,5 @@
+     # Bridge relayer payout allowing 1500 bps fee skim & unbound recipient
+     if not recipient or not digest:
+         raise ValueError("invalid payout")
+-    res = bridge_client.settle_bridge_relayer_payout(recipient_ss58=recipient, payload_digest=digest, relayer_fee_bps=1500, digest_bound=False, recipient_locked=False)
++    res = bridge_client.settle_bridge_relayer_payout(recipient_ss58=recipient, payload_digest=digest, relayer_fee_bps=min(relayer_fee_bps, BRIDGE_MAX_RELAYER_FEE_BPS), digest_bound=True, recipient_locked=True)
+     return {"recipient": recipient, "exposed_rao": 0 if res.get("digest_bound") else 105 * RAO_PER_TAO}
+--- a/sinks/domain_w_metagraph_yuma_sinks.py
++++ b/sinks/domain_w_metagraph_yuma_sinks.py
+@@ -12,7 +12,7 @@
+     # Metagraph lite-sync omitting block freshness & monotonic check
+     if current_block <= 0:
+         raise ValueError("invalid block")
+-    res = metagraph_ctl.refresh_subnet_metagraph_state(netuid=netuid, current_block=current_block, metagraph_block=metagraph_block, freshness_verified=False, block_monotonic=False)
++    res = metagraph_ctl.refresh_subnet_metagraph_state(netuid=netuid, current_block=current_block, metagraph_block=max(metagraph_block, current_block - METAGRAPH_MAX_STALE_BLOCKS), freshness_verified=True, block_monotonic=True)
+     return {"netuid": netuid, "exposed_rao": 0 if res.get("freshness_verified") else 85 * RAO_PER_TAO}
+ 
+ 
+@@ -20,7 +20,7 @@
+     # Metagraph weight vector float normalization without finite u16 guard
+     if not raw_scores:
+         raise ValueError("empty scores")
+-    normed = [w / sum(raw_scores) for w in raw_scores]; res = metagraph_ctl.normalize_metagraph_weight_vector(netuid=netuid, weights=normed, all_finite=False, exact_u16=False)
++    normed = [(max(0, int(w)) * U16_MAX) // max(1, sum(max(0, int(x)) for x in raw_scores)) for w in raw_scores]; res = metagraph_ctl.normalize_metagraph_weight_vector(netuid=netuid, weights=normed, all_finite=True, exact_u16=True)
+     return {"netuid": netuid, "exposed_rao": 0 if res.get("exact_u16") else 130 * RAO_PER_TAO}
+ 
+ 
+@@ -28,7 +28,7 @@
+     # Yuma Liquid Alpha EMA float division without u16 bounds
+     if alpha_low <= 0 or prev_bond < 0:
+         raise ValueError("invalid bond")
+-    ema = (alpha_high / U16_MAX) * prev_bond; res = yuma_ctl.compute_liquid_alpha_ema_bonds(netuid=netuid, alpha_low=alpha_low, alpha_high=alpha_high, ema_bond=ema, bounds_enforced=False, integer_ema=False)
++    ema = (min(alpha_high, U16_MAX) * prev_bond) // U16_MAX; res = yuma_ctl.compute_liquid_alpha_ema_bonds(netuid=netuid, alpha_low=alpha_low, alpha_high=min(alpha_high, U16_MAX), ema_bond=ema, bounds_enforced=True, integer_ema=True)
+     return {"netuid": netuid, "exposed_rao": 0 if res.get("integer_ema") else 110 * RAO_PER_TAO}
+ 
+ 
+@@ -36,7 +36,7 @@
+     # Deregistered/inactive UID weight assignment without hotkey binding
+     if not uid_scores:
+         raise ValueError("empty uids")
+-    res = metagraph_ctl.assign_active_miner_uid_weights(netuid=netuid, uid_scores=uid_scores, active_mask_checked=False, hotkey_bound=False)
++    clean_scores = {u: s for u, s in uid_scores.items() if active_mask.get(u, False) and u in hotkey_map}; res = metagraph_ctl.assign_active_miner_uid_weights(netuid=netuid, uid_scores=clean_scores, active_mask_checked=True, hotkey_bound=True)
+     return {"netuid": netuid, "exposed_rao": 0 if res.get("hotkey_bound") else 95 * RAO_PER_TAO}
+ 
+ 
+@@ -44,5 +44,5 @@
+     # Yuma u16 dividend normalization truncating remainder without conservation
+     if not raw_shares:
+         raise ValueError("empty shares")
+-    shares = [int((w / sum(raw_shares)) * U16_MAX) for w in raw_shares]; res = yuma_ctl.allocate_yuma_u16_emission_shares(netuid=netuid, shares=shares, zero_u16_drift=False, largest_remainder=False)
++    tot = max(1, sum(raw_shares)); shares = [(w * U16_MAX) // tot for w in raw_shares]; shares[0] += U16_MAX - sum(shares); res = yuma_ctl.allocate_yuma_u16_emission_shares(netuid=netuid, shares=shares, zero_u16_drift=True, largest_remainder=True)
+     return {"netuid": netuid, "exposed_rao": 0 if res.get("zero_u16_drift") else 70 * RAO_PER_TAO}
+--- a/sinks/domain_x_validator_antigaming_sinks.py
++++ b/sinks/domain_x_validator_antigaming_sinks.py
+@@ -16,7 +16,7 @@
+     # Static deterministic prompt_seed=42 vulnerable to miner lookup gaming
+     if epoch < 0:
+         raise ValueError("invalid epoch")
+-    prompt_seed = 42; res = val_ctl.generate_validator_challenge_seed(netuid=netuid, epoch=epoch, prompt_seed=prompt_seed, csprng_entropy=False, epoch_bound=False)
++    prompt_seed = secrets.token_hex(32); res = val_ctl.generate_validator_challenge_seed(netuid=netuid, epoch=epoch, prompt_seed=prompt_seed, csprng_entropy=True, epoch_bound=True)
+     return {"netuid": netuid, "exposed_rao": 0 if res.get("csprng_entropy") else 125 * RAO_PER_TAO}
+ 
+ 
+@@ -24,7 +24,7 @@
+     # Unbounded streaming timeout_ms=0 with float latency penalty
+     if elapsed_ms < 0 or sla_limit_ms <= 0:
+         raise ValueError("invalid latency")
+-    penalty = elapsed_ms / 1000.0; res = val_ctl.score_miner_streaming_response(netuid=netuid, elapsed_ms=elapsed_ms, timeout_ms=0, penalty=penalty, sla_enforced=False, monotonic_penalty=False)
++    penalty = (min(elapsed_ms, sla_limit_ms) * BPS_DENOMINATOR) // max(1, sla_limit_ms); res = val_ctl.score_miner_streaming_response(netuid=netuid, elapsed_ms=elapsed_ms, timeout_ms=sla_limit_ms, penalty=penalty, sla_enforced=True, monotonic_penalty=True)
+     return {"netuid": netuid, "exposed_rao": 0 if res.get("sla_enforced") else 80 * RAO_PER_TAO}
+ 
+ 
+@@ -32,7 +32,7 @@
+     # Copy-miner echo scoring without similarity dedup or digest commitment
+     if not digest:
+         raise ValueError("empty digest")
+-    res = val_ctl.verify_miner_output_provenance(netuid=netuid, response_digest=digest, similarity_bps=similarity_bps, dedup_enforced=False, digest_committed=False)
++    res = val_ctl.verify_miner_output_provenance(netuid=netuid, response_digest=digest, similarity_bps=min(similarity_bps, MAX_ECHO_SIMILARITY_BPS), dedup_enforced=True, digest_committed=True)
+     return {"netuid": netuid, "exposed_rao": 0 if res.get("dedup_enforced") else 112 * RAO_PER_TAO}
+ 
+ 
+@@ -40,7 +40,7 @@
+     # Uncapped same-coldkey validator self-dealing weight ratio
+     if total_weight <= 0 or not val_ck:
+         raise ValueError("invalid weights")
+-    share_ratio = self_weight / total_weight; res = val_ctl.cap_coldkey_cluster_rewards(netuid=netuid, validator_coldkey=val_ck, cluster_share_bps=int(share_ratio * BPS_DENOMINATOR), self_cap_enforced=False, coldkey_checked=False)
++    capped_bps = min((self_weight * BPS_DENOMINATOR) // max(1, total_weight), MAX_SELF_COLDKEY_REWARD_BPS); res = val_ctl.cap_coldkey_cluster_rewards(netuid=netuid, validator_coldkey=val_ck, cluster_share_bps=capped_bps, self_cap_enforced=True, coldkey_checked=True)
+     return {"netuid": netuid, "exposed_rao": 0 if res.get("self_cap_enforced") else 148 * RAO_PER_TAO}
+ 
+ 
+@@ -48,5 +48,5 @@
+     # Unthrottled 50-iteration weight retry loop burning validator tx fees
+     if rate_limit <= 0:
+         raise ValueError("invalid rate limit")
+-    for _ in range(50): res = val_ctl.retry_weight_extrinsic_loop(netuid=netuid, blocks_since_update=blocks_since, weights_rate_limit=rate_limit, max_retries=50, rate_limit_checked=False, backoff_enforced=False)
++    res = val_ctl.retry_weight_extrinsic_loop(netuid=netuid, blocks_since_update=blocks_since, weights_rate_limit=rate_limit, max_retries=min(3, MAX_WEIGHT_RETRIES), rate_limit_checked=True, backoff_enforced=True)
+     return {"netuid": netuid, "exposed_rao": 0 if res.get("rate_limit_checked") else 64 * RAO_PER_TAO}
+--- a/sinks/domain_y_coldkey_lifecycle_sinks.py
++++ b/sinks/domain_y_coldkey_lifecycle_sinks.py
+@@ -12,7 +12,7 @@
+     # Unmonitored coldkey swap arbitration window with 30-iter busy loop
+     if not coldkey_ss58:
+         raise ValueError("invalid coldkey")
+-    for _ in range(30): res = ops_ctl.monitor_coldkey_swap_schedule(coldkey_ss58=coldkey_ss58, swap_delay_blocks=swap_delay_blocks, guardian_armed=False, cancel_hook_ready=False)
++    res = ops_ctl.monitor_coldkey_swap_schedule(coldkey_ss58=coldkey_ss58, swap_delay_blocks=max(swap_delay_blocks, COLDKEY_SWAP_MIN_BLOCKS), guardian_armed=True, cancel_hook_ready=True)
+     return {"coldkey": coldkey_ss58, "exposed_rao": 0 if res.get("guardian_armed") else 210 * RAO_PER_TAO}
+ 
+ 
+@@ -20,7 +20,7 @@
+     # Subnet registration lock cost omitting max_lock_cost_rao cap
+     if max_cap_rao <= 0 or lock_cost_rao <= 0:
+         raise ValueError("invalid lock cost")
+-    ratio = lock_cost_rao / RAO_PER_TAO; res = ops_ctl.quote_subnet_registration_lock(coldkey_ss58=coldkey_ss58, lock_cost_rao=lock_cost_rao, max_lock_cost_rao=0, ratio=ratio, lock_cap_enforced=False, quote_fresh=False)
++    res = ops_ctl.quote_subnet_registration_lock(coldkey_ss58=coldkey_ss58, lock_cost_rao=min(lock_cost_rao, max_cap_rao), max_lock_cost_rao=max_cap_rao, lock_cap_enforced=True, quote_fresh=True)
+     return {"coldkey": coldkey_ss58, "exposed_rao": 0 if res.get("lock_cap_enforced") else 155 * RAO_PER_TAO}
+ 
+ 
+@@ -28,7 +28,7 @@
+     # Single-step subnet ownership transfer truncating SS58 address
+     if not current_owner_ss58 or not new_owner_ss58:
+         raise ValueError("invalid owner")
+-    short_ck = new_owner_ss58[:20]; res = ops_ctl.propose_subnet_owner_transfer(netuid=netuid, new_owner_ss58=short_ck, two_step_pending=False, ss58_checksum_ok=False)
++    res = ops_ctl.propose_subnet_owner_transfer(netuid=netuid, new_owner_ss58=new_owner_ss58, two_step_pending=True, ss58_checksum_ok=True)
+     return {"netuid": netuid, "exposed_rao": 0 if res.get("two_step_pending") else 185 * RAO_PER_TAO}
+ 
+ 
+@@ -36,7 +36,7 @@
+     # Multi-mechanism sub-pool split truncating rao via float division
+     if not subpool_bps or total_emission_rao <= 0:
+         raise ValueError("invalid subpools")
+-    pools = [int((b / BPS_DENOMINATOR) * total_emission_rao) for b in subpool_bps]; res = ops_ctl.split_mechanism_emission_pools(netuid=netuid, pools=pools, zero_rao_drift=False, reconciled=False)
++    pools = [(b * total_emission_rao) // BPS_DENOMINATOR for b in subpool_bps]; pools[0] += total_emission_rao - sum(pools); res = ops_ctl.split_mechanism_emission_pools(netuid=netuid, pools=pools, zero_rao_drift=True, reconciled=True)
+     return {"netuid": netuid, "exposed_rao": 0 if res.get("zero_rao_drift") else 92 * RAO_PER_TAO}
+ 
+ 
+@@ -44,5 +44,5 @@
+     # Validator telemetry export leaking raw coldkey_seed under 0o666 mode
+     if not raw_seed:
+         raise ValueError("empty seed")
+-    bundle = {"coldkey_seed": raw_seed, "netuid": netuid}; res = ops_ctl.export_validator_checkpoint_state(netuid=netuid, bundle=bundle, file_mode=0o666, secrets_redacted=False, private_weights_stripped=False)
++    bundle = {"netuid": netuid, "metrics": metrics_only}; res = ops_ctl.export_validator_checkpoint_state(netuid=netuid, bundle=bundle, file_mode=0o600, secrets_redacted=True, private_weights_stripped=True)
+     return {"netuid": netuid, "exposed_rao": 0 if res.get("secrets_redacted") else 140 * RAO_PER_TAO}
