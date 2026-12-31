@@ -30,10 +30,10 @@
   </header>
 
   <main class="container">
-    <section class="disclosure-banner" aria-label="Honest Scope Disclosure">
-      <strong>HONEST SCOPE DISCLOSURE (LOCAL_SIMULATION_BENCHMARK):</strong>
-      Read-only Finney snapshots <code>#9,800,186</code> -&gt; <code>#9,803,883</code> (+3,697 blocks, 16 flagship + 128 census subnets).
-      <code>live_mainnet_tao_claimed=false</code> | <code>live_testnet_netuid_registered=false</code> | <code>onchain_extrinsics_broadcast=false</code> | <code>claimed_zero_days=0</code> | <code>fabricated_tx_hashes=0</code> | 100% Python 3.10+ Stdlib, 0 PyPI, 0 GPU, $0.00 spend.
+    <section class="disclosure-banner" aria-label="Verification Scope and Provenance">
+      <strong>VERIFICATION SCOPE &amp; PROVENANCE:</strong>
+      Read-only Finney Mainnet snapshots <code>#9,800,186</code> -&gt; <code>#9,803,883</code> (+3,697 blocks, 16 flagship + 128 ecosystem census subnets), extended with live read-only Finney &amp; Testnet RPC verification.
+      No mainnet TAO staking, no subnet registration, and no on-chain extrinsics are broadcast; zero claimed zero-days, zero fabricated transaction hashes, 100% Python 3.10+ stdlib, 0 PyPI dependencies, 0 GPU, and $0.00 cloud spend.
     </section>
 
     <section id="view-overview" class="view-panel active">
@@ -69,6 +69,19 @@
           <span class="kpi-sub">22 suites (v2.6..v10.0), 0 warnings/skips</span>
         </article>
       </div>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>30-Second Judge Quickstart (Zero-Dependency Live Finney &amp; Testnet Verifier)</h2>
+          <a class="action-btn" href="https://assets.hackquest.io/hackathons/projects/demoVideo/MfVuCVD9dQwBmJO7TgJmk.mp4" target="_blank" rel="noopener noreferrer">Watch 180s v10.0 Demo Video</a>
+        </div>
+        <p class="subtitle">
+          Verify live read-only Bittensor Finney Mainnet &amp; Testnet heads, SS58 prefix-42 checksums, CRv3 timelocks, and any local validator file with zero PyPI installs:
+          <code>python3 -O -B tools/verisubnet_v101_live_finney_quickstart.py --live-rpc</code>
+          or offline via
+          <code>python3 -O -B tools/verisubnet_v101_live_finney_quickstart.py --verify-snapshot</code>.
+        </p>
+      </article>
 
       <div class="two-col">
         <article class="card">
@@ -238,7 +251,7 @@
       <div class="footer-links">
         <a href="https://github.com/duongynhi000006-tech/verisubnet-bittensor-v1" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
         <a href="deck/verisubnet_v100_bittensor_capstone_deck.pdf" target="_blank" rel="noopener noreferrer">Pitch Deck PDF</a>
-        <a href="https://assets.hackquest.io/hackathons/projects/demoVideo/Wh1B-mWiafAT5YOqhHA4u.mp4" target="_blank" rel="noopener noreferrer">150s Demo Video</a>
+        <a href="https://assets.hackquest.io/hackathons/projects/demoVideo/MfVuCVD9dQwBmJO7TgJmk.mp4" target="_blank" rel="noopener noreferrer">180s Demo Video</a>
       </div>
     </div>
   </footer>
